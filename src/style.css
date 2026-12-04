@@ -98,9 +98,9 @@ header {
 }
 .brand small {
   display: block;
-  font-size: 9px;
-  letter-spacing: 2.3px;
-  color: #70816a;
+  font-size: 11px;
+  letter-spacing: 1.9px;
+  color: #52664f;
   margin-top: 3px;
 }
 .brandmark {
@@ -818,7 +818,7 @@ footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #6d7c64;
+  color: #586a55;
   font-size: 14px;
 }
 footer span {
