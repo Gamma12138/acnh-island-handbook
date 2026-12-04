@@ -893,10 +893,16 @@ dialog h3 {
   nav {
     order: 2;
     width: 100%;
-    gap: 26px;
+    gap: 22px;
     margin-top: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar {
+    display: none;
   }
   nav a {
+    flex: none;
     padding: 10px 0;
     font-size: 14px;
   }

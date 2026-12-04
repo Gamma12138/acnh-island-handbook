@@ -1,32 +1,13 @@
-import entries from "./data/critters.json" with { type: "json" };
+import {
+  critters,
+  critterKinds,
+  emptySave,
+  parseSave,
+} from "./museum-store.js";
 
-export const catalog = entries;
-export const kinds = { fish: "鱼类", bug: "昆虫", sea: "海洋生物" };
-const ids = new Set(entries.map((row) => row.id));
-export const storageKey = "acnh-island-handbook.museum.v1";
-export const emptySave = () => ({
-  version: 1,
-  hemisphere: "north",
-  donated: [],
-});
-
-export function parseSave(text) {
-  const data = JSON.parse(text);
-  if (
-    data?.version !== 1 ||
-    !["north", "south"].includes(data.hemisphere) ||
-    !Array.isArray(data.donated) ||
-    data.donated.some((id) => !ids.has(id)) ||
-    new Set(data.donated).size !== data.donated.length
-  ) {
-    throw new Error("无法识别这份存档的版本、半球或物种记录。");
-  }
-  return {
-    version: 1,
-    hemisphere: data.hemisphere,
-    donated: [...data.donated],
-  };
-}
+export const catalog = critters;
+export const kinds = critterKinds;
+export { emptySave, parseSave };
 
 export function activeAt(schedule, hour) {
   if (!schedule) return false;
@@ -42,8 +23,8 @@ export function activeAt(schedule, hour) {
 }
 
 export function matching(filters, save) {
-  const donated = new Set(save.donated);
-  return entries.filter((row) => {
+  const donated = new Set(save.donated.critters);
+  return critters.filter((row) => {
     if (
       row.kind !== filters.kind ||
       !row.name.includes(filters.query.trim()) ||

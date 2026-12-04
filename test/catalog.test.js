@@ -6,9 +6,13 @@ import {
   activeAt,
   matching,
   periods,
-  parseSave,
   emptySave,
 } from "../src/catalog-data.js";
+import {
+  artworks,
+  matchingArtworks,
+  parseSave,
+} from "../src/museum-store.js";
 
 test("All 200 numbered entries have local WebPs, Chinese names and 24 month columns", () => {
   for (const [kind, n] of Object.entries({ fish: 80, bug: 80, sea: 40 })) {
@@ -58,10 +62,15 @@ test("Monthly, overnight and split periods use the selected hemisphere and hour"
   for (const h of [4, 16, 20]) assert.ok(!activeAt(schedule, h));
   assert.match(catalog.find((x) => x.name === "矛尾鱼").place, /雨天/);
 });
-test("Validated backups round-trip, reject invalid entries and drive missing-only queries", () => {
+test("Legacy critter backups migrate and reject invalid entries", () => {
   const id = catalog[0].id,
     save = { version: 1, hemisphere: "south", donated: [id] };
-  assert.deepEqual(parseSave(JSON.stringify(save)), save);
+  const migrated = parseSave(JSON.stringify(save));
+  assert.deepEqual(migrated, {
+    version: 2,
+    hemisphere: "south",
+    donated: { critters: [id], artworks: [] },
+  });
   for (const bad of [
     { ...save, version: 2 },
     { ...save, donated: [id, id] },
@@ -74,8 +83,78 @@ test("Validated backups round-trip, reject invalid entries and drive missing-onl
   assert.equal(
     matching(
       { kind: "fish", month: 0, hour: null, query: "", missing: true },
-      save,
+      migrated,
     ).length,
     79,
+  );
+});
+
+test("Artwork data and local WebP exhibits cover every museum entry", () => {
+  assert.equal(artworks.length, 43);
+  assert.equal(artworks.filter((row) => row.kind === "painting").length, 30);
+  assert.equal(artworks.filter((row) => row.kind === "statue").length, 13);
+  assert.equal(artworks.filter((row) => row.fakeIcon).length, 27);
+  assert.equal(new Set(artworks.map((row) => row.id)).size, 43);
+  assert.equal(
+    artworks.find((row) => row.id === "art-1343").name,
+    "神秘的雕塑",
+  );
+  assert.deepEqual(
+    artworks
+      .filter((row) => row.forgeryVariants > 1)
+      .map((row) => row.id)
+      .sort(),
+    ["art-28", "art-6", "art-66"],
+  );
+
+  for (const row of artworks) {
+    assert.match(row.id, /^art-\d+$/);
+    assert.match(row.name, /\p{Script=Han}/u);
+    assert.match(row.originalTitleZh, /\p{Script=Han}/u);
+    assert.ok(row.detailIcon);
+    if (row.fakeIcon) assert.ok(row.forgeryClue);
+
+    for (const file of [row.icon, row.fakeIcon, row.detailIcon, row.fakeDetailIcon].filter(Boolean)) {
+      const image = readFileSync(
+        new URL("../public/assets/" + file, import.meta.url),
+      );
+      assert.equal(image.subarray(0, 4).toString(), "RIFF");
+      assert.equal(image.subarray(8, 12).toString(), "WEBP");
+    }
+  }
+});
+
+test("Unified museum backups validate and preserve critter and artwork progress", () => {
+  const save = {
+    version: 2,
+    hemisphere: "north",
+    donated: {
+      critters: [catalog[0].id],
+      artworks: [artworks[0].id],
+    },
+  };
+  assert.deepEqual(parseSave(JSON.stringify(save)), save);
+  for (const bad of [
+    { ...save, version: 3 },
+    { ...save, donated: { ...save.donated, critters: ["fish-unknown"] } },
+    { ...save, donated: { ...save.donated, artworks: ["art-unknown"] } },
+    { ...save, donated: { ...save.donated, artworks: [artworks[0].id, artworks[0].id] } },
+  ]) {
+    assert.throws(() => parseSave(JSON.stringify(bad)));
+  }
+
+  assert.deepEqual(
+    matchingArtworks(
+      { kind: "all", query: "", missing: true },
+      save,
+    ).map((row) => row.id).includes(artworks[0].id),
+    false,
+  );
+  assert.equal(
+    matchingArtworks(
+      { kind: "painting", query: "蒙娜丽莎", missing: false },
+      emptySave(),
+    )[0].name,
+    "有名的名画",
   );
 });

@@ -1,0 +1,143 @@
+import critterEntries from "./data/critters.json" with { type: "json" };
+import artworkEntries from "./data/artworks.json" with { type: "json" };
+
+export const critters = critterEntries;
+export const artworks = artworkEntries;
+export const critterKinds = { fish: "鱼类", bug: "昆虫", sea: "海洋生物" };
+export const artworkKinds = { all: "全部", painting: "画作", statue: "雕塑" };
+
+export const storageKey = "acnh-island-handbook.museum.v2";
+export const legacyStorageKey = "acnh-island-handbook.museum.v1";
+
+const critterIds = new Set(critters.map((row) => row.id));
+const artworkIds = new Set(artworks.map((row) => row.id));
+
+export const emptySave = () => ({
+  version: 2,
+  hemisphere: "north",
+  donated: {
+    critters: [],
+    artworks: [],
+  },
+});
+
+function validateIds(ids, validIds, label) {
+  if (
+    !Array.isArray(ids) ||
+    ids.some((id) => typeof id !== "string" || !validIds.has(id)) ||
+    new Set(ids).size !== ids.length
+  ) {
+    throw new Error(`无法识别备份中的${label}记录。`);
+  }
+  return [...ids];
+}
+
+function parseLegacySave(data) {
+  if (
+    data?.version !== 1 ||
+    !["north", "south"].includes(data.hemisphere) ||
+    !Array.isArray(data.donated)
+  ) {
+    throw new Error("无法识别这份存档的版本、半球或物种记录。");
+  }
+  return {
+    version: 2,
+    hemisphere: data.hemisphere,
+    donated: {
+      critters: validateIds(data.donated, critterIds, "生物"),
+      artworks: [],
+    },
+  };
+}
+
+function parseCurrentSave(data) {
+  if (
+    data?.version !== 2 ||
+    !["north", "south"].includes(data.hemisphere) ||
+    !data.donated ||
+    typeof data.donated !== "object"
+  ) {
+    throw new Error("无法识别这份博物馆存档的版本、半球或收藏记录。");
+  }
+  return {
+    version: 2,
+    hemisphere: data.hemisphere,
+    donated: {
+      critters: validateIds(data.donated.critters, critterIds, "生物"),
+      artworks: validateIds(data.donated.artworks, artworkIds, "艺术品"),
+    },
+  };
+}
+
+export function parseSave(text) {
+  const data = JSON.parse(text);
+  return data?.version === 1 ? parseLegacySave(data) : parseCurrentSave(data);
+}
+
+export function loadSave() {
+  const current = localStorage.getItem(storageKey);
+  if (current !== null) return parseSave(current);
+
+  const legacy = localStorage.getItem(legacyStorageKey);
+  if (legacy !== null) return parseSave(legacy);
+
+  return emptySave();
+}
+
+export function saveArchive(save) {
+  const normalized = parseSave(JSON.stringify(save));
+  localStorage.setItem(storageKey, JSON.stringify(normalized));
+  return normalized;
+}
+
+export function donatedSet(save, group) {
+  return new Set(save.donated[group]);
+}
+
+export function countDonated(save, group) {
+  return save.donated[group].length;
+}
+
+export function countCritters(save, kind) {
+  return save.donated.critters.filter((id) => id.startsWith(kind + "-")).length;
+}
+
+export function countArtworks(save, kind = "all") {
+  return artworks.filter(
+    (row) =>
+      (kind === "all" || row.kind === kind) &&
+      save.donated.artworks.includes(row.id),
+  ).length;
+}
+
+export function matchingArtworks(filters, save) {
+  const donated = donatedSet(save, "artworks");
+  const query = filters.query.trim().toLocaleLowerCase("zh-CN");
+  return artworks.filter((row) => {
+    if (filters.kind !== "all" && row.kind !== filters.kind) return false;
+    if (
+      query &&
+      ![row.name, row.nameEn, row.originalTitleZh, row.originalTitle]
+        .join(" ")
+        .toLocaleLowerCase("zh-CN")
+        .includes(query)
+    )
+      return false;
+    return !(filters.missing && donated.has(row.id));
+  });
+}
+
+export function archiveSummary(save) {
+  return [
+    ...Object.keys(critterKinds).map(
+      (kind) =>
+        `${critterKinds[kind]} ${countCritters(save, kind)} 种`,
+    ),
+    ...Object.keys(artworkKinds)
+      .filter((kind) => kind !== "all")
+      .map(
+        (kind) =>
+          `${artworkKinds[kind]} ${countArtworks(save, kind)} 件`,
+      ),
+  ].join("、");
+}

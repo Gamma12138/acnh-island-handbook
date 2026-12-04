@@ -2,14 +2,20 @@ import "./catalog.css";
 import {
   catalog,
   kinds,
-  storageKey,
   emptySave,
-  parseSave,
   matching,
   periods,
   monthLabel,
 } from "./catalog-data.js";
 import { icon } from "./icons.js";
+import { museumBackupDialog, mountMuseumBackup } from "./museum-backup.js";
+import {
+  countCritters,
+  legacyStorageKey,
+  loadSave,
+  saveArchive,
+  storageKey,
+} from "./museum-store.js";
 
 const filters = {
   kind: "fish",
@@ -20,7 +26,6 @@ const filters = {
 };
 let save = emptySave();
 let warning = "";
-let pending = null;
 const openEntries = new Set();
 const $ = (selector) => document.querySelector(selector);
 const images = import.meta.env.BASE_URL + "assets/critters/";
@@ -29,8 +34,7 @@ const picture = (id, size, lazy = false) =>
   `<img alt="" width="${size}" height="${size}" ${lazy ? 'loading="lazy"' : ""} src="${images}${id}.webp">`;
 
 function readSave() {
-  const raw = localStorage.getItem(storageKey);
-  return raw === null ? emptySave() : parseSave(raw);
+  return loadSave();
 }
 function reloadSave() {
   try {
@@ -42,8 +46,7 @@ function reloadSave() {
 }
 function writeSave(next) {
   try {
-    localStorage.setItem(storageKey, JSON.stringify(next));
-    save = next;
+    save = saveArchive(next);
     warning = "";
     return true;
   } catch {
@@ -52,8 +55,7 @@ function writeSave(next) {
   }
 }
 const total = (kind) => catalog.filter((row) => row.kind === kind).length;
-const count = (kind, data) =>
-  data.donated.filter((id) => id.startsWith(kind + "-")).length;
+const count = (kind, data) => countCritters(data, kind);
 const option = (v, label, chosen) =>
   `<option value="${v}" ${chosen ? "selected" : ""}>${label}</option>`;
 const hemiName = (hemisphere) => (hemisphere === "north" ? "北半球" : "南半球");
@@ -64,12 +66,6 @@ function categories() {
         `<button type="button" data-kind="${key}" aria-pressed="${key === filters.kind}">${picture(portraits[key], 32)}${label}</button>`,
     )
     .join("");
-}
-function dialog() {
-  return `<dialog id="museum-backup" aria-labelledby="backup-title"><div class="dialog-head"><h2 id="backup-title">捐赠存档</h2><button data-close-backup aria-label="关闭存档窗口">${icon("close")}</button></div>
-    <div class="backup-body"><p>进度自动保存在当前浏览器。导出文件可备份进度，也能在其他设备上恢复。</p>
-    <button data-export>导出 JSON 备份</button><label class="import-label">导入备份<input type="file" accept=".json,application/json" id="import-file"></label>
-    <div id="import-preview" aria-live="polite"></div><div id="import-actions" hidden><button data-confirm>确认替换当前存档</button><button data-cancel>取消导入</button></div></div></dialog>`;
 }
 export function museumPage() {
   reloadSave();
@@ -84,7 +80,7 @@ export function museumPage() {
     <label>时段<select id="critter-hour">${option("", "不限时段", filters.hour === null)}${Array.from({ length: 24 }, (_, i) => option(i, String(i).padStart(2, "0") + ":00", filters.hour === i)).join("")}</select></label>
     <label class="missing"><input type="checkbox" id="critter-missing" ${filters.missing ? "checked" : ""}>只看未捐赠</label></div></div>
     <p id="save-warning" role="status"></p><div class="catalog-heading"><div><h2 id="catalog-name"></h2><span id="catalog-count" role="status"></span></div><span id="museum-progress"></span></div>
-    <div id="catalog-list"></div>${dialog()}</section>`;
+    <div id="catalog-list"></div>${museumBackupDialog()}</section>`;
 }
 // Relative sizes in the field guide, not in-game measurements.
 const shadowSizes = {"特小":0.34,"小":0.47,"中":0.60,"大":0.74,"特大":0.87,"巨大":1,"细长":0.94,"特大（有背鳍）":0.87};
@@ -132,7 +128,7 @@ function card(row, donated, lazy) {
 function refresh() {
   if (!$("#museum")) return;
   const rows = matching(filters, save);
-  const donated = new Set(save.donated);
+  const donated = new Set(save.donated.critters);
   $("#catalog-name").textContent = kinds[filters.kind];
   $("#catalog-count").textContent = `找到 ${rows.length} 种`;
   $("#museum-progress").textContent =
@@ -153,12 +149,6 @@ function refresh() {
     .forEach((b) =>
       b.setAttribute("aria-pressed", b.dataset.hemi === save.hemisphere),
     );
-}
-function resetImport() {
-  pending = null;
-  $("#import-file").value = "";
-  $("#import-preview").textContent = "";
-  $("#import-actions").hidden = true;
 }
 export function mountMuseum() {
   const root = $("#museum");
@@ -187,10 +177,13 @@ export function mountMuseum() {
       index = cards.indexOf(e.target);
     try {
       const latest = readSave(),
-        ids = new Set(latest.donated);
+        ids = new Set(latest.donated.critters);
       if (e.target.checked) ids.add(id);
       else ids.delete(id);
-      writeSave({ ...latest, donated: [...ids] });
+      writeSave({
+        ...latest,
+        donated: { ...latest.donated, critters: [...ids] },
+      });
     } catch {
       warning = "本机存档无法读取，请先导入有效备份。";
     }
@@ -239,57 +232,21 @@ export function mountMuseum() {
       refresh();
       $("#critter-query").focus();
     }
-    if (b.hasAttribute("data-close-backup")) $("#museum-backup").close();
-    if (b.hasAttribute("data-export")) {
-      const url = URL.createObjectURL(
-        new Blob([JSON.stringify(save, null, 2)], { type: "application/json" }),
-      );
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "动森博物馆存档.json";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-    if (b.hasAttribute("data-cancel")) resetImport();
-    if (b.hasAttribute("data-confirm") && pending) {
-      if (writeSave(pending)) {
-        resetImport();
-        $("#museum-backup").close();
-      } else $("#import-preview").textContent = warning;
-      refresh();
-    }
   });
-  const fileInput = $("#import-file"),
-    modal = $("#museum-backup");
-  modal.onclose = resetImport;
-  fileInput.onchange = async () => {
-    const file = fileInput.files[0];
-    pending = null;
-    $("#import-actions").hidden = true;
-    $("#import-preview").textContent = "";
-    if (!file) return;
-    try {
-      const data = parseSave(await file.text());
-      if (!modal.open || fileInput.files[0] !== file) return;
-      pending = data;
-      $("#import-preview").textContent =
-        "将替换为" +
-        hemiName(data.hemisphere) +
-        "存档：" +
-        Object.keys(kinds)
-          .map((k) => kinds[k] + " " + count(k, data) + " 种")
-          .join("、") +
-        "。";
-      $("#import-actions").hidden = false;
-    } catch {
-      if (modal.open && fileInput.files[0] === file)
-        $("#import-preview").textContent =
-          "无法读取这份备份，请选择有效的图鉴 JSON 存档。";
-    }
-  };
+  mountMuseumBackup({
+    onRestore: (restored) => {
+      save = restored;
+      warning = "";
+      refresh();
+    },
+  });
 }
 window.addEventListener("storage", (e) => {
-  if (e.key === storageKey || e.key === null) {
+  if (
+    e.key === storageKey ||
+    e.key === legacyStorageKey ||
+    e.key === null
+  ) {
     reloadSave();
     refresh();
   }
