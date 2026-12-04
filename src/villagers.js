@@ -280,16 +280,16 @@ function heroCards(mode) {
   }
   if (mode === "flow") {
     return [
-      activeNpcs.find((row) => row.nameEn === "Tom Nook"),
+      activeNpcs.find((row) => row.nameEn === "Sable"),
       activeNpcs.find((row) => row.nameEn === "Brewster"),
       activeNpcs.find((row) => row.nameEn === "Lottie"),
     ];
   }
   if (mode === "events/festivals") {
     return [
-      activeNpcs.find((row) => row.nameEn === "Isabelle"),
-      activeNpcs.find((row) => row.nameEn === "C.J."),
-      activeNpcs.find((row) => row.nameEn === "Flick"),
+      activeNpcs.find((row) => row.nameEn === "Pavé"),
+      activeNpcs.find((row) => row.nameEn === "Jack"),
+      activeNpcs.find((row) => row.nameEn === "Jingle"),
     ];
   }
   if (mode === "events/requests") {
@@ -301,9 +301,9 @@ function heroCards(mode) {
   }
   if (mode === "events/birthdays") {
     return [
-      villagers.find((row) => row.nameEn === "Stitches"),
-      villagers.find((row) => row.nameEn === "Sherb"),
       villagers.find((row) => row.nameEn === "Raymond"),
+      villagers.find((row) => row.nameEn === "Marshal"),
+      villagers.find((row) => row.nameEn === "Dom"),
     ];
   }
   return [
