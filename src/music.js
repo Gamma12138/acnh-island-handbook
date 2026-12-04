@@ -68,7 +68,7 @@ export function musicPage() {
       <button class="music-status" id="music-status" type="button" data-status="${filters.status}" aria-label="唱片状态：${musicStatusLabels[filters.status]}，点击切换">${musicStatusLabels[filters.status]}</button>
     </div>
     <p id="music-warning" role="status">${warning}</p>
-    <div class="music-heading"><div><h2 id="music-category-name">全部唱片</h2><span id="music-result-count" role="status"></span></div><span id="music-owned-count"></span></div>
+    <div class="music-heading"><div><h2 id="music-category-name">全部唱片</h2></div><span id="music-owned-count"></span></div>
     <div id="music-grid"></div>
     ${musicBackupDialog()}
   </section>`;
@@ -100,7 +100,6 @@ function refresh() {
 
   $("#music-progress").textContent =
     `已拥有 ${countOwned(save)} / ${songs.length}`;
-  $("#music-result-count").textContent = `找到 ${rows.length} 张`;
   $("#music-owned-count").textContent = `已拥有 ${countOwned(save)} / ${songs.length}`;
   $("#music-warning").textContent = warning;
   $("#music-grid").innerHTML = rows.length

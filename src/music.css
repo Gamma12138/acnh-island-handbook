@@ -285,10 +285,11 @@
 
 .music-heading {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
   margin: 22px 0 13px;
+  padding-inline: 8px;
 }
 
 .music-heading > div {
@@ -765,10 +766,6 @@
 
   .music-status {
     min-height: 31px;
-  }
-
-  .music-heading {
-    align-items: flex-end;
   }
 
   .music-heading > div {

@@ -613,6 +613,11 @@
   margin: 22px 0 12px;
   flex-wrap: wrap;
   gap: 5px;
+  align-items: flex-end;
+  padding-inline: 8px;
+}
+.catalog-heading > div {
+  align-items: flex-end;
 }
 .catalog-heading h2 {
   font-size: 24px;

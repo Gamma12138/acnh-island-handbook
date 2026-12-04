@@ -119,7 +119,7 @@ export function artPage() {
       <button class="art-status" id="art-status" type="button" data-status="${filters.status}" aria-label="馆藏状态：${artStatusLabels[filters.status]}，点击切换">${artStatusLabels[filters.status]}</button>
     </div>
     <p id="art-warning" role="status">${warning}</p>
-    <div class="art-heading"><div><h2 id="art-category-name"></h2><span id="art-result-count" role="status"></span></div><span id="art-donation-count"></span></div>
+    <div class="art-heading"><div><h2 id="art-category-name"></h2></div><span id="art-donation-count"></span></div>
     <div id="art-grid"></div>
     ${museumBackupDialog()}
   </section>`;
@@ -179,7 +179,6 @@ function refresh() {
   $("#art-progress").textContent = `已捐赠 ${countArtworks(save)} / ${artworks.length}`;
   $("#art-category-name").textContent =
     filters.kind === "all" ? "全部艺术品" : artworkKinds[filters.kind];
-  $("#art-result-count").textContent = `找到 ${rows.length} 件`;
   $("#art-donation-count").textContent =
     `已捐赠 ${countArtworks(save, filters.kind)} / ${total}`;
   $("#art-warning").textContent = warning;

@@ -232,10 +232,11 @@
 
 .art-heading {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
   margin: 23px 0 13px;
+  padding-inline: 8px;
 }
 
 .art-heading > div {
@@ -878,9 +879,6 @@
   }
   .artifact-toolbar label {
     justify-content: flex-start;
-  }
-  .art-heading {
-    align-items: flex-end;
   }
   .art-heading > div {
     display: grid;
