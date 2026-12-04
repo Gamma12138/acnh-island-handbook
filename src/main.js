@@ -44,7 +44,7 @@ function hero() {
 }
 function header() {
   return `<header><div class="header-inner"><a class="brand" href="#routes" data-home><span class="brandmark">${icon("leaf", 29)}</span><span>动森岛屿手册<small>ISLAND HANDBOOK</small></span></a>
-  <nav aria-label="主导航"><a href="#routes" ${["routes", "calculator"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("sprout", 17)}花卉培育</a><a href="#art" ${state.view === "art" ? 'aria-current="page"' : ""}>${icon("art",17)}艺术品</a><a href="#songs" ${state.view === "songs" ? 'aria-current="page"' : ""}>${icon("music",17)}K.K. 唱片</a><a href="#museum" ${state.view === "museum" ? 'aria-current="page"' : ""}>${icon("book",17)}生物图鉴</a></nav>
+  <nav aria-label="主导航"><a href="#routes" ${["routes", "calculator"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("sprout", 17)}花卉培育</a><a href="#art" ${state.view === "art" ? 'aria-current="page"' : ""}>${icon("art",17)}艺术品</a><a href="#museum" ${state.view === "museum" ? 'aria-current="page"' : ""}>${icon("book",17)}生物图鉴</a><a href="#songs" ${state.view === "songs" ? 'aria-current="page"' : ""}>${icon("music",17)}K.K. 唱片</a></nav>
   ${state.view === "songs" ? `<button data-music-backup class="help">${icon("music", 16)}<span>唱片存档</span></button>` : ["museum", "art"].includes(state.view) ? `<button data-backup class="help">${icon("museum", 16)}<span>博物馆存档</span></button>` : `<button data-guide class="help">${icon("book", 16)}<span>培育指南</span></button>`}</div></header>`;
 }
 function selection() {
