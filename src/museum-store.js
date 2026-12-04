@@ -1,7 +1,11 @@
 import critterEntries from "./data/critters.json" with { type: "json" };
 import artworkEntries from "./data/artworks.json" with { type: "json" };
+import { scientificNames } from "./scientific-names.js";
 
-export const critters = critterEntries;
+export const critters = critterEntries.map((row) => ({
+  ...row,
+  scientific: scientificNames[row.kind][row.num - 1],
+}));
 export const artworks = artworkEntries;
 export const critterKinds = { fish: "鱼类", bug: "昆虫", sea: "海洋生物" };
 export const artworkKinds = { all: "全部", painting: "画作", statue: "雕塑" };

@@ -700,6 +700,17 @@
   text-align: left;
   text-wrap: balance;
 }
+.scientific-name {
+  margin: 4px 0 0;
+  color: color-mix(in srgb, var(--ink) 70%, #fffef7);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+  text-wrap: pretty;
+}
 .specimen-portrait {
   position: relative;
   z-index: 1;

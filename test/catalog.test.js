@@ -20,7 +20,7 @@ import {
   songs,
 } from "../src/music-store.js";
 
-test("All 200 numbered entries have local WebPs, Chinese names and 24 month columns", () => {
+test("All 200 entries have local WebPs, Chinese and scientific names, and 24 month columns", () => {
   for (const [kind, n] of Object.entries({ fish: 80, bug: 80, sea: 40 })) {
     const rows = catalog.filter((row) => row.kind === kind);
     assert.deepEqual(
@@ -29,6 +29,7 @@ test("All 200 numbered entries have local WebPs, Chinese names and 24 month colu
     );
     for (const row of rows) {
       assert.match(row.name, /\p{Script=Han}/u);
+      assert.match(row.scientific, /^[A-Z][a-z]+(?: [a-z-]+){0,2}$/);
       const image = readFileSync(
         new URL(
           "../public/assets/critters/" + row.id + ".webp",
