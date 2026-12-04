@@ -171,8 +171,9 @@ function card(row, donated, lazy) {
   const number = String(row.num).padStart(3, "0");
   return `<article class="critter critter-${row.kind}">
     <div class="critter-info">
-      <div class="specimen-plate"><div class="specimen-caption"><small aria-label="图鉴编号 ${row.num}">No. ${number}</small><h3>${row.name}</h3></div>
-        <img class="specimen-portrait" alt="" width="132" height="94" decoding="async" ${lazy ? 'loading="lazy"' : ""} src="${images}portraits/${row.id}.webp">
+      <div class="specimen-plate"><div class="specimen-copy"><span class="specimen-number" aria-label="图鉴编号 ${row.num}">No. ${number}</span>
+        <div class="specimen-caption"><h3>${row.name}</h3></div></div>
+        <div class="specimen-art"><img class="specimen-portrait" alt="" width="132" height="94" decoding="async" ${lazy ? 'loading="lazy"' : ""} src="${images}portraits/${row.id}.webp"></div>
       </div>
       <dl class="specimen-facts">
         <div><dt>${icon("location",16)}地点</dt><dd>${condition}</dd></div>
