@@ -19,6 +19,7 @@ import {
   mountVillagerBackup,
   villagerBackupDialog,
 } from "./villager-backup.js";
+import npcAccess from "./data/npc-access.json";
 
 const assets = import.meta.env.BASE_URL + "assets/";
 const escapeHtml = (value) =>
@@ -395,6 +396,17 @@ function npcResidencyNote(row) {
   </section>`;
 }
 
+function npcUnlockNote(row, access) {
+  if (!access?.unlock) return "";
+  return `<section class="npc-unlock-note" aria-labelledby="unlock-${row.id}">
+    <span class="npc-unlock-icon">${icon("unlock", 16)}</span>
+    <div>
+      <small id="unlock-${row.id}">首次相遇条件</small>
+      <p>${escapeHtml(access.unlock)}</p>
+    </div>
+  </section>`;
+}
+
 function npcTask(row) {
   const task = row.task;
   if (!task?.title || !Array.isArray(task.steps) || !task.steps.length) return "";
@@ -456,6 +468,7 @@ function villagerCard(row, met, photo, lazy) {
 
 function npcCard(row, met, photo, lazy) {
   const open = openCards.has(row.id);
+  const access = npcAccess[row.id] ?? {};
   return `<article class="character-card npc-card ${met ? "is-met" : ""} ${photo ? "has-photo" : ""}">
     <div class="character-card-head">
       <div class="character-portrait npc-portrait">
@@ -463,7 +476,10 @@ function npcCard(row, met, photo, lazy) {
         ${met ? `<span class="met-stamp">${icon("checked", 13)}相遇</span>` : ""}
       </div>
       <div class="character-identity">
-        <span class="character-kind">${row.category}</span>
+        <div class="character-meta-row">
+          <span class="character-kind">${row.category}</span>
+          ${access.version ? `<span class="character-version">Ver. ${escapeHtml(access.version)}</span>` : ""}
+        </div>
         <h3>${row.name}</h3>
         <p lang="en">${row.nameEn}</p>
         <span class="birthday-chip">${row.birthday ? `${icon("calendar", 13)}${row.birthday}` : `${icon("calendar", 13)}生日不明`}</span>
@@ -482,6 +498,7 @@ function npcCard(row, met, photo, lazy) {
     <div class="character-detail npc-detail" id="detail-${row.id}" ${open ? "" : "hidden"}>
       <figure class="npc-photo"><img src="${assets}${row.photo}" alt="${row.name}照片素材" width="640" height="640" loading="lazy" decoding="async"><figcaption>${icon("camera", 14)}${photo ? "照片已归档" : "官方照片素材"}</figcaption></figure>
       <section class="npc-role-note"><span>在这里做什么</span><p>${row.description}</p>${facilityDetail(row)}</section>
+      ${npcUnlockNote(row, access)}
       ${npcResidencyNote(row)}
       ${npcTask(row)}
     </div>

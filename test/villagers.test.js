@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import villagersData from "../src/data/villagers.json" with { type: "json" };
 import npcData from "../src/data/npcs.json" with { type: "json" };
+import npcAccessData from "../src/data/npc-access.json" with { type: "json" };
 import {
   activeNpcs,
   archiveNpcs,
@@ -89,6 +90,11 @@ test("Fixed NPC and amiibo archive lists are complete and do not overlap", () =>
   assert.match(resetti.description, /整理服务/);
   assert.equal(brewster.category, "咖啡店");
 
+  const timmy = activeNpcs.find((row) => row.nameEn === "Timmy");
+  const tommy = activeNpcs.find((row) => row.nameEn === "Tommy");
+  assert.equal(timmy.location, "Nook 商店");
+  assert.equal(tommy.location, "Nook 商店");
+
   const pirate = activeNpcs.find((row) => row.nameEn === "Gullivarrr");
   const traveler = activeNpcs.find((row) => row.nameEn === "Gulliver");
   assert.equal(pirate.task.title, "寻回海盗通信器");
@@ -107,6 +113,17 @@ test("Fixed NPC and amiibo archive lists are complete and do not overlap", () =>
     assert.match(row.residency.note, /主岛/);
     assert.match(row.residency.note, /当天关闭/);
   }
+
+  const accessIds = new Set(activeNpcs.map((row) => row.id));
+  for (const [id, access] of Object.entries(npcAccessData)) {
+    assert.ok(accessIds.has(id), `NPC 解锁资料使用了未知 ID：${id}`);
+    assert.ok(access.unlock || access.version, `${id} 缺少解锁条件或版本`);
+    if (access.version) assert.match(access.version, /^\d+\.\d+$/);
+    if (access.unlock) assert.ok(access.unlock.length >= 8);
+  }
+  assert.equal(npcAccessData["npc-mol"].version, "3.0");
+  assert.equal(npcAccessData["npc-kpg"].version, "3.0");
+  assert.match(npcAccessData["npc-kpp"].unlock, /3 星/);
 
   for (const row of npcData) {
     assert.ok(row.name, `${row.nameEn} 缺少中文或官方显示名`);
