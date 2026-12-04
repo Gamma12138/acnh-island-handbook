@@ -29,6 +29,7 @@ const translations = {
     Chicken: "鸡",
     Cow: "奶牛",
     Cub: "小熊",
+    "Bear cub": "小熊",
     Deer: "鹿",
     Dog: "狗",
     Duck: "鸭子",
@@ -51,14 +52,15 @@ const translations = {
     Pig: "猪",
     Rabbit: "兔子",
     Rhino: "犀牛",
+    Rhinoceros: "犀牛",
     Sheep: "羊",
     Squirrel: "松鼠",
     Tiger: "老虎",
     Wolf: "狼",
   },
   gender: {
-    Female: "女性",
-    Male: "男性",
+    Female: "女",
+    Male: "男",
   },
   personality: {
     "Big Sister": "大姐姐",
@@ -212,7 +214,7 @@ const npcMeta = {
   Cyrus: ["harv", "巴猎岛", "家具改造师", "巴猎岛", "为玩家改造可定制的家具"],
   "Daisy Mae": ["visitor", "来访活动", "芜菁商人", "岛上周日早晨", "周日上午售卖芜菁"],
   "DJ KK": ["island", "快乐家乐园", "音乐节 DJ", "度假群岛", "完成 30 栋度假别墅后主持音乐节"],
-  "Don Resetti": ["island", "岛屿服务", "救援服务队员", "岛屿救援服务", "救援卡住或受困的玩家"],
+  "Don Resetti": ["cafe", "咖啡与酒店", "3DS 老朋友 · 2.0 咖啡店访客", "鸽巢咖啡", "在 2.0 更新后作为鸽巢咖啡的客人出现，不负责岛屿清理服务"],
   Flick: ["visitor", "来访活动", "捕虫大赛主办", "岛屿广场", "举办捕虫大赛并高价收购昆虫"],
   Franklin: ["event", "节日活动", "火鸡节主厨", "岛屿广场", "主持火鸡节并收集食材"],
   Grams: ["hotel", "度假酒店", "礼品店店主", "度假酒店", "经营酒店礼品店并兑换限定商品"],
@@ -243,7 +245,7 @@ const npcMeta = {
   Pavé: ["event", "节日活动", "狂欢节舞者", "岛屿广场", "主持狂欢节并收集羽毛"],
   Redd: ["visitor", "来访活动", "艺术品商人", "北侧秘密海滩", "售卖艺术品并在广场举办抽奖"],
   Reese: ["harv", "巴猎岛", "家具改造师", "巴猎岛", "与健兆共同提供改造服务"],
-  Resetti: ["island", "岛屿服务", "救援服务队员", "岛屿救援服务", "提供救援服务并处理保存中断"],
+  Resetti: ["island", "岛屿服务", "整理服务负责人 · 3.0.0", "岛屿各区域", "在 3.0.0 更新中加入整理服务，按要求清理指定区域的散落物并送入仓库"],
   Rover: ["visitor", "来访活动", "旅行猫", "博物馆咖啡与五月节", "通过 amiibo 或五月节活动登场"],
   Sable: ["shop", "商店与时装", "布料设计师", "裁缝屋", "经营裁缝屋并提供布料设计"],
   Saharah: ["visitor", "来访活动", "地毯商人", "服务处广场", "售卖地毯、壁纸和地板"],
@@ -308,6 +310,11 @@ const extraNpcs = {
 };
 
 const activeNpcNames = Object.keys(npcMeta);
+const resettiIndex = activeNpcNames.indexOf("Resetti");
+if (resettiIndex > 0) {
+  activeNpcNames.splice(resettiIndex, 1);
+  activeNpcNames.splice(activeNpcNames.indexOf("Don Resetti") + 1, 0, "Resetti");
+}
 const archiveNpcNames = [
   "Blanca",
   "Booker",
@@ -373,6 +380,60 @@ async function nookipediaFileUrl(filename) {
   return page?.imageinfo?.[0]?.url ?? "";
 }
 
+async function fetchChineseCatchphrases(villagers) {
+  const found = new Map();
+  const pageNames = new Map(
+    villagers.map((row) => [
+      row.Name === "Snooty" ? "Snooty (villager)" : row.Name,
+      row.Name,
+    ]),
+  );
+  const batches = [];
+  for (let index = 0; index < villagers.length; index += 40) {
+    batches.push(villagers.slice(index, index + 40));
+  }
+
+  for (const batch of batches) {
+    const body = new URLSearchParams({
+      action: "query",
+      prop: "revisions",
+      rvslots: "main",
+      rvprop: "content",
+      format: "json",
+      titles: batch
+        .map((row) => (row.Name === "Snooty" ? "Snooty (villager)" : row.Name))
+        .join("|"),
+    });
+    const response = await fetch("https://nookipedia.com/w/api.php", {
+      method: "POST",
+      headers: {
+        "content-type": "application/x-www-form-urlencoded",
+        "user-agent": "acnh-island-handbook-data-sync/1.0",
+      },
+      body,
+    });
+    if (!response.ok) {
+      throw new Error(`中文口头禅请求失败 ${response.status}`);
+    }
+    const data = await response.json();
+    for (const page of Object.values(data.query?.pages ?? {})) {
+      const content = page.revisions?.[0]?.slots?.main?.["*"] ?? "";
+      const match = content.match(/^\|\s*zh-phrase\s*=\s*(.+)$/m);
+      if (match?.[1] && match[1].trim() !== "N/A") {
+        found.set(pageNames.get(page.title) ?? page.title, match[1].trim());
+      }
+    }
+  }
+
+  const missing = villagers
+    .filter((row) => !found.has(row.Name))
+    .map((row) => row.Name);
+  if (missing.length) {
+    throw new Error(`以下岛民缺少中文口头禅：${missing.join("、")}`);
+  }
+  return found;
+}
+
 async function convertImage(url, outputPath, width) {
   let resolvedUrl = url;
   if (!resolvedUrl) throw new Error("缺少图片地址");
@@ -409,7 +470,7 @@ async function runPool(items, worker, size = 8) {
   return results;
 }
 
-function villagerRecord(row, names, songs) {
+function villagerRecord(row, names, songs, chineseCatchphrases) {
   const [month, day] = row.Birthday.split("/").map(Number);
   const nameZh = names.get(row.Filename)?.CNzh ?? row.Name;
   const favoriteSong = row["Favorite Song"] || "";
@@ -430,7 +491,7 @@ function villagerRecord(row, names, songs) {
     birthdayMonth: month,
     birthdayDay: day,
     catchphrase: row.Catchphrase,
-    catchphraseZh: "",
+    catchphraseZh: chineseCatchphrases.get(row.Name),
     favoriteSong: songs.get(favoriteSong.toLowerCase()) ?? favoriteSong,
     favoriteSongEn: favoriteSong,
     favoriteSaying: row["Favorite Saying"],
@@ -561,9 +622,12 @@ async function main() {
   const songNames = new Map(
     songs.map((song) => [song.nameEn.toLowerCase(), song.name]),
   );
+  const chineseCatchphrases = await fetchChineseCatchphrases(rawVillagers);
 
   const villagers = [
-    ...rawVillagers.map((row) => villagerRecord(row, villagerNames, songNames)),
+    ...rawVillagers.map((row) =>
+      villagerRecord(row, villagerNames, songNames, chineseCatchphrases),
+    ),
     ...extraVillagers.map((row) => extendedVillagerRecord(row, songNames)),
   ].sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
   const activeNpcs = npcRecords(rawNpcs, npcNames, false);
@@ -660,7 +724,9 @@ async function main() {
       path.join(assetsDir, "villagers", "sources.json"),
       `${JSON.stringify(
         Object.fromEntries(
-          Object.entries(manifest).filter(([key]) => key.startsWith("villagers/")),
+          Object.entries(manifest)
+            .filter(([key]) => key.startsWith("villagers/"))
+            .sort(([left], [right]) => left.localeCompare(right)),
         ),
         null,
         2,
@@ -670,7 +736,9 @@ async function main() {
       path.join(assetsDir, "npcs", "sources.json"),
       `${JSON.stringify(
         Object.fromEntries(
-          Object.entries(manifest).filter(([key]) => key.startsWith("npcs/")),
+          Object.entries(manifest)
+            .filter(([key]) => key.startsWith("npcs/"))
+            .sort(([left], [right]) => left.localeCompare(right)),
         ),
         null,
         2,

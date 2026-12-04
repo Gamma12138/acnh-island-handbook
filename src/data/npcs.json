@@ -148,10 +148,10 @@
     "gameId": "mob",
     "name": "开关叔叔",
     "nameEn": "Don",
-    "category": "岛屿服务",
-    "role": "救援服务队员",
-    "location": "岛屿救援服务",
-    "description": "救援卡住或受困的玩家",
+    "category": "咖啡与酒店",
+    "role": "3DS 老朋友 · 2.0 咖啡店访客",
+    "location": "鸽巢咖啡",
+    "description": "在 2.0 更新后作为鸽巢咖啡的客人出现，不负责岛屿清理服务",
     "birthday": "5/1",
     "group": "active",
     "icon": "npcs/mob-icon.webp",
@@ -159,6 +159,24 @@
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/mob.png",
       "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpMob.png"
+    }
+  },
+  {
+    "id": "npc-mol",
+    "gameId": "mol",
+    "name": "电源叔叔",
+    "nameEn": "Resetti",
+    "category": "岛屿服务",
+    "role": "整理服务负责人 · 3.0.0",
+    "location": "岛屿各区域",
+    "description": "在 3.0.0 更新中加入整理服务，按要求清理指定区域的散落物并送入仓库",
+    "birthday": "4/6",
+    "group": "active",
+    "icon": "npcs/mol-icon.webp",
+    "photo": "npcs/mol-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/mol.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpMol.png"
     }
   },
   {
@@ -699,24 +717,6 @@
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/alw.png",
       "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpAlw.png"
-    }
-  },
-  {
-    "id": "npc-mol",
-    "gameId": "mol",
-    "name": "电源叔叔",
-    "nameEn": "Resetti",
-    "category": "岛屿服务",
-    "role": "救援服务队员",
-    "location": "岛屿救援服务",
-    "description": "提供救援服务并处理保存中断",
-    "birthday": "4/6",
-    "group": "active",
-    "icon": "npcs/mol-icon.webp",
-    "photo": "npcs/mol-photo.webp",
-    "sourceUrls": {
-      "icon": "https://acnhcdn.com/latest/NpcIcon/mol.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpMol.png"
     }
   },
   {
