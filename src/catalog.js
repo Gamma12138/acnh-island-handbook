@@ -81,7 +81,7 @@ const option = (v, label, chosen, className = "") =>
   `<option value="${v}"${className ? ` class="${className}"` : ""} ${chosen ? "selected" : ""}>${label}</option>`;
 const hemiName = (hemisphere) => (hemisphere === "north" ? "北半球" : "南半球");
 const hemisphereIcon =
-  '<span class="hemisphere-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle class="hemisphere-outline" cx="12" cy="12" r="8"/><path class="hemisphere-fill hemisphere-north" d="M4 12a8 8 0 0 1 16 0Z"/><path class="hemisphere-fill hemisphere-south" d="M4 12a8 8 0 0 0 16 0Z"/><path class="hemisphere-equator" d="M4 12h16"/><g class="hemisphere-meridians"><ellipse cx="12" cy="12" rx="3.6" ry="8"/><path d="M12 4c3.2 3.2 3.2 12.8 0 16M12 4c-3.2 3.2-3.2 12.8 0 16"/></g><g class="hemisphere-marker" aria-hidden="true"><circle class="hemisphere-marker-halo" cx="18.2" cy="8" r="2.8"/><circle class="hemisphere-marker-dot" cx="18.2" cy="8" r="1.45"/></g><path class="hemisphere-sweep" d="M12 4a8 8 0 0 1 8 8"/></svg></span>';
+  '<span class="hemisphere-icon"><svg aria-hidden="true" focusable="false" viewBox="3.7 3.7 24.6 24.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle class="hemisphere-outline" cx="16" cy="16" r="11"/><path class="hemisphere-fill hemisphere-north" d="M5 16a11 11 0 0 1 22 0Z"/><path class="hemisphere-fill hemisphere-south" d="M5 16a11 11 0 0 0 22 0Z"/><g class="hemisphere-meridians"><path class="hemisphere-equator" d="M5 16h22"/><ellipse cx="16" cy="16" rx="4.8" ry="11"/><path d="M16 5c4.6 4.5 4.6 17.5 0 22M16 5c-4.6 4.5-4.6 17.5 0 22"/></g><g class="hemisphere-letters" aria-hidden="true"><text class="hemisphere-letter hemisphere-letter-north" x="16" y="11.2">N</text><text class="hemisphere-letter hemisphere-letter-south" x="16" y="25.2">S</text></g><path class="hemisphere-sweep" d="M16 5a11 11 0 0 1 11 11"/><g class="hemisphere-marker" aria-hidden="true"><circle class="hemisphere-marker-halo" cx="24.3" cy="10.4" r="3.15"/><circle class="hemisphere-marker-dot" cx="24.3" cy="10.4" r="1.35"/></g></svg></span>';
 const monthDisplay = (month) =>
   month
     ? `<span${month === currentMonth ? ' class="is-current"' : ""}>${month}月</span>`
@@ -288,7 +288,7 @@ export function mountMuseum() {
         button.onanimationend = (event) => {
           if (
             event.target === button.querySelector(".hemisphere-meridians") &&
-            event.animationName === "hemisphere-meridians-turn"
+            event.animationName.startsWith("hemisphere-meridians-")
           ) {
             button.classList.remove("is-turning");
             button.onanimationend = null;

@@ -231,80 +231,117 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 48px;
-  min-width: 48px;
-  height: 44px;
+  width: 60px;
+  min-width: 60px;
+  height: 52px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 18px;
   background: transparent;
   color: #50674f;
   box-shadow: none;
-  transition: color 180ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 180ms ease, transform 180ms ease;
 }
 .hemisphere-toggle:hover {
   color: #284e39;
 }
+.hemisphere-toggle:active {
+  transform: scale(0.94);
+}
 .hemisphere-toggle:focus-visible {
-  border-radius: 50%;
-  outline-offset: 1px;
+  border-radius: 18px;
+  outline: 3px solid #2f6e4b;
+  outline-offset: 2px;
 }
 .hemisphere-icon {
   display: grid;
   flex: none;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
 }
 .hemisphere-icon svg {
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   overflow: visible;
+  filter: drop-shadow(0 2px 2px rgba(44, 76, 55, 0.14));
+  transform-origin: center;
+  transition: filter 220ms ease, transform 220ms ease;
+}
+.hemisphere-toggle:hover .hemisphere-icon svg {
+  filter: drop-shadow(0 3px 3px rgba(44, 76, 55, 0.2));
+  transform: translateY(-1px) rotate(-2deg);
 }
 .hemisphere-outline {
-  opacity: 0.94;
+  opacity: 0.9;
 }
 .hemisphere-fill {
   fill: currentColor;
   stroke: none;
-  transition: opacity 360ms ease;
+  transition: opacity 420ms cubic-bezier(0.22, 0.8, 0.22, 1);
 }
 .hemisphere-north {
-  opacity: 0.17;
+  opacity: 0.24;
 }
 .hemisphere-south {
-  opacity: 0;
+  opacity: 0.055;
 }
 .hemisphere-toggle[aria-pressed="true"] .hemisphere-north {
-  opacity: 0;
+  opacity: 0.055;
 }
 .hemisphere-toggle[aria-pressed="true"] .hemisphere-south {
-  opacity: 0.22;
+  opacity: 0.3;
 }
-.hemisphere-equator,
 .hemisphere-meridians {
   opacity: 0.58;
-}
-.hemisphere-meridians {
   transform-box: view-box;
-  transform-origin: 12px 12px;
+  transform-origin: 16px 16px;
   transition: transform 220ms ease;
 }
 .hemisphere-toggle:hover .hemisphere-meridians {
-  transform: scaleX(0.88);
+  transform: scaleX(0.9);
+}
+.hemisphere-equator {
+  opacity: 0.76;
+}
+.hemisphere-letters {
+  font-family: Nunito, "Microsoft YaHei UI", sans-serif;
+  font-size: 5.3px;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  text-anchor: middle;
+  fill: currentColor;
+  stroke: none;
+}
+.hemisphere-letter {
+  transition: opacity 300ms ease;
+}
+.hemisphere-letter-north {
+  opacity: 0.88;
+}
+.hemisphere-letter-south {
+  opacity: 0.28;
+}
+.hemisphere-toggle[aria-pressed="true"] .hemisphere-letter-north {
+  opacity: 0.28;
+}
+.hemisphere-toggle[aria-pressed="true"] .hemisphere-letter-south {
+  opacity: 0.88;
 }
 .hemisphere-marker {
   transform-box: view-box;
-  transform-origin: center;
-  transition: transform 560ms cubic-bezier(0.22, 0.8, 0.22, 1);
+  transform-origin: 16px 16px;
+  transition: transform 620ms cubic-bezier(0.22, 0.8, 0.22, 1);
 }
 .hemisphere-toggle[aria-pressed="true"] .hemisphere-marker {
-  transform: translateY(8px);
+  transform: rotate(180deg);
 }
 .hemisphere-marker-halo {
   fill: currentColor;
   stroke: none;
-  opacity: 0.18;
+  opacity: 0.2;
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -316,33 +353,50 @@
 }
 .hemisphere-sweep {
   stroke: #c29b3f;
-  stroke-width: 1.8;
-  stroke-dasharray: 12.6;
-  stroke-dashoffset: 12.6;
+  stroke-width: 1.65;
+  stroke-dasharray: 17.3;
+  stroke-dashoffset: 17.3;
   opacity: 0;
 }
-.hemisphere-toggle.is-turning .hemisphere-meridians {
-  animation: hemisphere-meridians-turn 680ms cubic-bezier(0.22, 0.8, 0.22, 1);
+.hemisphere-toggle.is-turning .hemisphere-icon svg {
+  animation: hemisphere-globe-settle 760ms cubic-bezier(0.22, 0.8, 0.22, 1);
+}
+.hemisphere-toggle.is-turning[aria-pressed="false"] .hemisphere-meridians {
+  animation: hemisphere-meridians-north 760ms cubic-bezier(0.22, 0.8, 0.22, 1);
+}
+.hemisphere-toggle.is-turning[aria-pressed="true"] .hemisphere-meridians {
+  animation: hemisphere-meridians-south 760ms cubic-bezier(0.22, 0.8, 0.22, 1);
 }
 .hemisphere-toggle.is-turning .hemisphere-marker-halo {
-  animation: hemisphere-marker-halo-pulse 680ms ease-out;
+  animation: hemisphere-marker-halo-pulse 760ms ease-out;
 }
 .hemisphere-toggle.is-turning .hemisphere-sweep {
-  animation: hemisphere-sweep 680ms cubic-bezier(0.35, 0.7, 0.2, 1);
+  animation: hemisphere-sweep 760ms cubic-bezier(0.35, 0.7, 0.2, 1);
 }
-@keyframes hemisphere-meridians-turn {
+@keyframes hemisphere-globe-settle {
+  0%, 100% { transform: translateY(0) scale(1); }
+  38% { transform: translateY(-2px) scale(1.08); }
+  68% { transform: translateY(0.5px) scale(0.98); }
+}
+@keyframes hemisphere-meridians-north {
   0% { opacity: 0.58; transform: rotate(0) scaleX(1); }
-  42% { opacity: 0.18; transform: rotate(-8deg) scaleX(0.02); }
-  58% { opacity: 0.24; transform: rotate(6deg) scaleX(-0.06); }
+  38% { opacity: 0.16; transform: rotate(7deg) scaleX(0.03); }
+  54% { opacity: 0.24; transform: rotate(-5deg) scaleX(-0.06); }
+  100% { opacity: 0.58; transform: rotate(0) scaleX(1); }
+}
+@keyframes hemisphere-meridians-south {
+  0% { opacity: 0.58; transform: rotate(0) scaleX(1); }
+  38% { opacity: 0.16; transform: rotate(-7deg) scaleX(0.03); }
+  54% { opacity: 0.24; transform: rotate(5deg) scaleX(-0.06); }
   100% { opacity: 0.58; transform: rotate(0) scaleX(1); }
 }
 @keyframes hemisphere-marker-halo-pulse {
-  0%, 100% { opacity: 0.18; transform: scale(1); }
-  48% { opacity: 0.4; transform: scale(1.7); }
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  42% { opacity: 0.46; transform: scale(1.9); }
 }
 @keyframes hemisphere-sweep {
   0% {
-    stroke-dashoffset: 12.6;
+    stroke-dashoffset: 17.3;
     opacity: 0;
   }
   24% {
@@ -498,15 +552,18 @@
 @media (prefers-reduced-motion: reduce) {
   .catalog-hour:hover .clock-hands,
   .catalog-hour:focus-within .clock-hands,
+  .hemisphere-toggle.is-turning .hemisphere-icon svg,
   .hemisphere-toggle.is-turning .hemisphere-meridians,
   .hemisphere-toggle.is-turning .hemisphere-marker-halo,
   .hemisphere-toggle.is-turning .hemisphere-sweep {
     animation: none;
   }
   .hemisphere-toggle,
+  .hemisphere-toggle .hemisphere-icon svg,
   .hemisphere-toggle .hemisphere-marker,
   .hemisphere-toggle .hemisphere-meridians,
-  .hemisphere-toggle .hemisphere-fill {
+  .hemisphere-toggle .hemisphere-fill,
+  .hemisphere-toggle .hemisphere-letter {
     transition: none;
   }
 }
@@ -971,8 +1028,9 @@
     right: 0;
   }
   .hemisphere-toggle {
-    width: 44px;
-    min-width: 44px;
+    width: 54px;
+    min-width: 54px;
+    height: 50px;
     margin-left: auto;
   }
 }
