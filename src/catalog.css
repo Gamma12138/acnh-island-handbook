@@ -54,16 +54,18 @@
   border-radius: 5px;
   background: #183e2e78;
   color: #f0dfaa;
-  font: 800 10px/1.2 "Courier Prime", "Courier New", monospace;
+  font: 800 10px/1 "Courier Prime", "Courier New", monospace;
   letter-spacing: 0.14em;
 }
 .museum-kicker::before {
   content: "";
+  flex: 0 0 6px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: #e5c96f;
   box-shadow: 0 0 0 3px #e5c96f22;
+  transform: translateY(0.5px);
 }
 .museum-title h1 {
   margin-top: 11px;
@@ -83,10 +85,6 @@
   align-items: center;
   gap: 15px;
   margin-top: 23px;
-  padding: 8px 13px;
-  border: 1px solid #f0e6bd5e;
-  border-radius: 8px;
-  background: #163a2b73;
   color: #dfeadc;
   font-size: 13px;
 }
@@ -560,7 +558,6 @@
     display: grid;
     gap: 2px;
     margin-top: 14px;
-    padding: 7px 9px;
     font-size: 11px;
   }
   .museum-progress strong {
