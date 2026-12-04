@@ -97,7 +97,7 @@
     "category": "巴猎岛",
     "role": "家具改造师",
     "location": "巴猎岛",
-    "description": "带上家具并支付铃钱，可请健兆改变外观。例如里数兑换的路灯，玩家在 DIY 作业台上无法给灯柱改色，健兆可以更换配色",
+    "description": "付铃钱请健兆改造家具，可以换上部分家具专属的特殊配色",
     "birthday": "1/26",
     "group": "active",
     "icon": "npcs/alp-icon.webp",
