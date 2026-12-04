@@ -97,7 +97,8 @@ test("Fixed NPC and amiibo archive lists are complete and do not overlap", () =>
   assert.doesNotMatch(brewster.description, /博物馆咖啡服务/);
   assert.match(cornimer.description, /每天首次交谈赠送橡栗/);
   assert.match(cornimer.description, /收纳/);
-  assert.match(tortimer.description, /2\.0/);
+  assert.equal(npcAccessData[tortimer.id].version, "2.0");
+  assert.match(tortimer.description, /家中收纳/);
 
   const timmy = activeNpcs.find((row) => row.nameEn === "Timmy");
   const tommy = activeNpcs.find((row) => row.nameEn === "Tommy");
