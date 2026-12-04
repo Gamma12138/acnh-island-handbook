@@ -36,7 +36,7 @@ export function musicPage() {
       <div class="music-hero-copy">
         <span class="music-kicker">K.K. SLIDER AIRCHECKS</span>
         <h1 id="music-title">K.K. 唱片收藏</h1>
-        <p>把岛上的现场旋律收进唱片架，记住已经拥有的每一首歌。</p>
+        <p>把岛上的现场旋律收进唱片架，记住已经拥有的每一首歌</p>
         <div class="music-progress"><span>唱片架进度</span><strong id="music-progress">已拥有 ${countOwned(save)} / ${songs.length}</strong></div>
       </div>
       <div class="kk-figure" aria-hidden="true">

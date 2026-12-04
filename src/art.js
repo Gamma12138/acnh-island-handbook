@@ -51,7 +51,7 @@ export function artPage() {
     <div class="art-hero">
       <div class="art-hero-copy">
         <h1 id="art-title">艺术品收集</h1>
-        <p>在狐利的船上认准真品，把散落的世界名作带回博物馆。</p>
+        <p>在狐利的船上认准真品，把散落的世界名作带回博物馆</p>
         <div class="art-progress"><span>博物馆艺术品馆藏</span><strong id="art-progress">已捐赠 ${countArtworks(save)} / ${artworks.length}</strong></div>
       </div>
       <div class="redd-figure" aria-hidden="true">

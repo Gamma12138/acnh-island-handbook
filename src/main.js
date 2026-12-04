@@ -32,10 +32,10 @@ function packet(sp, color, label, cls) {
 }
 function hero() {
   if (state.view === "calculator") {
-    return `<section class="calculator-intro"><h1>配种计算器</h1><p>选择两株亲本，查看后代的花色、基因型和概率。</p></section>`;
+    return `<section class="calculator-intro"><h1>配种计算器</h1><p>选择两株亲本，查看后代的花色、基因型和概率</p></section>`;
   }
   return `<section class="hero"><div class="hero-copy">
-    <h1>花卉培育手册</h1><p>选好目标花色，从种子开始，一步一步配出你想种的花。</p></div>
+    <h1>花卉培育手册</h1><p>选好目标花色，从种子开始，一步一步配出你想种的花</p></div>
     <div class="hero-art" aria-hidden="true"><b class="spark s1">✦</b><b class="spark s2">✧</b>
     ${packet("rose", "pink", "ROSES", "rose-packet")}${packet("hyacinth", "blue", "HYACINTHS", "blue-packet")}
     ${packet("tulip", "yellow", "TULIPS", "yellow-packet")}
