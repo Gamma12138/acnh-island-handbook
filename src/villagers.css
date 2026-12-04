@@ -592,7 +592,7 @@
 .character-facts > div {
   display: grid;
   grid-template-columns: 58px minmax(0, 1fr);
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   min-height: 31px;
   padding: 6px 9px;
@@ -606,6 +606,14 @@
   color: #626d5b;
   font-size: 11px;
   font-weight: 800;
+}
+
+.character-fact-icon {
+  display: inline-grid;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  place-items: center;
 }
 
 .character-facts dd {
@@ -856,6 +864,7 @@
 .npc-detail {
   display: grid;
   grid-template-columns: 122px minmax(0, 1fr);
+  align-items: start;
   gap: 9px;
 }
 
@@ -883,6 +892,83 @@
   color: #465946;
   font-size: 11px;
   line-height: 1.55;
+}
+
+.npc-task-note {
+  grid-column: 1 / -1;
+  padding: 10px;
+  border: 1px solid #d9dfc7;
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, #f5f8e8 0%, #fffdf2 72%),
+    #fffdf2;
+  box-shadow: inset 0 1px #ffffffc9;
+}
+
+.npc-task-note header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.npc-task-icon {
+  display: grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #c8d7b9;
+  border-radius: 50%;
+  background: #dce9d1;
+  color: #456041;
+  place-items: center;
+}
+
+.npc-task-note small {
+  display: block;
+  color: #78806c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.npc-task-note h4 {
+  margin: 1px 0 0;
+  color: #3e543d;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.npc-task-note ol {
+  display: grid;
+  gap: 6px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.npc-task-note li {
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr);
+  align-items: start;
+  gap: 7px;
+}
+
+.npc-task-note li > span {
+  display: grid;
+  width: 23px;
+  height: 20px;
+  border-radius: 6px 6px 10px 6px;
+  background: #57734f;
+  color: #fffdf2;
+  font: 800 9px/1 "Courier Prime", "Courier New", monospace;
+  place-items: center;
+}
+
+.npc-task-note li p {
+  margin: 1px 0 0;
+  color: #4f604b;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 .npc-facility-detail {

@@ -260,6 +260,27 @@ const npcMeta = {
   Zipper: ["event", "节日活动", "复活节兔子", "岛屿广场", "主持复活节彩蛋活动"],
 };
 
+const npcTasks = {
+  Gullivarrr: {
+    label: "来访任务",
+    title: "寻回海盗通信器",
+    steps: [
+      "沿海岸找到昏迷的海盗，连续交谈将他叫醒",
+      "按海面气泡提示潜水，在海底找回通信器",
+      "交还通信器，次日在邮箱领取海盗主题谢礼",
+    ],
+  },
+  Gulliver: {
+    label: "来访任务",
+    title: "寻找通信器零件",
+    steps: [
+      "沿海岸找到昏迷的吕游，连续交谈将他叫醒",
+      "在沙滩挖出 5 个通信器零件，喷水处可帮助定位",
+      "交还零件，次日在邮箱领取世界各地纪念品",
+    ],
+  },
+};
+
 const extraNpcs = {
   "Don Resetti": {
     gameId: "mob",
@@ -586,6 +607,7 @@ function npcRecords(rows, names, archive) {
       role: weekdays[2],
       location: weekdays[3],
       description: weekdays[4],
+      task: archive ? null : (npcTasks[displayName] ?? null),
       birthday: extra?.birthday ?? row?.Birthday ?? "",
       group: archive ? "archive" : "active",
       icon: `npcs/${slug(gameId)}-icon.webp`,

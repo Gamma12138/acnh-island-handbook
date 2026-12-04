@@ -89,6 +89,14 @@ test("Fixed NPC and amiibo archive lists are complete and do not overlap", () =>
   assert.match(resetti.description, /整理服务/);
   assert.equal(brewster.category, "咖啡店");
 
+  const pirate = activeNpcs.find((row) => row.nameEn === "Gullivarrr");
+  const traveler = activeNpcs.find((row) => row.nameEn === "Gulliver");
+  assert.equal(pirate.task.title, "寻回海盗通信器");
+  assert.equal(traveler.task.title, "寻找通信器零件");
+  assert.equal(pirate.task.steps.length, 3);
+  assert.equal(traveler.task.steps.length, 3);
+  assert.match(traveler.task.steps[1], /5 个通信器零件/);
+
   for (const row of npcData) {
     assert.ok(row.name, `${row.nameEn} 缺少中文或官方显示名`);
     for (const file of [row.icon, row.photo]) {

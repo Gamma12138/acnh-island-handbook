@@ -327,7 +327,8 @@ function progressControl(row, track, enabled) {
 }
 
 function fact(label, value, iconName) {
-  return `<div><dt>${iconName ? icon(iconName, 14) : ""}${label}</dt><dd>${value}</dd></div>`;
+  const visual = iconName ? icon(iconName, 14) : "";
+  return `<div><dt><span class="character-fact-icon" aria-hidden="true">${visual}</span><span>${label}</span></dt><dd>${value}</dd></div>`;
 }
 
 function facilityIcon(row) {
@@ -376,6 +377,18 @@ function facilityDetail(row) {
   const facility = facilityIcon(row);
   if (!facility) return "";
   return `<div class="npc-facility-detail"><img src="${assets}facilities/${facility}.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><span>${escapeHtml(row.location)}</span></div>`;
+}
+
+function npcTask(row) {
+  const task = row.task;
+  if (!task?.title || !Array.isArray(task.steps) || !task.steps.length) return "";
+  return `<section class="npc-task-note" aria-labelledby="task-${row.id}">
+    <header>
+      <span class="npc-task-icon">${icon("help", 16)}</span>
+      <div><small>${escapeHtml(task.label ?? "来访任务")}</small><h4 id="task-${row.id}">${escapeHtml(task.title)}</h4></div>
+    </header>
+    <ol>${task.steps.map((step, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><p>${escapeHtml(step)}</p></li>`).join("")}</ol>
+  </section>`;
 }
 
 function villagerCard(row, met, photo, lazy) {
@@ -452,6 +465,7 @@ function npcCard(row, met, photo, lazy) {
     <div class="character-detail npc-detail" id="detail-${row.id}" ${open ? "" : "hidden"}>
       <figure class="npc-photo"><img src="${assets}${row.photo}" alt="${row.name}照片素材" width="640" height="640" loading="lazy" decoding="async"><figcaption>${icon("camera", 14)}${photo ? "照片已归档" : "官方照片素材"}</figcaption></figure>
       <section class="npc-role-note"><span>在这里做什么</span><p>${row.description}</p>${facilityDetail(row)}</section>
+      ${npcTask(row)}
     </div>
   </article>`;
 }
