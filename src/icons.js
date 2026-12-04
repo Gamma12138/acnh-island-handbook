@@ -1,0 +1,29 @@
+const paths = {
+  museum: '<path d="m3 8 9-5 9 5H3zm2 12h14M7 11v6m5-6v6m5-6v6"/>',
+  checked: '<path d="m5 12 4 4L19 6"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  unlock: '<rect x="4" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0m-4 7v3"/>',
+  speed: '<path d="M3 8h10M2 12h7M4 16h6m4-10 6 6-6 6"/>',
+  location: '<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+  leaf: '<path d="M20.8 3.2C11 2.3 3.1 5.5 3.5 12.6c.1 2.1 1.1 3.6 2.8 4.4 2.2-3.8 5.3-6.7 9.4-8.7-3.1 2.7-5.4 5.7-7.2 9.3C16.5 20.1 21.9 11.4 20.8 3.2Z" fill="currentColor" stroke="none"/><path d="M3 21c1.2-3.7 3.8-7.7 7.3-10.5"/>',
+  book: '<path d="M3 4.5c3.2-.9 6.2-.4 9 1.4 2.8-1.8 5.8-2.3 9-1.4v14c-3.2-.9-6.2-.4-9 1.4-2.8-1.8-5.8-2.3-9-1.4zM12 6v14"/>',
+  sprout:
+    '<path d="M12 21v-8M12 15C4 16 3 11 3 7c6-.5 10 1.8 9 8ZM12 12c0-6 3.5-9 9-9 .5 6-3 9.5-9 9Z"/>',
+  calc: '<rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8 7h8M8.5 11h1m5 0h1m-7 4h1m5 0h1"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4 2.2c-1 .6-1.5 1.2-1.5 2.6M12 17h.01"/>',
+  layers:
+    '<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M8 4h10M9 11h6m-6 4h4"/>',
+  arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  shuffle:
+    '<path d="M3 6h3c4 0 8 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3.4-2 5-4.6M13 9.5C15 6.5 16 6 18 6h3m-4-4 4 4-4 4"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+};
+export const icon = (name, size = 20) =>
+  '<svg aria-hidden="true" width="' +
+  size +
+  '" height="' +
+  size +
+  '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' +
+  paths[name] +
+  "</svg>";
