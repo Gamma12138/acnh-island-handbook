@@ -941,7 +941,7 @@
     "category": "来访活动",
     "role": "夜间幽灵",
     "location": "岛屿夜间",
-    "description": "夜间出现并请求收集五个魂魄",
+    "description": "夜里遇见幽幽时，你一打招呼，他就被吓得魂魄散成五片。用捕虫网把飘在岛上的五个碎片捉回来交给他，他就能恢复原状，并送你一件谢礼",
     "birthday": "2/26",
     "group": "active",
     "icon": "npcs/gsta-icon.webp",
