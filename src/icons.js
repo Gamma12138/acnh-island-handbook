@@ -18,6 +18,7 @@ const paths = {
   layers:
     '<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M8 4h10M9 11h6m-6 4h4"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
   shuffle:
     '<path d="M3 6h3c4 0 8 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3.4-2 5-4.6M13 9.5C15 6.5 16 6 18 6h3m-4-4 4 4-4 4"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',

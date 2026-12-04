@@ -13,12 +13,30 @@ import {
 
 const filters = {
   query: "",
-  missing: false,
+  status: "all",
 };
 let save = emptySave();
 let warning = "";
 const assets = import.meta.env.BASE_URL + "assets/";
 const $ = (selector) => document.querySelector(selector);
+const musicStatusOrder = ["all", "owned", "missing"];
+const musicStatusLabels = {
+  all: "全部",
+  owned: "已拥有",
+  missing: "未拥有",
+};
+
+function setMusicStatus(status) {
+  filters.status = status;
+  const button = $("#music-status");
+  if (!button) return;
+  button.dataset.status = status;
+  button.textContent = musicStatusLabels[status];
+  button.setAttribute(
+    "aria-label",
+    `唱片状态：${musicStatusLabels[status]}，点击切换`,
+  );
+}
 
 function reloadSave() {
   try {
@@ -46,8 +64,8 @@ export function musicPage() {
       </div>
     </div>
     <div class="music-controls">
-      <label class="music-search">搜索唱片<input type="search" id="music-query" placeholder="中文名或英文名"></label>
-      <label class="music-missing"><input type="checkbox" id="music-missing" ${filters.missing ? "checked" : ""}>只看未拥有</label>
+      <label class="music-search" aria-label="搜索唱片">${icon("search", 17)}<input type="search" id="music-query" placeholder="中文名或英文名" aria-label="搜索唱片"></label>
+      <button class="music-status" id="music-status" type="button" data-status="${filters.status}" aria-label="唱片状态：${musicStatusLabels[filters.status]}，点击切换">${musicStatusLabels[filters.status]}</button>
     </div>
     <p id="music-warning" role="status">${warning}</p>
     <div class="music-heading"><div><h2 id="music-category-name">全部唱片</h2><span id="music-result-count" role="status"></span></div><span id="music-owned-count"></span></div>
@@ -101,10 +119,6 @@ export function mountMusic() {
     filters.query = event.target.value;
     refresh();
   });
-  $("#music-missing").addEventListener("change", (event) => {
-    filters.missing = event.target.checked;
-    refresh();
-  });
 
   root.addEventListener("change", (event) => {
     const id = event.target.dataset.ownSong;
@@ -126,17 +140,24 @@ export function mountMusic() {
     (
       root.querySelector('[data-own-song="' + id + '"]') ||
       remaining[Math.min(index, remaining.length - 1)] ||
-      $("#music-missing")
+      $("#music-status")
     ).focus({ preventScroll: true });
   });
 
   root.addEventListener("click", (event) => {
     const button = event.target.closest("button");
-    if (!button?.hasAttribute("data-reset-music")) return;
+    if (!button) return;
+    if (button.id === "music-status") {
+      const index = musicStatusOrder.indexOf(filters.status);
+      setMusicStatus(musicStatusOrder[(index + 1) % musicStatusOrder.length]);
+      refresh();
+      return;
+    }
+    if (!button.hasAttribute("data-reset-music")) return;
     filters.query = "";
-    filters.missing = false;
+    filters.status = "all";
     $("#music-query").value = "";
-    $("#music-missing").checked = false;
+    setMusicStatus("all");
     refresh();
     $("#music-query").focus();
   });

@@ -113,6 +113,7 @@ export function countArtworks(save, kind = "all") {
 export function matchingArtworks(filters, save) {
   const donated = donatedSet(save, "artworks");
   const query = filters.query.trim().toLocaleLowerCase("zh-CN");
+  const status = filters.status ?? (filters.missing ? "missing" : "all");
   return artworks.filter((row) => {
     if (filters.kind !== "all" && row.kind !== filters.kind) return false;
     if (
@@ -123,7 +124,9 @@ export function matchingArtworks(filters, save) {
         .includes(query)
     )
       return false;
-    return !(filters.missing && donated.has(row.id));
+    if (status === "donated" && !donated.has(row.id)) return false;
+    if (status === "missing" && donated.has(row.id)) return false;
+    return true;
   });
 }
 

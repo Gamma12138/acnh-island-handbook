@@ -22,7 +22,7 @@ const filters = {
   month: new Date().getMonth() + 1,
   hour: null,
   query: "",
-  missing: false,
+  status: "all",
 };
 let save = emptySave();
 let warning = "";
@@ -30,8 +30,26 @@ const openEntries = new Set();
 const $ = (selector) => document.querySelector(selector);
 const images = import.meta.env.BASE_URL + "assets/critters/";
 const portraits = { fish: "fish-2257", bug: "bug-627", sea: "sea-7252" };
+const catalogStatusOrder = ["all", "donated", "missing"];
+const catalogStatusLabels = {
+  all: "全部",
+  donated: "已捐赠",
+  missing: "未捐赠",
+};
 const picture = (id, size, lazy = false) =>
   `<img alt="" width="${size}" height="${size}" ${lazy ? 'loading="lazy"' : ""} src="${images}${id}.webp">`;
+
+function setCatalogStatus(status) {
+  filters.status = status;
+  const button = $("#critter-status");
+  if (!button) return;
+  button.dataset.status = status;
+  button.textContent = catalogStatusLabels[status];
+  button.setAttribute(
+    "aria-label",
+    `馆藏状态：${catalogStatusLabels[status]}，点击切换`,
+  );
+}
 
 function readSave() {
   return loadSave();
@@ -85,10 +103,10 @@ export function museumPage() {
       .join("")}</div></div>
     <div class="museum-controls"><div class="museum-switches"><div class="catalog-kinds" role="group" aria-label="生物类别">${categories()}</div>
     <div class="hemispheres" role="group" aria-label="岛屿半球">${["north", "south"].map((h) => `<button data-hemi="${h}" aria-pressed="${save.hemisphere === h}">${hemiName(h)}</button>`).join("")}</div></div>
-    <div class="catalog-filters"><label>名称<input type="search" id="critter-query" placeholder="搜索中文名"></label>
+    <div class="catalog-filters"><label class="catalog-search" aria-label="搜索生物">${icon("search", 17)}<input type="search" id="critter-query" placeholder="搜索中文名" aria-label="搜索生物"></label>
     <label>月份<select id="critter-month">${option(0, "全年", !filters.month)}${Array.from({ length: 12 }, (_, i) => option(i + 1, i + 1 + "月" + (i + 1 === new Date().getMonth() + 1 ? "（本月）" : ""), filters.month === i + 1)).join("")}</select></label>
     <label>时段<select id="critter-hour">${option("", "不限时段", filters.hour === null)}${Array.from({ length: 24 }, (_, i) => option(i, String(i).padStart(2, "0") + ":00", filters.hour === i)).join("")}</select></label>
-    <label class="missing"><input type="checkbox" id="critter-missing" ${filters.missing ? "checked" : ""}>只看未捐赠</label></div></div>
+    <button class="catalog-status" id="critter-status" type="button" data-status="${filters.status}" aria-label="馆藏状态：${catalogStatusLabels[filters.status]}，点击切换">${catalogStatusLabels[filters.status]}</button></div></div>
     <p id="save-warning" role="status"></p><div class="catalog-heading"><div><h2 id="catalog-name"></h2><span id="catalog-count" role="status"></span></div><span id="museum-progress"></span></div>
     <div id="catalog-list"></div>${museumBackupDialog()}</section>`;
 }
@@ -177,10 +195,6 @@ export function mountMuseum() {
     filters.hour = e.target.value === "" ? null : Number(e.target.value);
     refresh();
   };
-  $("#critter-missing").onchange = (e) => {
-    filters.missing = e.target.checked;
-    refresh();
-  };
   root.addEventListener("change", (e) => {
     const id = e.target.dataset.donate;
     if (!id) return;
@@ -203,7 +217,7 @@ export function mountMuseum() {
     (
       root.querySelector('[data-donate="' + id + '"]') ||
       remaining[Math.min(index, remaining.length - 1)] ||
-      $("#critter-missing")
+      $("#critter-status")
     ).focus({ preventScroll: true });
   });
   root.addEventListener("click", (e) => {
@@ -221,6 +235,13 @@ export function mountMuseum() {
       }
       refresh();
     }
+    if (b.id === "critter-status") {
+      const index = catalogStatusOrder.indexOf(filters.status);
+      setCatalogStatus(
+        catalogStatusOrder[(index + 1) % catalogStatusOrder.length],
+      );
+      refresh();
+    }
     if (b.dataset.detail) {
       const id = b.dataset.detail,
         show = !openEntries.has(id);
@@ -234,12 +255,12 @@ export function mountMuseum() {
         month: 0,
         hour: null,
         query: "",
-        missing: false,
+        status: "all",
       });
       $("#critter-month").value = "0";
       $("#critter-hour").value = "";
       $("#critter-query").value = "";
-      $("#critter-missing").checked = false;
+      setCatalogStatus("all");
       refresh();
       $("#critter-query").focus();
     }

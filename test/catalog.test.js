@@ -93,6 +93,13 @@ test("Legacy critter backups migrate and reject invalid entries", () => {
     ).length,
     79,
   );
+  assert.deepEqual(
+    matching(
+      { kind: "fish", month: 0, hour: null, query: "", status: "donated" },
+      migrated,
+    ).map((row) => row.id),
+    [id],
+  );
 });
 
 test("Artwork data and local WebP exhibits cover every museum entry", () => {
@@ -155,6 +162,13 @@ test("Unified museum backups validate and preserve critter and artwork progress"
       save,
     ).map((row) => row.id).includes(artworks[0].id),
     false,
+  );
+  assert.deepEqual(
+    matchingArtworks(
+      { kind: "all", query: "", status: "donated" },
+      save,
+    ).map((row) => row.id),
+    [artworks[0].id],
   );
   assert.equal(
     matchingArtworks(
@@ -224,5 +238,9 @@ test("K.K. song archives validate IDs and support search plus missing-only filte
   assert.equal(
     matchingSongs({ query: "", missing: true }, valid).length,
     105,
+  );
+  assert.deepEqual(
+    matchingSongs({ query: "", status: "owned" }, valid).map((row) => row.id),
+    valid.owned,
   );
 });

@@ -159,15 +159,24 @@
 }
 
 .art-search,
-.art-missing {
+.art-status {
   color: #4d5f4e;
   font-size: 13px;
   font-weight: 700;
 }
 
 .art-search {
-  display: grid;
-  gap: 5px;
+  position: relative;
+  display: block;
+}
+
+.art-search > svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  color: #768273;
+  pointer-events: none;
+  transform: translateY(-50%);
 }
 
 .art-search input {
@@ -176,32 +185,41 @@
   border: 1px solid #cbd4c2;
   border-radius: 7px;
   background: #fffef8;
-  padding: 6px 11px;
+  padding: 6px 11px 6px 37px;
   color: #304534;
   font: inherit;
   font-weight: 450;
 }
 
 .art-search input:focus-visible,
-.art-missing input:focus-visible {
+.art-status:focus-visible {
   outline: 3px solid #ad742f;
   outline-offset: 1px;
 }
 
-.art-missing {
-  display: flex;
+.art-status {
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
+  min-width: 92px;
   min-height: 40px;
-  padding-inline: 4px;
-  cursor: pointer;
+  padding: 5px 13px;
+  border: 1px solid #cbd4c2;
+  border-radius: 8px;
+  background: #fffef8;
   white-space: nowrap;
 }
 
-.art-missing input {
-  width: 17px;
-  height: 17px;
-  accent-color: #366245;
+.art-status[data-status="donated"] {
+  border-color: #315c45;
+  background: #315c45;
+  color: #fffef4;
+}
+
+.art-status[data-status="missing"] {
+  border-color: #dac997;
+  background: #f8f0d9;
+  color: #70562a;
 }
 
 #art-warning:not(:empty) {
@@ -820,7 +838,7 @@
   .art-search {
     grid-column: 1 / -1;
   }
-  .art-missing {
+  .art-status {
     grid-column: 1 / -1;
     min-height: 26px;
   }

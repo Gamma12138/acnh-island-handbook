@@ -46,6 +46,7 @@ export function countOwned(save) {
 export function matchingSongs(filters, save) {
   const owned = new Set(save.owned);
   const query = filters.query.trim().toLocaleLowerCase("zh-CN");
+  const status = filters.status ?? (filters.missing ? "missing" : "all");
   return songs.filter((row) => {
     if (
       query &&
@@ -55,6 +56,8 @@ export function matchingSongs(filters, save) {
         .includes(query)
     )
       return false;
-    return !(filters.missing && owned.has(row.id));
+    if (status === "owned" && !owned.has(row.id)) return false;
+    if (status === "missing" && owned.has(row.id)) return false;
+    return true;
   });
 }

@@ -259,6 +259,21 @@
   flex: 1;
   min-width: 145px;
 }
+.catalog-filters label.catalog-search {
+  position: relative;
+  display: block;
+}
+.catalog-search > svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  color: #768273;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.catalog-filters label.catalog-search input {
+  padding-left: 37px;
+}
 .catalog-filters input[type="search"],
 .catalog-filters select {
   height: 39px;
@@ -276,13 +291,38 @@
   outline: 3px solid #ad742f;
   outline-offset: 1px;
 }
-.catalog-filters label.missing,
 .critter-tools label {
   display: flex;
   align-items: center;
   gap: 7px;
   min-height: 40px;
   cursor: pointer;
+}
+.catalog-status {
+  min-width: 96px;
+  min-height: 39px;
+  padding: 5px 13px;
+  border: 1px solid #cbd4c2;
+  border-radius: 7px;
+  background: #fffef8;
+  color: #495e4a;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.catalog-status:focus-visible {
+  outline: 3px solid #ad742f;
+  outline-offset: 1px;
+}
+.catalog-status[data-status="donated"] {
+  border-color: #345d47;
+  background: #345d47;
+  color: #fffef4;
+}
+.catalog-status[data-status="missing"] {
+  border-color: #dac997;
+  background: #f8f0d9;
+  color: #70562a;
 }
 #museum input[type="checkbox"] {
   width: 17px;
@@ -627,7 +667,8 @@
   .catalog-filters label:first-child {
     flex: 1 0 100%;
   }
-  .catalog-filters label.missing {
+  .catalog-filters .catalog-status {
+    flex: 1 0 100%;
     font-size: 13px;
   }
   .hemispheres {

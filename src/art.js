@@ -16,7 +16,7 @@ import {
 const filters = {
   kind: "all",
   query: "",
-  missing: false,
+  status: "all",
 };
 let save = emptySave();
 let warning = "";
@@ -24,9 +24,27 @@ const openEntries = new Set();
 const assets = import.meta.env.BASE_URL + "assets/";
 const $ = (selector) => document.querySelector(selector);
 const artworkById = new Map(artworks.map((row) => [row.id, row]));
+const artStatusOrder = ["all", "donated", "missing"];
+const artStatusLabels = {
+  all: "全部",
+  donated: "已捐赠",
+  missing: "未捐赠",
+};
 let originalNameController = null;
 let originalNameTrigger = null;
 let originalNamePinned = false;
+
+function setArtStatus(status) {
+  filters.status = status;
+  const button = $("#art-status");
+  if (!button) return;
+  button.dataset.status = status;
+  button.textContent = artStatusLabels[status];
+  button.setAttribute(
+    "aria-label",
+    `馆藏状态：${artStatusLabels[status]}，点击切换`,
+  );
+}
 
 function showOriginalName(trigger, pinned = false) {
   if (!trigger?.isConnected) return;
@@ -97,8 +115,8 @@ export function artPage() {
     </div>
     <div class="art-controls">
       <div class="art-kinds" role="group" aria-label="艺术品类别">${categoryButtons()}</div>
-      <label class="art-search">搜索<input type="search" id="art-query" placeholder="中文名、原名或作品名"></label>
-      <label class="art-missing"><input type="checkbox" id="art-missing" ${filters.missing ? "checked" : ""}>只看未捐赠</label>
+      <label class="art-search" aria-label="搜索艺术品">${icon("search", 17)}<input type="search" id="art-query" placeholder="中文名、原名或作品名" aria-label="搜索艺术品"></label>
+      <button class="art-status" id="art-status" type="button" data-status="${filters.status}" aria-label="馆藏状态：${artStatusLabels[filters.status]}，点击切换">${artStatusLabels[filters.status]}</button>
     </div>
     <p id="art-warning" role="status">${warning}</p>
     <div class="art-heading"><div><h2 id="art-category-name"></h2><span id="art-result-count" role="status"></span></div><span id="art-donation-count"></span></div>
@@ -419,10 +437,6 @@ export function mountArt() {
     filters.query = event.target.value;
     refresh();
   });
-  $("#art-missing").addEventListener("change", (event) => {
-    filters.missing = event.target.checked;
-    refresh();
-  });
 
   root.addEventListener("change", (event) => {
     const id = event.target.dataset.artDonate;
@@ -447,7 +461,7 @@ export function mountArt() {
     (
       root.querySelector('[data-art-donate="' + id + '"]') ||
       remaining[Math.min(index, remaining.length - 1)] ||
-      $("#art-missing")
+      $("#art-status")
     ).focus({ preventScroll: true });
   });
 
@@ -457,6 +471,13 @@ export function mountArt() {
 
     if (button.dataset.artKind) {
       filters.kind = button.dataset.artKind;
+      refresh();
+      return;
+    }
+
+    if (button.id === "art-status") {
+      const index = artStatusOrder.indexOf(filters.status);
+      setArtStatus(artStatusOrder[(index + 1) % artStatusOrder.length]);
       refresh();
       return;
     }
@@ -472,9 +493,9 @@ export function mountArt() {
     }
 
     if (button.hasAttribute("data-reset-art")) {
-      Object.assign(filters, { kind: "all", query: "", missing: false });
+      Object.assign(filters, { kind: "all", query: "", status: "all" });
       $("#art-query").value = "";
-      $("#art-missing").checked = false;
+      setArtStatus("all");
       refresh();
       $("#art-query").focus();
     }

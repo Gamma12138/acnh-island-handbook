@@ -24,13 +24,15 @@ export function activeAt(schedule, hour) {
 
 export function matching(filters, save) {
   const donated = new Set(save.donated.critters);
+  const status = filters.status ?? (filters.missing ? "missing" : "all");
   return critters.filter((row) => {
     if (
       row.kind !== filters.kind ||
-      !row.name.includes(filters.query.trim()) ||
-      (filters.missing && donated.has(row.id))
+      !row.name.includes(filters.query.trim())
     )
       return false;
+    if (status === "donated" && !donated.has(row.id)) return false;
+    if (status === "missing" && donated.has(row.id)) return false;
     const year = row[save.hemisphere];
     return filters.month
       ? activeAt(year[filters.month - 1], filters.hour)
