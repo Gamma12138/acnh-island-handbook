@@ -663,7 +663,7 @@
     "category": "岛屿服务",
     "role": "机场地勤",
     "location": "机场",
-    "description": "处理本地、联机和 amiibo 航班",
+    "description": "在机场柜台找莫里，可邀请朋友或去朋友的岛。收到巴猎邀请后可免费飞往巴猎岛，也可用一张里数旅行券搭机去素材岛采集",
     "birthday": "10/2",
     "group": "active",
     "icon": "npcs/dod-icon.webp",
