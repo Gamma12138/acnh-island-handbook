@@ -81,9 +81,9 @@
         {
           "id": "update-3-hotel",
           "title": "度假酒店",
-          "condition": "更新到 3.0 并已解锁航平后，以 3 星岛屿开放码头酒店；航平一家负责前台、客房、医院与礼品店",
+          "condition": "更新到 3.0 并已解锁航平后，以 3 星岛屿开放码头酒店；航平一家负责前台、客房与礼品店",
           "version": "3.0",
-          "npcIds": ["npc-kps", "npc-kpm", "npc-kpg", "npc-boa"]
+          "npcIds": ["npc-kps", "npc-kpm", "npc-kpg"]
         },
         {
           "id": "update-3-resetti",
