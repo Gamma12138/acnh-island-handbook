@@ -33,17 +33,6 @@
     0 0 0 76px #f2e7bd09;
 }
 
-.art-hero:after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 36px;
-  right: 36px;
-  bottom: 24px;
-  height: 1px;
-  background: linear-gradient(90deg, #f4e8bd4a, transparent 62%);
-}
-
 .art-hero-copy {
   align-self: center;
   max-width: 580px;
@@ -95,7 +84,7 @@
 .redd-figure img {
   position: absolute;
   z-index: 1;
-  width: 156px;
+  width: 140px;
   height: auto;
   left: 10px;
   bottom: 8px;
