@@ -10,7 +10,9 @@ import {
 } from "../src/catalog-data.js";
 import {
   artworks,
+  fossils,
   matchingArtworks,
+  matchingFossils,
   parseSave,
 } from "../src/museum-store.js";
 import {
@@ -74,9 +76,9 @@ test("Legacy critter backups migrate and reject invalid entries", () => {
     save = { version: 1, hemisphere: "south", donated: [id] };
   const migrated = parseSave(JSON.stringify(save));
   assert.deepEqual(migrated, {
-    version: 2,
+    version: 3,
     hemisphere: "south",
-    donated: { critters: [id], artworks: [] },
+    donated: { critters: [id], artworks: [], fossils: [] },
   });
   for (const bad of [
     { ...save, version: 2 },
@@ -101,6 +103,24 @@ test("Legacy critter backups migrate and reject invalid entries", () => {
     ).map((row) => row.id),
     [id],
   );
+});
+
+test("Fossil collection contains 73 unique local WebP entries", () => {
+  assert.equal(fossils.length, 73);
+  assert.equal(new Set(fossils.map((row) => row.id)).size, 73);
+  assert.equal(new Set(fossils.map((row) => row.gameId)).size, 73);
+  for (const row of fossils) {
+    assert.match(row.id, /^fossil-\d+$/);
+    assert.match(row.name, /\p{Script=Han}/u);
+    assert.ok(row.nameEn.trim());
+    assert.ok(Number.isInteger(row.sell));
+    assert.ok(row.sell >= 1000 && row.sell <= 6000);
+    const image = readFileSync(
+      new URL("../public/assets/" + row.icon, import.meta.url),
+    );
+    assert.equal(image.subarray(0, 4).toString(), "RIFF");
+    assert.equal(image.subarray(8, 12).toString(), "WEBP");
+  }
 });
 
 test("Artwork data and local WebP exhibits cover every museum entry", () => {
@@ -138,24 +158,37 @@ test("Artwork data and local WebP exhibits cover every museum entry", () => {
   }
 });
 
-test("Unified museum backups validate and preserve critter and artwork progress", () => {
+test("Unified museum backups validate and preserve critter, artwork and fossil progress", () => {
   const save = {
-    version: 2,
+    version: 3,
     hemisphere: "north",
     donated: {
       critters: [catalog[0].id],
       artworks: [artworks[0].id],
+      fossils: [fossils[0].id],
     },
   };
   assert.deepEqual(parseSave(JSON.stringify(save)), save);
   for (const bad of [
-    { ...save, version: 3 },
+    { ...save, version: 4 },
     { ...save, donated: { ...save.donated, critters: ["fish-unknown"] } },
     { ...save, donated: { ...save.donated, artworks: ["art-unknown"] } },
     { ...save, donated: { ...save.donated, artworks: [artworks[0].id, artworks[0].id] } },
+    { ...save, donated: { ...save.donated, fossils: ["fossil-unknown"] } },
   ]) {
     assert.throws(() => parseSave(JSON.stringify(bad)));
   }
+
+  assert.deepEqual(
+    parseSave(
+      JSON.stringify({
+        ...save,
+        version: 2,
+        donated: { critters: save.donated.critters, artworks: save.donated.artworks },
+      }),
+    ).donated.fossils,
+    [],
+  );
 
   assert.deepEqual(
     matchingArtworks(
@@ -170,6 +203,19 @@ test("Unified museum backups validate and preserve critter and artwork progress"
       save,
     ).map((row) => row.id),
     [artworks[0].id],
+  );
+  assert.deepEqual(
+    matchingFossils({ query: "", status: "donated" }, save).map(
+      (row) => row.id,
+    ),
+    [fossils[0].id],
+  );
+  assert.equal(
+    matchingFossils(
+      { query: fossils[0].nameEn, status: "all" },
+      emptySave(),
+    )[0].id,
+    fossils[0].id,
   );
   assert.equal(
     matchingArtworks(

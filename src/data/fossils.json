@@ -1,0 +1,732 @@
+[
+  {
+    "id": "fossil-4664",
+    "num": 1,
+    "gameId": 4664,
+    "name": "棘螈",
+    "nameEn": "acanthostega",
+    "group": "acanthostega",
+    "icon": "fossils/fossil-4664.webp",
+    "sell": 2000
+  },
+  {
+    "id": "fossil-294",
+    "num": 2,
+    "gameId": 294,
+    "name": "琥珀",
+    "nameEn": "amber",
+    "group": "amber",
+    "icon": "fossils/fossil-294.webp",
+    "sell": 1200
+  },
+  {
+    "id": "fossil-295",
+    "num": 3,
+    "gameId": 295,
+    "name": "菊石",
+    "nameEn": "ammonite",
+    "group": "ammonite",
+    "icon": "fossils/fossil-295.webp",
+    "sell": 1100
+  },
+  {
+    "id": "fossil-169",
+    "num": 4,
+    "gameId": 169,
+    "name": "甲龙的头",
+    "nameEn": "ankylo skull",
+    "group": "Ankylosaurus",
+    "icon": "fossils/fossil-169.webp",
+    "sell": 3500
+  },
+  {
+    "id": "fossil-171",
+    "num": 5,
+    "gameId": 171,
+    "name": "甲龙的尾巴",
+    "nameEn": "ankylo tail",
+    "group": "Ankylosaurus",
+    "icon": "fossils/fossil-171.webp",
+    "sell": 2500
+  },
+  {
+    "id": "fossil-170",
+    "num": 6,
+    "gameId": 170,
+    "name": "甲龙的身体",
+    "nameEn": "ankylo torso",
+    "group": "Ankylosaurus",
+    "icon": "fossils/fossil-170.webp",
+    "sell": 3000
+  },
+  {
+    "id": "fossil-4651",
+    "num": 7,
+    "gameId": 4651,
+    "name": "奇虾",
+    "nameEn": "anomalocaris",
+    "group": "anomalocaris",
+    "icon": "fossils/fossil-4651.webp",
+    "sell": 2000
+  },
+  {
+    "id": "fossil-298",
+    "num": 8,
+    "gameId": 298,
+    "name": "始祖鸟",
+    "nameEn": "archaeopteryx",
+    "group": "archaeopteryx",
+    "icon": "fossils/fossil-298.webp",
+    "sell": 1300
+  },
+  {
+    "id": "fossil-177",
+    "num": 9,
+    "gameId": 177,
+    "name": "帝龟的头",
+    "nameEn": "archelon skull",
+    "group": "Archelon",
+    "icon": "fossils/fossil-177.webp",
+    "sell": 4000
+  },
+  {
+    "id": "fossil-178",
+    "num": 10,
+    "gameId": 178,
+    "name": "帝龟的身体",
+    "nameEn": "archelon tail",
+    "group": "Archelon",
+    "icon": "fossils/fossil-178.webp",
+    "sell": 3500
+  },
+  {
+    "id": "fossil-301",
+    "num": 11,
+    "gameId": 301,
+    "name": "南方古猿",
+    "nameEn": "australopith",
+    "group": "australopith",
+    "icon": "fossils/fossil-301.webp",
+    "sell": 1100
+  },
+  {
+    "id": "fossil-4689",
+    "num": 12,
+    "gameId": 4689,
+    "name": "腕龙的胸部",
+    "nameEn": "brachio chest",
+    "group": "Brachiosaurus",
+    "icon": "fossils/fossil-4689.webp",
+    "sell": 5500
+  },
+  {
+    "id": "fossil-4690",
+    "num": 13,
+    "gameId": 4690,
+    "name": "腕龙的腰部",
+    "nameEn": "brachio pelvis",
+    "group": "Brachiosaurus",
+    "icon": "fossils/fossil-4690.webp",
+    "sell": 5000
+  },
+  {
+    "id": "fossil-4688",
+    "num": 14,
+    "gameId": 4688,
+    "name": "腕龙的头",
+    "nameEn": "brachio skull",
+    "group": "Brachiosaurus",
+    "icon": "fossils/fossil-4688.webp",
+    "sell": 6000
+  },
+  {
+    "id": "fossil-4691",
+    "num": 15,
+    "gameId": 4691,
+    "name": "腕龙的尾巴",
+    "nameEn": "brachio tail",
+    "group": "Brachiosaurus",
+    "icon": "fossils/fossil-4691.webp",
+    "sell": 5500
+  },
+  {
+    "id": "fossil-296",
+    "num": 16,
+    "gameId": 296,
+    "name": "粪化石",
+    "nameEn": "coprolite",
+    "group": "coprolite",
+    "icon": "fossils/fossil-296.webp",
+    "sell": 1100
+  },
+  {
+    "id": "fossil-211",
+    "num": 17,
+    "gameId": 211,
+    "name": "恐爪龙的尾巴",
+    "nameEn": "deinony tail",
+    "group": "Deinonychus",
+    "icon": "fossils/fossil-211.webp",
+    "sell": 2500
+  },
+  {
+    "id": "fossil-210",
+    "num": 18,
+    "gameId": 210,
+    "name": "恐爪龙的头",
+    "nameEn": "deinony torso",
+    "group": "Deinonychus",
+    "icon": "fossils/fossil-210.webp",
+    "sell": 3000
+  },
+  {
+    "id": "fossil-184",
+    "num": 19,
+    "gameId": 184,
+    "name": "异齿龙的头",
+    "nameEn": "dimetrodon skull",
+    "group": "Dimetrodon",
+    "icon": "fossils/fossil-184.webp",
+    "sell": 5500
+  },
+  {
+    "id": "fossil-185",
+    "num": 20,
+    "gameId": 185,
+    "name": "异齿龙的身体",
+    "nameEn": "dimetrodon torso",
+    "group": "Dimetrodon",
+    "icon": "fossils/fossil-185.webp",
+    "sell": 5000
+  },
+  {
+    "id": "fossil-300",
+    "num": 21,
+    "gameId": 300,
+    "name": "恐龙脚印化石",
+    "nameEn": "dinosaur track",
+    "group": "dinosaur track",
+    "icon": "fossils/fossil-300.webp",
+    "sell": 1000
+  },
+  {
+    "id": "fossil-218",
+    "num": 22,
+    "gameId": 218,
+    "name": "梁龙的胸部",
+    "nameEn": "diplo chest",
+    "group": "Diplodocus",
+    "icon": "fossils/fossil-218.webp",
+    "sell": 4000
+  },
+  {
+    "id": "fossil-217",
+    "num": 23,
+    "gameId": 217,
+    "name": "梁龙的脖子",
+    "nameEn": "diplo neck",
+    "group": "Diplodocus",
+    "icon": "fossils/fossil-217.webp",
+    "sell": 4500
+  },
+  {
+    "id": "fossil-219",
+    "num": 24,
+    "gameId": 219,
+    "name": "梁龙的腰部",
+    "nameEn": "diplo pelvis",
+    "group": "Diplodocus",
+    "icon": "fossils/fossil-219.webp",
+    "sell": 4500
+  },
+  {
+    "id": "fossil-216",
+    "num": 25,
+    "gameId": 216,
+    "name": "梁龙的头",
+    "nameEn": "diplo skull",
+    "group": "Diplodocus",
+    "icon": "fossils/fossil-216.webp",
+    "sell": 5000
+  },
+  {
+    "id": "fossil-220",
+    "num": 26,
+    "gameId": 220,
+    "name": "梁龙的尾巴",
+    "nameEn": "diplo tail",
+    "group": "Diplodocus",
+    "icon": "fossils/fossil-220.webp",
+    "sell": 5000
+  },
+  {
+    "id": "fossil-7251",
+    "num": 27,
+    "gameId": 7251,
+    "name": "化石",
+    "nameEn": "diplo tail tip",
+    "group": "Diplodocus",
+    "icon": "fossils/fossil-7251.webp",
+    "sell": 4000
+  },
+  {
+    "id": "fossil-4660",
+    "num": 28,
+    "gameId": 4660,
+    "name": "邓氏鱼",
+    "nameEn": "dunkleosteus",
+    "group": "dunkleosteus",
+    "icon": "fossils/fossil-4660.webp",
+    "sell": 3500
+  },
+  {
+    "id": "fossil-4663",
+    "num": 29,
+    "gameId": 4663,
+    "name": "新翼鱼",
+    "nameEn": "eusthenopteron",
+    "group": "eusthenopteron",
+    "icon": "fossils/fossil-4663.webp",
+    "sell": 2000
+  },
+  {
+    "id": "fossil-188",
+    "num": 30,
+    "gameId": 188,
+    "name": "禽龙的头",
+    "nameEn": "iguanodon skull",
+    "group": "Iguanodon",
+    "icon": "fossils/fossil-188.webp",
+    "sell": 4000
+  },
+  {
+    "id": "fossil-190",
+    "num": 31,
+    "gameId": 190,
+    "name": "禽龙的尾巴",
+    "nameEn": "iguanodon tail",
+    "group": "Iguanodon",
+    "icon": "fossils/fossil-190.webp",
+    "sell": 3000
+  },
+  {
+    "id": "fossil-189",
+    "num": 32,
+    "gameId": 189,
+    "name": "禽龙的身体",
+    "nameEn": "iguanodon torso",
+    "group": "Iguanodon",
+    "icon": "fossils/fossil-189.webp",
+    "sell": 3500
+  },
+  {
+    "id": "fossil-4665",
+    "num": 33,
+    "gameId": 4665,
+    "name": "侏罗兽",
+    "nameEn": "juramaia",
+    "group": "juramaia",
+    "icon": "fossils/fossil-4665.webp",
+    "sell": 1500
+  },
+  {
+    "id": "fossil-4659",
+    "num": 34,
+    "gameId": 4659,
+    "name": "大角鹿的左半身",
+    "nameEn": "left megalo side",
+    "group": "Megaloceros",
+    "icon": "fossils/fossil-4659.webp",
+    "sell": 4000
+  },
+  {
+    "id": "fossil-208",
+    "num": 35,
+    "gameId": 208,
+    "name": "无齿翼龙的左翼",
+    "nameEn": "left ptera wing",
+    "group": "Pteranodon",
+    "icon": "fossils/fossil-208.webp",
+    "sell": 4500
+  },
+  {
+    "id": "fossil-4699",
+    "num": 36,
+    "gameId": 4699,
+    "name": "风神翼龙的左翼",
+    "nameEn": "left quetzal wing",
+    "group": "Quetzalcoatlus",
+    "icon": "fossils/fossil-4699.webp",
+    "sell": 5000
+  },
+  {
+    "id": "fossil-195",
+    "num": 37,
+    "gameId": 195,
+    "name": "长毛象的头",
+    "nameEn": "mammoth skull",
+    "group": "Mammoth",
+    "icon": "fossils/fossil-195.webp",
+    "sell": 3000
+  },
+  {
+    "id": "fossil-196",
+    "num": 38,
+    "gameId": 196,
+    "name": "长毛象的身体",
+    "nameEn": "mammoth torso",
+    "group": "Mammoth",
+    "icon": "fossils/fossil-196.webp",
+    "sell": 2500
+  },
+  {
+    "id": "fossil-180",
+    "num": 39,
+    "gameId": 180,
+    "name": "巨角犀的头",
+    "nameEn": "megacero skull",
+    "group": "Megacerops",
+    "icon": "fossils/fossil-180.webp",
+    "sell": 4500
+  },
+  {
+    "id": "fossil-182",
+    "num": 40,
+    "gameId": 182,
+    "name": "巨角犀的尾巴",
+    "nameEn": "megacero tail",
+    "group": "Megacerops",
+    "icon": "fossils/fossil-182.webp",
+    "sell": 3000
+  },
+  {
+    "id": "fossil-181",
+    "num": 41,
+    "gameId": 181,
+    "name": "巨角犀的身体",
+    "nameEn": "megacero torso",
+    "group": "Megacerops",
+    "icon": "fossils/fossil-181.webp",
+    "sell": 3500
+  },
+  {
+    "id": "fossil-4662",
+    "num": 42,
+    "gameId": 4662,
+    "name": "丰娇昆明鱼",
+    "nameEn": "myllokunmingia",
+    "group": "myllokunmingia",
+    "icon": "fossils/fossil-4662.webp",
+    "sell": 1500
+  },
+  {
+    "id": "fossil-192",
+    "num": 43,
+    "gameId": 192,
+    "name": "大眼鱼龙的头",
+    "nameEn": "ophthalmo skull",
+    "group": "Ophthalmosaurus",
+    "icon": "fossils/fossil-192.webp",
+    "sell": 2500
+  },
+  {
+    "id": "fossil-193",
+    "num": 44,
+    "gameId": 193,
+    "name": "大眼鱼龙的身体",
+    "nameEn": "ophthalmo torso",
+    "group": "Ophthalmosaurus",
+    "icon": "fossils/fossil-193.webp",
+    "sell": 2000
+  },
+  {
+    "id": "fossil-198",
+    "num": 45,
+    "gameId": 198,
+    "name": "厚头龙的头",
+    "nameEn": "pachy skull",
+    "group": "Pachycephalosaurus",
+    "icon": "fossils/fossil-198.webp",
+    "sell": 4000
+  },
+  {
+    "id": "fossil-199",
+    "num": 46,
+    "gameId": 199,
+    "name": "厚头龙的身体",
+    "nameEn": "pachy tail",
+    "group": "Pachycephalosaurus",
+    "icon": "fossils/fossil-199.webp",
+    "sell": 3500
+  },
+  {
+    "id": "fossil-202",
+    "num": 47,
+    "gameId": 202,
+    "name": "副栉龙的头",
+    "nameEn": "parasaur skull",
+    "group": "Parasaurolophus",
+    "icon": "fossils/fossil-202.webp",
+    "sell": 3500
+  },
+  {
+    "id": "fossil-204",
+    "num": 48,
+    "gameId": 204,
+    "name": "副栉龙的尾巴",
+    "nameEn": "parasaur tail",
+    "group": "Parasaurolophus",
+    "icon": "fossils/fossil-204.webp",
+    "sell": 2500
+  },
+  {
+    "id": "fossil-203",
+    "num": 49,
+    "gameId": 203,
+    "name": "副栉龙的身体",
+    "nameEn": "parasaur torso",
+    "group": "Parasaurolophus",
+    "icon": "fossils/fossil-203.webp",
+    "sell": 3000
+  },
+  {
+    "id": "fossil-234",
+    "num": 50,
+    "gameId": 234,
+    "name": "双叶铃木龙的头",
+    "nameEn": "plesio skull",
+    "group": "Plesiosaurus",
+    "icon": "fossils/fossil-234.webp",
+    "sell": 4000
+  },
+  {
+    "id": "fossil-236",
+    "num": 51,
+    "gameId": 236,
+    "name": "双叶铃木龙的尾巴",
+    "nameEn": "plesio tail",
+    "group": "Plesiosaurus",
+    "icon": "fossils/fossil-236.webp",
+    "sell": 4500
+  },
+  {
+    "id": "fossil-235",
+    "num": 52,
+    "gameId": 235,
+    "name": "双叶铃木龙的身体",
+    "nameEn": "plesio torso",
+    "group": "Plesiosaurus",
+    "icon": "fossils/fossil-235.webp",
+    "sell": 4500
+  },
+  {
+    "id": "fossil-206",
+    "num": 53,
+    "gameId": 206,
+    "name": "无齿翼龙的头",
+    "nameEn": "ptera body",
+    "group": "Pteranodon",
+    "icon": "fossils/fossil-206.webp",
+    "sell": 4000
+  },
+  {
+    "id": "fossil-4697",
+    "num": 54,
+    "gameId": 4697,
+    "name": "风神翼龙的头",
+    "nameEn": "quetzal torso",
+    "group": "Quetzalcoatlus",
+    "icon": "fossils/fossil-4697.webp",
+    "sell": 4500
+  },
+  {
+    "id": "fossil-4658",
+    "num": 55,
+    "gameId": 4658,
+    "name": "大角鹿的右半身",
+    "nameEn": "right megalo side",
+    "group": "Megaloceros",
+    "icon": "fossils/fossil-4658.webp",
+    "sell": 5500
+  },
+  {
+    "id": "fossil-207",
+    "num": 56,
+    "gameId": 207,
+    "name": "无齿翼龙的右翼",
+    "nameEn": "right ptera wing",
+    "group": "Pteranodon",
+    "icon": "fossils/fossil-207.webp",
+    "sell": 4500
+  },
+  {
+    "id": "fossil-4698",
+    "num": 57,
+    "gameId": 4698,
+    "name": "风神翼龙的右翼",
+    "nameEn": "right quetzal wing",
+    "group": "Quetzalcoatlus",
+    "icon": "fossils/fossil-4698.webp",
+    "sell": 5000
+  },
+  {
+    "id": "fossil-213",
+    "num": 58,
+    "gameId": 213,
+    "name": "剑齿虎的头",
+    "nameEn": "sabertooth skull",
+    "group": "Sabertooth Tiger",
+    "icon": "fossils/fossil-213.webp",
+    "sell": 2500
+  },
+  {
+    "id": "fossil-214",
+    "num": 59,
+    "gameId": 214,
+    "name": "剑齿虎的身体",
+    "nameEn": "sabertooth tail",
+    "group": "Sabertooth Tiger",
+    "icon": "fossils/fossil-214.webp",
+    "sell": 2000
+  },
+  {
+    "id": "fossil-302",
+    "num": 60,
+    "gameId": 302,
+    "name": "鲨鱼牙齿化石",
+    "nameEn": "shark-tooth pattern",
+    "group": "shark-tooth pattern",
+    "icon": "fossils/fossil-302.webp",
+    "sell": 1000
+  },
+  {
+    "id": "fossil-222",
+    "num": 61,
+    "gameId": 222,
+    "name": "棘龙的头",
+    "nameEn": "spino skull",
+    "group": "Spinosaurus",
+    "icon": "fossils/fossil-222.webp",
+    "sell": 4000
+  },
+  {
+    "id": "fossil-224",
+    "num": 62,
+    "gameId": 224,
+    "name": "棘龙的尾巴",
+    "nameEn": "spino tail",
+    "group": "Spinosaurus",
+    "icon": "fossils/fossil-224.webp",
+    "sell": 2500
+  },
+  {
+    "id": "fossil-223",
+    "num": 63,
+    "gameId": 223,
+    "name": "棘龙的身体",
+    "nameEn": "spino torso",
+    "group": "Spinosaurus",
+    "icon": "fossils/fossil-223.webp",
+    "sell": 3000
+  },
+  {
+    "id": "fossil-226",
+    "num": 64,
+    "gameId": 226,
+    "name": "剑龙的头",
+    "nameEn": "stego skull",
+    "group": "Stegosaurus",
+    "icon": "fossils/fossil-226.webp",
+    "sell": 5000
+  },
+  {
+    "id": "fossil-228",
+    "num": 65,
+    "gameId": 228,
+    "name": "剑龙的尾巴",
+    "nameEn": "stego tail",
+    "group": "Stegosaurus",
+    "icon": "fossils/fossil-228.webp",
+    "sell": 4000
+  },
+  {
+    "id": "fossil-227",
+    "num": 66,
+    "gameId": 227,
+    "name": "剑龙的身体",
+    "nameEn": "stego torso",
+    "group": "Stegosaurus",
+    "icon": "fossils/fossil-227.webp",
+    "sell": 4500
+  },
+  {
+    "id": "fossil-238",
+    "num": 67,
+    "gameId": 238,
+    "name": "暴龙的头",
+    "nameEn": "T. rex skull",
+    "group": "T. Rex",
+    "icon": "fossils/fossil-238.webp",
+    "sell": 6000
+  },
+  {
+    "id": "fossil-240",
+    "num": 68,
+    "gameId": 240,
+    "name": "暴龙的尾巴",
+    "nameEn": "T. rex tail",
+    "group": "T. Rex",
+    "icon": "fossils/fossil-240.webp",
+    "sell": 5000
+  },
+  {
+    "id": "fossil-239",
+    "num": 69,
+    "gameId": 239,
+    "name": "暴龙的身体",
+    "nameEn": "T. rex torso",
+    "group": "T. Rex",
+    "icon": "fossils/fossil-239.webp",
+    "sell": 5500
+  },
+  {
+    "id": "fossil-242",
+    "num": 70,
+    "gameId": 242,
+    "name": "三角龙的头",
+    "nameEn": "tricera skull",
+    "group": "Triceratops",
+    "icon": "fossils/fossil-242.webp",
+    "sell": 5500
+  },
+  {
+    "id": "fossil-244",
+    "num": 71,
+    "gameId": 244,
+    "name": "三角龙的尾巴",
+    "nameEn": "tricera tail",
+    "group": "Triceratops",
+    "icon": "fossils/fossil-244.webp",
+    "sell": 4500
+  },
+  {
+    "id": "fossil-243",
+    "num": 72,
+    "gameId": 243,
+    "name": "三角龙的身体",
+    "nameEn": "tricera torso",
+    "group": "Triceratops",
+    "icon": "fossils/fossil-243.webp",
+    "sell": 5000
+  },
+  {
+    "id": "fossil-303",
+    "num": 73,
+    "gameId": 303,
+    "name": "三叶虫",
+    "nameEn": "trilobite",
+    "group": "trilobite",
+    "icon": "fossils/fossil-303.webp",
+    "sell": 1300
+  }
+]

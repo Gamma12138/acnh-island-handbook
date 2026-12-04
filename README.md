@@ -1,6 +1,6 @@
 # 动森岛屿手册
 
-《集合啦！动物森友会》玩家的中文岛屿手册。站点包含花卉培育、艺术品、K.K. 唱片和生物图鉴，配种计算器作为花卉培育页内的试算工具，从路线卡或页面入口进入
+《集合啦！动物森友会》玩家的中文岛屿手册。站点包含花卉培育、艺术品、生物图鉴、化石和 K.K. 唱片，配种计算器作为花卉培育页内的试算工具，从路线卡或页面入口进入
 
 ## 运行
 
@@ -58,6 +58,12 @@ pnpm dev
 
 艺术品名称、类别和内部 ID 按 [ACNH 数据表](https://github.com/Norviah/animal-crossing/tree/master/json/raw/data) 核对。图标和画作原图来自 [ACNH CDN](https://acnhcdn.com/)，狐利立绘来自 [Nookipedia](https://nookipedia.com/wiki/Redd)，全部素材的原始地址记录在[艺术品素材清单](public/assets/artworks/sources.json)，本地图片统一为 WebP
 
+## 化石收藏
+
+从顶部进入「化石」可查看博物馆需要收藏的 73 件化石。每张卡展示游戏内化石图标、化石组和鉴定后的铃钱售价，可按中文名或英文名搜索，并通过状态按钮循环查看全部、已捐赠和未捐赠的化石
+
+化石名称、内部 ID、化石组和鉴定后售价按 [ACNH 数据表](https://github.com/Norviah/animal-crossing/tree/master/json/raw/data) 核对，图标原始地址记录在[化石素材清单](public/assets/fossils/sources.json)，本地图片统一为 WebP
+
 ## K.K. 唱片收藏
 
 从顶部进入「K.K. 唱片」可查看 107 张可收集唱片。每张卡展示游戏专辑封面、中文名、英文名、时长和「已拥有」状态，可按中文名或英文名搜索，并通过状态按钮循环查看全部、已拥有和未拥有的唱片
@@ -71,7 +77,7 @@ pnpm dev
 运行 `pnpm setup:design` 会把固定版本的 Impeccable 安装到本机的 `.agents/skills/impeccable/`。安装结果和 Codex 钩子属于开发工具，不纳入 Git。在本项目的 Codex 对话中可使用 `$impeccable polish` 打磨界面，在 Windows 上运行以下命令可检查页面源码
 
 ```powershell
-& ./.agents/skills/impeccable/scripts/impeccable.cmd detect src/main.js src/style.css src/art.js src/art.css src/music.js src/music.css index.html
+& ./.agents/skills/impeccable/scripts/impeccable.cmd detect src/main.js src/style.css src/art.js src/art.css src/catalog.js src/catalog.css src/fossils.js src/fossils.css src/music.js src/music.css index.html
 ```
 
 ## 许可

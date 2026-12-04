@@ -1,5 +1,6 @@
 import critterEntries from "./data/critters.json" with { type: "json" };
 import artworkEntries from "./data/artworks.json" with { type: "json" };
+import fossilEntries from "./data/fossils.json" with { type: "json" };
 import { scientificNames } from "./scientific-names.js";
 
 export const critters = critterEntries.map((row) => ({
@@ -7,21 +8,27 @@ export const critters = critterEntries.map((row) => ({
   scientific: scientificNames[row.kind][row.num - 1],
 }));
 export const artworks = artworkEntries;
+export const fossils = fossilEntries;
 export const critterKinds = { fish: "鱼类", bug: "昆虫", sea: "海洋生物" };
 export const artworkKinds = { all: "全部", painting: "画作", statue: "雕塑" };
 
-export const storageKey = "acnh-island-handbook.museum.v2";
-export const legacyStorageKey = "acnh-island-handbook.museum.v1";
+export const storageKey = "acnh-island-handbook.museum.v3";
+export const legacyStorageKeys = [
+  "acnh-island-handbook.museum.v2",
+  "acnh-island-handbook.museum.v1",
+];
 
 const critterIds = new Set(critters.map((row) => row.id));
 const artworkIds = new Set(artworks.map((row) => row.id));
+const fossilIds = new Set(fossils.map((row) => row.id));
 
 export const emptySave = () => ({
-  version: 2,
+  version: 3,
   hemisphere: "north",
   donated: {
     critters: [],
     artworks: [],
+    fossils: [],
   },
 });
 
@@ -45,16 +52,17 @@ function parseLegacySave(data) {
     throw new Error("无法识别这份存档的版本、半球或物种记录。");
   }
   return {
-    version: 2,
+    version: 3,
     hemisphere: data.hemisphere,
     donated: {
       critters: validateIds(data.donated, critterIds, "生物"),
       artworks: [],
+      fossils: [],
     },
   };
 }
 
-function parseCurrentSave(data) {
+function parseVersionTwoSave(data) {
   if (
     data?.version !== 2 ||
     !["north", "south"].includes(data.hemisphere) ||
@@ -64,26 +72,51 @@ function parseCurrentSave(data) {
     throw new Error("无法识别这份博物馆存档的版本、半球或收藏记录。");
   }
   return {
-    version: 2,
+    version: 3,
     hemisphere: data.hemisphere,
     donated: {
       critters: validateIds(data.donated.critters, critterIds, "生物"),
       artworks: validateIds(data.donated.artworks, artworkIds, "艺术品"),
+      fossils: [],
+    },
+  };
+}
+
+function parseCurrentSave(data) {
+  if (
+    data?.version !== 3 ||
+    !["north", "south"].includes(data.hemisphere) ||
+    !data.donated ||
+    typeof data.donated !== "object"
+  ) {
+    throw new Error("无法识别这份博物馆存档的版本、半球或收藏记录。");
+  }
+  return {
+    version: 3,
+    hemisphere: data.hemisphere,
+    donated: {
+      critters: validateIds(data.donated.critters, critterIds, "生物"),
+      artworks: validateIds(data.donated.artworks, artworkIds, "艺术品"),
+      fossils: validateIds(data.donated.fossils, fossilIds, "化石"),
     },
   };
 }
 
 export function parseSave(text) {
   const data = JSON.parse(text);
-  return data?.version === 1 ? parseLegacySave(data) : parseCurrentSave(data);
+  if (data?.version === 1) return parseLegacySave(data);
+  if (data?.version === 2) return parseVersionTwoSave(data);
+  return parseCurrentSave(data);
 }
 
 export function loadSave() {
   const current = localStorage.getItem(storageKey);
   if (current !== null) return parseSave(current);
 
-  const legacy = localStorage.getItem(legacyStorageKey);
-  if (legacy !== null) return parseSave(legacy);
+  for (const key of legacyStorageKeys) {
+    const legacy = localStorage.getItem(key);
+    if (legacy !== null) return parseSave(legacy);
+  }
 
   return emptySave();
 }
@@ -114,6 +147,10 @@ export function countArtworks(save, kind = "all") {
   ).length;
 }
 
+export function countFossils(save) {
+  return save.donated.fossils.length;
+}
+
 export function matchingArtworks(filters, save) {
   const donated = donatedSet(save, "artworks");
   const query = filters.query.trim().toLocaleLowerCase("zh-CN");
@@ -123,6 +160,25 @@ export function matchingArtworks(filters, save) {
     if (
       query &&
       ![row.name, row.nameEn, row.originalTitleZh, row.originalTitle]
+        .join(" ")
+        .toLocaleLowerCase("zh-CN")
+        .includes(query)
+    )
+      return false;
+    if (status === "donated" && !donated.has(row.id)) return false;
+    if (status === "missing" && donated.has(row.id)) return false;
+    return true;
+  });
+}
+
+export function matchingFossils(filters, save) {
+  const donated = donatedSet(save, "fossils");
+  const query = filters.query.trim().toLocaleLowerCase("zh-CN");
+  const status = filters.status ?? "all";
+  return fossils.filter((row) => {
+    if (
+      query &&
+      ![row.name, row.nameEn]
         .join(" ")
         .toLocaleLowerCase("zh-CN")
         .includes(query)
@@ -146,5 +202,6 @@ export function archiveSummary(save) {
         (kind) =>
           `${artworkKinds[kind]} ${countArtworks(save, kind)} 件`,
       ),
+    `化石 ${countFossils(save)} 件`,
   ].join("、");
 }

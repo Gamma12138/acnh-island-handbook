@@ -8,7 +8,7 @@ import {
 
 export function museumBackupDialog() {
   return `<dialog id="museum-backup" aria-labelledby="backup-title">
-    <div class="dialog-head"><div><h2 id="backup-title">博物馆存档</h2><p>生物与艺术品共用同一份收集进度</p></div><button type="button" data-close-backup aria-label="关闭存档窗口">${icon("close")}</button></div>
+    <div class="dialog-head"><div><h2 id="backup-title">博物馆存档</h2><p>生物、艺术品与化石共用同一份收集进度</p></div><button type="button" data-close-backup aria-label="关闭存档窗口">${icon("close")}</button></div>
     <div class="backup-body"><p>进度自动保存在当前浏览器。导出文件可备份全部博物馆进度，也能在其他设备上恢复。</p>
       <button type="button" data-export>导出 JSON 备份</button>
       <label class="import-label">导入备份<input type="file" accept=".json,application/json"></label>

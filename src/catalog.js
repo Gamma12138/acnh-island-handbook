@@ -11,7 +11,7 @@ import { icon } from "./icons.js";
 import { museumBackupDialog, mountMuseumBackup } from "./museum-backup.js";
 import {
   countCritters,
-  legacyStorageKey,
+  legacyStorageKeys,
   loadSave,
   saveArchive,
   storageKey,
@@ -345,7 +345,7 @@ export function mountMuseum() {
 window.addEventListener("storage", (e) => {
   if (
     e.key === storageKey ||
-    e.key === legacyStorageKey ||
+    legacyStorageKeys.includes(e.key) ||
     e.key === null
   ) {
     reloadSave();

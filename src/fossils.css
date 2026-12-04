@@ -1,0 +1,502 @@
+#fossils {
+  animation: fossil-enter 300ms ease-out;
+}
+@keyframes fossil-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+.fossil-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 235px;
+  overflow: hidden;
+  border-radius: 18px;
+  color: #fffdf2;
+  background:
+    radial-gradient(circle at 77% 52%, #91b99930 0 20%, transparent 20.5%),
+    linear-gradient(100deg, #325b43 0%, #3d6c50 67%, #789378 100%);
+  box-shadow: inset 0 0 0 1px #ffffff0d;
+}
+.fossil-hero:before {
+  content: "";
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  right: -105px;
+  bottom: -250px;
+  border-radius: 50%;
+  background: #e9d69c1c;
+  z-index: -1;
+}
+.fossil-hero-copy {
+  position: relative;
+  z-index: 2;
+  width: min(61%, 620px);
+  padding: 31px 0 30px 31px;
+}
+.fossil-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  border: 1px solid #f4e4a446;
+  border-radius: 8px;
+  background: #1f392d70;
+  color: #f4e4a4;
+  font: 800 10px/1 "Nunito", sans-serif;
+  letter-spacing: 0.18em;
+}
+.fossil-kicker:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #e4c860;
+}
+.fossil-hero h1 {
+  margin: 15px 0 8px;
+  font-size: clamp(42px, 5vw, 58px);
+  letter-spacing: 1.5px;
+  line-height: 1.1;
+}
+.fossil-hero-copy > p {
+  color: #f0f2de;
+  font-size: 15px;
+}
+.fossil-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin-top: 20px;
+  padding: 9px 13px;
+  border-radius: 10px 12px 10px 11px;
+  background: #1734264d;
+  color: #dce7d3;
+  font-size: 13px;
+}
+.fossil-progress strong {
+  color: #fffdf2;
+}
+.fossil-hero-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 42%;
+}
+.fossil-hero-art:before,
+.fossil-hero-art:after {
+  content: "";
+  position: absolute;
+  border: 1px dashed #f3e9c443;
+  border-radius: 50%;
+}
+.fossil-hero-art:before {
+  width: 305px;
+  height: 305px;
+  top: -36px;
+  right: 15px;
+}
+.fossil-hero-art:after {
+  width: 190px;
+  height: 190px;
+  right: 78px;
+  bottom: -66px;
+}
+.fossil-hero-tag {
+  position: absolute;
+  z-index: 2;
+  top: 25px;
+  right: 33px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  color: #5c5534;
+  background: #ecdea0;
+  font: 900 9px/1 "Nunito", sans-serif;
+  letter-spacing: 0.14em;
+  transform: rotate(2deg);
+}
+.fossil-hero-unassessed {
+  position: absolute;
+  top: 43px;
+  right: 42px;
+  width: 188px;
+  height: 188px;
+  margin: 0;
+}
+.fossil-hero-unassessed img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 8px #213c2b50);
+  transform: rotate(4deg);
+}
+.fossil-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  margin-top: 17px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fffef7;
+  box-shadow: 0 2px 0 #d8ddcb80;
+}
+.fossil-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #e5e8dd;
+  border-radius: 11px;
+  color: #71806c;
+  background: #fffef9;
+}
+.fossil-search:focus-within {
+  border-color: #9fb493;
+  box-shadow: 0 0 0 3px #c9dac34a;
+}
+.fossil-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #354d3d;
+  font: inherit;
+}
+.fossil-search input::placeholder {
+  color: #657260;
+}
+.fossil-status {
+  min-width: 92px;
+  padding: 0 16px;
+  border: 1px solid #e4e7da;
+  border-radius: 11px;
+  color: #536951;
+  background: #fafbf5;
+  font-size: 14px;
+  font-weight: 700;
+}
+.fossil-status:hover {
+  background: #f1f4e8;
+}
+#fossil-warning {
+  min-height: 18px;
+  margin: 7px 3px 0;
+  color: #9f4839;
+  font-size: 13px;
+}
+.fossil-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 17px 0 13px;
+  padding-inline: 8px;
+}
+.fossil-heading h2 {
+  font-size: 25px;
+  letter-spacing: 0.5px;
+}
+.fossil-heading span {
+  color: #596c59;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#fossil-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.fossil-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #dedfce;
+  border-radius: 15px;
+  background: #fffef7;
+  box-shadow: 0 2px 0 #d8ddcb80;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+.fossil-card:hover {
+  border-color: #bdc9ae;
+  box-shadow: 0 8px 20px #48634918;
+  transform: translateY(-2px);
+}
+.fossil-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 175px;
+  padding: 25px 16px 15px;
+  overflow: hidden;
+  border-bottom: 1px solid #e2e6d9;
+  background: linear-gradient(150deg, #e7eee1, #dfe8d9);
+}
+.fossil-number {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 13px;
+  color: #52614f;
+  font-size: 11px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.fossil-image {
+  position: relative;
+  z-index: 1;
+  width: 170px;
+  height: 135px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 5px #40533d24);
+  transition: transform 180ms ease;
+}
+.fossil-card:hover .fossil-image {
+  transform: translateY(-2px) rotate(-1deg) scale(1.025);
+}
+.fossil-body {
+  display: flex;
+  flex: 1;
+  min-height: 122px;
+  flex-direction: column;
+  padding: 15px 15px 0;
+}
+.fossil-body h3 {
+  color: #304c39;
+  font-size: 20px;
+  line-height: 1.35;
+}
+.fossil-body > p {
+  display: -webkit-box;
+  min-height: 35px;
+  margin-top: 3px;
+  overflow: hidden;
+  color: #6c7467;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.fossil-card-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 46px;
+  margin: auto -15px 0;
+  border-top: 1px solid #e5e8dd;
+}
+.fossil-donation {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.fossil-donation input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.fossil-donation span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 46px;
+  color: #587151;
+  background: #fbfcf5;
+  font-size: 13px;
+  font-weight: 750;
+}
+.fossil-donation:hover span {
+  background: #f0f4e8;
+}
+.fossil-donation input:checked + span {
+  color: #fffdf2;
+  background: #477653;
+}
+.fossil-donation input:focus-visible + span {
+  outline: 3px solid #bf8232;
+  outline-offset: -4px;
+}
+.fossil-sell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 88px;
+  padding: 0 14px;
+  border-left: 1px solid #e8e0bf;
+  color: #8b6b27;
+  background: #fbf6dd;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fossil-sell svg {
+  flex: none;
+}
+.fossil-sell strong {
+  color: #614b1f;
+  font-size: 14px;
+  font-weight: 850;
+}
+.fossil-empty {
+  grid-column: 1 / -1;
+  display: grid;
+  min-height: 270px;
+  place-items: center;
+  align-content: center;
+  padding: 30px;
+  border: 1px dashed #cfd6c4;
+  border-radius: 16px;
+  color: #657560;
+  background: #fffef7b8;
+  text-align: center;
+}
+.fossil-empty span {
+  color: #668265;
+}
+.fossil-empty h3 {
+  margin-top: 10px;
+  color: #36523e;
+  font-size: 22px;
+}
+.fossil-empty p {
+  margin: 5px 0 14px;
+}
+.fossil-empty button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #9caf91;
+  border-radius: 9px;
+  color: #385e43;
+  background: #eff4e7;
+  font-weight: 700;
+}
+@media (max-width: 1000px) {
+  #fossil-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .fossil-hero-copy {
+    width: 67%;
+    padding-left: 22px;
+  }
+  .fossil-hero h1 {
+    font-size: clamp(34px, 9vw, 45px);
+  }
+  .fossil-hero-art {
+    width: 39%;
+    opacity: 0.88;
+  }
+  .fossil-hero-unassessed {
+    top: 51px;
+    right: 24px;
+    width: 145px;
+    height: 145px;
+  }
+  .fossil-hero-tag {
+    display: none;
+  }
+  #fossil-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .fossil-stage {
+    min-height: 158px;
+  }
+  .fossil-image {
+    width: 145px;
+    height: 120px;
+  }
+}
+@media (max-width: 580px) {
+  .fossil-hero-copy {
+    width: 75%;
+  }
+  .fossil-hero-art {
+    width: 35%;
+    right: -27px;
+  }
+  .fossil-hero-unassessed {
+    top: 65px;
+    right: 38px;
+    width: 122px;
+    height: 122px;
+  }
+  .fossil-controls {
+    gap: 8px;
+  }
+  .fossil-heading {
+    margin-top: 15px;
+  }
+  #fossil-grid {
+    grid-template-columns: 1fr;
+  }
+  .fossil-stage {
+    min-height: 180px;
+  }
+  .fossil-image {
+    width: 175px;
+    height: 140px;
+  }
+  .fossil-sell {
+    min-width: 94px;
+  }
+}
+@media (max-width: 430px) {
+  .fossil-hero {
+    min-height: 220px;
+  }
+  .fossil-hero-copy {
+    width: 79%;
+    padding: 23px 0 24px 17px;
+  }
+  .fossil-hero-copy > p {
+    max-width: 19em;
+    font-size: 13px;
+  }
+  .fossil-kicker {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+  .fossil-progress {
+    gap: 7px;
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+  .fossil-hero-art {
+    opacity: 0.53;
+    right: -9px;
+  }
+  .fossil-hero-unassessed {
+    width: 106px;
+    height: 106px;
+    top: 76px;
+    right: 17px;
+  }
+  .fossil-controls {
+    grid-template-columns: 1fr;
+    padding: 11px;
+  }
+  .fossil-status {
+    min-height: 38px;
+  }
+  .fossil-heading h2 {
+    font-size: 22px;
+  }
+  .fossil-heading span {
+    font-size: 12px;
+  }
+}

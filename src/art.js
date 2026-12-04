@@ -10,7 +10,7 @@ import {
   matchingArtworks,
   saveArchive,
   storageKey,
-  legacyStorageKey,
+  legacyStorageKeys,
 } from "./museum-store.js";
 
 const filters = {
@@ -512,7 +512,7 @@ export function mountArt() {
 window.addEventListener("storage", (event) => {
   if (
     event.key === storageKey ||
-    event.key === legacyStorageKey ||
+    legacyStorageKeys.includes(event.key) ||
     event.key === null
   ) {
     reloadSave();
