@@ -591,7 +591,7 @@
     "category": "岛屿服务",
     "role": "梦境向导",
     "location": "梦境",
-    "description": "提供梦境岛屿访问与梦番地功能",
+    "description": "在家中床上入睡后，可请梦美带你参观其他玩家分享的岛屿。输入对方的梦境门牌号（DA 加 12 位数字）即可造访。也可上传自己岛屿的梦境，把门牌号分享给朋友。需要 Nintendo Switch Online 会员",
     "birthday": "2/29",
     "group": "active",
     "icon": "npcs/tap-icon.webp",
