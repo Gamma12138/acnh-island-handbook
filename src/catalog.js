@@ -56,6 +56,8 @@ function writeSave(next) {
 }
 const total = (kind) => catalog.filter((row) => row.kind === kind).length;
 const count = (kind, data) => countCritters(data, kind);
+const countAll = (data) =>
+  Object.keys(kinds).reduce((sum, kind) => sum + count(kind, data), 0);
 const option = (v, label, chosen) =>
   `<option value="${v}" ${chosen ? "selected" : ""}>${label}</option>`;
 const hemiName = (hemisphere) => (hemisphere === "north" ? "北半球" : "南半球");
@@ -69,9 +71,17 @@ function categories() {
 }
 export function museumPage() {
   reloadSave();
-  return `<section id="museum"><div class="museum-title"><div><h1>生物图鉴</h1><p>按小岛的季节寻找生物，记下博物馆还缺的展品。</p></div>
-    <div class="specimens" aria-hidden="true">${Object.values(portraits)
-      .map((id) => picture(id, 78))
+  return `<section id="museum"><div class="museum-title">
+    <div class="museum-hero-copy">
+      <span class="museum-kicker">ISLAND MUSEUM FIELD GUIDE</span>
+      <h1>生物图鉴</h1><p>按小岛的季节寻找生物，记下博物馆还缺的展品</p>
+      <div class="museum-progress"><span>博物馆生物馆藏</span><strong id="museum-total">已捐赠 ${countAll(save)} / ${catalog.length}</strong></div>
+    </div>
+    <div class="specimens" aria-hidden="true"><span class="museum-tag">200 SPECIMENS</span>${Object.entries(portraits)
+      .map(
+        ([kind, id]) =>
+          `<figure class="specimen-${kind}">${picture(id, 96)}<figcaption>${kinds[kind]} · ${total(kind)}</figcaption></figure>`,
+      )
       .join("")}</div></div>
     <div class="museum-controls"><div class="museum-switches"><div class="catalog-kinds" role="group" aria-label="生物类别">${categories()}</div>
     <div class="hemispheres" role="group" aria-label="岛屿半球">${["north", "south"].map((h) => `<button data-hemi="${h}" aria-pressed="${save.hemisphere === h}">${hemiName(h)}</button>`).join("")}</div></div>
@@ -133,6 +143,7 @@ function refresh() {
   $("#catalog-count").textContent = `找到 ${rows.length} 种`;
   $("#museum-progress").textContent =
     `已捐赠 ${count(filters.kind, save)} / ${total(filters.kind)}`;
+  $("#museum-total").textContent = `已捐赠 ${countAll(save)} / ${catalog.length}`;
   $("#save-warning").textContent = warning;
   $("#catalog-list").innerHTML = rows.length
     ? rows

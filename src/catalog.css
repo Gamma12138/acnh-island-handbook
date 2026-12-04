@@ -2,39 +2,187 @@
   color: var(--ink);
 }
 .museum-title {
-  display: flex;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  min-height: 286px;
+  overflow: hidden;
+  border: 1px solid #1f4837;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 77% 16%, #e5d68b21 0 2px, transparent 2.5px),
+    linear-gradient(112deg, #244f3d 0%, #2f634b 64%, #477359 100%);
+  background-size: 64px 64px, auto;
+  color: #fffbed;
+}
+.museum-title::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 36px;
+  bottom: -250px;
+  width: 480px;
+  height: 480px;
+  border: 1px solid #f2e7bd3b;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 30px #f2e7bd0c,
+    0 0 0 80px #f2e7bd09;
+}
+.museum-title::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 36px;
+  bottom: 25px;
+  width: 390px;
+  height: 1px;
+  background: linear-gradient(90deg, #f4e8bd52, transparent);
+}
+.museum-hero-copy {
+  align-self: center;
+  max-width: 620px;
+  padding: 35px 12px 42px 40px;
+}
+.museum-kicker {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 22px 34px;
-  min-height: 142px;
-  border-radius: 18px;
-  background: #dceae1;
-  color: #294f40;
-  border: 1px solid #b9cfbd;
+  gap: 7px;
+  padding: 5px 9px;
+  border: 1px solid #dfca8c65;
+  border-radius: 5px;
+  background: #183e2e78;
+  color: #f0dfaa;
+  font: 800 10px/1.2 "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0.14em;
+}
+.museum-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e5c96f;
+  box-shadow: 0 0 0 3px #e5c96f22;
 }
 .museum-title h1 {
-  margin: 0;
-  font-size: clamp(32px, 4vw, 49px);
-  letter-spacing: 0.04em;
+  margin-top: 11px;
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: 1.06;
+  letter-spacing: 0.03em;
 }
 .museum-title p {
-  margin-top: 6px;
-  line-height: 1.65;
-  color: #4b6656;
+  max-width: 31em;
+  margin-top: 11px;
+  color: #e1ecda;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.museum-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 23px;
+  padding: 8px 13px;
+  border: 1px solid #f0e6bd5e;
+  border-radius: 8px;
+  background: #163a2b73;
+  color: #dfeadc;
+  font-size: 13px;
+}
+.museum-progress strong {
+  color: #fff8db;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
 .specimens {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+  position: relative;
+  align-self: end;
+  justify-self: center;
+  width: 340px;
+  height: 278px;
 }
 .specimens img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  transform: rotate(-7deg);
+  filter: drop-shadow(0 8px 7px #102d2054);
 }
-.specimens img:nth-child(2) {
-  align-self: flex-start;
-  transform: translateY(-7px) rotate(9deg);
+.specimens figure {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border: 1px solid #eee2b15c;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 44% 36%, #f7f0d93b, transparent 54%),
+    #183e2e73;
+  box-shadow:
+    inset 0 0 0 8px #f1e8c20b,
+    0 10px 20px #102d2033;
+}
+.specimens figure::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px dashed #e8dca64d;
+  border-radius: 50%;
+}
+.specimens figure:nth-of-type(1) {
+  width: 112px;
+  height: 112px;
+  left: 23px;
+  bottom: 46px;
+  transform: rotate(-8deg);
+}
+.specimens figure:nth-of-type(2) {
+  width: 136px;
+  height: 136px;
+  top: 12px;
+  right: 17px;
+  transform: rotate(8deg);
+}
+.specimen-bug img {
+  width: 84%;
+  height: 84%;
+  transform: translateY(3px);
+}
+.specimens figure:nth-of-type(3) {
+  width: 108px;
+  height: 108px;
+  right: 23px;
+  bottom: 23px;
+  transform: rotate(-5deg);
+}
+.specimens figcaption {
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  padding: 5px 8px;
+  border: 1px solid #d9bf7b;
+  border-radius: 3px;
+  background: #fbf4d8;
+  color: #6d5930;
+  box-shadow: 1px 3px 7px #102d2040;
+  font: 800 10px/1 "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(2deg);
+}
+.museum-tag {
+  position: absolute;
+  z-index: 3;
+  top: 20px;
+  left: 20px;
+  padding: 6px 9px;
+  border-radius: 3px;
+  background: #d8bd6d;
+  color: #254534;
+  box-shadow: 1px 3px 8px #102d2045;
+  font: 900 10px/1 "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0.1em;
+  transform: rotate(-6deg);
 }
 .museum-controls {
   margin-top: 18px;
@@ -378,25 +526,89 @@
   color: white;
 }
 @media (max-width: 1000px) {
+  .museum-title {
+    grid-template-columns: minmax(0, 1fr) 290px;
+  }
+  .specimens {
+    width: 290px;
+  }
   #catalog-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 740px) {
   .museum-title {
-    padding: 19px 17px;
-    min-height: 112px;
-    gap: 6px;
+    grid-template-columns: minmax(0, 1fr) 138px;
+    min-height: 235px;
+    border-radius: 16px;
   }
-  .specimens img {
-    width: 46px;
-    height: 46px;
+  .museum-hero-copy {
+    padding: 24px 5px 26px 21px;
   }
-  .specimens img:first-child {
-    display: none;
+  .museum-kicker {
+    font-size: 8px;
+  }
+  .museum-title h1 {
+    font-size: clamp(31px, 8.5vw, 41px);
   }
   .museum-title p {
-    font-size: 14px;
+    max-width: 21em;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .museum-progress {
+    display: grid;
+    gap: 2px;
+    margin-top: 14px;
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+  .museum-progress strong {
+    font-size: 12px;
+  }
+  .specimens {
+    width: 138px;
+    height: 225px;
+  }
+  .museum-tag {
+    top: 6px;
+    left: 1px;
+    font-size: 6px;
+  }
+  .specimens figure::before {
+    inset: 5px;
+  }
+  .specimens figure:nth-of-type(1) {
+    width: 60px;
+    height: 60px;
+    left: 4px;
+    bottom: 43px;
+  }
+  .specimens figure:nth-of-type(2) {
+    width: 72px;
+    height: 72px;
+    top: 25px;
+    right: 3px;
+  }
+  .specimens figure:nth-of-type(3) {
+    width: 58px;
+    height: 58px;
+    right: 4px;
+    bottom: 16px;
+  }
+  .specimens figcaption {
+    display: none;
+  }
+  .museum-title::before {
+    right: -68px;
+    bottom: -190px;
+    width: 340px;
+    height: 340px;
+  }
+  .museum-title::after {
+    right: 18px;
+    bottom: 17px;
+    width: 180px;
   }
   .museum-switches {
     flex-wrap: wrap;
@@ -427,14 +639,90 @@
     grid-template-columns: 1fr;
   }
   .specimen-plate {min-height: 104px;}
-  .specimens img:last-child {
-    display: none;
+  .museum-title {
+    grid-template-columns: minmax(0, 1fr) 112px;
+  }
+  .specimens {
+    width: 112px;
+  }
+  .specimens figure:nth-of-type(1) {
+    width: 54px;
+    height: 54px;
+    left: 1px;
+  }
+  .specimens figure:nth-of-type(2) {
+    width: 64px;
+    height: 64px;
+    right: 0;
+  }
+  .specimens figure:nth-of-type(3) {
+    width: 52px;
+    height: 52px;
+    right: 0;
   }
   .hemispheres {
     margin-left: 0;
   }
 }
+@media (max-width: 430px) {
+  .museum-hero-copy {
+    padding-left: 16px;
+  }
+  .museum-title p {
+    max-width: 17em;
+  }
+  .museum-tag {
+    display: none;
+  }
+  .specimens {
+    width: 96px;
+  }
+  .museum-title {
+    grid-template-columns: minmax(0, 1fr) 96px;
+  }
+  .specimens figure:nth-of-type(1) {
+    width: 48px;
+    height: 48px;
+    bottom: 42px;
+  }
+  .specimens figure:nth-of-type(2) {
+    width: 58px;
+    height: 58px;
+    top: 27px;
+  }
+  .specimens figure:nth-of-type(3) {
+    width: 46px;
+    height: 46px;
+    bottom: 14px;
+  }
+}
 @media (max-width: 365px) {
+  .museum-title {
+    grid-template-columns: minmax(0, 1fr) 78px;
+    min-height: 226px;
+  }
+  .museum-kicker {
+    font-size: 7px;
+    letter-spacing: 0.08em;
+  }
+  .museum-title h1 {
+    font-size: 29px;
+  }
+  .specimens {
+    width: 78px;
+  }
+  .specimens figure:nth-of-type(1) {
+    width: 42px;
+    height: 42px;
+  }
+  .specimens figure:nth-of-type(2) {
+    width: 50px;
+    height: 50px;
+  }
+  .specimens figure:nth-of-type(3) {
+    width: 40px;
+    height: 40px;
+  }
   .catalog-kinds {
     gap: 0;
   }
