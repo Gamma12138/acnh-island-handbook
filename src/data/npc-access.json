@@ -109,7 +109,7 @@
   },
   "npc-otg": {
     "version": "2.0",
-    "unlock": "购买《快乐家乐园》DLC 并开始 Paradise Planning 工作后常驻办公室"
+    "unlock": "购买《快乐家乐园》DLC 并到巧美生活事务所上班后常驻办公室"
   },
   "npc-tap": {
     "version": "1.4",
@@ -123,7 +123,7 @@
   },
   "npc-mnc": {
     "version": "2.0",
-    "unlock": "购买《快乐家乐园》DLC 并开始 Paradise Planning 工作后常驻办公室"
+    "unlock": "购买《快乐家乐园》DLC 并到巧美生活事务所上班后常驻办公室"
   },
   "npc-dod": {
     "unlock": "服务处升级为建筑后常驻机场"
@@ -163,7 +163,7 @@
   },
   "npc-man": {
     "version": "2.0",
-    "unlock": "购买《快乐家乐园》DLC 并开始 Paradise Planning 工作后经营办公室商店"
+    "unlock": "购买《快乐家乐园》DLC 并到巧美生活事务所上班后经营办公室商店"
   },
   "npc-doc": {
     "unlock": "服务处升级为建筑后可使用机场航班"

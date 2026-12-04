@@ -102,7 +102,7 @@
       "steps": [
         {
           "id": "dlc-start",
-          "title": "加入 Paradise Planning",
+          "title": "加入巧美生活事务所",
           "condition": "拥有 DLC 后从机场选择上班，前往度假群岛并见到巧美、尼可与纳提，完成第一栋度假别墅",
           "npcIds": ["npc-otg", "npc-mnc", "npc-man"]
         },
