@@ -332,7 +332,13 @@ function fact(label, value, iconName) {
 
 function facilityIcon(row) {
   const location = row.location;
-  if (row.category === "博物馆" || location.includes("博物馆")) return "museum";
+  if (
+    row.category === "博物馆" ||
+    location.includes("博物馆") ||
+    location.includes("鸽巢咖啡")
+  ) {
+    return "museum";
+  }
   if (location.includes("裁缝屋")) return "able-sisters";
   if (
     location.includes("Nook 商店") ||
@@ -340,27 +346,27 @@ function facilityIcon(row) {
   ) {
     return "nooks-cranny";
   }
+  if (location.includes("酒店")) return "hotel";
+  if (location.includes("机场")) return "airport";
   if (
-    location.includes("酒店") ||
-    location.includes("度假群岛") ||
-    row.category === "快乐家乐园"
+    location.includes("服务处") ||
+    location.includes("岛屿广场")
   ) {
-    return "hotel";
+    return "resident-services";
   }
-  if (
-    location.includes("机场") ||
-    location.includes("海岸") ||
-    location.includes("码头") ||
-    location.includes("巴猎岛") ||
-    location.includes("摄影棚")
-  ) {
-    return "airport";
-  }
-  return "resident-services";
+  return "";
 }
 
 function facilityLabel(row) {
-  return `<span class="npc-facility"><span class="npc-facility-icon"><img src="${assets}facilities/${facilityIcon(row)}.webp" alt="" width="28" height="28" loading="lazy" decoding="async"></span>${row.location}</span>`;
+  const facility = facilityIcon(row);
+  if (!facility) return escapeHtml(row.location);
+  return `<span class="npc-facility"><span class="npc-facility-icon"><img src="${assets}facilities/${facility}.webp" alt="" width="22" height="22" loading="lazy" decoding="async"></span>${escapeHtml(row.location)}</span>`;
+}
+
+function facilityDetail(row) {
+  const facility = facilityIcon(row);
+  if (!facility) return "";
+  return `<div class="npc-facility-detail"><img src="${assets}facilities/${facility}.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><span>${escapeHtml(row.location)}</span></div>`;
 }
 
 function villagerCard(row, met, photo, lazy) {
@@ -436,7 +442,7 @@ function npcCard(row, met, photo, lazy) {
     </div>
     <div class="character-detail npc-detail" id="detail-${row.id}" ${open ? "" : "hidden"}>
       <figure class="npc-photo"><img src="${assets}${row.photo}" alt="${row.name}照片素材" width="640" height="640" loading="lazy" decoding="async"><figcaption>${icon("camera", 14)}${photo ? "照片已归档" : "官方照片素材"}</figcaption></figure>
-      <section class="npc-role-note"><span>在这里做什么</span><p>${row.description}</p><small>${facilityLabel(row)}</small></section>
+      <section class="npc-role-note"><span>在这里做什么</span><p>${row.description}</p>${facilityDetail(row)}</section>
     </div>
   </article>`;
 }

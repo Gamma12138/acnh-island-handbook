@@ -80,11 +80,14 @@ test("Fixed NPC and amiibo archive lists are complete and do not overlap", () =>
 
   const don = activeNpcs.find((row) => row.nameEn === "Don");
   const resetti = activeNpcs.find((row) => row.nameEn === "Resetti");
+  const brewster = activeNpcs.find((row) => row.nameEn === "Brewster");
   assert.equal(don.name, "开关叔叔");
+  assert.equal(don.category, "咖啡店");
   assert.match(don.role, /2\.0/);
   assert.equal(resetti.name, "电源叔叔");
   assert.match(resetti.role, /3\.0\.0/);
   assert.match(resetti.description, /整理服务/);
+  assert.equal(brewster.category, "咖啡店");
 
   for (const row of npcData) {
     assert.ok(row.name, `${row.nameEn} 缺少中文或官方显示名`);
