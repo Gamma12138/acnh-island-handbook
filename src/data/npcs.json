@@ -403,7 +403,7 @@
     "category": "岛屿服务",
     "role": "渡船船长",
     "location": "码头",
-    "description": "带玩家前往离岛与特殊的季节岛屿",
+    "description": "每天可花 1,000 里数搭一次船，去素材岛采集。3.0 更新后，按码头收货箱的订单交付 DIY 物品可赚取酒店券。布置完 8 间客房并听完贵宾房介绍后，每天还能用 100 张酒店券再出航一次",
     "birthday": "7/12",
     "group": "active",
     "icon": "npcs/kpp-icon.webp",
