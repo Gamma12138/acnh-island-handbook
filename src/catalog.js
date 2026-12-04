@@ -80,6 +80,8 @@ const countAll = (data) =>
 const option = (v, label, chosen, className = "") =>
   `<option value="${v}"${className ? ` class="${className}"` : ""} ${chosen ? "selected" : ""}>${label}</option>`;
 const hemiName = (hemisphere) => (hemisphere === "north" ? "北半球" : "南半球");
+const hemisphereIcon =
+  '<span class="hemisphere-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle class="hemisphere-outline" cx="12" cy="12" r="8"/><path class="hemisphere-fill hemisphere-north" d="M4 12a8 8 0 0 1 16 0Z"/><path class="hemisphere-fill hemisphere-south" d="M4 12a8 8 0 0 0 16 0Z"/><path class="hemisphere-equator" d="M4 12h16"/><g class="hemisphere-meridians"><ellipse cx="12" cy="12" rx="3.6" ry="8"/><path d="M12 4c3.2 3.2 3.2 12.8 0 16M12 4c-3.2 3.2-3.2 12.8 0 16"/></g><g class="hemisphere-marker" aria-hidden="true"><circle class="hemisphere-marker-halo" cx="18.2" cy="8" r="2.8"/><circle class="hemisphere-marker-dot" cx="18.2" cy="8" r="1.45"/></g><path class="hemisphere-sweep" d="M12 4a8 8 0 0 1 8 8"/></svg></span>';
 const monthDisplay = (month) =>
   month
     ? `<span${month === currentMonth ? ' class="is-current"' : ""}>${month}月</span>`
@@ -133,7 +135,7 @@ export function museumPage() {
       )
       .join("")}</div></div>
     <div class="museum-controls"><div class="museum-switches"><div class="catalog-kinds" role="group" aria-label="生物类别">${categories()}</div>
-    <div class="hemispheres" role="group" aria-label="岛屿半球">${["north", "south"].map((h) => `<button data-hemi="${h}" aria-pressed="${save.hemisphere === h}">${hemiName(h)}</button>`).join("")}</div></div>
+    <button class="hemisphere-toggle" type="button" data-hemisphere="${save.hemisphere}" aria-pressed="${save.hemisphere === "south"}" aria-label="当前：${hemiName(save.hemisphere)}。点击切换到${hemiName(save.hemisphere === "north" ? "south" : "north")}" title="${hemiName(save.hemisphere)}">${hemisphereIcon}</button></div>
     <div class="catalog-filters"><label class="catalog-search" aria-label="搜索生物">${icon("search", 17)}<input type="search" id="critter-query" placeholder="搜索中文名" aria-label="搜索生物"></label>
     <label class="catalog-select catalog-month" title="月份"><span class="catalog-select-icon">${icon("calendar", 17)}</span><span class="catalog-select-value" data-month-display aria-hidden="true">${monthDisplay(filters.month)}</span><select id="critter-month" aria-label="月份">${monthOptions}</select><span class="catalog-select-arrow">${icon("down", 15)}</span></label>
     <label class="catalog-select catalog-hour" title="时段"><span class="catalog-select-icon">${icon("clock", 17)}</span><span class="catalog-select-value" data-hour-display aria-hidden="true">${hourDisplay(filters.hour)}</span><select id="critter-hour" aria-label="时段">${hourOptions}</select><span class="catalog-select-arrow">${icon("down", 15)}</span></label>
@@ -205,11 +207,17 @@ function refresh() {
     .forEach((b) =>
       b.setAttribute("aria-pressed", b.dataset.kind === filters.kind),
     );
-  document
-    .querySelectorAll("[data-hemi]")
-    .forEach((b) =>
-      b.setAttribute("aria-pressed", b.dataset.hemi === save.hemisphere),
+  const hemisphere = $(".hemisphere-toggle");
+  if (hemisphere) {
+    const next = save.hemisphere === "north" ? "south" : "north";
+    hemisphere.dataset.hemisphere = save.hemisphere;
+    hemisphere.setAttribute("aria-pressed", save.hemisphere === "south");
+    hemisphere.setAttribute(
+      "aria-label",
+      `当前：${hemiName(save.hemisphere)}。点击切换到${hemiName(next)}`,
     );
+    hemisphere.title = hemiName(save.hemisphere);
+  }
 }
 export function mountMuseum() {
   const root = $("#museum");
@@ -259,13 +267,33 @@ export function mountMuseum() {
       filters.kind = b.dataset.kind;
       refresh();
     }
-    if (b.dataset.hemi) {
+    if (b.hasAttribute("data-hemisphere")) {
+      const next = save.hemisphere === "north" ? "south" : "north";
+      let changed = false;
       try {
-        writeSave({ ...readSave(), hemisphere: b.dataset.hemi });
+        changed = writeSave({ ...readSave(), hemisphere: next });
       } catch {
         warning = "请先导入有效备份以恢复本机存档。";
       }
       refresh();
+      if (
+        changed &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const button = $(".hemisphere-toggle");
+        button.classList.remove("is-turning");
+        void button.offsetWidth;
+        button.classList.add("is-turning");
+        button.onanimationend = (event) => {
+          if (
+            event.target === button.querySelector(".hemisphere-meridians") &&
+            event.animationName === "hemisphere-meridians-turn"
+          ) {
+            button.classList.remove("is-turning");
+            button.onanimationend = null;
+          }
+        };
+      }
     }
     if (b.id === "critter-status") {
       const index = catalogStatusOrder.indexOf(filters.status);

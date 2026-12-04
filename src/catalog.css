@@ -139,8 +139,9 @@
 .specimens figure:nth-of-type(2) {
   width: 136px;
   height: 136px;
-  top: 12px;
-  right: 17px;
+  top: 14px;
+  right: auto;
+  left: 102px;
   transform: rotate(8deg);
 }
 .specimen-bug img {
@@ -194,7 +195,6 @@
 .museum-switches,
 .catalog-filters,
 .catalog-kinds,
-.hemispheres,
 .catalog-heading,
 .catalog-heading > div,
 .critter-tools {
@@ -210,8 +210,7 @@
 .catalog-kinds {
   gap: 5px;
 }
-.catalog-kinds button,
-.hemispheres button {
+.catalog-kinds button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -221,24 +220,142 @@
   border-radius: 8px;
   font-weight: 650;
 }
-.catalog-kinds button[aria-pressed="true"],
-.hemispheres button[aria-pressed="true"] {
+.catalog-kinds button[aria-pressed="true"] {
   background: #345d47;
   color: #fffef4;
 }
-.catalog-kinds button:hover:not([aria-pressed="true"]),
-.hemispheres button:hover:not([aria-pressed="true"]) {
+.catalog-kinds button:hover:not([aria-pressed="true"]) {
   background: #e7eddf;
 }
-.hemispheres {
-  padding: 3px;
-  background: #f1f3e8;
-  border-radius: 10px;
-  gap: 0;
+.hemisphere-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  min-width: 48px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #50674f;
+  box-shadow: none;
+  transition: color 180ms ease;
 }
-.hemispheres button {
-  font-size: 14px;
-  min-height: 34px;
+.hemisphere-toggle:hover {
+  color: #284e39;
+}
+.hemisphere-toggle:focus-visible {
+  border-radius: 50%;
+  outline-offset: 1px;
+}
+.hemisphere-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+.hemisphere-icon svg {
+  width: 28px;
+  height: 28px;
+  overflow: visible;
+}
+.hemisphere-outline {
+  opacity: 0.94;
+}
+.hemisphere-fill {
+  fill: currentColor;
+  stroke: none;
+  transition: opacity 360ms ease;
+}
+.hemisphere-north {
+  opacity: 0.17;
+}
+.hemisphere-south {
+  opacity: 0;
+}
+.hemisphere-toggle[aria-pressed="true"] .hemisphere-north {
+  opacity: 0;
+}
+.hemisphere-toggle[aria-pressed="true"] .hemisphere-south {
+  opacity: 0.22;
+}
+.hemisphere-equator,
+.hemisphere-meridians {
+  opacity: 0.58;
+}
+.hemisphere-meridians {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 220ms ease;
+}
+.hemisphere-toggle:hover .hemisphere-meridians {
+  transform: scaleX(0.88);
+}
+.hemisphere-marker {
+  transform-box: view-box;
+  transform-origin: center;
+  transition: transform 560ms cubic-bezier(0.22, 0.8, 0.22, 1);
+}
+.hemisphere-toggle[aria-pressed="true"] .hemisphere-marker {
+  transform: translateY(8px);
+}
+.hemisphere-marker-halo {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.18;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hemisphere-marker-dot {
+  fill: currentColor;
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hemisphere-sweep {
+  stroke: #c29b3f;
+  stroke-width: 1.8;
+  stroke-dasharray: 12.6;
+  stroke-dashoffset: 12.6;
+  opacity: 0;
+}
+.hemisphere-toggle.is-turning .hemisphere-meridians {
+  animation: hemisphere-meridians-turn 680ms cubic-bezier(0.22, 0.8, 0.22, 1);
+}
+.hemisphere-toggle.is-turning .hemisphere-marker-halo {
+  animation: hemisphere-marker-halo-pulse 680ms ease-out;
+}
+.hemisphere-toggle.is-turning .hemisphere-sweep {
+  animation: hemisphere-sweep 680ms cubic-bezier(0.35, 0.7, 0.2, 1);
+}
+@keyframes hemisphere-meridians-turn {
+  0% { opacity: 0.58; transform: rotate(0) scaleX(1); }
+  42% { opacity: 0.18; transform: rotate(-8deg) scaleX(0.02); }
+  58% { opacity: 0.24; transform: rotate(6deg) scaleX(-0.06); }
+  100% { opacity: 0.58; transform: rotate(0) scaleX(1); }
+}
+@keyframes hemisphere-marker-halo-pulse {
+  0%, 100% { opacity: 0.18; transform: scale(1); }
+  48% { opacity: 0.4; transform: scale(1.7); }
+}
+@keyframes hemisphere-sweep {
+  0% {
+    stroke-dashoffset: 12.6;
+    opacity: 0;
+  }
+  24% {
+    opacity: 0.9;
+  }
+  68% {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: -12.6;
+    opacity: 0;
+  }
 }
 .catalog-filters {
   flex-wrap: wrap;
@@ -380,8 +497,17 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .catalog-hour:hover .clock-hands,
-  .catalog-hour:focus-within .clock-hands {
+  .catalog-hour:focus-within .clock-hands,
+  .hemisphere-toggle.is-turning .hemisphere-meridians,
+  .hemisphere-toggle.is-turning .hemisphere-marker-halo,
+  .hemisphere-toggle.is-turning .hemisphere-sweep {
     animation: none;
+  }
+  .hemisphere-toggle,
+  .hemisphere-toggle .hemisphere-marker,
+  .hemisphere-toggle .hemisphere-meridians,
+  .hemisphere-toggle .hemisphere-fill {
+    transition: none;
   }
 }
 .catalog-filters input[type="search"]:focus-visible {
@@ -475,12 +601,12 @@
 .critter-sea { --paper: #e6edf5; --ink: #405e78; }
 .critter:has([data-donate]:checked) { border-color: #91ac8b; }
 .specimen-plate {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(96px,42%);
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   min-height: 117px;
-  padding: 12px 18px;
+  padding: 12px 15px;
   color:var(--ink);
   background: var(--paper);
   border-bottom: 1px solid color-mix(in srgb,var(--ink) 14%,var(--paper));
@@ -491,9 +617,10 @@
   letter-spacing: .08em;
   margin-bottom:6px;
 }
-.specimen-caption h3 {color:#2f4639; font-size:clamp(20px,1.8vw,24px); line-height:1.28; text-wrap:balance;}
+.specimen-caption {flex:none;}
+.specimen-caption h3 {color:#2f4639; font-size:clamp(25px,2.3vw,28px); line-height:1.24; text-wrap:balance;}
 .specimen-portrait {
-  justify-self:center;
+  flex:none;
   width:100%; max-width:145px; height:88px;
   object-fit:contain;
   filter:drop-shadow(0 3px 2px #273a301a);
@@ -725,6 +852,7 @@
     width: 72px;
     height: 72px;
     top: 25px;
+    left: auto;
     right: 3px;
   }
   .specimens figure:nth-of-type(3) {
@@ -774,13 +902,23 @@
     flex: 1 0 100%;
     font-size: 13px;
   }
-  .hemispheres {
+  .hemisphere-toggle {
     margin-left: auto;
   }
 }
 @media (max-width: 580px) {
   #catalog-list {
     grid-template-columns: 1fr;
+  }
+  .museum-switches {
+    gap: 8px;
+  }
+  .catalog-kinds {
+    gap: 3px;
+  }
+  .catalog-kinds button {
+    gap: 4px;
+    padding-inline: 6px;
   }
   .specimen-plate {min-height: 104px;}
   .museum-title {
@@ -804,8 +942,10 @@
     height: 52px;
     right: 0;
   }
-  .hemispheres {
-    margin-left: 0;
+  .hemisphere-toggle {
+    width: 44px;
+    min-width: 44px;
+    margin-left: auto;
   }
 }
 @media (max-width: 430px) {
