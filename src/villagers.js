@@ -280,7 +280,7 @@ function heroCards(mode) {
   }
   if (mode === "flow") {
     return [
-      activeNpcs.find((row) => row.nameEn === "Sable"),
+      activeNpcs.find((row) => row.nameEn === "Mabel"),
       activeNpcs.find((row) => row.nameEn === "Brewster"),
       activeNpcs.find((row) => row.nameEn === "Lottie"),
     ];
