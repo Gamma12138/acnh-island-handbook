@@ -93,7 +93,7 @@ function categoryButtons() {
         kind === "all"
           ? artworks.length
           : artworks.filter((row) => row.kind === kind).length;
-      return `<button type="button" data-art-kind="${kind}" aria-pressed="${filters.kind === kind}">${kind === "all" ? icon("art", 18) : kind === "painting" ? icon("art", 18) : icon("statue", 18)}<span>${label}</span><small>${count}</small></button>`;
+      return `<button type="button" data-art-kind="${kind}" aria-pressed="${filters.kind === kind}">${kind === "all" ? icon("layers", 18) : kind === "painting" ? icon("art", 18) : icon("statue", 18)}<span>${label}</span><small>${count}</small></button>`;
     })
     .join("");
 }
