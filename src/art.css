@@ -359,33 +359,67 @@
 }
 
 .artifact-body h3 {
+  overflow: hidden;
   color: #2f4939;
   font-size: 21px;
   line-height: 1.35;
+  text-overflow: ellipsis;
   text-wrap: balance;
+  white-space: nowrap;
 }
 
 .artifact-original {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 3px 8px;
-  margin-top: 3px;
+  display: block;
+  width: 100%;
+  min-height: 20px;
+  margin: 3px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: #5f705e;
   font-size: 13px;
+  line-height: 1.55;
+  text-align: left;
+  cursor: help;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.artifact-original span {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .artifact-original span {
   font-weight: 650;
 }
 
-.artifact-original small {
-  max-width: 100%;
-  overflow: hidden;
-  color: #7a8375;
-  font-size: 11px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.artifact-original span {
+  text-decoration: underline dotted #82907b;
+  text-underline-offset: 3px;
+}
+
+.artifact-original.is-showing-original span {
+  color: #345a43;
+  font-weight: 550;
+  animation: original-name-swap 160ms ease-out;
+}
+
+.artifact-original:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid #82683b;
+  outline-offset: 2px;
+}
+
+@keyframes original-name-swap {
+  from {
+    opacity: 0;
+  }
 }
 
 .artifact-toolbar {

@@ -23,6 +23,41 @@ let warning = "";
 const openEntries = new Set();
 const assets = import.meta.env.BASE_URL + "assets/";
 const $ = (selector) => document.querySelector(selector);
+const artworkById = new Map(artworks.map((row) => [row.id, row]));
+let originalNameController = null;
+let originalNameTrigger = null;
+let originalNamePinned = false;
+
+function showOriginalName(trigger, pinned = false) {
+  if (!trigger?.isConnected) return;
+  const row = artworkById.get(trigger.dataset.artOriginal);
+  if (!row) return;
+
+  if (originalNameTrigger && originalNameTrigger !== trigger)
+    restoreChineseOriginalName(originalNameTrigger, true);
+  originalNameTrigger = trigger;
+  originalNamePinned = pinned;
+  trigger.querySelector("span").textContent = row.originalTitle;
+  trigger.classList.add("is-showing-original");
+  trigger.setAttribute("aria-pressed", "true");
+}
+
+function restoreChineseOriginalName(
+  trigger = originalNameTrigger,
+  force = false,
+) {
+  if (!trigger || (originalNamePinned && !force)) return;
+  const row = artworkById.get(trigger.dataset.artOriginal);
+  if (row) trigger.querySelector("span").textContent = row.originalTitleZh;
+  trigger.classList.remove("is-showing-original");
+  trigger.setAttribute("aria-pressed", "false");
+  if (originalNameTrigger === trigger) originalNameTrigger = null;
+  if (force) originalNamePinned = false;
+}
+
+function resetOriginalName() {
+  restoreChineseOriginalName(originalNameTrigger, true);
+}
 
 function reloadSave() {
   try {
@@ -97,7 +132,7 @@ function card(row, donated, lazy) {
     </div>
     <div class="artifact-body">
       <h3>${row.name}</h3>
-      <p class="artifact-original"><span>${row.originalTitleZh}</span><small>${row.originalTitle}</small></p>
+      <p class="artifact-original" data-art-original="${row.id}" role="button" tabindex="0" aria-label="在中文原名和外文原名之间切换" aria-pressed="false"><span>${row.originalTitleZh}</span></p>
       <div class="artifact-toolbar">
         <label title="${donated ? "取消捐赠记录" : "记录已捐赠"}">
           <input type="checkbox" data-art-donate="${row.id}" aria-label="${row.name}已捐赠" ${donated ? "checked" : ""}>
@@ -115,6 +150,7 @@ function card(row, donated, lazy) {
 
 function refresh() {
   if (!$("#art")) return;
+  resetOriginalName();
   const rows = matchingArtworks(filters, save);
   const donated = new Set(save.donated.artworks);
   const total =
@@ -143,9 +179,240 @@ function refresh() {
   });
 }
 
+function bindOriginalTitleSwap(root) {
+  originalNameController?.abort();
+  const controller = new AbortController();
+  originalNameController = controller;
+  const { signal } = controller;
+  let hoverTimer = null;
+  let pressTimer = null;
+  let press = null;
+  let suppressClick = false;
+  let lastPointerType = "mouse";
+  let lastPointerAt = 0;
+
+  const clearHoverTimer = () => {
+    window.clearTimeout(hoverTimer);
+    hoverTimer = null;
+  };
+  const clearPressTimer = () => {
+    window.clearTimeout(pressTimer);
+    pressTimer = null;
+  };
+  const originalTrigger = (target) =>
+    target instanceof Element
+      ? target.closest(".artifact-original")
+      : null;
+  const cardToggleTrigger = (target) => {
+    const original = originalTrigger(target);
+    if (original) return original;
+    if (
+      !window.matchMedia("(max-width: 580px)").matches ||
+      !(target instanceof Element) ||
+      target.closest(".artifact-toolbar, .artifact-detail")
+    )
+      return null;
+    return (
+      target.closest(".artifact")?.querySelector(".artifact-original") ?? null
+    );
+  };
+
+  root.addEventListener(
+    "pointerover",
+    (event) => {
+      if (event.pointerType !== "mouse") return;
+      const trigger = originalTrigger(event.target);
+      if (!trigger || trigger.contains(event.relatedTarget)) return;
+      clearHoverTimer();
+      hoverTimer = window.setTimeout(
+        () => showOriginalName(trigger),
+        650,
+      );
+    },
+    { signal },
+  );
+
+  root.addEventListener(
+    "pointerout",
+    (event) => {
+      if (event.pointerType !== "mouse") return;
+      const trigger = originalTrigger(event.target);
+      if (!trigger || trigger.contains(event.relatedTarget)) return;
+      clearHoverTimer();
+      if (!originalNamePinned && originalNameTrigger === trigger)
+        restoreChineseOriginalName(trigger, true);
+    },
+    { signal },
+  );
+
+  root.addEventListener(
+    "focusin",
+    (event) => {
+      const trigger = originalTrigger(event.target);
+      if (
+        !trigger ||
+        performance.now() - lastPointerAt < 800 ||
+        ["touch", "pen"].includes(lastPointerType)
+      )
+        return;
+      showOriginalName(trigger);
+    },
+    { signal },
+  );
+
+  root.addEventListener(
+    "focusout",
+    (event) => {
+      const trigger = originalTrigger(event.target);
+      if (!trigger || originalNamePinned) return;
+      window.requestAnimationFrame(() => {
+        if (originalNameTrigger === trigger)
+          restoreChineseOriginalName(trigger, true);
+      });
+    },
+    { signal },
+  );
+
+  root.addEventListener(
+    "pointerdown",
+    (event) => {
+      lastPointerType = event.pointerType;
+      lastPointerAt = performance.now();
+      clearHoverTimer();
+      clearPressTimer();
+      const trigger = cardToggleTrigger(event.target);
+      if (!trigger) {
+        resetOriginalName();
+        return;
+      }
+      if (event.pointerType === "mouse") return;
+      press = {
+        pointerId: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        trigger,
+      };
+      trigger.setPointerCapture?.(event.pointerId);
+      pressTimer = window.setTimeout(() => {
+        if (press?.trigger !== trigger || !trigger.isConnected) return;
+        showOriginalName(trigger, true);
+        suppressClick = true;
+      }, 550);
+    },
+    { signal },
+  );
+
+  root.addEventListener(
+    "pointermove",
+    (event) => {
+      const distance = maxPointerDistance(event, press);
+      if (distance > 8) clearPressTimer();
+    },
+    { signal },
+  );
+
+  root.addEventListener(
+    "pointerup",
+    (event) => {
+      clearPressTimer();
+      if (
+        press &&
+        event.pointerId === press.pointerId &&
+        press.trigger.hasPointerCapture?.(event.pointerId)
+      )
+        press.trigger.releasePointerCapture?.(event.pointerId);
+      press = null;
+    },
+    { signal },
+  );
+
+  root.addEventListener(
+    "pointercancel",
+    () => {
+      clearPressTimer();
+      press = null;
+      suppressClick = false;
+    },
+    { signal },
+  );
+
+  root.addEventListener(
+    "click",
+    (event) => {
+      const trigger = cardToggleTrigger(event.target);
+      if (!trigger) return;
+      if (suppressClick) {
+        suppressClick = false;
+        return;
+      }
+      if (
+        originalNameTrigger === trigger &&
+        originalNamePinned
+      ) {
+        restoreChineseOriginalName(trigger, true);
+      } else {
+        showOriginalName(trigger, true);
+      }
+    },
+    { signal },
+  );
+
+  root.addEventListener(
+    "keydown",
+    (event) => {
+      const trigger = originalTrigger(event.target);
+      if (!trigger) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        restoreChineseOriginalName(trigger, true);
+        trigger.blur();
+        return;
+      }
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        if (originalNamePinned) restoreChineseOriginalName(trigger, true);
+        else showOriginalName(trigger, true);
+      }
+    },
+    { signal },
+  );
+
+  root.addEventListener(
+    "contextmenu",
+    (event) => {
+      if (press && cardToggleTrigger(event.target)) event.preventDefault();
+    },
+    { signal },
+  );
+
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (!cardToggleTrigger(event.target)) resetOriginalName();
+    },
+    { signal, capture: true },
+  );
+  window.addEventListener("scroll", resetOriginalName, {
+    passive: true,
+    signal,
+    capture: true,
+  });
+  window.addEventListener(
+    "resize",
+    resetOriginalName,
+    { signal },
+  );
+}
+
+function maxPointerDistance(event, press) {
+  if (!press || event.pointerId !== press.pointerId) return 0;
+  return Math.hypot(event.clientX - press.x, event.clientY - press.y);
+}
+
 export function mountArt() {
   const root = $("#art");
   refresh();
+  bindOriginalTitleSwap(root);
 
   $("#art-query").value = filters.query;
   $("#art-query").addEventListener("input", (event) => {
