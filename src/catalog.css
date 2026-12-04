@@ -499,7 +499,7 @@
 .catalog-filters select {
   height: 39px;
   background: #fffef8;
-  border: 1px solid #cbd4c2;
+  border: 1px solid #dce3d8;
   border-radius: 7px;
   padding: 5px 10px;
   color: #304534;
@@ -581,7 +581,7 @@
   min-width: 96px;
   min-height: 39px;
   padding: 5px 13px;
-  border: 1px solid #cbd4c2;
+  border: 1px solid #dce3d8;
   border-radius: 7px;
   background: #fffef8;
   color: #495e4a;
