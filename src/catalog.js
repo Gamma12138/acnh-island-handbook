@@ -75,7 +75,7 @@ export function museumPage() {
     <div class="museum-hero-copy">
       <span class="museum-kicker">ISLAND MUSEUM FIELD GUIDE</span>
       <h1>生物图鉴</h1><p>按小岛的季节寻找生物，记下博物馆还缺的展品</p>
-      <div class="museum-progress"><span>博物馆生物馆藏</span><strong id="museum-total">已捐赠 ${countAll(save)} / ${catalog.length}</strong></div>
+      <div class="museum-progress"><span>生物馆藏</span><strong id="museum-total">已捐赠 ${countAll(save)} / ${catalog.length}</strong></div>
     </div>
     <div class="specimens" aria-hidden="true"><span class="museum-tag">200 SPECIMENS</span>${Object.entries(portraits)
       .map(
