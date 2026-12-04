@@ -2,7 +2,8 @@ node_modules/
 dist/
 .agents/
 .codex/
-.impeccable/
+.impeccable/*
+!.impeccable/config.json
 coverage/
 *.log
 .DS_Store
