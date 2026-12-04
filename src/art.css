@@ -106,6 +106,48 @@
   transform: rotate(5deg);
 }
 
+.redd-quip {
+  position: absolute;
+  z-index: 4;
+  top: 80px;
+  right: -12px;
+  width: 166px;
+  padding: 9px 11px 10px;
+  border: 1px solid #d3bf83;
+  border-radius: 9px 10px 4px 10px;
+  background: #fff5cf;
+  color: #564523;
+  box-shadow: 2px 5px 13px #102d2045;
+  transform: rotate(-2deg);
+}
+
+.redd-quip:after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  bottom: 12px;
+  width: 15px;
+  height: 15px;
+  border-bottom: 1px solid #d3bf83;
+  border-left: 1px solid #d3bf83;
+  background: #fff5cf;
+  transform: rotate(45deg);
+}
+
+.redd-quip span {
+  display: block;
+  color: #98752e;
+  font: 850 9px/1.2 "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+
+.redd-quip p {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
 .art-controls {
   display: grid;
   grid-template-columns: auto minmax(220px, 1fr) auto;
@@ -819,6 +861,20 @@
   .redd-sign {
     display: none;
   }
+  .redd-quip {
+    top: 2px;
+    right: -5px;
+    width: 132px;
+    padding: 7px 8px 8px;
+  }
+  .redd-quip span {
+    font-size: 8px;
+  }
+  .redd-quip p {
+    margin-top: 3px;
+    font-size: 10px;
+    line-height: 1.45;
+  }
   .art-hero:before {
     width: 250px;
     height: 250px;
@@ -910,6 +966,18 @@
   .redd-sign {
     display: none;
   }
+  .redd-quip {
+    top: -3px;
+    right: -8px;
+    width: 107px;
+    padding: 6px 7px 7px;
+  }
+  .redd-quip span {
+    font-size: 7px;
+  }
+  .redd-quip p {
+    font-size: 9px;
+  }
   .art-kinds button {
     gap: 4px;
     font-size: 13px;
@@ -941,5 +1009,8 @@
   .redd-figure img {
     width: 76px;
     left: 1px;
+  }
+  .redd-quip {
+    display: none;
   }
 }

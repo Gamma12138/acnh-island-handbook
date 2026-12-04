@@ -59,6 +59,10 @@ export function musicPage() {
       </div>
       <div class="kk-figure" aria-hidden="true">
         <span class="kk-tag">LIVE ON YOUR ISLAND</span>
+        <div class="kk-quip">
+          <p>“别急着收集完，好歌会陪你慢慢听。”</p>
+          <span>— K.K.</span>
+        </div>
         <img src="${assets}songs/kk.webp" alt="" width="900" height="1534">
         <span class="kk-record"><i></i><b>107 TRACKS</b></span>
       </div>

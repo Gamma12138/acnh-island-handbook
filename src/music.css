@@ -195,6 +195,50 @@
   transform: rotate(-6deg);
 }
 
+.kk-quip {
+  position: absolute;
+  z-index: 4;
+  top: 103px;
+  left: -102px;
+  width: 164px;
+  padding: 9px 11px 10px;
+  border: 1px solid #a9bd75;
+  border-radius: 5px 10px 9px 10px;
+  background: #f1f8d8;
+  color: #284433;
+  box-shadow: 2px 5px 13px #102d2045;
+  transform: rotate(-2deg);
+}
+
+.kk-quip:after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  bottom: 15px;
+  width: 15px;
+  height: 15px;
+  border-top: 1px solid #a9bd75;
+  border-right: 1px solid #a9bd75;
+  background: #f1f8d8;
+  transform: rotate(45deg);
+}
+
+.kk-quip > span {
+  display: block;
+  margin-top: 5px;
+  text-align: right;
+  color: #607941;
+  font: 850 9px/1.2 "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+
+.kk-quip p {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
 .music-controls {
   display: grid;
   grid-template-columns: minmax(240px, 1fr) auto;
@@ -615,6 +659,12 @@
     width: 154px;
   }
 
+  .kk-quip {
+    top: 107px;
+    left: -61px;
+    width: 146px;
+  }
+
   .kk-record {
     top: 59px;
     left: 79px;
@@ -694,6 +744,23 @@
     font-size: 6px;
   }
 
+  .kk-quip {
+    top: 1px;
+    left: -4px;
+    width: 120px;
+    padding: 7px 8px 8px;
+  }
+
+  .kk-quip > span {
+    font-size: 8px;
+  }
+
+  .kk-quip p {
+    margin-top: 3px;
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
   .music-hero:before {
     width: 250px;
     height: 250px;
@@ -755,6 +822,21 @@
     display: none;
   }
 
+  .kk-quip {
+    top: 0;
+    left: -3px;
+    width: 100px;
+    padding: 6px 7px 7px;
+  }
+
+  .kk-quip > span {
+    font-size: 7px;
+  }
+
+  .kk-quip p {
+    font-size: 9px;
+  }
+
   .music-controls {
     grid-template-columns: 1fr;
     gap: 7px;
@@ -812,6 +894,10 @@
   }
 
   .kk-record {
+    display: none;
+  }
+
+  .kk-quip {
     display: none;
   }
 

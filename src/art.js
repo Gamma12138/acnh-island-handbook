@@ -110,6 +110,10 @@ export function artPage() {
       </div>
       <div class="redd-figure" aria-hidden="true">
         <span class="redd-sign">JOLLY REDD</span>
+        <div class="redd-quip">
+          <span>狐利悄悄话</span>
+          <p>“放心，赝品可不会卖这个价。”</p>
+        </div>
         <img src="${assets}artworks/redd.webp" alt="" width="445" height="848">
       </div>
     </div>
