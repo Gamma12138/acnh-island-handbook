@@ -110,13 +110,13 @@
           "id": "dlc-10",
           "title": "完成 10 栋别墅",
           "condition": "持续为客人设计别墅，完成第 10 栋时团队会举行纪念活动，继续推进学校、医院、餐厅与咖啡店等设施任务",
-          "npcIds": ["npc-otg", "npc-mnc", "npc-man", "npc-chm"]
+          "npcIds": ["npc-otg", "npc-mnc", "npc-man"]
         },
         {
           "id": "dlc-30",
           "title": "30 栋与服装店",
-          "condition": "完成 30 栋别墅并设计服装店后，纳提会邀请 DJ KK 来岛举办音乐节；随后可在主岛改造居民住宅",
-          "npcIds": ["npc-man", "npc-tkkb"]
+          "condition": "完成 30 栋别墅并设计服装店后，纳提会邀请 DJ KK 来岛举办音乐节；随后可在主岛改造居民住宅。音乐节过后，龙山先生也可能到访度假群岛，教授庭院昆虫布置",
+          "npcIds": ["npc-man", "npc-tkkb", "npc-chm"]
         }
       ]
     }
