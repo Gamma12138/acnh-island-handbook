@@ -15,9 +15,9 @@ const state = {
 const app = document.querySelector("#app");
 const flowerName = (sp, c) => colors[c][0] + flowers[sp].name;
 const img = (sp, c, cls = "") =>
-  `<img class="${cls}" src="${assets}flowers/${sp}-${c}.png" alt="" draggable="false">`;
+  `<img class="${cls}" src="${assets}flowers/${sp}-${c}.webp" alt="" draggable="false">`;
 const art = (file, cls = "") =>
-  `<img class="${cls}" src="${assets}${file}.png" alt="" draggable="false">`;
+  `<img class="${cls}" src="${assets}${file}.webp" alt="" draggable="false">`;
 const dot = (color) =>
   `<i class="color-dot" style="--dot:${colors[color][1]}"></i>`;
 const pct = (n) => Number((100 * n).toFixed(6)).toString() + "%";

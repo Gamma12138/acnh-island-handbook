@@ -30,7 +30,7 @@ test("Each genotype, seed and target has a corresponding local game icon", () =>
       assert.ok(
         existsSync(
           new URL(
-            "../public/assets/flowers/" + sp + "-" + color + ".png",
+            "../public/assets/flowers/" + sp + "-" + color + ".webp",
             import.meta.url,
           ),
         ),

@@ -10,7 +10,7 @@ import {
   emptySave,
 } from "../src/catalog-data.js";
 
-test("All 200 numbered entries have local PNGs, Chinese names and 24 month columns", () => {
+test("All 200 numbered entries have local WebPs, Chinese names and 24 month columns", () => {
   for (const [kind, n] of Object.entries({ fish: 80, bug: 80, sea: 40 })) {
     const rows = catalog.filter((row) => row.kind === kind);
     assert.deepEqual(
@@ -19,16 +19,14 @@ test("All 200 numbered entries have local PNGs, Chinese names and 24 month colum
     );
     for (const row of rows) {
       assert.match(row.name, /\p{Script=Han}/u);
-      assert.ok(
-        readFileSync(
-          new URL(
-            "../public/assets/critters/" + row.id + ".png",
-            import.meta.url,
-          ),
-        )
-          .subarray(1, 4)
-          .equals(Buffer.from("PNG")),
+      const image = readFileSync(
+        new URL(
+          "../public/assets/critters/" + row.id + ".webp",
+          import.meta.url,
+        ),
       );
+      assert.equal(image.subarray(0, 4).toString(), "RIFF");
+      assert.equal(image.subarray(8, 12).toString(), "WEBP");
       for (const side of ["north", "south"]) {
         assert.equal(row[side].length, 12);
         for (const s of row[side])

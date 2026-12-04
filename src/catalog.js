@@ -26,7 +26,7 @@ const $ = (selector) => document.querySelector(selector);
 const images = import.meta.env.BASE_URL + "assets/critters/";
 const portraits = { fish: "fish-2257", bug: "bug-627", sea: "sea-7252" };
 const picture = (id, size, lazy = false) =>
-  `<img alt="" width="${size}" height="${size}" ${lazy ? 'loading="lazy"' : ""} src="${images}${id}.png">`;
+  `<img alt="" width="${size}" height="${size}" ${lazy ? 'loading="lazy"' : ""} src="${images}${id}.webp">`;
 
 function readSave() {
   const raw = localStorage.getItem(storageKey);
@@ -115,7 +115,7 @@ function card(row, donated, lazy) {
   return `<article class="critter critter-${row.kind}">
     <div class="critter-info">
       <div class="specimen-plate"><div class="specimen-caption"><small aria-label="图鉴编号 ${row.num}">No. ${number}</small><h3>${row.name}</h3></div>
-        <img class="specimen-portrait" alt="" width="132" height="94" decoding="async" ${lazy ? 'loading="lazy"' : ""} src="${images}portraits/${row.id}.png">
+        <img class="specimen-portrait" alt="" width="132" height="94" decoding="async" ${lazy ? 'loading="lazy"' : ""} src="${images}portraits/${row.id}.webp">
       </div>
       <dl class="specimen-facts">
         <div><dt>${icon("location",16)}地点</dt><dd>${condition}</dd></div>
