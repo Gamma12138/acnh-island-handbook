@@ -389,7 +389,7 @@ function npcResidencyNote(row) {
   return `<section class="npc-residency-note" aria-labelledby="residency-${row.id}">
     <span class="npc-residency-icon">${icon("home", 16)}</span>
     <div>
-      <small>驻点说明</small>
+      <small>两地轮换</small>
       <h4 id="residency-${row.id}">${escapeHtml(residency.location)}</h4>
       ${note}
     </div>
@@ -488,7 +488,6 @@ function npcCard(row, met, photo, lazy) {
     <dl class="character-facts npc-facts">
       ${fact("职责", row.role, "user")}
       ${fact("地点", facilityLabel(row), "location")}
-      ${row.residency ? fact("驻点", escapeHtml(row.residency.location), "home") : ""}
     </dl>
     <div class="character-toolbar">
       ${progressControl(row, "met", met)}

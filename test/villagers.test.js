@@ -94,6 +94,8 @@ test("Fixed NPC and amiibo archive lists are complete and do not overlap", () =>
   const tommy = activeNpcs.find((row) => row.nameEn === "Tommy");
   assert.equal(timmy.location, "Nook 商店");
   assert.equal(tommy.location, "Nook 商店");
+  assert.equal(activeNpcs.find((row) => row.nameEn === "Leif").location, "服务处广场 / 巴猎岛");
+  assert.equal(activeNpcs.find((row) => row.nameEn === "Redd").location, "北侧秘密海滩 / 巴猎岛");
 
   const pirate = activeNpcs.find((row) => row.nameEn === "Gullivarrr");
   const traveler = activeNpcs.find((row) => row.nameEn === "Gulliver");
@@ -110,8 +112,8 @@ test("Fixed NPC and amiibo archive lists are complete and do not overlap", () =>
   assert.deepEqual(harvVisitors, ["Kicks", "Leif", "Redd", "Saharah"]);
   for (const row of activeNpcs.filter((candidate) => candidate.residency)) {
     assert.equal(row.residency.location, "巴猎岛合作广场");
-    assert.match(row.residency.note, /主岛/);
-    assert.match(row.residency.note, /当天关闭/);
+    assert.match(row.residency.note, /约每两周/);
+    assert.match(row.residency.note, /商店关闭/);
   }
 
   const accessIds = new Set(activeNpcs.map((row) => row.id));
