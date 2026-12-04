@@ -51,6 +51,7 @@
 }
 
 .art-hero h1 {
+  margin-top: 11px;
   font-size: clamp(38px, 5vw, 58px);
   line-height: 1.08;
   letter-spacing: 0.03em;

@@ -35,6 +35,7 @@ function hero() {
     return `<section class="calculator-intro"><h1>配种计算器</h1><p>选择两株亲本，查看后代的花色、基因型和概率</p></section>`;
   }
   return `<section class="hero"><div class="hero-copy">
+    <span class="hero-kicker">ISLAND BOTANICAL NOTES</span>
     <h1>花卉培育手册</h1><p>选好目标花色，从种子开始，一步一步配出你想种的花</p></div>
     <div class="hero-art" aria-hidden="true"><b class="spark s1">✦</b><b class="spark s2">✧</b>
     ${packet("rose", "pink", "ROSES", "rose-packet")}${packet("hyacinth", "blue", "HYACINTHS", "blue-packet")}
@@ -43,7 +44,7 @@ function hero() {
 }
 function header() {
   return `<header><div class="header-inner"><a class="brand" href="#routes" data-home><span class="brandmark">${icon("leaf", 29)}</span><span>动森岛屿手册<small>ISLAND HANDBOOK</small></span></a>
-  <nav aria-label="主导航"><a href="#routes" ${state.view === "routes" ? 'aria-current="page"' : ""}>${icon("sprout", 17)}花卉培育</a><a href="#calculator" ${state.view === "calculator" ? 'aria-current="page"' : ""}>${icon("calc", 17)}配种计算器</a><a href="#art" ${state.view === "art" ? 'aria-current="page"' : ""}>${icon("art",17)}艺术品</a><a href="#songs" ${state.view === "songs" ? 'aria-current="page"' : ""}>${icon("music",17)}K.K. 唱片</a><a href="#museum" ${state.view === "museum" ? 'aria-current="page"' : ""}>${icon("book",17)}生物图鉴</a></nav>
+  <nav aria-label="主导航"><a href="#routes" ${["routes", "calculator"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("sprout", 17)}花卉培育</a><a href="#art" ${state.view === "art" ? 'aria-current="page"' : ""}>${icon("art",17)}艺术品</a><a href="#songs" ${state.view === "songs" ? 'aria-current="page"' : ""}>${icon("music",17)}K.K. 唱片</a><a href="#museum" ${state.view === "museum" ? 'aria-current="page"' : ""}>${icon("book",17)}生物图鉴</a></nav>
   ${state.view === "songs" ? `<button data-music-backup class="help">${icon("music", 16)}<span>唱片存档</span></button>` : ["museum", "art"].includes(state.view) ? `<button data-backup class="help">${icon("museum", 16)}<span>博物馆存档</span></button>` : `<button data-guide class="help">${icon("book", 16)}<span>培育指南</span></button>`}</div></header>`;
 }
 function selection() {
@@ -58,8 +59,8 @@ function selection() {
     .join("")}</div>
   <div class="targets"><strong>${view === "routes" ? "目标花色" : "参考路线"}</strong><div>${flowers[sp].targets.map((c) => `<button aria-pressed="${target === c}" style="--chip:${colors[c][1]}" data-target="${c}">${dot(c)}${colors[c][0]}色</button>`).join("")}</div></div></section>`;
 }
-function titleBlock(title) {
-  return `<div class="section-title"><h2>${title}</h2></div>`;
+function titleBlock(title, action = "") {
+  return `<div class="section-title"><h2>${title}</h2>${action}</div>`;
 }
 function plant(sp, color, name, note) {
   return `<div class="plant">${img(sp, color)}<strong>${name}</strong><small>${note}</small></div>`;
@@ -146,7 +147,7 @@ function routes() {
   const { sp, target } = state,
     order = getOrder(),
     name = flowerName(sp, target);
-  return `<div class="work-area"><section>${titleBlock("培育路线")}
+  return `<div class="work-area"><section>${titleBlock("培育路线", `<button class="section-action" data-open-calculator>${icon("calc", 16)}配种计算器</button>`)}
     <div class="route-top"><div class="target-portrait" style="--tint:${colors[target][1]}">${img(sp, target)}</div>
     <div><h3>${name}</h3><p>${sp === "rose" && target === "blue" ? "Asteriation 四步法" : "从商店种子开始"}<i>·</i>共 ${order.length + Number(target === "gold")} 步</p></div>
     <span class="route-tag">${icon("sprout", 15)}${flowers[sp].name}</span></div>
@@ -293,6 +294,8 @@ app.addEventListener("click", (e) => {
     render('[data-target="' + state.target + '"]');
   } else if (el.dataset.use) {
     [state.a, state.b] = flowers[state.sp].nodes[el.dataset.use].parents;
+    showView("calculator", true);
+  } else if (el.hasAttribute("data-open-calculator")) {
     showView("calculator", true);
   } else if (el.hasAttribute("data-swap")) {
     [state.a, state.b] = [state.b, state.a];

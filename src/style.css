@@ -186,6 +186,26 @@ main {
   padding: 30px 0 32px 40px;
   z-index: 1;
 }
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  border: 1px solid #dfca8c65;
+  border-radius: 5px;
+  background: #183e2e78;
+  color: #f0dfaa;
+  font: 800 10px/1.2 "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0.14em;
+}
+.hero-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e5c96f;
+  box-shadow: 0 0 0 3px #e5c96f22;
+}
 .hero h1 {
   font-size: clamp(36px, 4vw, 58px);
   line-height: 1.28;
@@ -321,6 +341,22 @@ main {
   font-size: 21px;
   letter-spacing: 0.5px;
 }
+.section-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 5px 11px;
+  border: 1px solid #aebfa1;
+  border-radius: 8px;
+  background: #f5f7ec;
+  color: #355d40;
+  font-size: 13px;
+  font-weight: 700;
+}
+.section-action:hover {
+  background: #e8f0dc;
+}
 .selector h2 svg {
   color: #59835b;
 }
@@ -413,7 +449,9 @@ main {
 }
 .section-title {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   margin: 0 0 12px;
 }
@@ -1301,6 +1339,14 @@ dialog { padding: 0; }
 .punnett { width: 100%; margin: 12px 0; font-variant-numeric: tabular-nums; }
 .punnett caption { text-align:left; }
 @media (max-width: 500px) {
+  .hero-kicker {
+    font-size: 8px;
+  }
+  .section-action {
+    min-height: 32px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
   .hero-copy p { max-width: 15em; }
   .calculator-intro { padding-top: 3px; }
   .calculator-intro p { font-size: 14px; }
