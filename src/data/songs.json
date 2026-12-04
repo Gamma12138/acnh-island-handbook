@@ -1,0 +1,965 @@
+[
+  {
+    "id": "song-2405",
+    "gameId": 2405,
+    "name": "K.K.赞美诗歌",
+    "nameEn": "K.K. Chorale",
+    "durationSeconds": 85,
+    "duration": "1:25",
+    "icon": "songs/song-2405.webp"
+  },
+  {
+    "id": "song-2406",
+    "gameId": 2406,
+    "name": "K.K.进行曲",
+    "nameEn": "K.K. March",
+    "durationSeconds": 58,
+    "duration": "0:58",
+    "icon": "songs/song-2406.webp"
+  },
+  {
+    "id": "song-2407",
+    "gameId": 2407,
+    "name": "K.K.圆舞曲",
+    "nameEn": "K.K. Waltz",
+    "durationSeconds": 83,
+    "duration": "1:23",
+    "icon": "songs/song-2407.webp"
+  },
+  {
+    "id": "song-2408",
+    "gameId": 2408,
+    "name": "K.K.摇摆乐",
+    "nameEn": "K.K. Swing",
+    "durationSeconds": 81,
+    "duration": "1:21",
+    "icon": "songs/song-2408.webp"
+  },
+  {
+    "id": "song-2409",
+    "gameId": 2409,
+    "name": "K.K.爵士乐",
+    "nameEn": "K.K. Jazz",
+    "durationSeconds": 124,
+    "duration": "2:04",
+    "icon": "songs/song-2409.webp"
+  },
+  {
+    "id": "song-2410",
+    "gameId": 2410,
+    "name": "K.K.融合爵士乐",
+    "nameEn": "K.K. Fusion",
+    "durationSeconds": 127,
+    "duration": "2:07",
+    "icon": "songs/song-2410.webp"
+  },
+  {
+    "id": "song-2411",
+    "gameId": 2411,
+    "name": "K.K.练习曲",
+    "nameEn": "K.K. Étude",
+    "durationSeconds": 95,
+    "duration": "1:35",
+    "icon": "songs/song-2411.webp"
+  },
+  {
+    "id": "song-2412",
+    "gameId": 2412,
+    "name": "K.K.摇篮曲",
+    "nameEn": "K.K. Lullaby",
+    "durationSeconds": 213,
+    "duration": "3:33",
+    "icon": "songs/song-2412.webp"
+  },
+  {
+    "id": "song-2413",
+    "gameId": 2413,
+    "name": "K.K.咏叹调",
+    "nameEn": "K.K. Aria",
+    "durationSeconds": 146,
+    "duration": "2:26",
+    "icon": "songs/song-2413.webp"
+  },
+  {
+    "id": "song-2414",
+    "gameId": 2414,
+    "name": "K.K.桑巴",
+    "nameEn": "K.K. Samba",
+    "durationSeconds": 122,
+    "duration": "2:02",
+    "icon": "songs/song-2414.webp"
+  },
+  {
+    "id": "song-2415",
+    "gameId": 2415,
+    "name": "K.K.巴萨诺瓦",
+    "nameEn": "K.K. Bossa",
+    "durationSeconds": 90,
+    "duration": "1:30",
+    "icon": "songs/song-2415.webp"
+  },
+  {
+    "id": "song-2416",
+    "gameId": 2416,
+    "name": "K.K.卡利普索",
+    "nameEn": "K.K. Calypso",
+    "durationSeconds": 80,
+    "duration": "1:20",
+    "icon": "songs/song-2416.webp"
+  },
+  {
+    "id": "song-2417",
+    "gameId": 2417,
+    "name": "K.K.萨尔萨",
+    "nameEn": "K.K. Salsa",
+    "durationSeconds": 139,
+    "duration": "2:19",
+    "icon": "songs/song-2417.webp"
+  },
+  {
+    "id": "song-2418",
+    "gameId": 2418,
+    "name": "K.K.曼波",
+    "nameEn": "K.K. Mambo",
+    "durationSeconds": 97,
+    "duration": "1:37",
+    "icon": "songs/song-2418.webp"
+  },
+  {
+    "id": "song-2419",
+    "gameId": 2419,
+    "name": "K.K.雷鬼",
+    "nameEn": "K.K. Reggae",
+    "durationSeconds": 79,
+    "duration": "1:19",
+    "icon": "songs/song-2419.webp"
+  },
+  {
+    "id": "song-2420",
+    "gameId": 2420,
+    "name": "K.K.斯卡",
+    "nameEn": "K.K. Ska",
+    "durationSeconds": 69,
+    "duration": "1:09",
+    "icon": "songs/song-2420.webp"
+  },
+  {
+    "id": "song-2421",
+    "gameId": 2421,
+    "name": "K.K.探戈",
+    "nameEn": "K.K. Tango",
+    "durationSeconds": 52,
+    "duration": "0:52",
+    "icon": "songs/song-2421.webp"
+  },
+  {
+    "id": "song-2422",
+    "gameId": 2422,
+    "name": "冲绳K.K.",
+    "nameEn": "K.K. Faire",
+    "durationSeconds": 76,
+    "duration": "1:16",
+    "icon": "songs/song-2422.webp"
+  },
+  {
+    "id": "song-2423",
+    "gameId": 2423,
+    "name": "夏威夷K.K.",
+    "nameEn": "Aloha K.K.",
+    "durationSeconds": 145,
+    "duration": "2:25",
+    "icon": "songs/song-2423.webp"
+  },
+  {
+    "id": "song-2424",
+    "gameId": 2424,
+    "name": "爱尔兰乐曲",
+    "nameEn": "Lucky K.K.",
+    "durationSeconds": 118,
+    "duration": "1:58",
+    "icon": "songs/song-2424.webp"
+  },
+  {
+    "id": "song-2425",
+    "gameId": 2425,
+    "name": "秘鲁之歌",
+    "nameEn": "K.K. Condor",
+    "durationSeconds": 100,
+    "duration": "1:40",
+    "icon": "songs/song-2425.webp"
+  },
+  {
+    "id": "song-2426",
+    "gameId": 2426,
+    "name": "哥萨克乐曲",
+    "nameEn": "K.K. Steppe",
+    "durationSeconds": 127,
+    "duration": "2:07",
+    "icon": "songs/song-2426.webp"
+  },
+  {
+    "id": "song-2427",
+    "gameId": 2427,
+    "name": "K.K.中华",
+    "nameEn": "Imperial K.K.",
+    "durationSeconds": 85,
+    "duration": "1:25",
+    "icon": "songs/song-2427.webp"
+  },
+  {
+    "id": "song-2428",
+    "gameId": 2428,
+    "name": "土耳其乐曲",
+    "nameEn": "K.K. Casbah",
+    "durationSeconds": 129,
+    "duration": "2:09",
+    "icon": "songs/song-2428.webp"
+  },
+  {
+    "id": "song-2429",
+    "gameId": 2429,
+    "name": "K.K.非洲音乐",
+    "nameEn": "K.K. Safari",
+    "durationSeconds": 133,
+    "duration": "2:13",
+    "icon": "songs/song-2429.webp"
+  },
+  {
+    "id": "song-2430",
+    "gameId": 2430,
+    "name": "K.K.民谣",
+    "nameEn": "K.K. Folk",
+    "durationSeconds": 96,
+    "duration": "1:36",
+    "icon": "songs/song-2430.webp"
+  },
+  {
+    "id": "song-2431",
+    "gameId": 2431,
+    "name": "K.K.摇滚",
+    "nameEn": "K.K. Rock",
+    "durationSeconds": 71,
+    "duration": "1:11",
+    "icon": "songs/song-2431.webp"
+  },
+  {
+    "id": "song-2432",
+    "gameId": 2432,
+    "name": "K.K.50年代摇滚",
+    "nameEn": "Rockin' K.K.",
+    "durationSeconds": 82,
+    "duration": "1:22",
+    "icon": "songs/song-2432.webp"
+  },
+  {
+    "id": "song-2433",
+    "gameId": 2433,
+    "name": "拉格泰姆音乐",
+    "nameEn": "K.K. Ragtime",
+    "durationSeconds": 73,
+    "duration": "1:13",
+    "icon": "songs/song-2433.webp"
+  },
+  {
+    "id": "song-2434",
+    "gameId": 2434,
+    "name": "新奥尔良乐曲",
+    "nameEn": "K.K. Gumbo",
+    "durationSeconds": 84,
+    "duration": "1:24",
+    "icon": "songs/song-2434.webp"
+  },
+  {
+    "id": "song-2435",
+    "gameId": 2435,
+    "name": "K.K.放克",
+    "nameEn": "The K. Funk",
+    "durationSeconds": 96,
+    "duration": "1:36",
+    "icon": "songs/song-2435.webp"
+  },
+  {
+    "id": "song-2436",
+    "gameId": 2436,
+    "name": "K.K.蓝调",
+    "nameEn": "K.K. Blues",
+    "durationSeconds": 78,
+    "duration": "1:18",
+    "icon": "songs/song-2436.webp"
+  },
+  {
+    "id": "song-2437",
+    "gameId": 2437,
+    "name": "K.K.心灵音乐",
+    "nameEn": "Soulful K.K.",
+    "durationSeconds": 162,
+    "duration": "2:42",
+    "icon": "songs/song-2437.webp"
+  },
+  {
+    "id": "song-2438",
+    "gameId": 2438,
+    "name": "K.K.灵魂乐",
+    "nameEn": "K.K. Soul",
+    "durationSeconds": 144,
+    "duration": "2:24",
+    "icon": "songs/song-2438.webp"
+  },
+  {
+    "id": "song-2439",
+    "gameId": 2439,
+    "name": "都市K.K.",
+    "nameEn": "K.K. Cruisin'",
+    "durationSeconds": 123,
+    "duration": "2:03",
+    "icon": "songs/song-2439.webp"
+  },
+  {
+    "id": "song-2440",
+    "gameId": 2440,
+    "name": "K.K.情歌",
+    "nameEn": "K.K. Love Song",
+    "durationSeconds": 146,
+    "duration": "2:26",
+    "icon": "songs/song-2440.webp"
+  },
+  {
+    "id": "song-2441",
+    "gameId": 2441,
+    "name": "鼓打贝斯",
+    "nameEn": "K.K. D&B",
+    "durationSeconds": 125,
+    "duration": "2:05",
+    "icon": "songs/song-2441.webp"
+  },
+  {
+    "id": "song-2442",
+    "gameId": 2442,
+    "name": "电音节奏",
+    "nameEn": "K.K. Technopop",
+    "durationSeconds": 115,
+    "duration": "1:55",
+    "icon": "songs/song-2442.webp"
+  },
+  {
+    "id": "song-2443",
+    "gameId": 2443,
+    "name": "欧陆节拍",
+    "nameEn": "DJ K.K.",
+    "durationSeconds": 102,
+    "duration": "1:42",
+    "icon": "songs/song-2443.webp"
+  },
+  {
+    "id": "song-2444",
+    "gameId": 2444,
+    "name": "只有我",
+    "nameEn": "Only Me",
+    "durationSeconds": 107,
+    "duration": "1:47",
+    "icon": "songs/song-2444.webp"
+  },
+  {
+    "id": "song-2445",
+    "gameId": 2445,
+    "name": "K.K.乡村",
+    "nameEn": "K.K. Country",
+    "durationSeconds": 89,
+    "duration": "1:29",
+    "icon": "songs/song-2445.webp"
+  },
+  {
+    "id": "song-2446",
+    "gameId": 2446,
+    "name": "电吉他乐曲",
+    "nameEn": "Surfin' K.K.",
+    "durationSeconds": 60,
+    "duration": "1:00",
+    "icon": "songs/song-2446.webp"
+  },
+  {
+    "id": "song-2447",
+    "gameId": 2447,
+    "name": "K.K.叙事歌谣",
+    "nameEn": "K.K. Ballad",
+    "durationSeconds": 80,
+    "duration": "1:20",
+    "icon": "songs/song-2447.webp"
+  },
+  {
+    "id": "song-2448",
+    "gameId": 2448,
+    "name": "昭和K.K.歌谣",
+    "nameEn": "Comrade K.K.",
+    "durationSeconds": 68,
+    "duration": "1:08",
+    "icon": "songs/song-2448.webp"
+  },
+  {
+    "id": "song-2449",
+    "gameId": 2449,
+    "name": "K.K.演歌",
+    "nameEn": "K.K. Lament",
+    "durationSeconds": 99,
+    "duration": "1:39",
+    "icon": "songs/song-2449.webp"
+  },
+  {
+    "id": "song-2450",
+    "gameId": 2450,
+    "name": "冲吧！K.K.摩托车手",
+    "nameEn": "Go K.K. Rider",
+    "durationSeconds": 91,
+    "duration": "1:31",
+    "icon": "songs/song-2450.webp"
+  },
+  {
+    "id": "song-2451",
+    "gameId": 2451,
+    "name": "惊悚歌",
+    "nameEn": "K.K. Dirge",
+    "durationSeconds": 149,
+    "duration": "2:29",
+    "icon": "songs/song-2451.webp"
+  },
+  {
+    "id": "song-2452",
+    "gameId": 2452,
+    "name": "K.K.西部",
+    "nameEn": "K.K. Western",
+    "durationSeconds": 87,
+    "duration": "1:27",
+    "icon": "songs/song-2452.webp"
+  },
+  {
+    "id": "song-2453",
+    "gameId": 2453,
+    "name": "K.K.老师",
+    "nameEn": "Mr. K.K.",
+    "durationSeconds": 107,
+    "duration": "1:47",
+    "icon": "songs/song-2453.webp"
+  },
+  {
+    "id": "song-2454",
+    "gameId": 2454,
+    "name": "K.K.巴黎",
+    "nameEn": "Café K.K.",
+    "durationSeconds": 152,
+    "duration": "2:32",
+    "icon": "songs/song-2454.webp"
+  },
+  {
+    "id": "song-2455",
+    "gameId": 2455,
+    "name": "K.K.嘉年华",
+    "nameEn": "K.K. Parade",
+    "durationSeconds": 111,
+    "duration": "1:51",
+    "icon": "songs/song-2455.webp"
+  },
+  {
+    "id": "song-2456",
+    "gameId": 2456,
+    "name": "墨西哥绅士K.K.",
+    "nameEn": "K.K. Mariachi",
+    "durationSeconds": 93,
+    "duration": "1:33",
+    "icon": "songs/song-2456.webp"
+  },
+  {
+    "id": "song-2457",
+    "gameId": 2457,
+    "name": "K.K.乐曲",
+    "nameEn": "K.K. Song",
+    "durationSeconds": 49,
+    "duration": "0:49",
+    "icon": "songs/song-2457.webp"
+  },
+  {
+    "id": "song-2458",
+    "gameId": 2458,
+    "name": "我爱你",
+    "nameEn": "I Love You",
+    "durationSeconds": 119,
+    "duration": "1:59",
+    "icon": "songs/song-2458.webp"
+  },
+  {
+    "id": "song-2459",
+    "gameId": 2459,
+    "name": "前天",
+    "nameEn": "Two Days Ago",
+    "durationSeconds": 137,
+    "duration": "2:17",
+    "icon": "songs/song-2459.webp"
+  },
+  {
+    "id": "song-2460",
+    "gameId": 2460,
+    "name": "我的归所",
+    "nameEn": "My Place",
+    "durationSeconds": 99,
+    "duration": "1:39",
+    "icon": "songs/song-2460.webp"
+  },
+  {
+    "id": "song-2461",
+    "gameId": 2461,
+    "name": "森林生活",
+    "nameEn": "Forest Life",
+    "durationSeconds": 69,
+    "duration": "1:09",
+    "icon": "songs/song-2461.webp"
+  },
+  {
+    "id": "song-2462",
+    "gameId": 2462,
+    "name": "漫弥",
+    "nameEn": "To the Edge",
+    "durationSeconds": 144,
+    "duration": "2:24",
+    "icon": "songs/song-2462.webp"
+  },
+  {
+    "id": "song-2463",
+    "gameId": 2463,
+    "name": "思考中",
+    "nameEn": "Pondering",
+    "durationSeconds": 112,
+    "duration": "1:52",
+    "icon": "songs/song-2463.webp"
+  },
+  {
+    "id": "song-2464",
+    "gameId": 2464,
+    "name": "K.K.迪克西",
+    "nameEn": "K.K. Dixie",
+    "durationSeconds": 59,
+    "duration": "0:59",
+    "icon": "songs/song-2464.webp"
+  },
+  {
+    "id": "song-2465",
+    "gameId": 2465,
+    "name": "K.K.甘美朗",
+    "nameEn": "K.K. Marathon",
+    "durationSeconds": 94,
+    "duration": "1:34",
+    "icon": "songs/song-2465.webp"
+  },
+  {
+    "id": "song-2466",
+    "gameId": 2466,
+    "name": "K.K.领主",
+    "nameEn": "King K.K.",
+    "durationSeconds": 122,
+    "duration": "2:02",
+    "icon": "songs/song-2466.webp"
+  },
+  {
+    "id": "song-2467",
+    "gameId": 2467,
+    "name": "阿尔卑斯山乐曲",
+    "nameEn": "Mountain Song",
+    "durationSeconds": 71,
+    "duration": "1:11",
+    "icon": "songs/song-2467.webp"
+  },
+  {
+    "id": "song-2468",
+    "gameId": 2468,
+    "name": "船歌2001",
+    "nameEn": "Marine Song 2001",
+    "durationSeconds": 238,
+    "duration": "3:58",
+    "icon": "songs/song-2468.webp"
+  },
+  {
+    "id": "song-2469",
+    "gameId": 2469,
+    "name": "意大利面",
+    "nameEn": "Neapolitan",
+    "durationSeconds": 109,
+    "duration": "1:49",
+    "icon": "songs/song-2469.webp"
+  },
+  {
+    "id": "song-2470",
+    "gameId": 2470,
+    "name": "二段斜坡",
+    "nameEn": "Steep Hill",
+    "durationSeconds": 149,
+    "duration": "2:29",
+    "icon": "songs/song-2470.webp"
+  },
+  {
+    "id": "song-2471",
+    "gameId": 2471,
+    "name": "K.K.乡村摇滚",
+    "nameEn": "K.K. Rockabilly",
+    "durationSeconds": 98,
+    "duration": "1:38",
+    "icon": "songs/song-2471.webp"
+  },
+  {
+    "id": "song-2472",
+    "gameId": 2472,
+    "name": "K.K.刑警",
+    "nameEn": "Agent K.K.",
+    "durationSeconds": 105,
+    "duration": "1:45",
+    "icon": "songs/song-2472.webp"
+  },
+  {
+    "id": "song-2473",
+    "gameId": 2473,
+    "name": "K.K.大和祭典",
+    "nameEn": "K.K. Rally",
+    "durationSeconds": 109,
+    "duration": "1:49",
+    "icon": "songs/song-2473.webp"
+  },
+  {
+    "id": "song-2474",
+    "gameId": 2474,
+    "name": "K.K.金属摇滚",
+    "nameEn": "K.K. Metal",
+    "durationSeconds": 70,
+    "duration": "1:10",
+    "icon": "songs/song-2474.webp"
+  },
+  {
+    "id": "song-2475",
+    "gameId": 2475,
+    "name": "蓝色饭团",
+    "nameEn": "Stale Cupcakes",
+    "durationSeconds": 139,
+    "duration": "2:19",
+    "icon": "songs/song-2475.webp"
+  },
+  {
+    "id": "song-2476",
+    "gameId": 2476,
+    "name": "春暖花开",
+    "nameEn": "Spring Blossoms",
+    "durationSeconds": 84,
+    "duration": "1:24",
+    "icon": "songs/song-2476.webp"
+  },
+  {
+    "id": "song-2477",
+    "gameId": 2477,
+    "name": "流浪",
+    "nameEn": "Wandering",
+    "durationSeconds": 76,
+    "duration": "1:16",
+    "icon": "songs/song-2477.webp"
+  },
+  {
+    "id": "song-2478",
+    "gameId": 2478,
+    "name": "K.K.浩室",
+    "nameEn": "K.K. House",
+    "durationSeconds": 111,
+    "duration": "1:51",
+    "icon": "songs/song-2478.webp"
+  },
+  {
+    "id": "song-2479",
+    "gameId": 2479,
+    "name": "K.K.奏鸣曲",
+    "nameEn": "K.K. Sonata",
+    "durationSeconds": 129,
+    "duration": "2:09",
+    "icon": "songs/song-2479.webp"
+  },
+  {
+    "id": "song-2480",
+    "gameId": 2480,
+    "name": "白日梦",
+    "nameEn": "Hypno K.K.",
+    "durationSeconds": 151,
+    "duration": "2:31",
+    "icon": "songs/song-2480.webp"
+  },
+  {
+    "id": "song-2481",
+    "gameId": 2481,
+    "name": "散散步",
+    "nameEn": "K.K. Stroll",
+    "durationSeconds": 126,
+    "duration": "2:06",
+    "icon": "songs/song-2481.webp"
+  },
+  {
+    "id": "song-2482",
+    "gameId": 2482,
+    "name": "动物岛",
+    "nameEn": "K.K. Island",
+    "durationSeconds": 94,
+    "duration": "1:34",
+    "icon": "songs/song-2482.webp"
+  },
+  {
+    "id": "song-2483",
+    "gameId": 2483,
+    "name": "极简音乐",
+    "nameEn": "Space K.K.",
+    "durationSeconds": 103,
+    "duration": "1:43",
+    "icon": "songs/song-2483.webp"
+  },
+  {
+    "id": "song-2484",
+    "gameId": 2484,
+    "name": "K.K.好莱坞",
+    "nameEn": "K.K. Adventure",
+    "durationSeconds": 57,
+    "duration": "0:57",
+    "icon": "songs/song-2484.webp"
+  },
+  {
+    "id": "song-2485",
+    "gameId": 2485,
+    "name": "K.K.印度王公",
+    "nameEn": "K.K. Oasis",
+    "durationSeconds": 98,
+    "duration": "1:38",
+    "icon": "songs/song-2485.webp"
+  },
+  {
+    "id": "song-2486",
+    "gameId": 2486,
+    "name": "K.K.吉普赛",
+    "nameEn": "K.K. Bazaar",
+    "durationSeconds": 111,
+    "duration": "1:51",
+    "icon": "songs/song-2486.webp"
+  },
+  {
+    "id": "song-2487",
+    "gameId": 2487,
+    "name": "K.K.米隆加",
+    "nameEn": "K.K. Milonga",
+    "durationSeconds": 101,
+    "duration": "1:41",
+    "icon": "songs/song-2487.webp"
+  },
+  {
+    "id": "song-2488",
+    "gameId": 2488,
+    "name": "K.K.律动",
+    "nameEn": "K.K. Groove",
+    "durationSeconds": 110,
+    "duration": "1:50",
+    "icon": "songs/song-2488.webp"
+  },
+  {
+    "id": "song-2489",
+    "gameId": 2489,
+    "name": "K.K.三味线",
+    "nameEn": "K.K. Jongara",
+    "durationSeconds": 61,
+    "duration": "1:01",
+    "icon": "songs/song-2489.webp"
+  },
+  {
+    "id": "song-2490",
+    "gameId": 2490,
+    "name": "K.K.佛朗明哥",
+    "nameEn": "K.K. Flamenco",
+    "durationSeconds": 60,
+    "duration": "1:00",
+    "icon": "songs/song-2490.webp"
+  },
+  {
+    "id": "song-2491",
+    "gameId": 2491,
+    "name": "K.K.波蕾洛",
+    "nameEn": "K.K. Moody",
+    "durationSeconds": 159,
+    "duration": "2:39",
+    "icon": "songs/song-2491.webp"
+  },
+  {
+    "id": "song-2492",
+    "gameId": 2492,
+    "name": "K.K.偶像",
+    "nameEn": "Bubblegum K.K.",
+    "durationSeconds": 112,
+    "duration": "1:52",
+    "icon": "songs/song-2492.webp"
+  },
+  {
+    "id": "song-2493",
+    "gameId": 2493,
+    "name": "K.K.电子民谣",
+    "nameEn": "K.K. Synth",
+    "durationSeconds": 149,
+    "duration": "2:29",
+    "icon": "songs/song-2493.webp"
+  },
+  {
+    "id": "song-2494",
+    "gameId": 2494,
+    "name": "K.K.迪斯科",
+    "nameEn": "K.K. Disco",
+    "durationSeconds": 101,
+    "duration": "1:41",
+    "icon": "songs/song-2494.webp"
+  },
+  {
+    "id": "song-2495",
+    "gameId": 2495,
+    "name": "你的生日",
+    "nameEn": "K.K. Birthday",
+    "durationSeconds": 140,
+    "duration": "2:20",
+    "icon": "songs/song-2495.webp"
+  },
+  {
+    "id": "song-4312",
+    "gameId": 4312,
+    "name": "动物城镇",
+    "nameEn": "Animal City",
+    "durationSeconds": 110,
+    "duration": "1:50",
+    "icon": "songs/song-4312.webp"
+  },
+  {
+    "id": "song-4313",
+    "gameId": 4313,
+    "name": "再会",
+    "nameEn": "Farewell",
+    "durationSeconds": 181,
+    "duration": "3:01",
+    "icon": "songs/song-4313.webp"
+  },
+  {
+    "id": "song-4314",
+    "gameId": 4314,
+    "name": "兜风",
+    "nameEn": "Drivin'",
+    "durationSeconds": 148,
+    "duration": "2:28",
+    "icon": "songs/song-4314.webp"
+  },
+  {
+    "id": "song-4318",
+    "gameId": 4318,
+    "name": "大家集合吧",
+    "nameEn": "Welcome Horizons",
+    "durationSeconds": 156,
+    "duration": "2:36",
+    "icon": "songs/song-4318.webp"
+  },
+  {
+    "id": "song-7657",
+    "gameId": 7657,
+    "name": "K.K.赋格曲",
+    "nameEn": "K.K. Fugue",
+    "durationSeconds": 89,
+    "duration": "1:29",
+    "icon": "songs/song-7657.webp"
+  },
+  {
+    "id": "song-7658",
+    "gameId": 7658,
+    "name": "K.K.波尔卡舞曲",
+    "nameEn": "K.K. Polka",
+    "durationSeconds": 87,
+    "duration": "1:27",
+    "icon": "songs/song-7658.webp"
+  },
+  {
+    "id": "song-7659",
+    "gameId": 7659,
+    "name": "K.K.Slack-Key吉他",
+    "nameEn": "K.K. Slack-Key",
+    "durationSeconds": 117,
+    "duration": "1:57",
+    "icon": "songs/song-7659.webp"
+  },
+  {
+    "id": "song-7660",
+    "gameId": 7660,
+    "name": "K.K.咻乐",
+    "nameEn": "K.K. Chorinho",
+    "durationSeconds": 91,
+    "duration": "1:31",
+    "icon": "songs/song-7660.webp"
+  },
+  {
+    "id": "song-7661",
+    "gameId": 7661,
+    "name": "冷波",
+    "nameEn": "Chillwave",
+    "durationSeconds": 141,
+    "duration": "2:21",
+    "icon": "songs/song-7661.webp"
+  },
+  {
+    "id": "song-7662",
+    "gameId": 7662,
+    "name": "K.K.混搭音乐",
+    "nameEn": "K.K. Dub",
+    "durationSeconds": 127,
+    "duration": "2:07",
+    "icon": "songs/song-7662.webp"
+  },
+  {
+    "id": "song-7663",
+    "gameId": 7663,
+    "name": "K.K.爱人们",
+    "nameEn": "K.K. Lovers",
+    "durationSeconds": 118,
+    "duration": "1:58",
+    "icon": "songs/song-7663.webp"
+  },
+  {
+    "id": "song-7664",
+    "gameId": 7664,
+    "name": "K.K.舞场雷鬼",
+    "nameEn": "K.K. Bashment",
+    "durationSeconds": 114,
+    "duration": "1:54",
+    "icon": "songs/song-7664.webp"
+  },
+  {
+    "id": "song-7665",
+    "gameId": 7665,
+    "name": "K.K.嘻哈",
+    "nameEn": "K.K. Hop",
+    "durationSeconds": 105,
+    "duration": "1:45",
+    "icon": "songs/song-7665.webp"
+  },
+  {
+    "id": "song-7666",
+    "gameId": 7666,
+    "name": "K.K.地板舞",
+    "nameEn": "K.K. Break",
+    "durationSeconds": 119,
+    "duration": "1:59",
+    "icon": "songs/song-7666.webp"
+  },
+  {
+    "id": "song-7667",
+    "gameId": 7667,
+    "name": "K.K.喉音",
+    "nameEn": "K.K. Khoomei",
+    "durationSeconds": 128,
+    "duration": "2:08",
+    "icon": "songs/song-7667.webp"
+  },
+  {
+    "id": "song-7668",
+    "gameId": 7668,
+    "name": "K.K.电子合成音",
+    "nameEn": "K.K. Robot Synth",
+    "durationSeconds": 125,
+    "duration": "2:05",
+    "icon": "songs/song-7668.webp"
+  }
+]
