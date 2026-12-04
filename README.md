@@ -76,6 +76,8 @@ pnpm dev
 
 从顶部进入「岛民与 NPC」，可在 417 名岛民和 52 名固定 NPC 之间切换。每位角色分别记录「已相遇」和「已有照片」，两类进度互不影响
 
+「解锁流程」页签按本体主线、2.0/3.0 免费更新与快乐家乐园付费 DLC 整理关键里程碑。流程节点说明主要解锁条件，并可直接跳到对应的固定 NPC 档案
+
 岛民可按中文名、英文名或口头禅搜索，并可组合种族、性格、性别、爱好、生日月份和进度筛选。固定 NPC 可按名称、职责、地点和进度筛选。首屏使用的社区人气前三名按 [Animal Crossing Portal 人气榜](https://www.animalcrossingportal.com/tier-lists/all-villagers) 更新，当前为玩具熊、雷姆和杰克
 
 中文口头禅来自各角色 Nookipedia 页面的 `zh-phrase` 字段，卡片先显示中文，再以小字保留英文原文。角色种族、性格、爱好、相片、房屋、喜欢的歌曲与官方人物资料来自 [ACNH 数据表](https://github.com/Norviah/animal-crossing/tree/master/json/raw/data)

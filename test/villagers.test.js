@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import villagersData from "../src/data/villagers.json" with { type: "json" };
 import npcData from "../src/data/npcs.json" with { type: "json" };
 import npcAccessData from "../src/data/npc-access.json" with { type: "json" };
+import npcFlowData from "../src/data/npc-flow.json" with { type: "json" };
 import {
   activeNpcs,
   archiveNpcs,
@@ -82,6 +83,8 @@ test("Fixed NPC and amiibo archive lists are complete and do not overlap", () =>
   const don = activeNpcs.find((row) => row.nameEn === "Don");
   const resetti = activeNpcs.find((row) => row.nameEn === "Resetti");
   const brewster = activeNpcs.find((row) => row.nameEn === "Brewster");
+  const cornimer = activeNpcs.find((row) => row.nameEn === "Cornimer");
+  const tortimer = activeNpcs.find((row) => row.nameEn === "Tortimer");
   assert.equal(don.name, "开关叔叔");
   assert.equal(don.category, "咖啡店");
   assert.match(don.role, /2\.0/);
@@ -89,6 +92,12 @@ test("Fixed NPC and amiibo archive lists are complete and do not overlap", () =>
   assert.match(resetti.role, /3\.0\.0/);
   assert.match(resetti.description, /整理服务/);
   assert.equal(brewster.category, "咖啡店");
+  assert.match(brewster.description, /鸽巢牛奶/);
+  assert.match(brewster.description, /外带咖啡/);
+  assert.doesNotMatch(brewster.description, /博物馆咖啡服务/);
+  assert.match(cornimer.description, /每天首次交谈赠送橡栗/);
+  assert.match(cornimer.description, /收纳/);
+  assert.match(tortimer.description, /2\.0/);
 
   const timmy = activeNpcs.find((row) => row.nameEn === "Timmy");
   const tommy = activeNpcs.find((row) => row.nameEn === "Tommy");
@@ -136,6 +145,40 @@ test("Fixed NPC and amiibo archive lists are complete and do not overlap", () =>
       );
     }
   }
+});
+
+test("NPC flow separates base game, free updates and Happy Home Paradise", () => {
+  assert.deepEqual(
+    npcFlowData.phases.map((phase) => phase.id),
+    ["base", "updates", "dlc"],
+  );
+  assert.deepEqual(
+    npcFlowData.phases.map((phase) => phase.title),
+    ["本体主线", "2.0 / 3.0 免费更新", "快乐家乐园 DLC"],
+  );
+
+  const activeIds = new Set(activeNpcs.map((row) => row.id));
+  const steps = npcFlowData.phases.flatMap((phase) => phase.steps);
+  assert.equal(new Set(steps.map((step) => step.id)).size, steps.length);
+  for (const step of steps) {
+    assert.ok(step.title);
+    assert.ok(step.condition.length >= 18);
+    assert.ok(step.npcIds.length > 0);
+    for (const id of step.npcIds) {
+      assert.ok(activeIds.has(id), `${step.id} 引用了未知 NPC：${id}`);
+    }
+  }
+  assert.ok(
+    steps
+      .filter((step) => step.id.startsWith("update-2-"))
+      .every((step) => step.version === "2.0"),
+  );
+  assert.ok(
+    steps
+      .filter((step) => step.id.startsWith("update-3-"))
+      .every((step) => step.version === "3.0"),
+  );
+  assert.equal(npcFlowData.sources.length, 3);
 });
 
 test("Islander filters combine search, profile, status and birthday month", () => {

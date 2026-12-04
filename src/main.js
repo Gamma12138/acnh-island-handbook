@@ -20,6 +20,7 @@ const state = {
   target: "blue",
   view: "routes",
   islanderTab: "villagers",
+  npcFocus: "",
   a: "seed:white",
   b: "seed:white",
 };
@@ -238,7 +239,7 @@ function guide() {
     <div class="references"><a href="https://aiterusawato.github.io/satogu/acnh/flowers/advanced.html" target="_blank" rel="noreferrer">花卉繁殖研究 ↗</a><a href="https://yuexr.github.io/acnh/bluerose.html" target="_blank" rel="noreferrer">蓝玫瑰路线来源 ↗</a></div></dialog>`;
 }
 function render(focus) {
-  document.title = ({art:"艺术品收集", fossils:"化石收藏", songs:"K.K. 唱片收藏", museum:"生物图鉴", islanders: state.islanderTab === "npcs" ? "固定 NPC 图鉴" : "岛民图鉴", npcArchive:"Amiibo 角色档案", calculator:"配种计算器", routes:"花卉培育"})[state.view] + " · 动森岛屿手册";
+  document.title = ({art:"艺术品收集", fossils:"化石收藏", songs:"K.K. 唱片收藏", museum:"生物图鉴", islanders: state.islanderTab === "npcs" ? "固定 NPC 图鉴" : state.islanderTab === "flow" ? "NPC 解锁流程" : "岛民图鉴", npcArchive:"Amiibo 角色档案", calculator:"配种计算器", routes:"花卉培育"})[state.view] + " · 动森岛屿手册";
   const content =
     state.view === "museum"
       ? museumPage()
@@ -260,15 +261,16 @@ function render(focus) {
   if (state.view === "museum") mountMuseum();
   if (state.view === "art") mountArt();
   if (state.view === "fossils") mountFossils();
-  if (state.view === "islanders") mountVillagers(state.islanderTab);
+  if (state.view === "islanders") mountVillagers(state.islanderTab, state.npcFocus);
   if (state.view === "npcArchive") mountVillagers("archive");
   if (state.view === "songs") mountMusic();
   if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
 }
 function viewFromHash() {
-  const islanderRoute = location.hash.match(/^#islanders(?:\/(villagers|npcs))?$/);
+  const islanderRoute = location.hash.match(/^#islanders(?:\/(villagers|npcs|flow))?(?:\?npc=([a-z0-9-]+))?$/);
   if (islanderRoute) {
     state.islanderTab = islanderRoute[1] || "villagers";
+    state.npcFocus = islanderRoute[2] || "";
     return "islanders";
   }
   if (location.hash === "#npc-archive") return "npcArchive";

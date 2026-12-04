@@ -20,6 +20,7 @@ import {
   villagerBackupDialog,
 } from "./villager-backup.js";
 import npcAccess from "./data/npc-access.json";
+import npcFlow from "./data/npc-flow.json";
 
 const assets = import.meta.env.BASE_URL + "assets/";
 const escapeHtml = (value) =>
@@ -229,6 +230,13 @@ function heroCards(mode) {
       activeNpcs.find((row) => row.nameEn === "Blathers"),
     ];
   }
+  if (mode === "flow") {
+    return [
+      activeNpcs.find((row) => row.nameEn === "Tom Nook"),
+      activeNpcs.find((row) => row.nameEn === "Brewster"),
+      activeNpcs.find((row) => row.nameEn === "Lottie"),
+    ];
+  }
   return [
     archiveNpcs.find((row) => row.nameEn === "Blanca"),
     archiveNpcs.find((row) => row.nameEn === "Booker"),
@@ -236,46 +244,60 @@ function heroCards(mode) {
   ].filter(Boolean);
 }
 
+function characterTabs(mode) {
+  if (mode === "archive") {
+    return `<a class="archive-return" href="#islanders/npcs">${icon("arrow", 15)}返回固定 NPC</a>`;
+  }
+  return `<div class="character-tabs" role="tablist" aria-label="角色类别">
+    <a role="tab" aria-selected="${mode === "villagers"}" aria-current="${mode === "villagers" ? "page" : "false"}" href="#islanders/villagers">${icon("users", 18)}岛民<small>${villagers.length}</small></a>
+    <a role="tab" aria-selected="${mode === "npcs"}" aria-current="${mode === "npcs" ? "page" : "false"}" href="#islanders/npcs">${icon("user", 18)}固定 NPC<small>${activeNpcs.length}</small></a>
+    <a role="tab" aria-selected="${mode === "flow"}" aria-current="${mode === "flow" ? "page" : "false"}" href="#islanders/flow">${icon("layers", 18)}解锁流程<small>3</small></a>
+  </div>`;
+}
+
 function hero(mode, filters) {
-  const rows = modeRows(mode);
-  const group = modeGroup(mode);
+  const rows = mode === "flow" ? [] : modeRows(mode);
+  const group = mode === "flow" ? "" : modeGroup(mode);
   const title =
     mode === "villagers"
       ? "岛民图鉴"
       : mode === "npcs"
         ? "固定 NPC 图鉴"
-        : "Amiibo 角色档案";
+        : mode === "flow"
+          ? "NPC 解锁流程"
+          : "Amiibo 角色档案";
   const kicker =
     mode === "villagers"
       ? "ISLANDER FIELD NOTES"
       : mode === "npcs"
         ? "ISLAND SERVICE DIRECTORY"
-        : "ARCHIVE • AMIIBO ONLY";
+        : mode === "flow"
+          ? "ISLAND MILESTONES"
+          : "ARCHIVE • AMIIBO ONLY";
   const copy =
     mode === "villagers"
       ? "从第一次打招呼到一张珍藏照片，记住每位曾在小岛停留的朋友"
       : mode === "npcs"
         ? "整理服务处、商店、活动与度假区里的熟悉面孔，记录你遇见过谁"
-        : "这些角色只会在 amiibo 邀请后登场，是岛屿手册里的一页隐藏名单";
-  const tabs =
-    mode === "archive"
-      ? `<a class="archive-return" href="#islanders/npcs">${icon("arrow", 15)}返回固定 NPC</a>`
-      : `<div class="character-tabs" role="tablist" aria-label="角色类别">
-          <a role="tab" aria-selected="${mode === "villagers"}" aria-current="${mode === "villagers" ? "page" : "false"}" href="#islanders/villagers">${icon("users", 18)}岛民<small>${villagers.length}</small></a>
-          <a role="tab" aria-selected="${mode === "npcs"}" aria-current="${mode === "npcs" ? "page" : "false"}" href="#islanders/npcs">${icon("user", 18)}固定 NPC<small>${activeNpcs.length}</small></a>
-        </div>`;
+        : mode === "flow"
+          ? "从服务处和博物馆出发，沿本体主线、免费更新与快乐家乐园 DLC 看懂谁会何时登场"
+          : "这些角色只会在 amiibo 邀请后登场，是岛屿手册里的一页隐藏名单";
+  const progress =
+    mode === "flow"
+      ? `<span>${icon("layers", 16)}3 段路线</span><span>${icon("unlock", 16)}本体 → 免费更新 → DLC</span>`
+      : `<span>${icon("users", 16)}已相遇 <strong id="met-total">${countProgress(save, "met", group)} / ${rows.length}</strong></span>
+        <span>${icon("camera", 16)}已有照片 <strong id="photo-total">${countProgress(save, "photos", group)} / ${rows.length}</strong></span>`;
   return `<div class="character-hero">
     <div class="character-hero-copy">
       <span class="character-kicker">${kicker}</span>
       <h1 id="islanders-title">${title}</h1>
       <p>${copy}</p>
       <div class="character-hero-progress">
-        <span>${icon("users", 16)}已相遇 <strong id="met-total">${countProgress(save, "met", group)} / ${rows.length}</strong></span>
-        <span>${icon("camera", 16)}已有照片 <strong id="photo-total">${countProgress(save, "photos", group)} / ${rows.length}</strong></span>
+        ${progress}
       </div>
     </div>
     <div class="character-hero-art" aria-hidden="true">
-      <span class="hero-postmark">${mode === "archive" ? "ARCHIVE" : "WELCOME"}</span>
+      <span class="hero-postmark">${mode === "archive" ? "ARCHIVE" : mode === "flow" ? "ROUTE MAP" : "WELCOME"}</span>
       ${heroCards(mode)
         .map(
           (row, index) =>
@@ -283,10 +305,7 @@ function hero(mode, filters) {
         )
         .join("")}
     </div>
-    ${tabs.replace(
-      'data-placeholder=""',
-      "",
-    )}
+    ${characterTabs(mode)}
   </div>`;
 }
 
@@ -404,6 +423,83 @@ function npcTask(row) {
   </section>`;
 }
 
+const npcsById = new Map(activeNpcs.map((row) => [row.id, row]));
+
+function npcFlowLink(id) {
+  const row = npcsById.get(id);
+  if (!row) return "";
+  return `<a class="npc-flow-person" href="#islanders/npcs?npc=${encodeURIComponent(id)}" aria-label="查看${row.name}的固定 NPC 档案">
+    <img src="${assets}${row.icon}" alt="" width="72" height="72" loading="lazy" decoding="async">
+    <span><strong>${escapeHtml(row.name)}</strong><small lang="en">${escapeHtml(row.nameEn)}</small></span>
+    ${icon("arrow", 13)}
+  </a>`;
+}
+
+function npcFlowStep(step, index) {
+  return `<li class="npc-flow-step" id="flow-${escapeHtml(step.id)}">
+    <span class="npc-flow-step-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+    <div class="npc-flow-step-body">
+      <div class="npc-flow-step-head">
+        <h3>${escapeHtml(step.title)}</h3>
+        ${step.version ? `<span class="npc-flow-version">Ver. ${escapeHtml(step.version)}</span>` : ""}
+      </div>
+      <p>${escapeHtml(step.condition)}</p>
+      <div class="npc-flow-people" aria-label="${escapeHtml(step.title)}相关 NPC">
+        ${step.npcIds.map(npcFlowLink).join("")}
+      </div>
+    </div>
+  </li>`;
+}
+
+function npcFlowPage() {
+  return `<section id="islanders" data-character-mode="flow" aria-labelledby="islanders-title">
+    ${hero("flow")}
+    <div class="npc-flow-shell">
+      <aside class="npc-flow-notice">
+        <span class="npc-flow-notice-icon">${icon("layers", 22)}</span>
+        <div>
+          <strong>本体免费更新与付费 DLC 要分开看</strong>
+          <p>2.0 和 3.0 会随本体免费更新加入；快乐家乐园需要购买 DLC 或持有对应 Expansion Pack 会员，并建立在完整游戏之上</p>
+        </div>
+        <span class="npc-flow-notice-badge">3 条路线</span>
+      </aside>
+      <div class="npc-flow-board">
+        ${npcFlow.phases
+          .map(
+            (phase, phaseIndex) => `<section class="npc-flow-phase phase-${escapeHtml(phase.id)}" aria-labelledby="flow-phase-${escapeHtml(phase.id)}">
+              <header class="npc-flow-phase-head">
+                <span class="npc-flow-phase-index" aria-hidden="true">0${phaseIndex + 1}</span>
+                <div>
+                  <small>${escapeHtml(phase.eyebrow)}</small>
+                  <h2 id="flow-phase-${escapeHtml(phase.id)}">${escapeHtml(phase.title)}</h2>
+                  <p>${escapeHtml(phase.summary)}</p>
+                </div>
+              </header>
+              <ol class="npc-flow-steps">
+                ${phase.steps.map(npcFlowStep).join("")}
+              </ol>
+            </section>`,
+          )
+          .join("")}
+      </div>
+      <section class="npc-flow-sources" aria-labelledby="npc-flow-sources-title">
+        <div>
+          <span>资料来源</span>
+          <h2 id="npc-flow-sources-title">解锁条件核对</h2>
+        </div>
+        <div class="npc-flow-source-links">
+          ${npcFlow.sources
+            .map(
+              (source) => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.label)} ${icon("arrow", 13)}</a>`,
+            )
+            .join("")}
+        </div>
+      </section>
+    </div>
+    ${villagerBackupDialog()}
+  </section>`;
+}
+
 function villagerCard(row, met, photo, lazy) {
   const open = openCards.has(row.id);
   const catchphrase = row.catchphraseZh
@@ -454,7 +550,7 @@ function villagerCard(row, met, photo, lazy) {
 function npcCard(row, met, photo, lazy) {
   const open = openCards.has(row.id);
   const access = npcAccess[row.id] ?? {};
-  return `<article class="character-card npc-card ${met ? "is-met" : ""} ${photo ? "has-photo" : ""}">
+  return `<article class="character-card npc-card ${met ? "is-met" : ""} ${photo ? "has-photo" : ""}" data-character-id="${row.id}" tabindex="-1">
     <div class="character-card-head">
       <div class="character-portrait npc-portrait">
         <img src="${assets}${row.icon}" alt="${row.name}角色图" width="360" height="360" decoding="async" ${lazy ? 'loading="lazy"' : ""}>
@@ -593,6 +689,7 @@ function refresh() {
   const root = document.querySelector("#islanders");
   if (!root) return;
   const mode = root.dataset.characterMode;
+  if (mode === "flow") return;
   const filters = filtersByMode[mode];
   const rows = matchedRows(mode, filters);
   const shownRows = rows.slice(0, visibleLimits[mode]);
@@ -621,6 +718,7 @@ function refresh() {
 export function villagersPage(mode = "villagers") {
   reloadSave();
   mountedMode = mode;
+  if (mode === "flow") return npcFlowPage();
   const filters = filtersByMode[mode];
   return `<section id="islanders" data-character-mode="${mode}" aria-labelledby="islanders-title">
     ${hero(mode, filters)}
@@ -630,6 +728,18 @@ export function villagersPage(mode = "villagers") {
     <div id="character-results"></div>
     ${villagerBackupDialog()}
   </section>`;
+}
+
+function prepareNpcFocus(id) {
+  const index = activeNpcs.findIndex((row) => row.id === id);
+  if (index < 0) return false;
+  resetFilters("npcs");
+  openCards.add(id);
+  visibleLimits.npcs = Math.max(
+    pageSize,
+    Math.ceil((index + 1) / pageSize) * pageSize,
+  );
+  return true;
 }
 
 function resetFilters(mode) {
@@ -669,13 +779,29 @@ function resetVisibleLimit(mode) {
   visibleLimits[mode] = pageSize;
 }
 
-export function mountVillagers(mode = mountedMode) {
+export function mountVillagers(mode = mountedMode, focusNpcId = "") {
   const root = document.querySelector("#islanders");
-  if (!root) return;
+  if (!root || mode === "flow") return;
   mountedMode = mode;
+  const focusedNpc = mode === "npcs" && focusNpcId
+    ? prepareNpcFocus(focusNpcId)
+    : false;
   const filters = filtersByMode[mode];
   refresh();
   syncFilterControls(mode);
+
+  if (focusedNpc) {
+    const card = root.querySelector(
+      `[data-character-id="${focusNpcId}"]`,
+    );
+    if (card) {
+      card.classList.add("is-focused");
+      requestAnimationFrame(() => {
+        card.scrollIntoView({ block: "center" });
+        card.focus({ preventScroll: true });
+      });
+    }
+  }
 
   document.querySelector("#character-query").addEventListener("input", (event) => {
     filters.query = event.target.value;

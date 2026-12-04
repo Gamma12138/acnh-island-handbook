@@ -267,6 +267,338 @@
   transform: rotate(180deg);
 }
 
+.npc-flow-shell {
+  margin: 18px 14px 0;
+}
+
+.npc-flow-notice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 1px solid #d5c99b;
+  border-radius: 14px 12px 16px 11px;
+  background:
+    linear-gradient(90deg, #f8efcf 0%, #f7f3df 65%, #f2f1df 100%);
+  box-shadow: 0 7px 18px #3f4b3216;
+}
+
+.npc-flow-notice-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: #315f48;
+  color: #fff6c9;
+  box-shadow: inset 0 0 0 3px #ffffff38;
+}
+
+.npc-flow-notice strong {
+  color: #3c563e;
+  font-size: 15px;
+}
+
+.npc-flow-notice p {
+  margin-top: 4px;
+  color: #65705e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.npc-flow-notice-badge {
+  padding: 7px 10px;
+  border: 1px solid #cbb886;
+  border-radius: 999px;
+  background: #fffdf3a8;
+  color: #846c32;
+  font: 800 11px/1 "Courier Prime", "Courier New", monospace;
+  white-space: nowrap;
+}
+
+.npc-flow-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.npc-flow-phase {
+  --phase-accent: #52785d;
+  --phase-ink: #355a43;
+  overflow: hidden;
+  border: 1px solid #d3d4c1;
+  border-radius: 17px 13px 16px 12px;
+  background: #fffdf5;
+  box-shadow: 0 9px 23px #374c3515;
+}
+
+.npc-flow-phase.phase-updates {
+  --phase-accent: #507b8a;
+  --phase-ink: #315762;
+}
+
+.npc-flow-phase.phase-dlc {
+  --phase-accent: #b56f50;
+  --phase-ink: #874630;
+}
+
+.npc-flow-phase-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  min-height: 151px;
+  padding: 18px 18px 16px;
+  border-bottom: 1px dashed #d7d5c5;
+  background:
+    radial-gradient(circle at 90% 15%, #ffffff94 0 2px, transparent 2.4px),
+    linear-gradient(135deg, color-mix(in srgb, var(--phase-accent) 13%, #fffdf4), #f7f3e4);
+  background-size: 20px 20px, auto;
+}
+
+.npc-flow-phase-index {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--phase-accent) 42%, #fff);
+  border-radius: 11px 9px 12px 10px;
+  background: #fffdf3b8;
+  color: var(--phase-ink);
+  font: 900 14px/1 "Courier Prime", "Courier New", monospace;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--phase-accent) 12%, transparent);
+}
+
+.npc-flow-phase-head small {
+  color: var(--phase-ink);
+  font: 850 11px/1.2 "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0.1em;
+}
+
+.npc-flow-phase-head h2 {
+  margin-top: 6px;
+  color: #314c39;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.npc-flow-phase-head p {
+  margin-top: 8px;
+  color: #596552;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.npc-flow-steps {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 4px 16px 13px;
+  list-style: none;
+}
+
+.npc-flow-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 31px minmax(0, 1fr);
+  gap: 10px;
+  padding: 13px 0;
+}
+
+.npc-flow-step:not(:last-child) {
+  border-bottom: 1px dashed #dedcca;
+}
+
+.npc-flow-step-number {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--phase-accent) 34%, #d5d7c6);
+  border-radius: 50%;
+  background: #fffdf4;
+  color: var(--phase-ink);
+  font: 900 10px/1 "Courier Prime", "Courier New", monospace;
+  box-shadow: 0 0 0 3px #fffdf5;
+}
+
+.npc-flow-step-body {
+  min-width: 0;
+}
+
+.npc-flow-step-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.npc-flow-step h3 {
+  color: #3e5540;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.npc-flow-version {
+  flex: 0 0 auto;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--phase-accent) 13%, #fff);
+  color: var(--phase-ink);
+  font: 850 11px/1.2 "Courier Prime", "Courier New", monospace;
+}
+
+.npc-flow-step-body > p {
+  margin-top: 6px;
+  color: #596552;
+  font-size: 12.5px;
+  line-height: 1.68;
+}
+
+.npc-flow-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.npc-flow-person {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 27px minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 5px;
+  border: 1px solid #d8ddcc;
+  border-radius: 8px;
+  background: #f8f8ed;
+  color: #425944;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.npc-flow-person:hover {
+  border-color: #9aaf90;
+  background: #eef3e1;
+  transform: translateY(-1px);
+}
+
+.npc-flow-person img {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #ebe7ca;
+  object-fit: cover;
+}
+
+.npc-flow-person span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.npc-flow-person strong,
+.npc-flow-person small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.npc-flow-person strong {
+  font-size: 11px;
+}
+
+.npc-flow-person small {
+  color: #5e695c;
+  font-size: 11px;
+}
+
+.npc-flow-person svg {
+  color: #87957d;
+}
+
+.npc-flow-sources {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+  padding: 18px 20px;
+  border: 1px solid #d7d5c2;
+  border-radius: 14px;
+  background: #fffdf3;
+}
+
+.npc-flow-sources > div > span {
+  color: #755c26;
+  font: 850 11px/1 "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0.12em;
+}
+
+.npc-flow-sources h2 {
+  margin-top: 6px;
+  color: #405740;
+  font-size: 17px;
+}
+
+.npc-flow-source-links {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.npc-flow-source-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 9px;
+  border: 1px solid #d7d7c4;
+  border-radius: 7px;
+  background: #f7f5e8;
+  color: #596752;
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.npc-flow-source-links a:hover {
+  border-color: #aebba2;
+  color: #315f48;
+}
+
+.character-card[data-character-id] {
+  scroll-margin-block: 24px 48px;
+}
+
+.npc-card.is-focused {
+  animation: npc-card-focus 1500ms ease-out;
+}
+
+.npc-card:focus-visible {
+  outline: 3px solid #8da77c;
+  outline-offset: 3px;
+}
+
+@keyframes npc-card-focus {
+  0%,
+  45% {
+    border-color: #69886c;
+    box-shadow:
+      0 0 0 4px #6d8f6b28,
+      0 15px 32px #30493524;
+  }
+}
+
 .character-controls {
   position: relative;
   z-index: 4;
@@ -1255,6 +1587,14 @@
   #character-results {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .npc-flow-board {
+    grid-template-columns: 1fr;
+  }
+
+  .npc-flow-phase-head {
+    min-height: 0;
+  }
 }
 
 @media (max-width: 740px) {
@@ -1316,12 +1656,26 @@
 
   .character-tabs {
     left: 18px;
+    right: 18px;
     bottom: 0;
   }
 
   .character-tabs a {
-    min-width: 125px;
+    min-width: 0;
+    flex: 1;
     padding: 9px 13px 8px;
+  }
+
+  .npc-flow-shell {
+    margin: 12px 7px 0;
+  }
+
+  .npc-flow-sources {
+    grid-template-columns: 1fr;
+  }
+
+  .npc-flow-source-links {
+    justify-content: flex-start;
   }
 
   .character-search-row {
@@ -1439,8 +1793,9 @@
   }
 
   .character-tabs a {
-    min-width: 116px;
+    min-width: 0;
     gap: 5px;
+    justify-content: center;
     font-size: 12px;
   }
 
@@ -1482,6 +1837,25 @@
     margin-inline: 11px;
   }
 
+  .npc-flow-notice {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 14px;
+  }
+
+  .npc-flow-notice-badge {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .npc-flow-phase-head,
+  .npc-flow-steps {
+    padding-inline: 13px;
+  }
+
+  .npc-flow-people {
+    grid-template-columns: 1fr;
+  }
+
   .character-progress {
     min-height: 38px;
   }
@@ -1504,11 +1878,19 @@
     position: static;
     grid-column: 1;
     margin: 0 15px 14px;
+    gap: 4px;
   }
 
   .character-tabs a {
     flex: 1;
     justify-content: center;
+    padding-inline: 7px;
+    white-space: nowrap;
+  }
+
+  .character-tabs a svg,
+  .character-tabs a small {
+    display: none;
   }
 
   .archive-return {
@@ -1553,15 +1935,18 @@
 @media (prefers-reduced-motion: reduce) {
   .character-card,
   .character-status,
-  .character-detail-toggle svg {
+  .character-detail-toggle svg,
+  .npc-flow-person {
     transition: none;
   }
 
   .character-card:hover,
-  .character-status:hover {
+  .character-status:hover,
+  .npc-flow-person:hover {
     transform: none;
   }
 
+  .npc-card.is-focused,
   .load-spinner {
     animation: none;
   }

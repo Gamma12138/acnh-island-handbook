@@ -1,0 +1,138 @@
+{
+  "phases": [
+    {
+      "id": "base",
+      "eyebrow": "BASE GAME",
+      "title": "本体主线",
+      "summary": "从服务处帐篷到 3 星岛屿，先完成基础设施，再打开改造、航平和后续更新内容",
+      "steps": [
+        {
+          "id": "base-startup",
+          "title": "移居与服务处帐篷",
+          "condition": "完成无人岛移居手续，在服务处帐篷与狸克、豆狸和粒狸见面，开始还贷、商店与居民事务",
+          "npcIds": ["npc-rco", "npc-rcm", "npc-rct"]
+        },
+        {
+          "id": "base-museum",
+          "title": "建立博物馆",
+          "condition": "向狸克捐赠 5 个鱼类、昆虫或化石，迎接傅达并完成博物馆选址与建馆",
+          "npcIds": ["npc-owl"]
+        },
+        {
+          "id": "base-services",
+          "title": "服务处升级与机场",
+          "condition": "完成住宅、商店、博物馆、桥梁与居民移居等发展目标，服务处升级后可由莫里办理航班并乘机前往离岛",
+          "npcIds": ["npc-sza", "npc-dod", "npc-doc"]
+        },
+        {
+          "id": "base-shops",
+          "title": "Nook 商店与裁缝屋",
+          "condition": "建设 Nook 商店后在店中消费，并在绢儿来访时与她交谈，满足建设条件后开设裁缝屋",
+          "npcIds": ["npc-rcm", "npc-rct", "npc-hgh", "npc-hgs"]
+        },
+        {
+          "id": "base-harv",
+          "title": "巴猎岛与摄影棚",
+          "condition": "服务处升级后完成巴猎的首次邀请，并通过机场前往巴猎岛使用摄影棚",
+          "npcIds": ["npc-spn"]
+        },
+        {
+          "id": "base-project-k",
+          "title": "3 星与首场 K.K. 演出",
+          "condition": "把岛屿评价提升到 3 星，让 K.K. 在广场完成首场演出；之后开放岛屿改造，航平船游于次日登场",
+          "npcIds": ["npc-tkka", "npc-kpp"]
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "eyebrow": "FREE UPDATES",
+      "title": "2.0 / 3.0 免费更新",
+      "summary": "这些内容随本体免费更新加入，不需要拥有快乐家乐园 DLC；部分设施仍受本体发展进度限制",
+      "steps": [
+        {
+          "id": "update-2-roost",
+          "title": "博物馆咖啡",
+          "condition": "完成艺术馆与航平船游前置，并向鱼类、昆虫、海洋生物、化石和艺术品各捐过至少 1 件，再按傅达的委托找到老板",
+          "version": "2.0",
+          "npcIds": ["npc-pge"]
+        },
+        {
+          "id": "update-2-harv",
+          "title": "巴猎岛合作广场",
+          "condition": "向俑俑捐 10 万铃钱逐个开设店铺；然然、薛革、狐利和骆岚会在主岛与巴猎岛之间轮换驻点",
+          "version": "2.0",
+          "npcIds": ["npc-slo", "npc-skk", "npc-fox", "npc-cml"]
+        },
+        {
+          "id": "update-2-services",
+          "title": "改造、造型、占卜与收纳",
+          "condition": "扩建翻新店、美发沙龙、占卜店和寿伯存储点；秋季橡伯会替代寿伯，每天首次交谈赠送橡栗，并继续提供家中收纳存取",
+          "version": "2.0",
+          "npcIds": ["npc-alp", "npc-alw", "npc-poo", "npc-bpt", "npc-ttla", "npc-dnk"]
+        },
+        {
+          "id": "update-2-boat",
+          "title": "航平船游",
+          "condition": "首场 K.K. 演出后开放，每天由航平载往季节或时间可能与主岛不同的离岛",
+          "version": "2.0",
+          "npcIds": ["npc-kpp"]
+        },
+        {
+          "id": "update-3-hotel",
+          "title": "度假酒店",
+          "condition": "更新到 3.0 并已解锁航平后，以 3 星岛屿开放码头酒店；航平一家负责前台、客房、医院与礼品店",
+          "version": "3.0",
+          "npcIds": ["npc-kps", "npc-kpm", "npc-kpg", "npc-boa"]
+        },
+        {
+          "id": "update-3-resetti",
+          "title": "电源叔叔整理服务",
+          "condition": "更新到 3.0 后在岛上首次与电源叔叔交谈，即可了解用整理服务清理指定区域或全岛的玩法",
+          "version": "3.0",
+          "npcIds": ["npc-mol"]
+        }
+      ]
+    },
+    {
+      "id": "dlc",
+      "eyebrow": "HAPPY HOME PARADISE",
+      "title": "快乐家乐园 DLC",
+      "summary": "需要完整游戏及付费 DLC 或 Expansion Pack 会员；度假群岛进度按玩家账号单独保存",
+      "steps": [
+        {
+          "id": "dlc-start",
+          "title": "加入 Paradise Planning",
+          "condition": "拥有 DLC 后从机场选择上班，前往度假群岛并见到巧美、尼可与纳提，完成第一栋度假别墅",
+          "npcIds": ["npc-otg", "npc-mnc", "npc-man"]
+        },
+        {
+          "id": "dlc-10",
+          "title": "完成 10 栋别墅",
+          "condition": "持续为客人设计别墅，完成第 10 栋时团队会举行纪念活动，继续推进学校、医院、餐厅与咖啡店等设施任务",
+          "npcIds": ["npc-otg", "npc-mnc", "npc-man", "npc-chm"]
+        },
+        {
+          "id": "dlc-30",
+          "title": "30 栋与服装店",
+          "condition": "完成 30 栋别墅并设计服装店后，纳提会邀请 DJ KK 来岛举办音乐节；随后可在主岛改造居民住宅",
+          "npcIds": ["npc-man", "npc-tkkb"]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Nintendo：2.0 免费更新与快乐家乐园 DLC FAQ",
+      "url": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/56669"
+    },
+    {
+      "label": "Nintendo：动物森友会 3.0 免费更新",
+      "url": "https://animalcrossing.nintendo.com/new-horizons/update-3-0/"
+    },
+    {
+      "label": "Nookipedia：快乐家乐园",
+      "url": "https://nookipedia.com/wiki/Animal_Crossing%3A_New_Horizons_%E2%80%93_Happy_Home_Paradise"
+    }
+  ]
+}
