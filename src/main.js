@@ -133,7 +133,7 @@ function step(id, index, order) {
   return `<article class="step-card"><div class="step-heading"><span class="step-num">${String(index + 1).padStart(2, "0")}</span><h3>培育${name}</h3><span class="odds">${pct(odds)}</span></div>
   <div class="equation">${parent(a)}<b>×</b>${parent(b)}<b>${icon("arrow", 23)}</b><div class="outcome">${plant(sp, c, name, last ? "目标花色" : "留作下一步亲本")}</div></div>
   ${routeFormula(sp, id, result)}
-  <div class="step-foot"><span>${last ? "保留新长出的" + name + "。" : "移出并保留新长出的" + name + "。"}</span><button data-use="${id}">${icon("calc", 15)}用这对亲本试算</button></div></article>`;
+  <div class="step-foot"><span>${last ? "保留新长出的" + name : "移出并保留新长出的" + name}</span><button data-use="${id}">${icon("calc", 15)}用这对亲本试算</button></div></article>`;
 }
 function notes() {
   return `<aside class="notes"><span class="tape" aria-hidden="true"></span><div class="note-title">${icon("book", 21)}花圃笔记</div>
