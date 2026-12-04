@@ -1,6 +1,6 @@
 # 动森岛屿手册
 
-《集合啦！动物森友会》玩家的中文岛屿手册。站点包含花卉培育、艺术品、生物图鉴、化石和 K.K. 唱片，配种计算器作为花卉培育页内的试算工具，从路线卡或页面入口进入
+《集合啦！动物森友会》玩家的中文岛屿手册。站点包含花卉培育、艺术品、生物图鉴、化石、岛民与固定 NPC、K.K. 唱片，配种计算器作为花卉培育页内的试算工具，从路线卡或页面入口进入
 
 ## 运行
 
@@ -72,12 +72,26 @@ pnpm dev
 
 唱片列表和简体中文名来自 [ACNH 数据表](https://github.com/Norviah/animal-crossing/tree/master/json/raw/data)，播放时长按 [Nookipedia 唱片列表](https://nookipedia.com/wiki/Nintendo_Music/Animal_Crossing:_New_Horizons) 核对。专辑封面来自 [ACNH CDN](https://acnhcdn.com/)，K.K. 立绘来自 [Nookipedia](https://nookipedia.com/wiki/K.K._Slider)。全部素材的原始地址记录在[唱片素材清单](public/assets/songs/sources.json)
 
+## 岛民与固定 NPC
+
+从顶部进入「岛民与 NPC」，可在 417 名岛民和 52 名固定 NPC 之间切换。每位角色分别记录「已相遇」和「已有照片」，两类进度互不影响
+
+岛民可按中文名、英文名或口头禅搜索，并可组合种族、性格、性别、爱好、生日月份和进度筛选。固定 NPC 可按名称、职责、地点和进度筛选。首屏使用的社区人气前三名按 [Animal Crossing Portal 人气榜](https://www.animalcrossingportal.com/tier-lists/all-villagers) 更新，当前为玩具熊、雷姆和杰克
+
+中文口头禅来自各角色 Nookipedia 页面的 `zh-phrase` 字段，卡片先显示中文，再以小字保留英文原文。角色种族、性格、爱好、相片、房屋、喜欢的歌曲与官方人物资料来自 [ACNH 数据表](https://github.com/Norviah/animal-crossing/tree/master/json/raw/data)
+
+岛民进度独立保存在当前浏览器。顶部「岛民存档」可导出或导入 JSON，存档使用稳定的角色 ID，并分别保存岛民、固定 NPC 和 Amiibo 角色记录。损坏或重复 ID 的备份会被拒绝，现有进度不会被覆盖。Amiibo 专属角色保留在隐藏地址 `#npc-archive`
+
+运行 `pnpm sync:characters` 可重新同步角色数据、中文翻译、口头禅和本地 WebP 素材。图标、相片和房屋素材共 1,385 张，原始地址记录在[岛民素材清单](public/assets/villagers/sources.json)与[ NPC 素材清单](public/assets/npcs/sources.json)
+
+岛民卡片按每批 30 张自动随滚动加载，首批之后的头像和房屋图使用浏览器懒加载。固定 NPC 详情中的博物馆、机场、服务处、商店、裁缝屋与酒店使用本地保存的游戏地图图标，运行 `pnpm sync:facilities` 可按[设施素材清单](public/assets/facilities/sources.json)重新同步
+
 ## 界面设计工具
 
 运行 `pnpm setup:design` 会把固定版本的 Impeccable 安装到本机的 `.agents/skills/impeccable/`。安装结果和 Codex 钩子属于开发工具，不纳入 Git。在本项目的 Codex 对话中可使用 `$impeccable polish` 打磨界面，在 Windows 上运行以下命令可检查页面源码
 
 ```powershell
-& ./.agents/skills/impeccable/scripts/impeccable.cmd detect src/main.js src/style.css src/art.js src/art.css src/catalog.js src/catalog.css src/fossils.js src/fossils.css src/music.js src/music.css index.html
+& ./.agents/skills/impeccable/scripts/impeccable.cmd detect src/main.js src/style.css src/art.js src/art.css src/catalog.js src/catalog.css src/fossils.js src/fossils.css src/music.js src/music.css src/villagers.js src/villagers.css index.html
 ```
 
 ## 许可

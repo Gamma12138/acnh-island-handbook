@@ -2,6 +2,7 @@ import { museumPage, mountMuseum } from "./catalog.js";
 import { artPage, mountArt } from "./art.js";
 import { fossilPage, mountFossils } from "./fossils.js";
 import { musicPage, mountMusic } from "./music.js";
+import { villagersPage, mountVillagers } from "./villagers.js";
 import "./style.css";
 import {
   flowers,
@@ -18,6 +19,7 @@ const state = {
   sp: "rose",
   target: "blue",
   view: "routes",
+  islanderTab: "villagers",
   a: "seed:white",
   b: "seed:white",
 };
@@ -50,8 +52,8 @@ function hero() {
 }
 function header() {
   return `<header><div class="header-inner"><a class="brand" href="#routes" data-home><span class="brandmark">${icon("leaf", 29)}</span><span>动森岛屿手册<small>ISLAND HANDBOOK</small></span></a>
-  <nav aria-label="主导航"><a href="#routes" ${["routes", "calculator"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("sprout", 17)}花卉培育</a><a href="#art" ${state.view === "art" ? 'aria-current="page"' : ""}>${icon("art",17)}艺术品</a><a href="#museum" ${state.view === "museum" ? 'aria-current="page"' : ""}>${icon("book",17)}生物图鉴</a><a href="#fossils" ${state.view === "fossils" ? 'aria-current="page"' : ""}>${icon("fossil",17)}化石</a><a href="#songs" ${state.view === "songs" ? 'aria-current="page"' : ""}>${icon("music",17)}K.K. 唱片</a></nav>
-  ${state.view === "songs" ? `<button data-music-backup class="help">${icon("music", 16)}<span>唱片存档</span></button>` : ["museum", "art", "fossils"].includes(state.view) ? `<button data-backup class="help">${icon("museum", 16)}<span>博物馆存档</span></button>` : `<button data-guide class="help">${icon("book", 16)}<span>培育指南</span></button>`}</div></header>`;
+  <nav aria-label="主导航"><a href="#routes" ${["routes", "calculator"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("sprout", 17)}花卉培育</a><a href="#art" ${state.view === "art" ? 'aria-current="page"' : ""}>${icon("art",17)}艺术品</a><a href="#museum" ${state.view === "museum" ? 'aria-current="page"' : ""}>${icon("book",17)}生物图鉴</a><a href="#fossils" ${state.view === "fossils" ? 'aria-current="page"' : ""}>${icon("fossil",17)}化石</a><a href="#islanders" ${["islanders", "npcArchive"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("users",17)}岛民与 NPC</a><a href="#songs" ${state.view === "songs" ? 'aria-current="page"' : ""}>${icon("music",17)}K.K. 唱片</a></nav>
+  ${state.view === "songs" ? `<button data-music-backup class="help">${icon("music", 16)}<span>唱片存档</span></button>` : ["islanders", "npcArchive"].includes(state.view) ? `<button data-villager-backup class="help">${icon("users", 16)}<span>岛民存档</span></button>` : ["museum", "art", "fossils"].includes(state.view) ? `<button data-backup class="help">${icon("museum", 16)}<span>博物馆存档</span></button>` : `<button data-guide class="help">${icon("book", 16)}<span>培育指南</span></button>`}</div></header>`;
 }
 function selection() {
   const { sp, target, view } = state;
@@ -236,7 +238,7 @@ function guide() {
     <div class="references"><a href="https://aiterusawato.github.io/satogu/acnh/flowers/advanced.html" target="_blank" rel="noreferrer">花卉繁殖研究 ↗</a><a href="https://yuexr.github.io/acnh/bluerose.html" target="_blank" rel="noreferrer">蓝玫瑰路线来源 ↗</a></div></dialog>`;
 }
 function render(focus) {
-  document.title = ({art:"艺术品收集", fossils:"化石收藏", songs:"K.K. 唱片收藏", museum:"生物图鉴", calculator:"配种计算器", routes:"花卉培育"})[state.view] + " · 动森岛屿手册";
+  document.title = ({art:"艺术品收集", fossils:"化石收藏", songs:"K.K. 唱片收藏", museum:"生物图鉴", islanders: state.islanderTab === "npcs" ? "固定 NPC 图鉴" : "岛民图鉴", npcArchive:"Amiibo 角色档案", calculator:"配种计算器", routes:"花卉培育"})[state.view] + " · 动森岛屿手册";
   const content =
     state.view === "museum"
       ? museumPage()
@@ -244,20 +246,32 @@ function render(focus) {
         ? artPage()
         : state.view === "fossils"
           ? fossilPage()
+        : state.view === "islanders"
+          ? villagersPage(state.islanderTab)
+        : state.view === "npcArchive"
+          ? villagersPage("archive")
         : state.view === "songs"
           ? musicPage()
         : hero() + selection() + (state.view === "routes" ? routes() : calculator());
   app.innerHTML =
     header() +
     `<main>${content}</main><footer><span>${icon("leaf", 15)}动森岛屿手册</span><small>游戏素材 © Nintendo · 玩家制作</small></footer>` +
-    (["museum", "art", "fossils", "songs"].includes(state.view) ? "" : guide());
+    (["museum", "art", "fossils", "islanders", "npcArchive", "songs"].includes(state.view) ? "" : guide());
   if (state.view === "museum") mountMuseum();
   if (state.view === "art") mountArt();
   if (state.view === "fossils") mountFossils();
+  if (state.view === "islanders") mountVillagers(state.islanderTab);
+  if (state.view === "npcArchive") mountVillagers("archive");
   if (state.view === "songs") mountMusic();
   if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
 }
 function viewFromHash() {
+  const islanderRoute = location.hash.match(/^#islanders(?:\/(villagers|npcs))?$/);
+  if (islanderRoute) {
+    state.islanderTab = islanderRoute[1] || "villagers";
+    return "islanders";
+  }
+  if (location.hash === "#npc-archive") return "npcArchive";
   return ["#calculator","#art","#fossils","#songs","#museum"].includes(location.hash) ? location.hash.slice(1) : "routes";
 }
 function showView(view, scroll = false) {
@@ -265,7 +279,7 @@ function showView(view, scroll = false) {
   if (location.hash !== "#" + view) history.pushState(null, "", "#" + view);
   render();
   if (!scroll)
-    app.querySelector("nav [aria-current]").focus({ preventScroll: true });
+    app.querySelector("nav [aria-current]")?.focus({ preventScroll: true });
   if (scroll) {
     const el = app.querySelector(".work-area");
     el.tabIndex = -1;
@@ -277,6 +291,7 @@ app.addEventListener("click", (e) => {
   const el = e.target.closest("button,a");
   if (!el) return;
   if (el.hasAttribute("data-music-backup")) return app.querySelector("#music-backup")?.showModal();
+  if (el.hasAttribute("data-villager-backup")) return app.querySelector("#villager-backup")?.showModal();
   if (el.hasAttribute("data-backup")) return app.querySelector("#museum-backup").showModal();
   if (el.hasAttribute("data-guide"))
     return app.querySelector("dialog").showModal();

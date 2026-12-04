@@ -1,0 +1,233 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import villagersData from "../src/data/villagers.json" with { type: "json" };
+import npcData from "../src/data/npcs.json" with { type: "json" };
+import {
+  activeNpcs,
+  archiveNpcs,
+  emptySave,
+  matchingNpcs,
+  matchingVillagers,
+  parseSave,
+  toggleProgress,
+  villagers,
+} from "../src/villager-store.js";
+
+const baseFilters = {
+  query: "",
+  species: "all",
+  personality: "all",
+  gender: "all",
+  hobby: "all",
+  birthdayMonth: "all",
+  category: "all",
+  metStatus: "all",
+  photoStatus: "all",
+};
+
+test("Islander catalog contains all 417 current villagers and local WebPs", () => {
+  assert.equal(villagers.length, 417);
+  assert.equal(new Set(villagersData.map((row) => row.id)).size, 417);
+  assert.equal(new Set(villagersData.map((row) => row.name)).size, 417);
+
+  for (const row of villagersData) {
+    assert.match(row.name, /[\u3400-\u9fff]/, `${row.nameEn} 缺少中文名`);
+    assert.ok(row.nameEn);
+    assert.ok(
+      String(row.catchphraseZh ?? "").trim(),
+      `${row.nameEn} 缺少中文口头禅`,
+    );
+    for (const [field, value] of [
+      ["种族", row.species],
+      ["性格", row.personality],
+      ["性别", row.gender],
+      ["爱好", row.hobby],
+    ]) {
+      assert.match(value, /[\u3400-\u9fff]/, `${row.nameEn} 的${field}未翻译`);
+    }
+    assert.ok(["男", "女"].includes(row.gender), `${row.nameEn} 的性别写法应为男或女`);
+    for (const file of [row.icon, row.photo, row.house]) {
+      assert.ok(
+        existsSync(new URL(`../public/assets/${file}`, import.meta.url)),
+        `${row.name} 缺少 ${file}`,
+      );
+    }
+  }
+
+  const currentNames = new Set(villagers.map((row) => row.nameEn));
+  for (const name of ["Mineru", "Tulin", "Cece", "Viché"]) {
+    assert.ok(currentNames.has(name), `缺少 3.0 岛民 ${name}`);
+  }
+});
+
+test("Fixed NPC and amiibo archive lists are complete and do not overlap", () => {
+  assert.equal(activeNpcs.length, 52);
+  assert.equal(archiveNpcs.length, 15);
+  assert.equal(npcData.length, 67);
+
+  const activeIds = new Set(activeNpcs.map((row) => row.id));
+  const archiveIds = new Set(archiveNpcs.map((row) => row.id));
+  assert.equal(activeIds.size, activeNpcs.length);
+  assert.equal(archiveIds.size, archiveNpcs.length);
+  for (const id of activeIds) assert.ok(!archiveIds.has(id));
+
+  assert.ok(activeNpcs.some((row) => row.nameEn === "Wisp"));
+  assert.ok(activeNpcs.some((row) => row.nameEn === "Timmy"));
+  assert.ok(activeNpcs.some((row) => row.nameEn === "Tommy"));
+  assert.ok(activeNpcs.some((row) => row.nameEn === "Snowboy"));
+  assert.ok(archiveNpcs.some((row) => row.nameEn === "Blanca"));
+
+  const don = activeNpcs.find((row) => row.nameEn === "Don");
+  const resetti = activeNpcs.find((row) => row.nameEn === "Resetti");
+  assert.equal(don.name, "开关叔叔");
+  assert.match(don.role, /2\.0/);
+  assert.equal(resetti.name, "电源叔叔");
+  assert.match(resetti.role, /3\.0\.0/);
+  assert.match(resetti.description, /整理服务/);
+
+  for (const row of npcData) {
+    assert.ok(row.name, `${row.nameEn} 缺少中文或官方显示名`);
+    for (const file of [row.icon, row.photo]) {
+      assert.ok(
+        existsSync(new URL(`../public/assets/${file}`, import.meta.url)),
+        `${row.name} 缺少 ${file}`,
+      );
+    }
+  }
+});
+
+test("Islander filters combine search, profile, status and birthday month", () => {
+  const save = emptySave();
+  save.met.villagers = ["villager-der12", "villager-der11", "villager-cat23"];
+  save.photos.villagers = ["villager-der12"];
+
+  const winterDeer = matchingVillagers(
+    {
+      ...baseFilters,
+      species: "Deer",
+      birthdayMonth: "10",
+      metStatus: "met",
+    },
+    save,
+  );
+  assert.ok(winterDeer.some((row) => row.nameEn === "Shino"));
+  assert.ok(winterDeer.every((row) => row.speciesEn === "Deer"));
+
+  const needPhoto = matchingVillagers(
+    {
+      ...baseFilters,
+      query: "Raymond",
+      metStatus: "met",
+      photoStatus: "missing",
+    },
+    save,
+  );
+  assert.deepEqual(
+    needPhoto.map((row) => row.nameEn),
+    ["Raymond"],
+  );
+
+  const chineseCatchphrase = matchingVillagers(
+    { ...baseFilters, query: villagers.find((row) => row.nameEn === "Derwin").catchphraseZh },
+    save,
+  );
+  assert.ok(
+    chineseCatchphrase.some((row) => row.nameEn === "Derwin"),
+    "中文口头禅应参与岛民搜索",
+  );
+});
+
+test("NPC filters keep active and archive progress independent", () => {
+  const save = emptySave();
+  save.met.npcs = ["npc-owl"];
+  save.met.archive = ["npc-mka"];
+  save.photos.npcs = ["npc-owl"];
+
+  assert.deepEqual(
+    matchingNpcs(
+      { ...baseFilters, query: "博物馆", metStatus: "met" },
+      save,
+      "npcs",
+    ).map((row) => row.nameEn),
+    ["Blathers"],
+  );
+  assert.deepEqual(
+    matchingNpcs(
+      { ...baseFilters, metStatus: "met" },
+      save,
+      "archive",
+    ).map((row) => row.nameEn),
+    ["Blanca"],
+  );
+});
+
+test("Met and photo checkboxes do not change each other", () => {
+  const initial = emptySave();
+  const met = toggleProgress(initial, "met", "villagers", "villager-der12", true);
+  assert.deepEqual(met.met.villagers, ["villager-der12"]);
+  assert.deepEqual(met.photos.villagers, []);
+
+  const photographed = toggleProgress(
+    met,
+    "photos",
+    "villagers",
+    "villager-der12",
+    true,
+  );
+  assert.deepEqual(photographed.met.villagers, ["villager-der12"]);
+  assert.deepEqual(photographed.photos.villagers, ["villager-der12"]);
+
+  const forgotPhoto = toggleProgress(
+    photographed,
+    "photos",
+    "villagers",
+    "villager-der12",
+    false,
+  );
+  assert.deepEqual(forgotPhoto.met.villagers, ["villager-der12"]);
+  assert.deepEqual(forgotPhoto.photos.villagers, []);
+});
+
+test("Islander backup parser accepts version one and rejects unsafe archives", () => {
+  const valid = emptySave();
+  valid.met.villagers.push("villager-der12");
+  valid.photos.npcs.push("npc-rco");
+  valid.met.archive.push("npc-mka");
+  assert.deepEqual(
+    parseSave(JSON.stringify(valid)),
+    valid,
+  );
+
+  assert.throws(
+    () => parseSave(JSON.stringify({ ...valid, version: 2 })),
+    /版本/,
+  );
+  assert.throws(
+    () =>
+      parseSave(
+        JSON.stringify({
+          ...valid,
+          met: {
+            ...valid.met,
+            villagers: ["villager-unknown"],
+          },
+        }),
+      ),
+    /相遇/,
+  );
+  assert.throws(
+    () =>
+      parseSave(
+        JSON.stringify({
+          ...valid,
+          photos: {
+            ...valid.photos,
+            npcs: ["npc-rco", "npc-rco"],
+          },
+        }),
+      ),
+    /照片/,
+  );
+});
+

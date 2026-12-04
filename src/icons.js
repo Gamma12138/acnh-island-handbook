@@ -23,6 +23,12 @@ const paths = {
     '<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M8 4h10M9 11h6m-6 4h4"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  camera: '<path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/>',
+  home: '<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>',
+  heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>',
+  quote: '<path d="M3 12h5v5H4a1 1 0 0 1-1-1v-4Zm9 0h5v5h-4a1 1 0 0 1-1-1v-4Z"/><path d="M5 12c0-4 2-6 5-7m4 7c0-4 2-6 5-7"/>',
   shuffle:
     '<path d="M3 6h3c4 0 8 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3.4-2 5-4.6M13 9.5C15 6.5 16 6 18 6h3m-4-4 4 4-4 4"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
