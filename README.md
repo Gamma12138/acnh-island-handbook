@@ -1,6 +1,6 @@
 # 动森岛屿手册
 
-《集合啦！动物森友会》玩家的中文园艺手册。首页从蓝玫瑰的四步培育路线开始，可切换八种花卉的全部杂交目标花色
+《集合啦！动物森友会》玩家的中文岛屿手册。站点包含花卉培育、配种计算器、生物图鉴和艺术品收集
 
 ## 运行
 
@@ -44,12 +44,24 @@ pnpm dev
 
 图鉴使用 [ACNH 数据表](https://github.com/Norviah/animal-crossing/tree/master/json/raw/data) 的两半球逐月记录、游戏简体中文名称和内部 ID。图标原始地址见[生物素材清单](public/assets/critters/sources.json)，本地统一使用 WebP
 
+## 艺术品收集
+
+从顶部进入「艺术品」可查询游戏内的 43 件艺术品，包括 30 幅画作和 13 座雕塑。可按名称或原作名搜索，筛选画作、雕塑和未捐赠展品，并展开查看正品与赝品的对照图及鉴别要点
+
+43 件艺术品中有 27 件可能出现赝品，另外 16 件没有赝品版本。页面使用狐利的透明全身素材，并以馆藏进度展示画作和雕塑分别还缺多少件
+
+「端庄的名画」「俊俏的名画」和「漂亮的名画」各有 2 种赝品变化。详情区会同时标明多版本提示，并列出可观察的差异。蒙娜丽莎对应的「有名的名画」只有 1 种赝品，鉴别点是真品没有明显眉毛
+
+艺术品与生物图鉴共用「博物馆存档」中的同一份收集记录和半球偏好。浏览器会自动保留全部进度，JSON 备份会同时包含鱼类、昆虫、海洋生物和艺术品，旧版生物图鉴存档也能自动迁移
+
+艺术品名称、类别和内部 ID 按 [ACNH 数据表](https://github.com/Norviah/animal-crossing/tree/master/json/raw/data) 核对。图标和画作原图来自 [ACNH CDN](https://acnhcdn.com/)，狐利立绘来自 [Nookipedia](https://nookipedia.com/wiki/Redd)，全部素材的原始地址记录在[艺术品素材清单](public/assets/artworks/sources.json)，本地图片统一为 WebP
+
 ## 界面设计工具
 
 运行 `pnpm setup:design` 会把固定版本的 Impeccable 安装到本机的 `.agents/skills/impeccable/`。安装结果和 Codex 钩子属于开发工具，不纳入 Git。在本项目的 Codex 对话中可使用 `$impeccable polish` 打磨界面，在 Windows 上运行以下命令可检查页面源码
 
 ```powershell
-& ./.agents/skills/impeccable/scripts/impeccable.cmd detect src/main.js src/style.css index.html
+& ./.agents/skills/impeccable/scripts/impeccable.cmd detect src/main.js src/style.css src/art.js src/art.css index.html
 ```
 
 ## 许可
