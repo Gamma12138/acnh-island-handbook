@@ -217,7 +217,7 @@
   justify-content: center;
   gap: 6px;
   min-height: 40px;
-  padding: 5px 13px;
+  padding: 5px 14px 5px 10px;
   border-radius: 8px;
   font-weight: 650;
 }
@@ -242,7 +242,7 @@
 }
 .catalog-filters {
   flex-wrap: wrap;
-  align-items: end;
+  align-items: center;
   gap: 14px;
   margin-top: 14px;
   padding-top: 13px;
@@ -262,6 +262,57 @@
 .catalog-filters label.catalog-search {
   position: relative;
   display: block;
+}
+.catalog-filters label.catalog-select {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+}
+.catalog-select.catalog-month {
+  width: 168px;
+}
+.catalog-select.catalog-hour {
+  width: 148px;
+}
+.catalog-select-icon,
+.catalog-select-arrow {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  color: #768273;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.catalog-select-icon {
+  left: 11px;
+}
+.catalog-select-arrow {
+  right: 10px;
+  transition: transform 180ms ease;
+}
+.catalog-select-value {
+  position: absolute;
+  top: 50%;
+  right: 36px;
+  left: 37px;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  overflow: hidden;
+  color: #304534;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1;
+  pointer-events: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+.catalog-select-value .is-current {
+  color: #9a6b25;
+  font-weight: 700;
 }
 .catalog-search > svg {
   position: absolute;
@@ -286,6 +337,52 @@
   font-weight: 450;
   min-width: 0;
   width: 100%;
+}
+.catalog-filters select {
+  appearance: none;
+  padding: 5px 36px 5px 37px;
+  color: transparent;
+  cursor: pointer;
+  -webkit-text-fill-color: transparent;
+}
+.catalog-filters select option {
+  color: #304534;
+  -webkit-text-fill-color: #304534;
+}
+.catalog-filters select option.catalog-current-option {
+  color: #9a6b25;
+  font-weight: 700;
+  -webkit-text-fill-color: #9a6b25;
+}
+.catalog-filters select::-ms-expand {
+  display: none;
+}
+.catalog-select:hover select,
+.catalog-select:focus-within select {
+  border-color: #9fae95;
+  background-color: #fffefb;
+}
+.catalog-select:hover .catalog-select-arrow,
+.catalog-select:focus-within .catalog-select-arrow {
+  transform: translateY(2px);
+}
+.catalog-hour:hover .clock-hands,
+.catalog-hour:focus-within .clock-hands {
+  animation: catalog-clock-tick 560ms cubic-bezier(0.22, 0.8, 0.22, 1);
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+@keyframes catalog-clock-tick {
+  0% { transform: rotate(0); }
+  48% { transform: rotate(-32deg); }
+  76% { transform: rotate(8deg); }
+  100% { transform: rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-hour:hover .clock-hands,
+  .catalog-hour:focus-within .clock-hands {
+    animation: none;
+  }
 }
 .catalog-filters input[type="search"]:focus-visible {
   outline: 3px solid #ad742f;
@@ -658,7 +755,7 @@
     padding: 12px;
   }
   .catalog-kinds button {
-    padding: 4px 8px;
+    padding: 4px 10px 4px 6px;
     font-size: 14px;
   }
   .catalog-filters {
@@ -666,6 +763,12 @@
   }
   .catalog-filters label:first-child {
     flex: 1 0 100%;
+  }
+  .catalog-select.catalog-month {
+    width: 165px;
+  }
+  .catalog-select.catalog-hour {
+    width: 142px;
   }
   .catalog-filters .catalog-status {
     flex: 1 0 100%;

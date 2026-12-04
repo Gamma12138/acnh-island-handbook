@@ -17,9 +17,10 @@ import {
   storageKey,
 } from "./museum-store.js";
 
+const currentMonth = new Date().getMonth() + 1;
 const filters = {
   kind: "fish",
-  month: new Date().getMonth() + 1,
+  month: currentMonth,
   hour: null,
   query: "",
   status: "all",
@@ -76,9 +77,21 @@ const total = (kind) => catalog.filter((row) => row.kind === kind).length;
 const count = (kind, data) => countCritters(data, kind);
 const countAll = (data) =>
   Object.keys(kinds).reduce((sum, kind) => sum + count(kind, data), 0);
-const option = (v, label, chosen) =>
-  `<option value="${v}" ${chosen ? "selected" : ""}>${label}</option>`;
+const option = (v, label, chosen, className = "") =>
+  `<option value="${v}"${className ? ` class="${className}"` : ""} ${chosen ? "selected" : ""}>${label}</option>`;
 const hemiName = (hemisphere) => (hemisphere === "north" ? "北半球" : "南半球");
+const monthDisplay = (month) =>
+  month
+    ? `<span${month === currentMonth ? ' class="is-current"' : ""}>${month}月</span>`
+    : "<span>全年</span>";
+const hourDisplay = (hour) =>
+  hour === null ? "不限时段" : String(hour).padStart(2, "0") + ":00";
+function refreshFilterDisplays() {
+  const month = $("[data-month-display]");
+  const hour = $("[data-hour-display]");
+  if (month) month.innerHTML = monthDisplay(filters.month);
+  if (hour) hour.textContent = hourDisplay(filters.hour);
+}
 function categories() {
   return Object.entries(kinds)
     .map(
@@ -89,6 +102,24 @@ function categories() {
 }
 export function museumPage() {
   reloadSave();
+  const monthOptions = [
+    option(0, "全年", !filters.month),
+    ...Array.from({ length: 12 }, (_, index) => {
+      const month = index + 1;
+      return option(
+        month,
+        month + "月",
+        filters.month === month,
+        month === currentMonth ? "catalog-current-option" : "",
+      );
+    }),
+  ].join("");
+  const hourOptions = [
+    option("", "不限时段", filters.hour === null),
+    ...Array.from({ length: 24 }, (_, hour) =>
+      option(hour, String(hour).padStart(2, "0") + ":00", filters.hour === hour),
+    ),
+  ].join("");
   return `<section id="museum"><div class="museum-title">
     <div class="museum-hero-copy">
       <span class="museum-kicker">ISLAND MUSEUM FIELD GUIDE</span>
@@ -104,8 +135,8 @@ export function museumPage() {
     <div class="museum-controls"><div class="museum-switches"><div class="catalog-kinds" role="group" aria-label="生物类别">${categories()}</div>
     <div class="hemispheres" role="group" aria-label="岛屿半球">${["north", "south"].map((h) => `<button data-hemi="${h}" aria-pressed="${save.hemisphere === h}">${hemiName(h)}</button>`).join("")}</div></div>
     <div class="catalog-filters"><label class="catalog-search" aria-label="搜索生物">${icon("search", 17)}<input type="search" id="critter-query" placeholder="搜索中文名" aria-label="搜索生物"></label>
-    <label>月份<select id="critter-month">${option(0, "全年", !filters.month)}${Array.from({ length: 12 }, (_, i) => option(i + 1, i + 1 + "月" + (i + 1 === new Date().getMonth() + 1 ? "（本月）" : ""), filters.month === i + 1)).join("")}</select></label>
-    <label>时段<select id="critter-hour">${option("", "不限时段", filters.hour === null)}${Array.from({ length: 24 }, (_, i) => option(i, String(i).padStart(2, "0") + ":00", filters.hour === i)).join("")}</select></label>
+    <label class="catalog-select catalog-month" title="月份"><span class="catalog-select-icon">${icon("calendar", 17)}</span><span class="catalog-select-value" data-month-display aria-hidden="true">${monthDisplay(filters.month)}</span><select id="critter-month" aria-label="月份">${monthOptions}</select><span class="catalog-select-arrow">${icon("down", 15)}</span></label>
+    <label class="catalog-select catalog-hour" title="时段"><span class="catalog-select-icon">${icon("clock", 17)}</span><span class="catalog-select-value" data-hour-display aria-hidden="true">${hourDisplay(filters.hour)}</span><select id="critter-hour" aria-label="时段">${hourOptions}</select><span class="catalog-select-arrow">${icon("down", 15)}</span></label>
     <button class="catalog-status" id="critter-status" type="button" data-status="${filters.status}" aria-label="馆藏状态：${catalogStatusLabels[filters.status]}，点击切换">${catalogStatusLabels[filters.status]}</button></div></div>
     <p id="save-warning" role="status"></p><div class="catalog-heading"><div><h2 id="catalog-name"></h2><span id="catalog-count" role="status"></span></div><span id="museum-progress"></span></div>
     <div id="catalog-list"></div>${museumBackupDialog()}</section>`;
@@ -155,6 +186,7 @@ function card(row, donated, lazy) {
 }
 function refresh() {
   if (!$("#museum")) return;
+  refreshFilterDisplays();
   const rows = matching(filters, save);
   const donated = new Set(save.donated.critters);
   $("#catalog-name").textContent = kinds[filters.kind];
