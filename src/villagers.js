@@ -568,6 +568,10 @@ function npcCard(row, met, photo, lazy) {
       <figure class="npc-photo"><img src="${assets}${row.photo}" alt="${row.name}照片素材" width="640" height="640" loading="lazy" decoding="async"><figcaption>${icon("camera", 14)}${photo ? "照片已归档" : "官方照片素材"}</figcaption></figure>
       <section class="npc-role-note"><span>在这里做什么</span><p>${row.description}</p>${facilityDetail(row)}</section>
       ${npcUnlockNote(row, access)}
+      ${access.tip ? `<section class="npc-unlock-note" aria-label="${escapeHtml(access.tip.title)}">
+        <span class="npc-unlock-icon">${icon("help", 16)}</span>
+        <div><small>${escapeHtml(access.tip.title)}</small><p>${escapeHtml(access.tip.text)}</p></div>
+      </section>` : ""}
       ${npcResidencyNote(row)}
     </div>
   </article>`;
