@@ -455,6 +455,7 @@ main {
   flex-wrap: wrap;
   gap: 12px;
   margin: 0 0 12px;
+  padding-inline: 8px;
 }
 .section-title h2 {
   font-size: 24px;
