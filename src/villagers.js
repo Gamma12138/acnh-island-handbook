@@ -19,6 +19,22 @@ import {
   mountVillagerBackup,
   villagerBackupDialog,
 } from "./villager-backup.js";
+import {
+  eventRangesForBothHemispheres,
+  formatRange,
+  rangeContains,
+  rangesIntersectMonth,
+  resolveEventRanges,
+} from "./event-calendar.js";
+import {
+  birthdaysInMonth,
+  daysInMonth,
+  isValidBirthday,
+  loadPlayerBirthday,
+  nextBirthday,
+  savePlayerBirthday,
+} from "./birthday.js";
+import eventGuide from "./data/event-guide.json";
 import npcAccess from "./data/npc-access.json";
 import npcFlow from "./data/npc-flow.json";
 
@@ -79,11 +95,43 @@ const filtersByMode = {
 let save = emptySave();
 let warning = "";
 let mountedMode = "villagers";
+let playerBirthday = loadPlayerBirthday();
 const openCards = new Set();
 const visibleLimits = {
   villagers: pageSize,
   npcs: pageSize,
   archive: pageSize,
+};
+const currentDate = new Date();
+const currentYear = currentDate.getFullYear();
+const currentMonth = currentDate.getMonth() + 1;
+const eventFilters = {
+  festivalMonth: "all",
+  shoppingMonth: String(currentMonth),
+  shoppingType: "all",
+};
+const birthdayFilters = {
+  month: currentMonth,
+};
+const eventModeIds = [
+  "events/festivals",
+  "events/requests",
+  "events/birthdays",
+];
+const shoppingItemsById = new Map(
+  eventGuide.shoppingItems.map((item) => [item.id, item]),
+);
+const requestCount = eventGuide.requestGroups.reduce(
+  (total, group) => total + group.requests.length,
+  0,
+);
+const itemTypeLabels = {
+  all: "全部",
+  furniture: "家具",
+  clothing: "服饰",
+  interior: "室内",
+  tool: "工具",
+  other: "其他",
 };
 let resultObserver;
 
@@ -237,6 +285,27 @@ function heroCards(mode) {
       activeNpcs.find((row) => row.nameEn === "Lottie"),
     ];
   }
+  if (mode === "events/festivals") {
+    return [
+      activeNpcs.find((row) => row.nameEn === "Isabelle"),
+      activeNpcs.find((row) => row.nameEn === "C.J."),
+      activeNpcs.find((row) => row.nameEn === "Flick"),
+    ];
+  }
+  if (mode === "events/requests") {
+    return [
+      activeNpcs.find((row) => row.nameEn === "Gulliver"),
+      activeNpcs.find((row) => row.nameEn === "Wisp"),
+      activeNpcs.find((row) => row.nameEn === "Pascal"),
+    ];
+  }
+  if (mode === "events/birthdays") {
+    return [
+      villagers.find((row) => row.nameEn === "Stitches"),
+      villagers.find((row) => row.nameEn === "Sherb"),
+      villagers.find((row) => row.nameEn === "Raymond"),
+    ];
+  }
   return [
     archiveNpcs.find((row) => row.nameEn === "Blanca"),
     archiveNpcs.find((row) => row.nameEn === "Booker"),
@@ -244,20 +313,26 @@ function heroCards(mode) {
   ].filter(Boolean);
 }
 
+function isEventMode(mode) {
+  return eventModeIds.includes(mode);
+}
+
 function characterTabs(mode) {
   if (mode === "archive") {
     return `<a class="archive-return" href="#islanders/npcs">${icon("arrow", 15)}返回固定 NPC</a>`;
   }
+  const eventActive = isEventMode(mode);
   return `<div class="character-tabs" role="tablist" aria-label="角色类别">
     <a role="tab" aria-selected="${mode === "villagers"}" aria-current="${mode === "villagers" ? "page" : "false"}" href="#islanders/villagers">${icon("users", 18)}岛民<small>${villagers.length}</small></a>
     <a role="tab" aria-selected="${mode === "npcs"}" aria-current="${mode === "npcs" ? "page" : "false"}" href="#islanders/npcs">${icon("user", 18)}固定 NPC<small>${activeNpcs.length}</small></a>
     <a role="tab" aria-selected="${mode === "flow"}" aria-current="${mode === "flow" ? "page" : "false"}" href="#islanders/flow">${icon("layers", 18)}解锁流程<small>3</small></a>
+    <a class="character-tab-events" role="tab" aria-selected="${eventActive}" aria-current="${eventActive ? "page" : "false"}" href="#islanders/events/festivals">${icon("events", 18)}节日活动/NPC委托<small>${requestCount}</small></a>
   </div>`;
 }
 
 function hero(mode, filters) {
-  const rows = mode === "flow" ? [] : modeRows(mode);
-  const group = mode === "flow" ? "" : modeGroup(mode);
+  const rows = mode === "flow" || isEventMode(mode) ? [] : modeRows(mode);
+  const group = mode === "flow" || isEventMode(mode) ? "" : modeGroup(mode);
   const title =
     mode === "villagers"
       ? "岛民图鉴"
@@ -265,6 +340,12 @@ function hero(mode, filters) {
         ? "固定 NPC 图鉴"
         : mode === "flow"
           ? "NPC 解锁流程"
+          : mode === "events/festivals"
+            ? "节日活动"
+            : mode === "events/requests"
+              ? "NPC 委托"
+              : mode === "events/birthdays"
+                ? "生日日历"
           : "Amiibo 角色档案";
   const kicker =
     mode === "villagers"
@@ -273,6 +354,12 @@ function hero(mode, filters) {
         ? "ISLAND SERVICE DIRECTORY"
         : mode === "flow"
           ? "ISLAND MILESTONES"
+          : mode === "events/festivals"
+            ? "ISLAND EVENT CALENDAR"
+            : mode === "events/requests"
+              ? "ISLAND REQUEST BOARD"
+                : mode === "events/birthdays"
+                  ? "ISLAND BIRTHDAY CALENDAR"
           : "ARCHIVE • AMIIBO ONLY";
   const copy =
     mode === "villagers"
@@ -281,10 +368,22 @@ function hero(mode, filters) {
         ? "整理服务处、商店、活动与度假区里的熟悉面孔，记录你遇见过谁"
         : mode === "flow"
           ? "从服务处和博物馆出发，沿本体主线、免费更新与快乐家乐园 DLC 看懂谁会何时登场"
+          : mode === "events/festivals"
+            ? "按小岛日期查看重点节日，再把 Nook Shopping 的全年季节档期收进同一张活动日历"
+            : mode === "events/requests"
+              ? "把特殊来访、岛民日常、季节事件和度假区任务整理成可以照着完成的流程"
+                : mode === "events/birthdays"
+                  ? "记下你的生日，按月份找到每位岛民的生日，再提前准备一张生日贺卡或一份礼物"
           : "这些角色只会在 amiibo 邀请后登场，是岛屿手册里的一页隐藏名单";
   const progress =
     mode === "flow"
       ? `<span>${icon("layers", 16)}3 段路线</span><span>${icon("unlock", 16)}本体 → 免费更新 → DLC</span>`
+      : mode === "events/festivals"
+        ? `<span>${icon("calendar", 16)}${eventGuide.festivals.length} 个重点活动</span><span>${icon("gift", 16)}${eventGuide.shoppingEvents.length} 档季节商品</span><span>${icon("ticket", 16)}${currentYear} 年自动排期</span>`
+        : mode === "events/requests"
+          ? `<span>${icon("gift", 16)}${requestCount} 条委托流程</span><span>${icon("layers", 16)}${eventGuide.requestGroups.length} 类来源</span>`
+          : mode === "events/birthdays"
+            ? `<span>${icon("cake", 16)}${villagers.length} 位岛民</span><span>${icon("calendar", 16)}按月份查找</span><span>${icon("user", 16)}保存玩家生日</span>`
       : `<span>${icon("users", 16)}已相遇 <strong id="met-total">${countProgress(save, "met", group)} / ${rows.length}</strong></span>
         <span>${icon("camera", 16)}已有照片 <strong id="photo-total">${countProgress(save, "photos", group)} / ${rows.length}</strong></span>`;
   return `<div class="character-hero">
@@ -297,7 +396,7 @@ function hero(mode, filters) {
       </div>
     </div>
     <div class="character-hero-art" aria-hidden="true">
-      <span class="hero-postmark">${mode === "archive" ? "ARCHIVE" : mode === "flow" ? "ROUTE MAP" : "WELCOME"}</span>
+      <span class="hero-postmark">${mode === "archive" ? "ARCHIVE" : mode === "flow" ? "ROUTE MAP" : mode === "events/birthdays" ? "BIRTHDAY BOARD" : isEventMode(mode) ? "EVENT BOARD" : "WELCOME"}</span>
       ${heroCards(mode)
         .map(
           (row, index) =>
@@ -484,6 +583,443 @@ function npcFlowPage() {
             .join("")}
         </div>
       </section>
+    </div>
+    ${villagerBackupDialog()}
+  </section>`;
+}
+
+function eventSecondaryTabs(mode) {
+  return `<div class="event-subtabs" role="tablist" aria-label="节日活动、NPC 委托与生日日历">
+    <a role="tab" aria-selected="${mode === "events/festivals"}" aria-current="${mode === "events/festivals" ? "page" : "false"}" href="#islanders/events/festivals">${icon("calendar", 17)}<span>节日活动</span><small>${eventGuide.festivals.length + eventGuide.shoppingEvents.length}</small></a>
+    <a role="tab" aria-selected="${mode === "events/requests"}" aria-current="${mode === "events/requests" ? "page" : "false"}" href="#islanders/events/requests">${icon("gift", 17)}<span>NPC 委托</span><small>${requestCount}</small></a>
+    <a role="tab" aria-selected="${mode === "events/birthdays"}" aria-current="${mode === "events/birthdays" ? "page" : "false"}" href="#islanders/events/birthdays">${icon("cake", 17)}<span>生日日历</span><small>${villagers.length}</small></a>
+  </div>`;
+}
+
+function eventMonthButtons(section, selected) {
+  const buttons = [
+    `<button type="button" data-event-month-filter="${section}" data-month="all" aria-pressed="${selected === "all"}">全年</button>`,
+    ...Array.from(
+      { length: 12 },
+      (_, index) => index + 1,
+    ).map(
+      (month) =>
+        `<button type="button" data-event-month-filter="${section}" data-month="${month}" aria-pressed="${selected === String(month)}" class="${month === currentMonth ? "is-current-month" : ""}">${month}月</button>`,
+    ),
+  ];
+  return buttons.join("");
+}
+
+function itemTypeButtons(selected) {
+  return Object.entries(itemTypeLabels)
+    .map(
+      ([type, label]) =>
+        `<button type="button" data-event-type-filter="${type}" aria-pressed="${selected === type}">${label}</button>`,
+    )
+    .join("");
+}
+
+function birthdayMonthButtons(selected) {
+  return Array.from({ length: 12 }, (_, index) => index + 1)
+    .map(
+      (month) =>
+        `<button type="button" data-birthday-month="${month}" aria-pressed="${Number(selected) === month}" class="${month === currentMonth ? "is-current-month" : ""}">${month}月</button>`,
+    )
+    .join("");
+}
+
+function birthdayDayOptions(month, selectedDay = "") {
+  if (!isValidBirthday(month, 1)) return '<option value="">先选月份</option>';
+  return [
+    '<option value="">选择日期</option>',
+    ...Array.from(
+      { length: daysInMonth(Number(month)) },
+      (_, index) =>
+        `<option value="${index + 1}" ${Number(selectedDay) === index + 1 ? "selected" : ""}>${index + 1} 日</option>`,
+    ),
+  ].join("");
+}
+
+function birthdayStatusMarkup(birthday = playerBirthday) {
+  if (!birthday) {
+    return `<span class="birthday-status-icon">${icon("cake", 19)}</span><div><strong>你的生日</strong><p>选择月份和日期后，会在这里显示生日倒计时</p></div>`;
+  }
+  const upcoming = nextBirthday(birthday);
+  const countdown =
+    upcoming.daysRemaining === 0
+      ? "今天就是你的生日"
+      : upcoming.daysRemaining === 1
+        ? "距离你的生日还有 1 天"
+        : `距离你的生日还有 ${upcoming.daysRemaining} 天`;
+  return `<span class="birthday-status-icon">${icon("cake", 19)}</span><div><strong>${birthday.month} 月 ${birthday.day} 日</strong><p>${countdown}</p></div>`;
+}
+
+function playerBirthdayPanel() {
+  const month = playerBirthday?.month || "";
+  const day = playerBirthday?.day || "";
+  return `<section class="birthday-player-panel" aria-labelledby="player-birthday-title">
+    <div class="birthday-panel-copy">
+      <span>${icon("cake", 16)}我的生日</span>
+      <h2 id="player-birthday-title">把生日放进岛历</h2>
+      <p>生日数据只保存在当前浏览器，不会上传，也不会影响岛民相遇与照片进度</p>
+    </div>
+    <div class="birthday-inputs">
+      <label>月份<select id="player-birthday-month" data-player-birthday-month><option value="">选择月份</option>${Array.from(
+        { length: 12 },
+        (_, index) =>
+          `<option value="${index + 1}" ${Number(month) === index + 1 ? "selected" : ""}>${index + 1} 月</option>`,
+      ).join("")}</select></label>
+      <label>日期<select id="player-birthday-day" data-player-birthday-day ${month ? "" : "disabled"}>${birthdayDayOptions(month, day)}</select></label>
+      <button type="button" class="birthday-save" data-save-player-birthday>${icon("checked", 15)}保存生日</button>
+    </div>
+    <div class="birthday-player-status" id="birthday-player-status" aria-live="polite">${birthdayStatusMarkup()}</div>
+  </section>`;
+}
+
+function birthdayPersonCard(row) {
+  return `<article class="birthday-person" data-birthday-day="${row.birthdayDay}">
+    <img src="${assets}${row.icon}" alt="" width="86" height="86" loading="lazy" decoding="async">
+    <div>
+      <span>岛民 · ${escapeHtml(row.species)} · ${escapeHtml(row.personality)}</span>
+      <h3>${escapeHtml(row.name)}</h3>
+      <p lang="en">${escapeHtml(row.nameEn)}</p>
+    </div>
+    <time datetime="--${String(row.birthdayMonth).padStart(2, "0")}-${String(row.birthdayDay).padStart(2, "0")}">${row.birthdayDay} 日</time>
+  </article>`;
+}
+
+function playerBirthdayCard() {
+  if (!playerBirthday || playerBirthday.month !== birthdayFilters.month) {
+    return "";
+  }
+  return `<article class="birthday-person is-player">
+    <span class="birthday-player-avatar">${icon("cake", 35)}</span>
+    <div>
+      <span>玩家</span>
+      <h3>你的生日</h3>
+      <p>生日当天会有岛民为你庆祝</p>
+    </div>
+    <time datetime="--${String(playerBirthday.month).padStart(2, "0")}-${String(playerBirthday.day).padStart(2, "0")}">${playerBirthday.day} 日</time>
+  </article>`;
+}
+
+function birthdayCelebrationPanel() {
+  return `<section class="birthday-celebration" aria-labelledby="birthday-celebration-title">
+    <header>
+      <span>${icon("cake", 18)}生日庆祝活动</span>
+      <h2 id="birthday-celebration-title">同一天，两种不同的生日安排</h2>
+      <p>公告板会在生日前 8 天提示，当天的广播也会再次提醒</p>
+    </header>
+    <div class="birthday-celebration-grid">
+      <article class="birthday-route is-player">
+        <h3>玩家生日</h3>
+        <ol>
+          <li><strong>出门赴约</strong><span>好感最高的岛民会在家门外迎接，并把你带去布置好的生日派对，另外两名岛民会一起参加</span></li>
+          <li><strong>打纸杯蛋糕</strong><span>派对开始后击打生日皮纳塔，最多可以取得 10 个生日纸杯蛋糕</span></li>
+          <li><strong>补领生日系列</strong><span>把纸杯蛋糕送给没有参加派对的岛民，可取得生日蛋糕、蜡烛、桌子、墙纸、地板、帽子或墨镜等物品</span></li>
+          <li><strong>听 K.K. 演出</strong><span>K.K. 会在服务处外演出《K.K. 生日》；若当天撞上钓鱼大赛或捕虫大赛，则顺延到次日</span></li>
+        </ol>
+      </article>
+      <article class="birthday-route is-islander">
+        <h3>岛民生日</h3>
+        <ol>
+          <li><strong>当天去家里拜访</strong><span>生日岛民会留在家中举办派对。两名岛民同日生日时，会在其中一人的家中一起庆祝</span></li>
+          <li><strong>送一份包装礼物</strong><span>参加派对并送出非垃圾物品可以提升好感，包装后的礼物更合适</span></li>
+          <li><strong>等待次日回礼</strong><span>离开后，生日岛民会在第二天寄来答谢礼物，同时推进里数印章「生日庆祝」的三个阶段</span></li>
+        </ol>
+      </article>
+    </div>
+    <footer>
+      <div>
+        <span>${icon("help", 15)}若生日当天撞上钓鱼大赛或捕虫大赛，K.K. 的生日演出会改到次日</span>
+        <span>${icon("calendar", 15)}若玩家与岛民同一天生日，公告板和晨间广播会同时提到双方</span>
+      </div>
+      <a href="https://nookipedia.com/wiki/Birthday" target="_blank" rel="noreferrer">Nookipedia: Birthday</a>
+    </footer>
+  </section>`;
+}
+
+function birthdayPageContent() {
+  const month = birthdayFilters.month;
+  const rows = birthdaysInMonth(villagers, month);
+  const includesPlayer = playerBirthday?.month === month;
+  return `<section class="birthday-section" aria-labelledby="birthday-list-title">
+    ${birthdayCelebrationPanel()}
+    ${playerBirthdayPanel()}
+    <div class="event-section-head birthday-heading">
+      <div>
+        <h2 id="birthday-list-title">${month} 月出生的岛民</h2>
+      </div>
+      <p id="birthday-result-count" aria-live="polite">${rows.length} 位岛民${includesPlayer ? " · 含你的生日" : ""}</p>
+    </div>
+    <div class="event-month-strip birthday-month-strip" aria-label="岛民生日月份">${birthdayMonthButtons(month)}</div>
+    <div class="birthday-grid">
+      ${playerBirthdayCard()}
+      ${rows.map(birthdayPersonCard).join("")}
+    </div>
+  </section>`;
+}
+
+function rangesText(ranges, referenceYear = currentYear) {
+  return ranges
+    .map((range) => formatRange(range.start, range.end, referenceYear))
+    .join(" · ");
+}
+
+function eventDateMarkup(event) {
+  const { northern, southern } = eventRangesForBothHemispheres(
+    event,
+    currentYear,
+  );
+  const northText = rangesText(northern);
+  const southText = rangesText(southern);
+  if (northText === southText) {
+    return `<span class="event-date-value">${escapeHtml(northText)}</span>`;
+  }
+  return `<span class="event-date-hemisphere"><b>N</b>${escapeHtml(northText)}</span><span class="event-date-hemisphere"><b>S</b>${escapeHtml(southText)}</span>`;
+}
+
+function eventRangesForFilter(event) {
+  const { northern, southern } = eventRangesForBothHemispheres(
+    event,
+    currentYear,
+  );
+  return [...northern, ...southern];
+}
+
+function eventStatus(event) {
+  const ranges = eventRangesForFilter(event);
+  if (ranges.some((range) => rangeContains(range, currentDate))) {
+    return { className: "is-live", label: "进行中" };
+  }
+  if (
+    ranges.some(
+      (range) =>
+        range.start.getFullYear() === currentYear &&
+        range.start >= currentDate,
+    )
+  ) {
+    return { className: "is-upcoming", label: "即将开始" };
+  }
+  return { className: "is-ended", label: "今年已结束" };
+}
+
+function eventPersonLinks(npcIds) {
+  return npcIds
+    .map((id) => {
+      const row = npcsById.get(id);
+      if (!row) return "";
+      return `<a href="#islanders/npcs?npc=${encodeURIComponent(id)}" aria-label="查看${escapeHtml(row.name)}的 NPC 档案"><img src="${assets}${row.icon}" alt="" width="40" height="40" loading="lazy" decoding="async"><span>${escapeHtml(row.name)}</span></a>`;
+    })
+    .join("");
+}
+
+function festivalCard(event, index) {
+  const status = eventStatus(event);
+  const visiblyCurrent = rangesIntersectMonth(
+    eventRangesForFilter(event),
+    currentYear,
+    currentMonth,
+  );
+  return `<article class="festival-card ${visiblyCurrent ? "is-this-month" : ""}" id="festival-${escapeHtml(event.id)}">
+    <header class="festival-card-head">
+      <span class="festival-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+      <div class="festival-identity">
+        <span class="festival-tag">${escapeHtml(event.tag)}</span>
+        <h3>${escapeHtml(event.name)}</h3>
+        <p lang="en">${escapeHtml(event.nameEn)}</p>
+      </div>
+      <span class="festival-status ${status.className}">${status.label}</span>
+    </header>
+    <div class="festival-schedule">
+      <span>${icon("calendar", 15)}${eventDateMarkup(event)}</span>
+      <span>${icon("clock", 15)}${escapeHtml(event.time)}</span>
+      <span>${icon("location", 15)}${escapeHtml(event.place)}</span>
+    </div>
+    <p class="festival-summary">${escapeHtml(event.summary)}</p>
+    <div class="festival-people" aria-label="${escapeHtml(event.name)}主持或相关 NPC">
+      ${eventPersonLinks(event.npcIds)}
+    </div>
+    <section class="festival-flow" aria-label="${escapeHtml(event.name)}参与流程">
+      <div class="festival-flow-head">
+        <h4>${icon("layers", 15)}参与流程</h4>
+        <span>${event.steps.length} 步</span>
+      </div>
+      <ol>${event.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+    </section>
+  </article>`;
+}
+
+function festivalGrid() {
+  const filtered = eventGuide.festivals.filter((event) => {
+    if (eventFilters.festivalMonth === "all") return true;
+    return rangesIntersectMonth(
+      eventRangesForFilter(event),
+      currentYear,
+      Number(eventFilters.festivalMonth),
+    );
+  });
+  return `<section class="festival-section" aria-labelledby="festival-focus-title">
+    <div class="event-section-head">
+      <div>
+        <h2 id="festival-focus-title">重点活动</h2>
+      </div>
+      <p id="festival-focus-count" aria-live="polite">${eventFilters.festivalMonth === "all" ? `${filtered.length} 个活动` : `${eventFilters.festivalMonth} 月 ${filtered.length} 个活动`}</p>
+    </div>
+    <div class="event-month-strip" aria-label="节日月份筛选">${eventMonthButtons("festival", eventFilters.festivalMonth)}</div>
+    ${
+      filtered.length
+        ? `<div class="festival-grid">${filtered.map(festivalCard).join("")}</div>`
+        : `<div class="event-empty">${icon("calendar", 30)}<strong>这个月没有重点节日</strong><p>切换到全年，或查看下方 Nook Shopping 季节商品</p></div>`
+    }
+  </section>`;
+}
+
+function itemTypeName(item) {
+  return itemTypeLabels[item.type] ?? item.type;
+}
+
+function shoppingEventCard(event) {
+  const selectedType = eventFilters.shoppingType;
+  const items = event.itemIds
+    .map((id) => shoppingItemsById.get(id))
+    .filter(Boolean)
+    .filter((item) => selectedType === "all" || item.type === selectedType);
+  const isCurrent = eventRangesForFilter(event).some((range) =>
+    rangeContains(range, currentDate),
+  );
+  return `<article class="shopping-event ${isCurrent ? "is-live" : ""}">
+    <header>
+      <div>
+        <h3>${escapeHtml(event.name)}</h3>
+        <p lang="en">${escapeHtml(event.nameEn)}</p>
+      </div>
+      ${isCurrent ? '<span class="shopping-live">当期</span>' : ""}
+    </header>
+    <p class="shopping-date">${icon("calendar", 14)}${eventDateMarkup(event)}</p>
+    <div class="shopping-items">
+      ${items
+        .map(
+          (item) =>
+            `<span title="${escapeHtml(item.name)}"><i>${icon(item.type === "clothing" ? "heart" : item.type === "interior" ? "home" : item.type === "tool" ? "ticket" : item.type === "other" ? "gift" : "food", 13)}</i>${escapeHtml(item.name)}<small>${itemTypeName(item)}</small></span>`,
+        )
+        .join("")}
+    </div>
+  </article>`;
+}
+
+function shoppingGrid() {
+  const selectedMonth = eventFilters.shoppingMonth;
+  const month = selectedMonth === "all" ? null : Number(selectedMonth);
+  const selectedType = eventFilters.shoppingType;
+  const filtered = eventGuide.shoppingEvents.filter((event) => {
+    const inMonth =
+      month === null ||
+      rangesIntersectMonth(
+        eventRangesForFilter(event),
+        currentYear,
+        month,
+      );
+    const hasType =
+      selectedType === "all" ||
+      event.itemIds.some(
+        (id) => shoppingItemsById.get(id)?.type === selectedType,
+      );
+    return inMonth && hasType;
+  });
+  const visibleItems = new Set(
+    filtered.flatMap((event) =>
+      event.itemIds.filter(
+        (id) =>
+          selectedType === "all" ||
+          shoppingItemsById.get(id)?.type === selectedType,
+      ),
+    ),
+  );
+  return `<section class="shopping-section" aria-labelledby="shopping-title">
+    <div class="event-section-head">
+      <div>
+        <h2 id="shopping-title">季节商品档期</h2>
+      </div>
+      <p id="shopping-result-count" aria-live="polite">${month === null ? "全年" : `${month} 月`} · ${filtered.length} 档 · ${visibleItems.size} 件商品</p>
+    </div>
+    <div class="event-filter-panel">
+      <div><strong>月份</strong><div class="event-month-strip">${eventMonthButtons("shopping", eventFilters.shoppingMonth)}</div></div>
+      <div><strong>商品类型</strong><div class="event-type-strip">${itemTypeButtons(selectedType)}</div></div>
+    </div>
+    ${
+      filtered.length
+        ? `<div class="shopping-grid">${filtered.map(shoppingEventCard).join("")}</div>`
+        : `<div class="event-empty">${icon("gift", 30)}<strong>没有符合筛选的商品</strong><p>换一个月份或商品类型再试</p></div>`
+    }
+  </section>`;
+}
+
+function eventSources(title = "活动与委托核对") {
+  return `<section class="npc-flow-sources event-sources" aria-labelledby="event-sources-title">
+    <div>
+      <span>资料来源</span>
+      <h2 id="event-sources-title">${escapeHtml(title)}</h2>
+    </div>
+    <div class="npc-flow-source-links">
+      ${eventGuide.sources
+        .map(
+          (source) =>
+            `<a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.label)} ${icon("arrow", 13)}</a>`,
+        )
+        .join("")}
+    </div>
+  </section>`;
+}
+
+function festivalPageContent() {
+  return `${festivalGrid()}${shoppingGrid()}${eventSources("节日日期与商品档期")}`;
+}
+
+function requestCard(request) {
+  return `<details class="request-card">
+    <summary>
+      <span class="request-icon">${icon(request.id === "medicine" ? "heart" : request.id === "celeste-stars" ? "sparkle" : request.id === "snowboy" ? "gift" : "gift", 18)}</span>
+      <span class="request-title"><strong>${escapeHtml(request.title)}</strong><small>${escapeHtml(request.trigger)}</small></span>
+      <span class="request-reward">${escapeHtml(request.reward)}</span>
+      <i class="chevron"></i>
+    </summary>
+    <div class="request-card-body">
+      <div class="request-people">${eventPersonLinks(request.npcIds ?? [])}</div>
+      <ol>${request.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+    </div>
+  </details>`;
+}
+
+function requestsPageContent() {
+  return `<div class="request-groups">
+    ${eventGuide.requestGroups
+      .map(
+        (group) => `<section class="request-group" aria-labelledby="request-group-${escapeHtml(group.id)}">
+          <header>
+            <span>${escapeHtml(group.eyebrow)}</span>
+            <div><h2 id="request-group-${escapeHtml(group.id)}">${escapeHtml(group.title)}</h2><p>${escapeHtml(group.summary)}</p></div>
+            <small>${group.requests.length} 条</small>
+          </header>
+          <div class="request-list">${group.requests.map(requestCard).join("")}</div>
+        </section>`,
+      )
+      .join("")}
+  </div>${eventSources("NPC 委托条件说明")}`;
+}
+
+function eventGuidePage(mode) {
+  const content =
+    mode === "events/festivals"
+      ? festivalPageContent()
+      : mode === "events/birthdays"
+        ? birthdayPageContent()
+        : requestsPageContent();
+  return `<section id="islanders" data-character-mode="${mode}" aria-labelledby="islanders-title">
+    ${hero(mode)}
+    <div class="event-guide-shell">
+      ${eventSecondaryTabs(mode)}
+      <div id="event-guide-content">${content}</div>
     </div>
     ${villagerBackupDialog()}
   </section>`;
@@ -711,6 +1247,7 @@ export function villagersPage(mode = "villagers") {
   reloadSave();
   mountedMode = mode;
   if (mode === "flow") return npcFlowPage();
+  if (isEventMode(mode)) return eventGuidePage(mode);
   const filters = filtersByMode[mode];
   return `<section id="islanders" data-character-mode="${mode}" aria-labelledby="islanders-title">
     ${hero(mode, filters)}
@@ -774,6 +1311,78 @@ function resetVisibleLimit(mode) {
 export function mountVillagers(mode = mountedMode, focusNpcId = "") {
   const root = document.querySelector("#islanders");
   if (!root || mode === "flow") return;
+  if (isEventMode(mode)) {
+    if (mode === "events/birthdays") {
+      root.addEventListener("change", (event) => {
+        if (!event.target.matches("[data-player-birthday-month]")) return;
+        const month = Number(event.target.value);
+        const daySelect = root.querySelector("[data-player-birthday-day]");
+        if (!daySelect) return;
+        const previousDay = daySelect.value;
+        daySelect.innerHTML = birthdayDayOptions(month, previousDay);
+        daySelect.disabled = !isValidBirthday(month, 1);
+      });
+      root.addEventListener("click", (event) => {
+        const saveButton = event.target.closest("[data-save-player-birthday]");
+        if (saveButton) {
+          const month = root.querySelector("[data-player-birthday-month]")?.value;
+          const day = root.querySelector("[data-player-birthday-day]")?.value;
+          if (!isValidBirthday(month, day)) {
+            const status = root.querySelector("#birthday-player-status");
+            if (status) {
+              status.innerHTML = `<span class="birthday-status-icon">${icon("cake", 19)}</span><div><strong>还差一点</strong><p>请同时选择生日月份和日期</p></div>`;
+            }
+            return;
+          }
+          playerBirthday = savePlayerBirthday({ month, day });
+          birthdayFilters.month = playerBirthday.month;
+          const content = root.querySelector("#event-guide-content");
+          content.innerHTML = birthdayPageContent();
+          root
+            .querySelector(`[data-birthday-month="${birthdayFilters.month}"]`)
+            ?.focus({ preventScroll: true });
+          return;
+        }
+        const monthButton = event.target.closest("[data-birthday-month]");
+        if (monthButton) {
+          birthdayFilters.month = Number(monthButton.dataset.birthdayMonth);
+          const content = root.querySelector("#event-guide-content");
+          content.innerHTML = birthdayPageContent();
+          root
+            .querySelector(`[data-birthday-month="${birthdayFilters.month}"]`)
+            ?.focus({ preventScroll: true });
+        }
+      });
+      return;
+    }
+    if (mode !== "events/festivals") return;
+    root.addEventListener("click", (event) => {
+      const monthButton = event.target.closest("[data-event-month-filter]");
+      if (monthButton) {
+        const section = monthButton.dataset.eventMonthFilter;
+        eventFilters[
+          section === "festival" ? "festivalMonth" : "shoppingMonth"
+        ] = monthButton.dataset.month;
+        const content = root.querySelector("#event-guide-content");
+        content.innerHTML = festivalPageContent();
+        const focusSelector = `[data-event-month-filter="${section}"][data-month="${monthButton.dataset.month}"]`;
+        root.querySelector(focusSelector)?.focus({ preventScroll: true });
+        return;
+      }
+      const typeButton = event.target.closest("[data-event-type-filter]");
+      if (typeButton) {
+        eventFilters.shoppingType = typeButton.dataset.eventTypeFilter;
+        const content = root.querySelector("#event-guide-content");
+        content.innerHTML = festivalPageContent();
+        root
+          .querySelector(
+            `[data-event-type-filter="${eventFilters.shoppingType}"]`,
+          )
+          ?.focus({ preventScroll: true });
+      }
+    });
+    return;
+  }
   mountedMode = mode;
   const focusedNpc = mode === "npcs" && focusNpcId
     ? prepareNpcFocus(focusNpcId)

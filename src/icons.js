@@ -13,6 +13,8 @@ const paths = {
   location: '<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path class="clock-hands" d="M12 6v6l4 2"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18M8 14h.01m4 0h.01m4 0h.01M8 18h.01m4 0h.01"/>',
+  cake:
+    '<path d="M4 11h16v9H4zM3 9h18v4H3zM8 9V6m4 3V5m4 4V6"/><path d="M8 4h.01M12 3h.01M16 4h.01M6 16c2 1.5 4 1.5 6 0s4-1.5 6 0"/>',
   leaf: '<path d="M20.8 3.2C11 2.3 3.1 5.5 3.5 12.6c.1 2.1 1.1 3.6 2.8 4.4 2.2-3.8 5.3-6.7 9.4-8.7-3.1 2.7-5.4 5.7-7.2 9.3C16.5 20.1 21.9 11.4 20.8 3.2Z" fill="currentColor" stroke="none"/><path d="M3 21c1.2-3.7 3.8-7.7 7.3-10.5"/>',
   book: '<path d="M3 4.5c3.2-.9 6.2-.4 9 1.4 2.8-1.8 5.8-2.3 9-1.4v14c-3.2-.9-6.2-.4-9 1.4-2.8-1.8-5.8-2.3-9-1.4zM12 6v14"/>',
   sprout:
@@ -21,6 +23,22 @@ const paths = {
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4 2.2c-1 .6-1.5 1.2-1.5 2.6M12 17h.01"/>',
   layers:
     '<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M8 4h10M9 11h6m-6 4h4"/>',
+  events:
+    '<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16M8 14h3m-3 3h7"/>',
+  gift:
+    '<path d="M4 10h16v11H4zM3 7h18v4H3zM12 7v14"/><path d="M12 7C9 7 7.8 5.8 7.8 4.4 7.8 3.2 8.8 2.5 10 2.8c1.3.3 2 2 2 4.2Zm0 0c3 0 4.2-1.2 4.2-2.6 0-1.2-1-1.9-2.2-1.6-1.3.3-2 2-2 4.2Z"/>',
+  fish:
+    '<path d="M4 12s3.8-5 9-5c3.2 0 5.5 2.1 7 5-1.5 2.9-3.8 5-7 5-5.2 0-9-5-9-5Z"/><path d="m4 12-2-3v6l2-3Zm12-1.5h.01"/>',
+  bug:
+    '<path d="M8 9a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0V9Z"/><path d="M9 8 7 5m8 3 2-3M8 11H4m4 4H3m13-4h4m-4 4h5M12 5V2"/>',
+  feather:
+    '<path d="M20 4C12 4 6 8 5 16l-2 4 4-2c8-1 12-7 13-14Z"/><path d="M5 17c3-4 7-7 11-9M9 13h4v4"/>',
+  sparkle:
+    '<path d="m12 2 1.6 5.4L19 9l-5.4 1.6L12 16l-1.6-5.4L5 9l5.4-1.6L12 2Zm7 12 .9 3.1L23 18l-3.1.9L19 22l-.9-3.1L15 18l3.1-.9L19 14ZM5 14l.7 2.3L8 17l-2.3.7L5 20l-.7-2.3L2 17l2.3-.7L5 14Z"/>',
+  food:
+    '<path d="M4 13h16M6 13a6 6 0 0 1 12 0M3 16h18l-1.5 4h-15L3 16Z"/><path d="M12 3v3m-3-1 1.5 2M15 5l-1.5 2"/>',
+  ticket:
+    '<path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V6Z"/><path d="M9 6v12m5-9h4m-4 3h4m-4 3h4"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
   users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',

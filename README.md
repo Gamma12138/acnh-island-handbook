@@ -78,6 +78,16 @@ pnpm dev
 
 「解锁流程」页签按本体主线、2.0/3.0 免费更新与快乐家乐园付费 DLC 整理关键里程碑。流程节点说明主要解锁条件，并可直接跳到对应的固定 NPC 档案
 
+「节日活动/NPC委托」页签收录 12 个重点节日、44 档 Nook Shopping 季节商品和 21 条 NPC 委托流程。节日日期会按本机当前年份自动换算，移动节日、农历节日、星期节日以及南北半球季节都会分别显示
+
+重点活动可按月份筛选，卡片直接列出参与步骤与相关 NPC。Nook Shopping 可按月份和商品类型组合筛选，全年视图展示全部 92 件商品。NPC 委托按特殊来访、岛民日常、季节事件和度假区任务分组，展开后显示完整流程并可跳到对应 NPC 档案
+
+活动与委托页面只提供查询，不新增完成状态。活动日期、商品档期和委托步骤按 [Nookipedia 活动日历](https://nookipedia.com/wiki/Event/New_Horizons)、[Nook Shopping 季节活动](https://nookipedia.com/wiki/Nook_Shopping_seasonal_event)、[岛民请求](https://nookipedia.com/wiki/Request)、[度假酒店](https://nookipedia.com/wiki/Resort_Hotel)和[快乐家乐园](https://nookipedia.com/wiki/Animal_Crossing%3A_New_Horizons_%E2%80%93_Happy_Home_Paradise)核对
+
+「生日日历」按 12 个月列出全部 417 名岛民的生日，并允许玩家把生日保存在当前浏览器。保存后会显示下一次生日倒计时，当前月份也会出现玩家生日卡
+
+生日页同时整理玩家生日和岛民生日两条庆祝流程，包括派对、生日皮纳塔、纸杯蛋糕、生日系列、包装礼物、次日回礼、同日生日和 K.K. 演出顺延等规则。机制按 [Nookipedia Birthday](https://nookipedia.com/wiki/Birthday) 核对
+
 岛民可按中文名、英文名或口头禅搜索，并可组合种族、性格、性别、爱好、生日月份和进度筛选。固定 NPC 可按名称、职责、地点和进度筛选。首屏使用的社区人气前三名按 [Animal Crossing Portal 人气榜](https://www.animalcrossingportal.com/tier-lists/all-villagers) 更新，当前为玩具熊、雷姆和杰克
 
 中文口头禅来自各角色 Nookipedia 页面的 `zh-phrase` 字段，卡片先显示中文，再以小字保留英文原文。角色种族、性格、爱好、相片、房屋、喜欢的歌曲与官方人物资料来自 [ACNH 数据表](https://github.com/Norviah/animal-crossing/tree/master/json/raw/data)
