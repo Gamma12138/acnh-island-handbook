@@ -680,7 +680,7 @@ function birthdayPersonCard(row) {
   return `<article class="birthday-person" data-birthday-day="${row.birthdayDay}">
     <img src="${assets}${row.icon}" alt="" width="86" height="86" loading="lazy" decoding="async">
     <div>
-      <span>岛民 · ${escapeHtml(row.species)} · ${escapeHtml(row.personality)}</span>
+      <span>${escapeHtml(row.species)} · ${escapeHtml(row.personality)}</span>
       <h3>${escapeHtml(row.name)}</h3>
       <p lang="en">${escapeHtml(row.nameEn)}</p>
     </div>
