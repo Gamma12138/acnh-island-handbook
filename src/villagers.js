@@ -411,17 +411,6 @@ function npcUnlockNote(row, access) {
   </section>`;
 }
 
-function npcTask(row) {
-  const task = row.task;
-  if (!task?.title || !Array.isArray(task.steps) || !task.steps.length) return "";
-  return `<section class="npc-task-note" aria-labelledby="task-${row.id}">
-    <header>
-      <span class="npc-task-icon">${icon("help", 16)}</span>
-      <div><small>${escapeHtml(task.label ?? "来访任务")}</small><h4 id="task-${row.id}">${escapeHtml(task.title)}</h4></div>
-    </header>
-    <ol>${task.steps.map((step, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span><p>${escapeHtml(step)}</p></li>`).join("")}</ol>
-  </section>`;
-}
 
 const npcsById = new Map(activeNpcs.map((row) => [row.id, row]));
 
@@ -580,7 +569,6 @@ function npcCard(row, met, photo, lazy) {
       <section class="npc-role-note"><span>在这里做什么</span><p>${row.description}</p>${facilityDetail(row)}</section>
       ${npcUnlockNote(row, access)}
       ${npcResidencyNote(row)}
-      ${npcTask(row)}
     </div>
   </article>`;
 }
