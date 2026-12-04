@@ -357,10 +357,19 @@ function facilityIcon(row) {
   return "";
 }
 
+function miniMapIcon(row) {
+  return {
+    museum: "mini-museum",
+    airport: "mini-airport",
+    "resident-services": "mini-resident-services",
+    "nooks-cranny": "mini-nooks-cranny",
+  }[facilityIcon(row)] ?? "";
+}
+
 function facilityLabel(row) {
-  const facility = facilityIcon(row);
-  if (!facility) return `<span class="npc-facility-name">${escapeHtml(row.location)}</span>`;
-  return `<span class="npc-facility"><span class="npc-facility-map" aria-hidden="true"><img src="${assets}facilities/${facility}.webp" alt="" width="18" height="18" loading="lazy" decoding="async"></span><span class="npc-facility-name">${escapeHtml(row.location)}</span></span>`;
+  const miniMap = miniMapIcon(row);
+  if (!miniMap) return `<span class="npc-facility-name">${escapeHtml(row.location)}</span>`;
+  return `<span class="npc-facility"><span class="npc-facility-map" aria-hidden="true"><img src="${assets}facilities/${miniMap}.webp" alt="" width="18" height="18" loading="lazy" decoding="async"></span><span class="npc-facility-name">${escapeHtml(row.location)}</span></span>`;
 }
 
 function facilityDetail(row) {

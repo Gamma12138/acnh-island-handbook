@@ -15,6 +15,13 @@ const facilityFiles = {
   hotel: "Hotel NH Map Icon.png",
 };
 
+const miniMapFiles = {
+  "mini-museum": "Museum NH Map Icon Small.png",
+  "mini-airport": "Airport NH Map Icon Small.png",
+  "mini-resident-services": "Resident Services NH Map Icon Small.png",
+  "mini-nooks-cranny": "Nook's Cranny NH Map Icon Small.png",
+};
+
 async function fetchJson(url) {
   const response = await fetch(url, {
     headers: { "user-agent": "acnh-island-handbook-facility-sync/1.0" },
@@ -53,6 +60,21 @@ async function main() {
     await sharp(source)
       .resize({ width: 128, height: 128, fit: "contain" })
       .webp({ quality: 92, alphaQuality: 100, effort: 5 })
+      .toFile(path.join(outputDir, `${key}.webp`));
+    sources[`facilities/${key}.webp`] = url;
+  }
+
+  for (const [key, filename] of Object.entries(miniMapFiles)) {
+    const url = await sourceUrl(filename);
+    const response = await fetch(url, {
+      headers: { "user-agent": "Mozilla/5.0 ACNH Handbook facility sync" },
+    });
+    if (!response.ok) {
+      throw new Error(`小地图素材下载失败 ${response.status} ${url}`);
+    }
+    const source = Buffer.from(await response.arrayBuffer());
+    await sharp(source)
+      .webp({ lossless: true, effort: 6 })
       .toFile(path.join(outputDir, `${key}.webp`));
     sources[`facilities/${key}.webp`] = url;
   }

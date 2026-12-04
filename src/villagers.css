@@ -640,7 +640,7 @@
   width: 18px;
   height: 18px;
   object-fit: contain;
-  image-rendering: auto;
+  image-rendering: pixelated;
 }
 
 .npc-facility-name {
