@@ -2,7 +2,13 @@ import { museumPage, mountMuseum } from "./catalog.js";
 import { artPage, mountArt } from "./art.js";
 import { musicPage, mountMusic } from "./music.js";
 import "./style.css";
-import { flowers, colors, routeNodes, sourceColor } from "./data/flowers.js";
+import {
+  flowers,
+  colors,
+  flowerName,
+  routeNodes,
+  sourceColor,
+} from "./data/flowers.js";
 import { alleleFormula, calculate, crossGenes, phenotype, resolveSource, variants } from "./genetics.js";
 import { icon } from "./icons.js";
 
@@ -15,7 +21,6 @@ const state = {
   b: "seed:white",
 };
 const app = document.querySelector("#app");
-const flowerName = (sp, c) => colors[c][0] + flowers[sp].name;
 const img = (sp, c, cls = "") =>
   `<img class="${cls}" src="${assets}flowers/${sp}-${c}.webp" alt="" draggable="false">`;
 const art = (file, cls = "") =>

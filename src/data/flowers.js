@@ -110,6 +110,16 @@ export const flowers = {
   ),
 };
 
+const officialFlowerNames = {
+  pansy: {
+    orange: "红黄三色堇",
+  },
+};
+
+export function flowerName(sp, color) {
+  return officialFlowerNames[sp]?.[color] ?? colors[color][0] + flowers[sp].name;
+}
+
 export function routeNodes(sp, target) {
   const order = new Set();
   function add(id) {

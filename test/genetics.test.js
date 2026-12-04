@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { flowers, routeNodes } from "../src/data/flowers.js";
+import { flowers, flowerName, routeNodes } from "../src/data/flowers.js";
 import {
   alleleFormula,
   phenotype,
@@ -13,6 +13,10 @@ import {
 } from "../src/genetics.js";
 
 const total = (values) => Object.values(values).reduce((a, b) => a + b, 0);
+test("Official flower labels preserve species-specific colour names", () => {
+  assert.equal(flowerName("pansy", "orange"), "红黄三色堇");
+  assert.equal(flowerName("rose", "orange"), "橙玫瑰");
+});
 test("Letter genotypes preserve each locus and Mendelian segregation", () => {
   assert.equal(alleleFormula("012"), "aa Bb CC");
   assert.equal(alleleFormula("1110"), "Aa Bb Cc dd");
