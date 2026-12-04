@@ -183,8 +183,8 @@
 .kk-tag {
   position: absolute;
   z-index: 3;
-  top: 24px;
-  left: 18px;
+  top: -12px;
+  left: -62px;
   padding: 5px 8px;
   border-radius: 3px;
   background: #d8bd6d;
@@ -669,8 +669,8 @@
   }
 
   .kk-tag {
-    top: 20px;
-    left: 1px;
+    top: -4px;
+    left: 5px;
     font-size: 6px;
   }
 
