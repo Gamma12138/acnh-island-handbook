@@ -1,0 +1,56 @@
+# 动森岛屿手册
+
+《集合啦！动物森友会》玩家的中文园艺手册。首页从蓝玫瑰的四步培育路线开始，可切换八种花卉的全部杂交目标花色
+
+## 运行
+
+安装 Node.js 22.12+ 和 pnpm，在本目录执行
+
+```sh
+pnpm install
+pnpm dev
+```
+
+`pnpm test` 验证遗传概率和路线，`pnpm build` 生成静态站点到 `dist/`，`pnpm preview` 在本地预览构建结果
+
+## 查路线与试算
+
+- 选择花种和目标花色，从商店种子逐步配对。每张卡标明亲本来源、要保留的后代和这一步的概率
+- 点击「用这对亲本试算」查看一次成功杂交的完整结果。点击某个花色可展开后代基因型
+- 在计算器选择参考路线后，可混合使用种子、该路线的后代、已知基因型与来源未知的花。来源未知时，取所有相符基因型组合的概率范围
+- 路线后代的计算以按步骤培育并保留相应花色为前提。同一步需要两株时，概率按分别培育的亲本计算；若基因型已知，克隆株可直接选用原株的基因型
+- 金玫瑰路线单列金色浇花壶的使用条件。计算器显示普通杂交的遗传结果
+
+## 数据与素材
+
+「查看基因公式」列出亲本与目标后代的字母基因式。A、B、C、D 是本手册按数据表顺序使用的位点代号，只有玫瑰使用 D。在蓝玫瑰路线的最后一步，两株红玫瑰均为 `Aa Bb Cc dd`（1110），得到 `AA BB CC dd`（2220）的概率为 ¼ × ¼ × ¼ × 1 = 1/64
+
+花色表和商店种子的基因来自 [Aeter 的 Flower Genotypes](https://aiterusawato.github.io/satogu/acnh/flowers/genotypes.html)，步骤参考 [Simple Flower Guide](https://aiterusawato.github.io/satogu/acnh/flowers/simple.html) 和 [Asteriation 蓝玫瑰四步法](https://yuexr.github.io/acnh/bluerose.html)。玫瑰使用四位基因型，其余七种花使用三位基因型
+
+花卉与金色浇花壶图像为 Nintendo 游戏素材，取自社区维护的 [ACNH Images](https://github.com/Norviah/acnh-images)，每张图的原始地址记录在 [素材清单](public/assets/sources.json)。页面所需素材随项目本地提供，并转换为带透明通道的高质量 WebP
+
+## 项目结构
+
+`src/data/` 保存花色表、种子和路线，`src/genetics.js` 计算遗传分布与概率范围，`src/main.js` 负责页面交互。路线与计算器共享同一份基因数据
+
+## 生物图鉴与捐赠存档
+
+从顶部进入「生物图鉴」，可查询 80 种鱼类、80 种昆虫和 40 种海洋生物。初次进入按北半球和本机当前月份展示鱼类。可切换半球、选择月份或全年、指定小时、搜索中文名，或只看未捐赠展品
+
+展开「出没详情」可查看该半球的全年月份条、各月时段和捕获条件。跨午夜时段以次日结束时间为界，结束当小时已离开该时段
+
+进度与半球偏好保存在当前网站的浏览器本地存储。通过「捐赠存档」导出 JSON，在另一设备导入，检查预览后确认替换。更换端口或清除网站数据时可使用备份恢复
+
+图鉴使用 [ACNH 数据表](https://github.com/Norviah/animal-crossing/tree/master/json/raw/data) 的两半球逐月记录、游戏简体中文名称和内部 ID。图标原始地址见[生物素材清单](public/assets/critters/sources.json)，本地统一使用 WebP
+
+## 界面设计工具
+
+项目级 Impeccable 技能安装在本机的 `.agents/skills/impeccable/`，作为开发工具不纳入 Git。在本项目的 Codex 对话中可使用 `$impeccable polish` 打磨界面，在 Windows 上运行以下命令可检查页面源码
+
+```powershell
+& ./.agents/skills/impeccable/scripts/impeccable.cmd detect src/main.js src/style.css index.html
+```
+
+## 许可
+
+项目代码采用 [MIT 许可证](LICENSE)。游戏名称、角色名称和相关游戏素材的权利归 Nintendo，不包含在 MIT 许可授权范围内
