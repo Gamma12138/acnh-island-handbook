@@ -96,6 +96,9 @@
   align-items: center;
   gap: 15px;
   margin-top: 24px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  background: #163a2b73;
   color: #dbe8d7;
   font-size: 13px;
 }
@@ -634,6 +637,7 @@
     display: grid;
     gap: 2px;
     margin-top: 14px;
+    padding: 7px 9px;
     font-size: 11px;
   }
 
