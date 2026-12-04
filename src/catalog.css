@@ -54,7 +54,7 @@
   border-radius: 5px;
   background: #183e2e78;
   color: #f0dfaa;
-  font: 800 10px/1 "Courier Prime", "Courier New", monospace;
+  font: 800 10px/calc(1em + 1px) "Courier Prime", "Courier New", monospace;
   letter-spacing: 0.14em;
 }
 .museum-kicker::before {
@@ -65,7 +65,6 @@
   border-radius: 50%;
   background: #e5c96f;
   box-shadow: 0 0 0 3px #e5c96f22;
-  transform: translateY(0.5px);
 }
 .museum-title h1 {
   margin-top: 11px;
