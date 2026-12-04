@@ -195,9 +195,13 @@ function refresh() {
   $("#catalog-name").textContent = kinds[filters.kind];
   const hasAdditionalFilter =
     filters.query.trim() || filters.hour !== null || filters.status !== "all";
-  $("#catalog-count").textContent = hasAdditionalFilter
-    ? `符合筛选 ${rows.length} 种`
-    : `${filters.month ? `${filters.month}月` : "全年"}可捕获 ${rows.length} 种`;
+  const catalogCount = $("#catalog-count");
+  catalogCount.hidden = !hasAdditionalFilter && !filters.month;
+  if (!catalogCount.hidden) {
+    catalogCount.textContent = hasAdditionalFilter
+      ? `符合筛选 ${rows.length} 种`
+      : `${filters.month === currentMonth ? "本月" : `${filters.month}月`}可捕获 ${rows.length} 种`;
+  }
   $("#museum-progress").textContent =
     `已捐赠 ${count(filters.kind, save)} / ${total(filters.kind)}`;
   $("#museum-total").textContent = `已捐赠 ${countAll(save)} / ${catalog.length}`;
