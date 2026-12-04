@@ -862,6 +862,36 @@ dialog h3 {
     align-self: center;
   }
 }
+@media (max-width: 1000px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 0;
+    min-height: 0;
+    padding-top: 10px;
+  }
+  .brand,
+  .help {
+    flex: none;
+  }
+  .help {
+    margin-left: auto;
+  }
+  nav {
+    order: 2;
+    width: 100%;
+    gap: 22px;
+    margin-top: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar {
+    display: none;
+  }
+  nav a {
+    flex: none;
+    padding: 10px 0;
+  }
+}
 @media (max-width: 740px) {
   .header-inner,
   main,

@@ -13,6 +13,12 @@ import {
   matchingArtworks,
   parseSave,
 } from "../src/museum-store.js";
+import {
+  emptySave as emptySongSave,
+  matchingSongs,
+  parseSave as parseSongSave,
+  songs,
+} from "../src/music-store.js";
 
 test("All 200 numbered entries have local WebPs, Chinese names and 24 month columns", () => {
   for (const [kind, n] of Object.entries({ fish: 80, bug: 80, sea: 40 })) {
@@ -156,5 +162,67 @@ test("Unified museum backups validate and preserve critter and artwork progress"
       emptySave(),
     )[0].name,
     "有名的名画",
+  );
+});
+
+test("K.K. song collection contains 107 unique local WebP covers", () => {
+  assert.equal(songs.length, 107);
+  assert.equal(new Set(songs.map((row) => row.id)).size, 107);
+  assert.equal(new Set(songs.map((row) => row.gameId)).size, 107);
+  assert.deepEqual(
+    songs.map((row) => row.gameId),
+    [...songs.map((row) => row.gameId)].sort((a, b) => a - b),
+  );
+
+  for (const row of songs) {
+    assert.equal(row.id, "song-" + row.gameId);
+    assert.match(row.name, /\p{Script=Han}/u);
+    assert.ok(row.nameEn.trim());
+    assert.equal(
+      row.duration,
+      Math.floor(row.durationSeconds / 60) +
+        ":" +
+        String(row.durationSeconds % 60).padStart(2, "0"),
+    );
+    const image = readFileSync(
+      new URL("../public/assets/" + row.icon, import.meta.url),
+    );
+    assert.equal(image.subarray(0, 4).toString(), "RIFF");
+    assert.equal(image.subarray(8, 12).toString(), "WEBP");
+  }
+});
+
+test("K.K. collection includes special songs and excludes non-collectible tracks", () => {
+  const ids = new Set(songs.map((row) => row.id));
+  for (const gameId of [2495, 4312, 4313, 4314, 4318])
+    assert.ok(ids.has("song-" + gameId));
+  for (const gameId of [1, 2, 3]) assert.ok(!ids.has("song-" + gameId));
+  assert.ok(!songs.some((row) => /Miss[123]/i.test(row.icon)));
+});
+
+test("K.K. song archives validate IDs and support search plus missing-only filtering", () => {
+  const valid = { version: 1, owned: [songs[0].id, songs[4].id] };
+  assert.deepEqual(parseSongSave(JSON.stringify(valid)), valid);
+  for (const bad of [
+    null,
+    { ...valid, version: 2 },
+    { ...valid, owned: "song-2405" },
+    { ...valid, owned: ["song-unknown"] },
+    { ...valid, owned: [songs[0].id, songs[0].id] },
+  ]) {
+    assert.throws(() => parseSongSave(JSON.stringify(bad)));
+  }
+
+  assert.deepEqual(
+    matchingSongs({ query: "k.k. chorale", missing: false }, emptySongSave()),
+    [songs[0]],
+  );
+  assert.deepEqual(
+    matchingSongs({ query: "赞美", missing: false }, emptySongSave()),
+    [songs[0]],
+  );
+  assert.equal(
+    matchingSongs({ query: "", missing: true }, valid).length,
+    105,
   );
 });

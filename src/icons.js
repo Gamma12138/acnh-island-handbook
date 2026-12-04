@@ -1,6 +1,7 @@
 const paths = {
   museum: '<path d="m3 8 9-5 9 5H3zm2 12h14M7 11v6m5-6v6m5-6v6"/>',
   art: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m5 17 4.5-4 3.2 2.7 2.7-2.3L19 17"/>',
+  music: '<path d="M9 17V5l10-2v12"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="16" cy="16" rx="3" ry="2"/>',
   statue: '<path d="M9 3h6l-1 4 2 3v5H8V10l2-3-1-4ZM6 18h12l-2 3H8l-2-3Z"/>',
   checked: '<path d="m5 12 4 4L19 6"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
