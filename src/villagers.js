@@ -717,7 +717,7 @@ function birthdayCelebrationPanel() {
           <li><strong>出门赴约</strong><span>好感最高的岛民会在家门外迎接，并把你带去布置好的生日派对，另外两名岛民会一起参加</span></li>
           <li><strong>打纸杯蛋糕</strong><span>派对开始后击打生日皮纳塔，最多可以取得 10 个生日纸杯蛋糕</span></li>
           <li><strong>补领生日系列</strong><span>把纸杯蛋糕送给没有参加派对的岛民，可取得生日蛋糕、蜡烛、桌子、墙纸、地板、帽子或墨镜等物品</span></li>
-          <li><strong>听 K.K. 演出</strong><span>K.K. 会在服务处外演出《K.K. 生日》；若当天撞上钓鱼大赛或捕虫大赛，则顺延到次日</span></li>
+          <li><strong>听 K.K. 演出</strong><span>K.K. 会在服务处外演出《K.K. 生日》；若当天有钓鱼大赛、捕虫大赛、感恩节等活动占用广场，则改到下一个可用日期</span></li>
         </ol>
       </article>
       <article class="birthday-route is-islander">
@@ -731,7 +731,7 @@ function birthdayCelebrationPanel() {
     </div>
     <footer>
       <div>
-        <span>${icon("help", 15)}若生日当天撞上钓鱼大赛或捕虫大赛，K.K. 的生日演出会改到次日</span>
+        <span>${icon("help", 15)}若生日当天有广场活动，K.K. 的生日演出会改到下一个可用日期</span>
         <span>${icon("calendar", 15)}若玩家与岛民同一天生日，公告板和晨间广播会同时提到双方</span>
       </div>
       <a href="https://nookipedia.com/wiki/Birthday" target="_blank" rel="noreferrer">Nookipedia: Birthday</a>
