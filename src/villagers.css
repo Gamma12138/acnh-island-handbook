@@ -648,31 +648,6 @@
   font-size: 11px;
 }
 
-.npc-facility {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.npc-facility-map {
-  display: inline-grid;
-  flex: 0 0 auto;
-  width: 18px;
-  height: 18px;
-  place-items: center;
-}
-
-.npc-facility-map img {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
-
-.npc-facility-name {
-  min-width: 0;
-}
-
 .character-catchphrase {
   display: flex;
   min-width: 0;
