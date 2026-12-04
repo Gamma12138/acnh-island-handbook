@@ -97,6 +97,17 @@ test("Fixed NPC and amiibo archive lists are complete and do not overlap", () =>
   assert.equal(traveler.task.steps.length, 3);
   assert.match(traveler.task.steps[1], /5 个通信器零件/);
 
+  const harvVisitors = activeNpcs
+    .filter((row) => row.residency)
+    .map((row) => row.nameEn)
+    .sort();
+  assert.deepEqual(harvVisitors, ["Kicks", "Leif", "Redd", "Saharah"]);
+  for (const row of activeNpcs.filter((candidate) => candidate.residency)) {
+    assert.equal(row.residency.location, "巴猎岛合作广场");
+    assert.match(row.residency.note, /主岛/);
+    assert.match(row.residency.note, /当天关闭/);
+  }
+
   for (const row of npcData) {
     assert.ok(row.name, `${row.nameEn} 缺少中文或官方显示名`);
     for (const file of [row.icon, row.photo]) {

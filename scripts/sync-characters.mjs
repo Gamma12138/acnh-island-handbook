@@ -281,6 +281,25 @@ const npcTasks = {
   },
 };
 
+const npcResidencies = {
+  Kicks: {
+    location: "巴猎岛合作广场",
+    note: "鞋包店开张后常驻巴猎岛。轮到他来主岛摆摊时，巴猎岛的商店当天关闭",
+  },
+  Leif: {
+    location: "巴猎岛合作广场",
+    note: "园艺店开张后常驻巴猎岛。轮到他来主岛摆摊时，巴猎岛的商店当天关闭",
+  },
+  Redd: {
+    location: "巴猎岛合作广场",
+    note: "艺术品店开张后常驻巴猎岛。轮到他来主岛时，巴猎岛的商店当天关闭",
+  },
+  Saharah: {
+    location: "巴猎岛合作广场",
+    note: "地毯店开张后常驻巴猎岛。轮到她来主岛摆摊时，巴猎岛的商店当天关闭",
+  },
+};
+
 const extraNpcs = {
   "Don Resetti": {
     gameId: "mob",
@@ -608,6 +627,7 @@ function npcRecords(rows, names, archive) {
       location: weekdays[3],
       description: weekdays[4],
       task: archive ? null : (npcTasks[displayName] ?? null),
+      residency: archive ? null : (npcResidencies[displayName] ?? null),
       birthday: extra?.birthday ?? row?.Birthday ?? "",
       group: archive ? "archive" : "active",
       icon: `npcs/${slug(gameId)}-icon.webp`,

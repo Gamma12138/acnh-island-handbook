@@ -379,6 +379,22 @@ function facilityDetail(row) {
   return `<div class="npc-facility-detail"><img src="${assets}facilities/${facility}.webp" alt="" width="52" height="52" loading="lazy" decoding="async"><span>${escapeHtml(row.location)}</span></div>`;
 }
 
+function npcResidencyNote(row) {
+  const residency = row.residency;
+  if (!residency?.location) return "";
+  const note = residency.note
+    ? `<p>${escapeHtml(residency.note)}</p>`
+    : "";
+  return `<section class="npc-residency-note" aria-labelledby="residency-${row.id}">
+    <span class="npc-residency-icon">${icon("home", 16)}</span>
+    <div>
+      <small>驻点说明</small>
+      <h4 id="residency-${row.id}">${escapeHtml(residency.location)}</h4>
+      ${note}
+    </div>
+  </section>`;
+}
+
 function npcTask(row) {
   const task = row.task;
   if (!task?.title || !Array.isArray(task.steps) || !task.steps.length) return "";
@@ -456,6 +472,7 @@ function npcCard(row, met, photo, lazy) {
     <dl class="character-facts npc-facts">
       ${fact("职责", row.role, "user")}
       ${fact("地点", facilityLabel(row), "location")}
+      ${row.residency ? fact("驻点", escapeHtml(row.residency.location), "home") : ""}
     </dl>
     <div class="character-toolbar">
       ${progressControl(row, "met", met)}
@@ -465,6 +482,7 @@ function npcCard(row, met, photo, lazy) {
     <div class="character-detail npc-detail" id="detail-${row.id}" ${open ? "" : "hidden"}>
       <figure class="npc-photo"><img src="${assets}${row.photo}" alt="${row.name}照片素材" width="640" height="640" loading="lazy" decoding="async"><figcaption>${icon("camera", 14)}${photo ? "照片已归档" : "官方照片素材"}</figcaption></figure>
       <section class="npc-role-note"><span>在这里做什么</span><p>${row.description}</p>${facilityDetail(row)}</section>
+      ${npcResidencyNote(row)}
       ${npcTask(row)}
     </div>
   </article>`;

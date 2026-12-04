@@ -440,6 +440,10 @@
     "role": "鞋包商人",
     "location": "服务处广场",
     "description": "售卖鞋子、袜子和背包",
+    "residency": {
+      "location": "巴猎岛合作广场",
+      "note": "鞋包店开张后常驻巴猎岛。轮到他来主岛摆摊时，巴猎岛的商店当天关闭"
+    },
     "birthday": "11/30",
     "group": "active",
     "icon": "npcs/skk-icon.webp",
@@ -494,6 +498,10 @@
     "role": "园艺商人",
     "location": "服务处广场",
     "description": "售卖花卉、灌木和种子",
+    "residency": {
+      "location": "巴猎岛合作广场",
+      "note": "园艺店开张后常驻巴猎岛。轮到他来主岛摆摊时，巴猎岛的商店当天关闭"
+    },
     "birthday": "8/8",
     "group": "active",
     "icon": "npcs/slo-icon.webp",
@@ -710,6 +718,10 @@
     "role": "艺术品商人",
     "location": "北侧秘密海滩",
     "description": "售卖艺术品并在广场举办抽奖",
+    "residency": {
+      "location": "巴猎岛合作广场",
+      "note": "艺术品店开张后常驻巴猎岛。轮到他来主岛时，巴猎岛的商店当天关闭"
+    },
     "birthday": "10/18",
     "group": "active",
     "icon": "npcs/fox-icon.webp",
@@ -782,6 +794,10 @@
     "role": "地毯商人",
     "location": "服务处广场",
     "description": "售卖地毯、壁纸和地板",
+    "residency": {
+      "location": "巴猎岛合作广场",
+      "note": "地毯店开张后常驻巴猎岛。轮到她来主岛摆摊时，巴猎岛的商店当天关闭"
+    },
     "birthday": "11/10",
     "group": "active",
     "icon": "npcs/cml-icon.webp",

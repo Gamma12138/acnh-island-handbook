@@ -894,6 +894,50 @@
   line-height: 1.55;
 }
 
+.npc-residency-note {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid #d8d7b9;
+  border-radius: 8px;
+  background: #faf5df;
+}
+
+.npc-residency-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #e8dfb9;
+  color: #6d5d31;
+  place-items: center;
+}
+
+.npc-residency-note small {
+  display: block;
+  color: #82775d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.npc-residency-note h4 {
+  margin: 1px 0 0;
+  color: #554a30;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.npc-residency-note p {
+  margin: 4px 0 0;
+  color: #625c49;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 .npc-task-note {
   grid-column: 1 / -1;
   padding: 10px;
