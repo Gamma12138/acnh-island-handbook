@@ -140,7 +140,7 @@ export function museumPage() {
     <label class="catalog-select catalog-month" title="月份"><span class="catalog-select-icon">${icon("calendar", 17)}</span><span class="catalog-select-value" data-month-display aria-hidden="true">${monthDisplay(filters.month)}</span><select id="critter-month" aria-label="月份">${monthOptions}</select><span class="catalog-select-arrow">${icon("down", 15)}</span></label>
     <label class="catalog-select catalog-hour" title="时段"><span class="catalog-select-icon">${icon("clock", 17)}</span><span class="catalog-select-value" data-hour-display aria-hidden="true">${hourDisplay(filters.hour)}</span><select id="critter-hour" aria-label="时段">${hourOptions}</select><span class="catalog-select-arrow">${icon("down", 15)}</span></label>
     <button class="catalog-status" id="critter-status" type="button" data-status="${filters.status}" aria-label="馆藏状态：${catalogStatusLabels[filters.status]}，点击切换">${catalogStatusLabels[filters.status]}</button></div></div>
-    <p id="save-warning" role="status"></p><div class="catalog-heading"><div><h2 id="catalog-name"></h2></div><span id="museum-progress"></span></div>
+    <p id="save-warning" role="status"></p><div class="catalog-heading"><div><h2 id="catalog-name"></h2><span id="catalog-count" role="status"></span></div><span id="museum-progress"></span></div>
     <div id="catalog-list"></div>${museumBackupDialog()}</section>`;
 }
 // Relative sizes in the field guide, not in-game measurements.
@@ -193,6 +193,11 @@ function refresh() {
   const rows = matching(filters, save);
   const donated = new Set(save.donated.critters);
   $("#catalog-name").textContent = kinds[filters.kind];
+  const hasAdditionalFilter =
+    filters.query.trim() || filters.hour !== null || filters.status !== "all";
+  $("#catalog-count").textContent = hasAdditionalFilter
+    ? `符合筛选 ${rows.length} 种`
+    : `${filters.month ? `${filters.month}月` : "全年"}可捕获 ${rows.length} 种`;
   $("#museum-progress").textContent =
     `已捐赠 ${count(filters.kind, save)} / ${total(filters.kind)}`;
   $("#museum-total").textContent = `已捐赠 ${countAll(save)} / ${catalog.length}`;
