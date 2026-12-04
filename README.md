@@ -1,6 +1,6 @@
 # 动森岛屿手册
 
-《集合啦！动物森友会》玩家的中文岛屿手册。站点包含花卉培育、配种计算器、生物图鉴和艺术品收集
+《集合啦！动物森友会》玩家的中文岛屿手册。站点包含花卉培育、配种计算器、艺术品、K.K. 唱片和生物图鉴
 
 ## 运行
 
@@ -56,12 +56,20 @@ pnpm dev
 
 艺术品名称、类别和内部 ID 按 [ACNH 数据表](https://github.com/Norviah/animal-crossing/tree/master/json/raw/data) 核对。图标和画作原图来自 [ACNH CDN](https://acnhcdn.com/)，狐利立绘来自 [Nookipedia](https://nookipedia.com/wiki/Redd)，全部素材的原始地址记录在[艺术品素材清单](public/assets/artworks/sources.json)，本地图片统一为 WebP
 
+## K.K. 唱片收藏
+
+从顶部进入「K.K. 唱片」可查看 107 张可收集唱片。每张卡展示游戏专辑封面、中文名、英文名、时长和「已拥有」状态，可按中文名或英文名搜索，也可只看未拥有的唱片
+
+唱片进度独立保存在当前浏览器，不占用博物馆或艺术品存档。顶部「唱片存档」可导出 JSON 备份，并在另一设备预览记录数后确认恢复。损坏、未知或重复 ID 的备份不会覆盖现有进度
+
+唱片列表和简体中文名来自 [ACNH 数据表](https://github.com/Norviah/animal-crossing/tree/master/json/raw/data)，播放时长按 [Nookipedia 唱片列表](https://nookipedia.com/wiki/Nintendo_Music/Animal_Crossing:_New_Horizons) 核对。专辑封面来自 [ACNH CDN](https://acnhcdn.com/)，K.K. 立绘来自 [Nookipedia](https://nookipedia.com/wiki/K.K._Slider)。全部素材的原始地址记录在[唱片素材清单](public/assets/songs/sources.json)
+
 ## 界面设计工具
 
 运行 `pnpm setup:design` 会把固定版本的 Impeccable 安装到本机的 `.agents/skills/impeccable/`。安装结果和 Codex 钩子属于开发工具，不纳入 Git。在本项目的 Codex 对话中可使用 `$impeccable polish` 打磨界面，在 Windows 上运行以下命令可检查页面源码
 
 ```powershell
-& ./.agents/skills/impeccable/scripts/impeccable.cmd detect src/main.js src/style.css src/art.js src/art.css index.html
+& ./.agents/skills/impeccable/scripts/impeccable.cmd detect src/main.js src/style.css src/art.js src/art.css src/music.js src/music.css index.html
 ```
 
 ## 许可
