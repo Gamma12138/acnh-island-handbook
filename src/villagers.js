@@ -359,8 +359,8 @@ function facilityIcon(row) {
 
 function facilityLabel(row) {
   const facility = facilityIcon(row);
-  if (!facility) return escapeHtml(row.location);
-  return `<span class="npc-facility"><span class="npc-facility-icon"><img src="${assets}facilities/${facility}.webp" alt="" width="22" height="22" loading="lazy" decoding="async"></span>${escapeHtml(row.location)}</span>`;
+  if (!facility) return `<span class="npc-facility-name">${escapeHtml(row.location)}</span>`;
+  return `<span class="npc-facility"><span class="npc-facility-map" aria-hidden="true"><img src="${assets}facilities/${facility}.webp" alt="" width="18" height="18" loading="lazy" decoding="async"></span><span class="npc-facility-name">${escapeHtml(row.location)}</span></span>`;
 }
 
 function facilityDetail(row) {
