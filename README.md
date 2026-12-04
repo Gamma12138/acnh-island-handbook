@@ -8,10 +8,11 @@
 
 ```sh
 pnpm install
+pnpm setup:design
 pnpm dev
 ```
 
-`pnpm test` 验证遗传概率和路线，`pnpm build` 生成静态站点到 `dist/`，`pnpm preview` 在本地预览构建结果
+`pnpm setup:design` 为 Codex 安装固定版本的项目级 Impeccable 技能，已安装时可重复执行。`pnpm test` 验证遗传概率和路线，`pnpm build` 生成静态站点到 `dist/`，`pnpm preview` 在本地预览构建结果
 
 ## 查路线与试算
 
@@ -45,7 +46,7 @@ pnpm dev
 
 ## 界面设计工具
 
-项目级 Impeccable 技能安装在本机的 `.agents/skills/impeccable/`，作为开发工具不纳入 Git。在本项目的 Codex 对话中可使用 `$impeccable polish` 打磨界面，在 Windows 上运行以下命令可检查页面源码
+运行 `pnpm setup:design` 会把固定版本的 Impeccable 安装到本机的 `.agents/skills/impeccable/`。安装结果和 Codex 钩子属于开发工具，不纳入 Git。在本项目的 Codex 对话中可使用 `$impeccable polish` 打磨界面，在 Windows 上运行以下命令可检查页面源码
 
 ```powershell
 & ./.agents/skills/impeccable/scripts/impeccable.cmd detect src/main.js src/style.css index.html
