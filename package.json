@@ -8,9 +8,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
-    "setup:design": "npx --yes impeccable@4.13.2 install --yes --scope=project --providers=codex"
+    "setup:design": "npx --yes impeccable@4.13.2 install --yes --scope=project --providers=codex",
+    "sync:characters": "node scripts/sync-characters.mjs"
   },
   "devDependencies": {
+    "sharp": "^0.35.6",
     "vite": "^7.3.0"
   }
 }

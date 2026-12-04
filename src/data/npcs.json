@@ -1,0 +1,1208 @@
+[
+  {
+    "id": "npc-owl",
+    "gameId": "owl",
+    "name": "傅达",
+    "nameEn": "Blathers",
+    "category": "博物馆",
+    "role": "博物馆馆长",
+    "location": "博物馆",
+    "description": "鉴定捐赠的化石、生物和艺术品",
+    "birthday": "9/24",
+    "group": "active",
+    "icon": "npcs/owl-icon.webp",
+    "photo": "npcs/owl-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/owl.png",
+      "photo": "https://acnhcdn.com/latest/NpcBromide/NpcSpOwl.png"
+    }
+  },
+  {
+    "id": "npc-pge",
+    "gameId": "pge",
+    "name": "老板",
+    "nameEn": "Brewster",
+    "category": "咖啡与酒店",
+    "role": "咖啡店老板",
+    "location": "鸽巢咖啡",
+    "description": "提供咖啡、咖啡豆与博物馆咖啡服务",
+    "birthday": "10/15",
+    "group": "active",
+    "icon": "npcs/pge-icon.webp",
+    "photo": "npcs/pge-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/pge.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpPge.png"
+    }
+  },
+  {
+    "id": "npc-bey",
+    "gameId": "bey",
+    "name": "俞司廷",
+    "nameEn": "C.J.",
+    "category": "来访活动",
+    "role": "钓鱼大赛主办",
+    "location": "岛屿广场",
+    "description": "举办钓鱼大赛并高价收购鱼类",
+    "birthday": "3/7",
+    "group": "active",
+    "icon": "npcs/bey-icon.webp",
+    "photo": "npcs/bey-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/bey.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpBey.png"
+    }
+  },
+  {
+    "id": "npc-ows",
+    "gameId": "ows",
+    "name": "傅珂",
+    "nameEn": "Celeste",
+    "category": "博物馆",
+    "role": "天文向导",
+    "location": "博物馆",
+    "description": "分享流星许愿、星座碎片和魔法棒配方",
+    "birthday": "9/7",
+    "group": "active",
+    "icon": "npcs/ows-icon.webp",
+    "photo": "npcs/ows-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/ows.png",
+      "photo": "https://acnhcdn.com/latest/NpcBromide/NpcSpOws.png"
+    }
+  },
+  {
+    "id": "npc-dnk",
+    "gameId": "dnk",
+    "name": "橡伯",
+    "nameEn": "Cornimer",
+    "category": "季节活动",
+    "role": "橡栗兑换",
+    "location": "巴猎岛",
+    "description": "秋季期间提供橡栗相关兑换",
+    "birthday": "12/31",
+    "group": "active",
+    "icon": "npcs/dnk-icon.webp",
+    "photo": "npcs/dnk-photo.webp",
+    "sourceUrls": {
+      "icon": "https://dodo.ac/np/images/f/f7/Cornimer_NH_Character_Icon.png",
+      "photo": "https://dodo.ac/np/images/1/1b/Cornimer_NH_Model.png"
+    }
+  },
+  {
+    "id": "npc-alp",
+    "gameId": "alp",
+    "name": "健兆",
+    "nameEn": "Cyrus",
+    "category": "巴猎岛",
+    "role": "家具改造师",
+    "location": "巴猎岛",
+    "description": "为玩家改造可定制的家具",
+    "birthday": "1/26",
+    "group": "active",
+    "icon": "npcs/alp-icon.webp",
+    "photo": "npcs/alp-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/alp.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpAlp.png"
+    }
+  },
+  {
+    "id": "npc-boc",
+    "gameId": "boc",
+    "name": "曹卖",
+    "nameEn": "Daisy Mae",
+    "category": "来访活动",
+    "role": "芜菁商人",
+    "location": "岛上周日早晨",
+    "description": "周日上午售卖芜菁",
+    "birthday": "3/30",
+    "group": "active",
+    "icon": "npcs/boc-icon.webp",
+    "photo": "npcs/boc-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/boc.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpBoc.png"
+    }
+  },
+  {
+    "id": "npc-tkkb",
+    "gameId": "tkkB",
+    "name": "DJ KK",
+    "nameEn": "DJ KK",
+    "category": "快乐家乐园",
+    "role": "音乐节 DJ",
+    "location": "度假群岛",
+    "description": "完成 30 栋度假别墅后主持音乐节",
+    "birthday": "8/23",
+    "group": "active",
+    "icon": "npcs/tkkb-icon.webp",
+    "photo": "npcs/tkkb-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/tkkB.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpTkkB.png"
+    }
+  },
+  {
+    "id": "npc-mob",
+    "gameId": "mob",
+    "name": "开关叔叔",
+    "nameEn": "Don",
+    "category": "岛屿服务",
+    "role": "救援服务队员",
+    "location": "岛屿救援服务",
+    "description": "救援卡住或受困的玩家",
+    "birthday": "5/1",
+    "group": "active",
+    "icon": "npcs/mob-icon.webp",
+    "photo": "npcs/mob-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/mob.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpMob.png"
+    }
+  },
+  {
+    "id": "npc-chy",
+    "gameId": "chy",
+    "name": "龙克斯",
+    "nameEn": "Flick",
+    "category": "来访活动",
+    "role": "捕虫大赛主办",
+    "location": "岛屿广场",
+    "description": "举办捕虫大赛并高价收购昆虫",
+    "birthday": "5/10",
+    "group": "active",
+    "icon": "npcs/chy-icon.webp",
+    "photo": "npcs/chy-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/chy.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpChy.png"
+    }
+  },
+  {
+    "id": "npc-tuk",
+    "gameId": "tuk",
+    "name": "富蓝",
+    "nameEn": "Franklin",
+    "category": "节日活动",
+    "role": "火鸡节主厨",
+    "location": "岛屿广场",
+    "description": "主持火鸡节并收集食材",
+    "birthday": "10/10",
+    "group": "active",
+    "icon": "npcs/tuk-icon.webp",
+    "photo": "npcs/tuk-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/tuk.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpTuk.png"
+    }
+  },
+  {
+    "id": "npc-kpg",
+    "gameId": "kpg",
+    "name": "阿玉婆婆",
+    "nameEn": "Grams",
+    "category": "度假酒店",
+    "role": "礼品店店主",
+    "location": "度假酒店",
+    "description": "经营酒店礼品店并兑换限定商品",
+    "birthday": "4/15",
+    "group": "active",
+    "icon": "npcs/kpg-icon.webp",
+    "photo": "npcs/kpg-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/kpg.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpKpg.png"
+    }
+  },
+  {
+    "id": "npc-gulb",
+    "gameId": "gulB",
+    "name": "海盗",
+    "nameEn": "Gullivarrr",
+    "category": "来访活动",
+    "role": "海盗海鸥",
+    "location": "海岸",
+    "description": "被冲上海岸后以海盗物品答谢",
+    "birthday": "5/25",
+    "group": "active",
+    "icon": "npcs/gulb-icon.webp",
+    "photo": "npcs/gulb-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/gulB.png",
+      "photo": "https://acnhcdn.com/latest/NpcIcon/gulB.png"
+    }
+  },
+  {
+    "id": "npc-gul",
+    "gameId": "gul",
+    "name": "吕游",
+    "nameEn": "Gulliver",
+    "category": "来访活动",
+    "role": "旅行海鸥",
+    "location": "海岸",
+    "description": "被冲上海岸后寄来世界各地纪念品",
+    "birthday": "5/25",
+    "group": "active",
+    "icon": "npcs/gul-icon.webp",
+    "photo": "npcs/gul-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/gul.png",
+      "photo": "https://acnhcdn.com/latest/NpcBromide/NpcSpGul.png"
+    }
+  },
+  {
+    "id": "npc-poo",
+    "gameId": "poo",
+    "name": "刀丽茹",
+    "nameEn": "Harriet",
+    "category": "巴猎岛",
+    "role": "发型师",
+    "location": "巴猎岛",
+    "description": "提供新的发型服务",
+    "birthday": "1/31",
+    "group": "active",
+    "icon": "npcs/poo-icon.webp",
+    "photo": "npcs/poo-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/poo.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpPoo.png"
+    }
+  },
+  {
+    "id": "npc-spn",
+    "gameId": "spn",
+    "name": "巴猎",
+    "nameEn": "Harvey",
+    "category": "巴猎岛",
+    "role": "摄影棚主人",
+    "location": "巴猎岛",
+    "description": "经营摄影棚与巴猎岛广场",
+    "birthday": "8/2",
+    "group": "active",
+    "icon": "npcs/spn-icon.webp",
+    "photo": "npcs/spn-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/spn.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpSpn.png"
+    }
+  },
+  {
+    "id": "npc-sza",
+    "gameId": "sza",
+    "name": "西施惠",
+    "nameEn": "Isabelle",
+    "category": "岛屿服务",
+    "role": "岛屿秘书",
+    "location": "服务处",
+    "description": "负责岛屿评价、广播和居民事务",
+    "birthday": "12/20",
+    "group": "active",
+    "icon": "npcs/sza-icon.webp",
+    "photo": "npcs/sza-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/sza.png",
+      "photo": "https://acnhcdn.com/latest/NpcBromide/NpcSpSza.png"
+    }
+  },
+  {
+    "id": "npc-pkn",
+    "gameId": "pkn",
+    "name": "南瓜王",
+    "nameEn": "Jack",
+    "category": "节日活动",
+    "role": "万圣节之王",
+    "location": "岛屿广场",
+    "description": "主持万圣节糖果活动",
+    "birthday": "10/31",
+    "group": "active",
+    "icon": "npcs/pkn-icon.webp",
+    "photo": "npcs/pkn-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/pkn.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpPkn.png"
+    }
+  },
+  {
+    "id": "npc-rei",
+    "gameId": "rei",
+    "name": "铃铃鹿",
+    "nameEn": "Jingle",
+    "category": "节日活动",
+    "role": "玩具日使者",
+    "location": "岛屿广场",
+    "description": "在玩具日派发礼物",
+    "birthday": "12/24",
+    "group": "active",
+    "icon": "npcs/rei-icon.webp",
+    "photo": "npcs/rei-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/rei.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpRei.png"
+    }
+  },
+  {
+    "id": "npc-boa",
+    "gameId": "boa",
+    "name": "曹谷",
+    "nameEn": "Joan",
+    "category": "度假酒店",
+    "role": "芜菁奶奶",
+    "location": "度假酒店医院",
+    "description": "在医院派送芜菁",
+    "birthday": "1/8",
+    "group": "active",
+    "icon": "npcs/boa-icon.webp",
+    "photo": "npcs/boa-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/boa.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpBoa.png"
+    }
+  },
+  {
+    "id": "npc-kpp",
+    "gameId": "kpp",
+    "name": "航平",
+    "nameEn": "Kapp'n",
+    "category": "岛屿服务",
+    "role": "渡船船长",
+    "location": "码头",
+    "description": "带玩家前往离岛与特殊的季节岛屿",
+    "birthday": "7/12",
+    "group": "active",
+    "icon": "npcs/kpp-icon.webp",
+    "photo": "npcs/kpp-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/kpp.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpKpp.png"
+    }
+  },
+  {
+    "id": "npc-bpt",
+    "gameId": "bpt",
+    "name": "星薇",
+    "nameEn": "Katrina",
+    "category": "巴猎岛",
+    "role": "占卜师",
+    "location": "巴猎岛",
+    "description": "提供运气占卜和化解服务",
+    "birthday": "10/28",
+    "group": "active",
+    "icon": "npcs/bpt-icon.webp",
+    "photo": "npcs/bpt-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/bpt.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpBpt.png"
+    }
+  },
+  {
+    "id": "npc-skk",
+    "gameId": "skk",
+    "name": "薛革",
+    "nameEn": "Kicks",
+    "category": "来访活动",
+    "role": "鞋包商人",
+    "location": "服务处广场",
+    "description": "售卖鞋子、袜子和背包",
+    "birthday": "11/30",
+    "group": "active",
+    "icon": "npcs/skk-icon.webp",
+    "photo": "npcs/skk-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/skk.png",
+      "photo": "https://acnhcdn.com/latest/NpcBromide/NpcSpSkk.png"
+    }
+  },
+  {
+    "id": "npc-tkka",
+    "gameId": "tkkA",
+    "name": "K.K.",
+    "nameEn": "K.K.",
+    "category": "岛屿服务",
+    "role": "巡回音乐人",
+    "location": "岛屿广场",
+    "description": "举办周六演唱会并接受点歌",
+    "birthday": "8/23",
+    "group": "active",
+    "icon": "npcs/tkka-icon.webp",
+    "photo": "npcs/tkka-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/tkkA.png",
+      "photo": "https://acnhcdn.com/latest/NpcBromide/NpcSpTkkA.png"
+    }
+  },
+  {
+    "id": "npc-hgc",
+    "gameId": "hgc",
+    "name": "绵儿",
+    "nameEn": "Label",
+    "category": "来访活动",
+    "role": "时尚设计师",
+    "location": "服务处广场",
+    "description": "发布时尚考试与服装任务",
+    "birthday": "10/31",
+    "group": "active",
+    "icon": "npcs/hgc-icon.webp",
+    "photo": "npcs/hgc-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/hgc.png",
+      "photo": "https://acnhcdn.com/latest/NpcBromide/NpcSpHgc.png"
+    }
+  },
+  {
+    "id": "npc-slo",
+    "gameId": "slo",
+    "name": "然然",
+    "nameEn": "Leif",
+    "category": "来访活动",
+    "role": "园艺商人",
+    "location": "服务处广场",
+    "description": "售卖花卉、灌木和种子",
+    "birthday": "8/8",
+    "group": "active",
+    "icon": "npcs/slo-icon.webp",
+    "photo": "npcs/slo-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/slo.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpSlo.png"
+    }
+  },
+  {
+    "id": "npc-kps",
+    "gameId": "kps",
+    "name": "沽沽",
+    "nameEn": "Leila",
+    "category": "度假酒店",
+    "role": "酒店向导",
+    "location": "度假酒店",
+    "description": "帮助玩家了解酒店服务",
+    "birthday": "8/16",
+    "group": "active",
+    "icon": "npcs/kps-icon.webp",
+    "photo": "npcs/kps-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/kps.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpKps.png"
+    }
+  },
+  {
+    "id": "npc-kpm",
+    "gameId": "kpm",
+    "name": "沽玉",
+    "nameEn": "Leilani",
+    "category": "度假酒店",
+    "role": "酒店前台",
+    "location": "度假酒店",
+    "description": "负责客房并委托布置酒店房间",
+    "birthday": "9/26",
+    "group": "active",
+    "icon": "npcs/kpm-icon.webp",
+    "photo": "npcs/kpm-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/kpm.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpKpm.png"
+    }
+  },
+  {
+    "id": "npc-hnw",
+    "gameId": "hnw",
+    "name": "俑俑",
+    "nameEn": "Lloid",
+    "category": "岛屿服务",
+    "role": "募捐俑俑",
+    "location": "桥梁与坡道工地",
+    "description": "为公共建设收集铃钱捐款",
+    "birthday": "8/28",
+    "group": "active",
+    "icon": "npcs/hnw-icon.webp",
+    "photo": "npcs/hnw-photo.webp",
+    "sourceUrls": {
+      "icon": "https://dodo.ac/np/images/f/f2/Lloid_NH_Question_Icon.png",
+      "photo": "https://dodo.ac/np/images/0/05/Lloid_NH_Model.png"
+    }
+  },
+  {
+    "id": "npc-otg",
+    "gameId": "otg",
+    "name": "巧美",
+    "nameEn": "Lottie",
+    "category": "快乐家乐园",
+    "role": "快乐家乐园负责人",
+    "location": "度假群岛",
+    "description": "负责 Paradise Planning 的别墅设计业务",
+    "birthday": "9/12",
+    "group": "active",
+    "icon": "npcs/otg-icon.webp",
+    "photo": "npcs/otg-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/otg.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpOtg.png"
+    }
+  },
+  {
+    "id": "npc-tap",
+    "gameId": "tap",
+    "name": "梦美",
+    "nameEn": "Luna",
+    "category": "岛屿服务",
+    "role": "梦境向导",
+    "location": "梦境",
+    "description": "提供梦境岛屿访问与梦番地功能",
+    "birthday": "2/29",
+    "group": "active",
+    "icon": "npcs/tap-icon.webp",
+    "photo": "npcs/tap-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/tap.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpTap.png"
+    }
+  },
+  {
+    "id": "npc-hgh",
+    "gameId": "hgh",
+    "name": "绢儿",
+    "nameEn": "Mabel",
+    "category": "商店与时装",
+    "role": "服装店店主",
+    "location": "裁缝屋",
+    "description": "经营 Able Sisters 并售卖服装",
+    "birthday": "5/22",
+    "group": "active",
+    "icon": "npcs/hgh-icon.webp",
+    "photo": "npcs/hgh-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/hgh.png",
+      "photo": "https://acnhcdn.com/latest/NpcBromide/NpcSpHgh.png"
+    }
+  },
+  {
+    "id": "npc-chm",
+    "gameId": "chm",
+    "name": "龙山先生",
+    "nameEn": "Nat",
+    "category": "快乐家乐园",
+    "role": "昆虫导师",
+    "location": "度假群岛",
+    "description": "指导玩家在别墅周边放生昆虫",
+    "birthday": "7/25",
+    "group": "active",
+    "icon": "npcs/chm-icon.webp",
+    "photo": "npcs/chm-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/chm.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpChm.png"
+    }
+  },
+  {
+    "id": "npc-mnc",
+    "gameId": "mnc",
+    "name": "尼可",
+    "nameEn": "Niko",
+    "category": "快乐家乐园",
+    "role": "DIY 助手",
+    "location": "度假群岛",
+    "description": "提供别墅设计任务与家具 DIY",
+    "birthday": "1/11",
+    "group": "active",
+    "icon": "npcs/mnc-icon.webp",
+    "photo": "npcs/mnc-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/mnc.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpMnc.png"
+    }
+  },
+  {
+    "id": "npc-dod",
+    "gameId": "dod",
+    "name": "莫里",
+    "nameEn": "Orville",
+    "category": "岛屿服务",
+    "role": "机场地勤",
+    "location": "机场",
+    "description": "处理本地、联机和 amiibo 航班",
+    "birthday": "10/2",
+    "group": "active",
+    "icon": "npcs/dod-icon.webp",
+    "photo": "npcs/dod-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/dod.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpDod.png"
+    }
+  },
+  {
+    "id": "npc-seo",
+    "gameId": "seo",
+    "name": "阿獭",
+    "nameEn": "Pascal",
+    "category": "来访活动",
+    "role": "海獭哲学家",
+    "location": "海岸",
+    "description": "用扇贝交换人鱼系列配方与珍珠",
+    "birthday": "7/19",
+    "group": "active",
+    "icon": "npcs/seo-icon.webp",
+    "photo": "npcs/seo-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/seo.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpSeo.png"
+    }
+  },
+  {
+    "id": "npc-pck",
+    "gameId": "pck",
+    "name": "阿欢",
+    "nameEn": "Pavé",
+    "category": "节日活动",
+    "role": "狂欢节舞者",
+    "location": "岛屿广场",
+    "description": "主持狂欢节并收集羽毛",
+    "birthday": "3/3",
+    "group": "active",
+    "icon": "npcs/pck-icon.webp",
+    "photo": "npcs/pck-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/pck.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpPck.png"
+    }
+  },
+  {
+    "id": "npc-fox",
+    "gameId": "fox",
+    "name": "狐利",
+    "nameEn": "Redd",
+    "category": "来访活动",
+    "role": "艺术品商人",
+    "location": "北侧秘密海滩",
+    "description": "售卖艺术品并在广场举办抽奖",
+    "birthday": "10/18",
+    "group": "active",
+    "icon": "npcs/fox-icon.webp",
+    "photo": "npcs/fox-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/fox.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpFox.png"
+    }
+  },
+  {
+    "id": "npc-alw",
+    "gameId": "alw",
+    "name": "莉咏",
+    "nameEn": "Reese",
+    "category": "巴猎岛",
+    "role": "家具改造师",
+    "location": "巴猎岛",
+    "description": "与健兆共同提供改造服务",
+    "birthday": "7/5",
+    "group": "active",
+    "icon": "npcs/alw-icon.webp",
+    "photo": "npcs/alw-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/alw.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpAlw.png"
+    }
+  },
+  {
+    "id": "npc-mol",
+    "gameId": "mol",
+    "name": "电源叔叔",
+    "nameEn": "Resetti",
+    "category": "岛屿服务",
+    "role": "救援服务队员",
+    "location": "岛屿救援服务",
+    "description": "提供救援服务并处理保存中断",
+    "birthday": "4/6",
+    "group": "active",
+    "icon": "npcs/mol-icon.webp",
+    "photo": "npcs/mol-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/mol.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpMol.png"
+    }
+  },
+  {
+    "id": "npc-xct",
+    "gameId": "xct",
+    "name": "陌陌",
+    "nameEn": "Rover",
+    "category": "来访活动",
+    "role": "旅行猫",
+    "location": "博物馆咖啡与五月节",
+    "description": "通过 amiibo 或五月节活动登场",
+    "birthday": "2/1",
+    "group": "active",
+    "icon": "npcs/xct-icon.webp",
+    "photo": "npcs/xct-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/xct.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpXct.png"
+    }
+  },
+  {
+    "id": "npc-hgs",
+    "gameId": "hgs",
+    "name": "麻儿",
+    "nameEn": "Sable",
+    "category": "商店与时装",
+    "role": "布料设计师",
+    "location": "裁缝屋",
+    "description": "经营裁缝屋并提供布料设计",
+    "birthday": "11/22",
+    "group": "active",
+    "icon": "npcs/hgs-icon.webp",
+    "photo": "npcs/hgs-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/hgs.png",
+      "photo": "https://acnhcdn.com/latest/NpcBromide/NpcSpHgs.png"
+    }
+  },
+  {
+    "id": "npc-cml",
+    "gameId": "cml",
+    "name": "骆岚",
+    "nameEn": "Saharah",
+    "category": "来访活动",
+    "role": "地毯商人",
+    "location": "服务处广场",
+    "description": "售卖地毯、壁纸和地板",
+    "birthday": "11/10",
+    "group": "active",
+    "icon": "npcs/cml-icon.webp",
+    "photo": "npcs/cml-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/cml.png",
+      "photo": "https://acnhcdn.com/latest/NpcBromide/NpcSpCml.png"
+    }
+  },
+  {
+    "id": "npc-snw",
+    "gameId": "snw",
+    "name": "雪哥哥",
+    "nameEn": "Snowboy",
+    "category": "季节活动",
+    "role": "雪哥哥",
+    "location": "积雪地面",
+    "description": "冬季堆雪人后出现并赠送冰雪配方",
+    "birthday": "",
+    "group": "active",
+    "icon": "npcs/snw-icon.webp",
+    "photo": "npcs/snw-photo.webp",
+    "sourceUrls": {
+      "icon": "https://dodo.ac/np/images/b/be/Snowboy_NH.png",
+      "photo": "https://dodo.ac/np/images/b/be/Snowboy_NH.png"
+    }
+  },
+  {
+    "id": "npc-rcm",
+    "gameId": "rcm",
+    "name": "豆狸",
+    "nameEn": "Timmy",
+    "category": "商店与时装",
+    "role": "商店店员",
+    "location": "服务处与 Nook 商店",
+    "description": "协助岛民服务并经营 Nook 商店",
+    "birthday": "6/7",
+    "group": "active",
+    "icon": "npcs/rcm-icon.webp",
+    "photo": "npcs/rcm-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/rcm.png",
+      "photo": "https://acnhcdn.com/latest/NpcBromide/NpcSpRcm.png"
+    }
+  },
+  {
+    "id": "npc-rco",
+    "gameId": "rco",
+    "name": "狸克",
+    "nameEn": "Tom Nook",
+    "category": "岛屿服务",
+    "role": "无人岛移居顾问",
+    "location": "服务处",
+    "description": "负责移居计划、房屋与岛屿建设",
+    "birthday": "5/30",
+    "group": "active",
+    "icon": "npcs/rco-icon.webp",
+    "photo": "npcs/rco-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/rco.png",
+      "photo": "https://acnhcdn.com/latest/NpcBromide/NpcSpRco.png"
+    }
+  },
+  {
+    "id": "npc-rct",
+    "gameId": "rct",
+    "name": "粒狸",
+    "nameEn": "Tommy",
+    "category": "商店与时装",
+    "role": "商店店员",
+    "location": "服务处与 Nook 商店",
+    "description": "协助岛民服务并经营 Nook 商店",
+    "birthday": "6/7",
+    "group": "active",
+    "icon": "npcs/rct-icon.webp",
+    "photo": "npcs/rct-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/rct.png",
+      "photo": "https://acnhcdn.com/latest/NpcBromide/NpcSpRct.png"
+    }
+  },
+  {
+    "id": "npc-ttla",
+    "gameId": "ttlA",
+    "name": "寿伯",
+    "nameEn": "Tortimer",
+    "category": "岛屿服务",
+    "role": "存储服务顾问",
+    "location": "岛屿服务",
+    "description": "提供 3.0 版本的存储服务",
+    "birthday": "12/31",
+    "group": "active",
+    "icon": "npcs/ttla-icon.webp",
+    "photo": "npcs/ttla-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/ttlA.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpTtlA.png"
+    }
+  },
+  {
+    "id": "npc-man",
+    "gameId": "man",
+    "name": "纳提",
+    "nameEn": "Wardell",
+    "category": "快乐家乐园",
+    "role": "家具商店店长",
+    "location": "度假群岛",
+    "description": "经营快乐家乐园的家具与物品商店",
+    "birthday": "2/7",
+    "group": "active",
+    "icon": "npcs/man-icon.webp",
+    "photo": "npcs/man-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/man.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpMan.png"
+    }
+  },
+  {
+    "id": "npc-doc",
+    "gameId": "doc",
+    "name": "陆德里",
+    "nameEn": "Wilbur",
+    "category": "岛屿服务",
+    "role": "机场飞行员",
+    "location": "机场与离岛",
+    "description": "负责机场起降与离岛航班",
+    "birthday": "7/4",
+    "group": "active",
+    "icon": "npcs/doc-icon.webp",
+    "photo": "npcs/doc-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/doc.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpDoc.png"
+    }
+  },
+  {
+    "id": "npc-gsta",
+    "gameId": "gstA",
+    "name": "幽幽",
+    "nameEn": "Wisp",
+    "category": "来访活动",
+    "role": "夜间幽灵",
+    "location": "岛屿夜间",
+    "description": "夜间出现并请求收集五个魂魄",
+    "birthday": "2/26",
+    "group": "active",
+    "icon": "npcs/gsta-icon.webp",
+    "photo": "npcs/gsta-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/gstA.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpGst.png"
+    }
+  },
+  {
+    "id": "npc-pyn",
+    "gameId": "pyn",
+    "name": "蹦蹦",
+    "nameEn": "Zipper",
+    "category": "节日活动",
+    "role": "复活节兔子",
+    "location": "岛屿广场",
+    "description": "主持复活节彩蛋活动",
+    "birthday": "3/11",
+    "group": "active",
+    "icon": "npcs/pyn-icon.webp",
+    "photo": "npcs/pyn-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/pyn.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpPyn.png"
+    }
+  },
+  {
+    "id": "npc-mka",
+    "gameId": "mka",
+    "name": "无脸猫",
+    "nameEn": "Blanca",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "2/8",
+    "group": "archive",
+    "icon": "npcs/mka-icon.webp",
+    "photo": "npcs/mka-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/mka.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpMka.png"
+    }
+  },
+  {
+    "id": "npc-dgb",
+    "gameId": "dgb",
+    "name": "警察叔叔",
+    "nameEn": "Booker",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "4/23",
+    "group": "archive",
+    "icon": "npcs/dgb-icon.webp",
+    "photo": "npcs/dgb-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/dgb.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpDgb.png"
+    }
+  },
+  {
+    "id": "npc-bev",
+    "gameId": "bev",
+    "name": "俞正",
+    "nameEn": "Chip",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "12/9",
+    "group": "archive",
+    "icon": "npcs/bev-icon.webp",
+    "photo": "npcs/bev-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/bev.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpBev.png"
+    }
+  },
+  {
+    "id": "npc-dga",
+    "gameId": "dga",
+    "name": "警察叔叔",
+    "nameEn": "Copper",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "6/28",
+    "group": "archive",
+    "icon": "npcs/dga-icon.webp",
+    "photo": "npcs/dga-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/dga.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpDga.png"
+    }
+  },
+  {
+    "id": "npc-szo",
+    "gameId": "szo",
+    "name": "西施德",
+    "nameEn": "Digby",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "12/20",
+    "group": "archive",
+    "icon": "npcs/szo-icon.webp",
+    "photo": "npcs/szo-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/szo.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpSzo.png"
+    }
+  },
+  {
+    "id": "npc-upa",
+    "gameId": "upa",
+    "name": "笑匠",
+    "nameEn": "Shrunk",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "1/2",
+    "group": "archive",
+    "icon": "npcs/upa-icon.webp",
+    "photo": "npcs/upa-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/upa.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpUpa.png"
+    }
+  },
+  {
+    "id": "npc-grf",
+    "gameId": "grf",
+    "name": "葛瑞斯",
+    "nameEn": "Gracie",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "11/14",
+    "group": "archive",
+    "icon": "npcs/grf-icon.webp",
+    "photo": "npcs/grf-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/grf.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpGrf.png"
+    }
+  },
+  {
+    "id": "npc-lom",
+    "gameId": "lom",
+    "name": "咪露",
+    "nameEn": "Katie",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "10/22",
+    "group": "archive",
+    "icon": "npcs/lom-icon.webp",
+    "photo": "npcs/lom-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/lom.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpLom.png"
+    }
+  },
+  {
+    "id": "npc-ott",
+    "gameId": "ott",
+    "name": "阿本先生",
+    "nameEn": "Lyle",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "6/6",
+    "group": "archive",
+    "icon": "npcs/ott-icon.webp",
+    "photo": "npcs/ott-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/ott.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpOtt.png"
+    }
+  },
+  {
+    "id": "npc-plk",
+    "gameId": "plk",
+    "name": "宋信子",
+    "nameEn": "Pelly",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "3/19",
+    "group": "archive",
+    "icon": "npcs/plk-icon.webp",
+    "photo": "npcs/plk-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/plk.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpPlk.png"
+    }
+  },
+  {
+    "id": "npc-plo",
+    "gameId": "plo",
+    "name": "程信雄",
+    "nameEn": "Pete",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "3/8",
+    "group": "archive",
+    "icon": "npcs/plo-icon.webp",
+    "photo": "npcs/plo-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/plo.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpPlo.png"
+    }
+  },
+  {
+    "id": "npc-fsl",
+    "gameId": "fsl",
+    "name": "博陆恩",
+    "nameEn": "Phineas",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "6/20",
+    "group": "archive",
+    "icon": "npcs/fsl-icon.webp",
+    "photo": "npcs/fsl-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/fsl.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpFsl.png"
+    }
+  },
+  {
+    "id": "npc-plm",
+    "gameId": "plm",
+    "name": "宋信美",
+    "nameEn": "Phyllis",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "11/21",
+    "group": "archive",
+    "icon": "npcs/plm-icon.webp",
+    "photo": "npcs/plm-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/plm.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpPlm.png"
+    }
+  },
+  {
+    "id": "npc-mnk",
+    "gameId": "mnk",
+    "name": "车长叔叔",
+    "nameEn": "Porter",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "4/17",
+    "group": "archive",
+    "icon": "npcs/mnk-icon.webp",
+    "photo": "npcs/mnk-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/mnk.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpMnk.png"
+    }
+  },
+  {
+    "id": "npc-wrl",
+    "gameId": "wrl",
+    "name": "海项",
+    "nameEn": "Wendell",
+    "category": "Amiibo 彩蛋",
+    "role": "Amiibo 邀请角色",
+    "location": "酒吧、摄影棚或度假群岛",
+    "description": "通过 amiibo 邀请后才会登场",
+    "birthday": "2/25",
+    "group": "archive",
+    "icon": "npcs/wrl-icon.webp",
+    "photo": "npcs/wrl-photo.webp",
+    "sourceUrls": {
+      "icon": "https://acnhcdn.com/latest/NpcIcon/wrl.png",
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpWrl.png"
+    }
+  }
+]
