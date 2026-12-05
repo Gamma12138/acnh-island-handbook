@@ -632,15 +632,20 @@
 }
 
 .cooking-card-foot {
-  display: flex;
+  display: grid;
   min-height: 42px;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: flex-end;
   margin: auto -15px 0;
   border-top: 1px solid #e5e8dd;
-  background: #fbf6dd;
   color: #80642a;
   font-size: 11px;
+}
+
+.cooking-card-foot::before {
+  content: "";
+  min-height: 42px;
+  background: #fbfcf5;
 }
 
 .cooking-card-foot span {
@@ -649,8 +654,9 @@
   align-items: center;
   justify-content: flex-end;
   gap: 5px;
-  width: 100%;
   padding: 0 14px;
+  border-left: 1px solid #e8e0bf;
+  background: #fbf6dd;
 }
 
 .cooking-card-foot strong {
