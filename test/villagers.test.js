@@ -136,7 +136,8 @@ test("Fixed NPC and legacy archive lists are complete and do not overlap", () =>
   assert.match(resetti.role, /3\.0\.0/);
   assert.match(resetti.description, /整理服务/);
   assert.equal(brewster.category, "咖啡店");
-  assert.match(brewster.description, /鸽巢牛奶/);
+  assert.match(brewster.description, /鸽乳/);
+  assert.doesNotMatch(brewster.description, /鸽巢牛奶/);
   assert.match(brewster.description, /外带咖啡/);
   assert.doesNotMatch(brewster.description, /博物馆咖啡服务/);
   assert.match(cornimer.description, /每天首次交谈赠送橡栗/);
