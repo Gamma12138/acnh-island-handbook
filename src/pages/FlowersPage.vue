@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
-import "../style.css";
+import { RouterLink, useRouter } from "vue-router";
+import "../styles/style.css";
 import {
   colors,
   flowerName,
@@ -17,14 +18,15 @@ import {
   variants,
 } from "../genetics.js";
 import { icon } from "../icons.js";
-import { flowerState } from "../composables/flower-state.js";
+import { useFlowerStore } from "../stores/flowers.js";
 import SelectMenu from "../components/SelectMenu.vue";
 
 const props = defineProps({
   mode: { type: String, default: "routes" },
 });
 
-const state = flowerState;
+const state = useFlowerStore();
+const router = useRouter();
 const assets = import.meta.env.BASE_URL + "assets/";
 const guideDialog = ref(null);
 
@@ -234,14 +236,11 @@ function usePair(id) {
   const node = flowers[state.sp].nodes[id];
   state.a = node.parents[0];
   state.b = node.parents[1];
-  location.hash = "#calculator";
+  router.push("/calculator");
 }
 
 function goRoutes() {
-  location.hash = "#routes";
-  requestAnimationFrame(() => {
-    document.querySelector(".work-area")?.scrollIntoView({ block: "start" });
-  });
+  router.push("/routes");
 }
 
 function openGuide() {
@@ -318,9 +317,9 @@ defineExpose({ openGuide });
     <section>
       <div class="section-title">
         <h2>培育路线</h2>
-        <a class="section-action" href="#calculator">
+        <RouterLink class="section-action" to="/calculator">
           <span v-html="icon('calc', 16)" />配种计算器
-        </a>
+        </RouterLink>
       </div>
       <div class="route-top">
         <div class="target-portrait" :style="{ '--tint': colors[state.target][1] }">

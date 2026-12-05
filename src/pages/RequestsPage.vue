@@ -1,5 +1,5 @@
 <script setup>
-import "../villagers.css";
+import "../styles/villagers.css";
 import { icon } from "../icons.js";
 import { activeNpcs } from "../villager-store.js";
 import eventGuide from "../data/event-guide.json";

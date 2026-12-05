@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
-import "../fossils.css";
+import "../styles/fossils.css";
 import { icon } from "../icons.js";
 import {
   countFossils,

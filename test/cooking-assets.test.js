@@ -147,13 +147,16 @@ test("料理页局部导航不会被主导航路由拦截", () => {
     "utf8",
   );
   assert.match(appSource, /<nav aria-label="主导航">/);
-  assert.match(tabsSource, /href="#cooking"/);
-  assert.match(tabsSource, /href="#cooking\/ingredients"/);
+  assert.match(tabsSource, /to="\/cooking"/);
+  assert.match(tabsSource, /to="\/cooking\/ingredients"/);
 });
 
 test("站点头尾样式不会污染页面内部结构", () => {
   const appSource = readFileSync(path.join(root, "src", "App.vue"), "utf8");
-  const styleSource = readFileSync(path.join(root, "src", "style.css"), "utf8");
+  const styleSource = readFileSync(
+    path.join(root, "src", "styles", "style.css"),
+    "utf8",
+  );
   assert.match(styleSource, /\.site-header\s*\{/);
   assert.match(appSource, /class="site-footer"/);
   assert.match(styleSource, /\.site-footer\s*\{/);

@@ -1,4 +1,5 @@
 <script setup>
+import { RouterLink } from "vue-router";
 import cooking from "../data/cooking.json";
 import { icon } from "../icons.js";
 
@@ -9,25 +10,25 @@ defineProps({
 
 <template>
   <div class="cooking-tabs" role="tablist" aria-label="料理内容">
-    <a
+    <RouterLink
+      to="/cooking"
       role="tab"
-      href="#cooking"
       :aria-selected="active === 'cooking'"
       :aria-current="active === 'cooking' ? 'page' : undefined"
     >
       <span v-html="icon('food', 17)" />
       <span>料理食谱</span>
       <small>{{ cooking.counts.recipes }}</small>
-    </a>
-    <a
+    </RouterLink>
+    <RouterLink
+      to="/cooking/ingredients"
       role="tab"
-      href="#cooking/ingredients"
       :aria-selected="active === 'ingredients'"
       :aria-current="active === 'ingredients' ? 'page' : undefined"
     >
       <span v-html="icon('leaf', 17)" />
       <span>食材图鉴</span>
       <small>{{ cooking.counts.ingredients }}</small>
-    </a>
+    </RouterLink>
   </div>
 </template>

@@ -1,5 +1,6 @@
 <script setup>
-import "../villagers.css";
+import "../styles/villagers.css";
+import { RouterLink } from "vue-router";
 import { icon } from "../icons.js";
 import { villagers } from "../villager-store.js";
 import villagerFlow from "../data/villager-flow.json";
@@ -62,7 +63,7 @@ const cards = villagerFlow.heroVillagerIds
               <div><dt>偏好风格</dt><dd>{{ caseVillager.styles.join(" / ") }}</dd></div>
               <div><dt>喜欢的歌</dt><dd>{{ caseVillager.favoriteSong }}</dd></div>
             </dl>
-            <a href="#islanders/villagers">在岛民图鉴查看{{ caseVillager.name }} <span v-html="icon('arrow', 13)" /></a>
+            <RouterLink to="/islanders/villagers">在岛民图鉴查看{{ caseVillager.name }} <span v-html="icon('arrow', 13)" /></RouterLink>
           </div>
         </aside>
       </section>

@@ -1,5 +1,5 @@
 <script setup>
-import "../cooking.css";
+import "../styles/cooking.css";
 import cooking from "../data/cooking.json";
 import {
   ingredientAtlasCategories,

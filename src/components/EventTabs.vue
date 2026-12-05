@@ -1,4 +1,5 @@
 <script setup>
+import { RouterLink } from "vue-router";
 import { icon } from "../icons.js";
 import eventGuide from "../data/event-guide.json";
 import { villagers } from "../villager-store.js";
@@ -13,18 +14,21 @@ const requestCount = eventGuide.requestGroups.reduce(
 const tabs = [
   {
     mode: "events/festivals",
+    to: "/islanders/events/festivals",
     label: "节日活动",
     icon: "calendar",
     count: eventGuide.festivals.length + eventGuide.shoppingEvents.length,
   },
   {
     mode: "events/requests",
+    to: "/islanders/events/requests",
     label: "NPC 委托",
     icon: "gift",
     count: requestCount,
   },
   {
     mode: "events/birthdays",
+    to: "/islanders/events/birthdays",
     label: "生日日历",
     icon: "cake",
     count: villagers.length,
@@ -41,17 +45,17 @@ const activeIndex = tabs.findIndex((tab) => tab.mode === props.mode);
     :style="{ '--tab-index': activeIndex }"
   >
     <span class="tab-indicator" aria-hidden="true" />
-    <a
+    <RouterLink
       v-for="tab in tabs"
       :key="tab.mode"
+      :to="tab.to"
       role="tab"
       :aria-selected="mode === tab.mode"
       :aria-current="mode === tab.mode ? 'page' : undefined"
-      :href="`#islanders/${tab.mode}`"
     >
       <span v-html="icon(tab.icon, 17)" />
       <span>{{ tab.label }}</span>
       <small>{{ tab.count }}</small>
-    </a>
+    </RouterLink>
   </div>
 </template>

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
-import "../catalog.css";
+import "../styles/catalog.css";
 import { icon } from "../icons.js";
 import {
   catalog,

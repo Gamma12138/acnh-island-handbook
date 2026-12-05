@@ -5,9 +5,10 @@ import {
   onBeforeUnmount,
   onMounted,
   ref,
+  toRef,
   watch,
 } from "vue";
-import "../villagers.css";
+import "../styles/villagers.css";
 import { icon } from "../icons.js";
 import {
   activeNpcs,
@@ -25,14 +26,7 @@ import {
   pageSize,
   statusOrders,
 } from "../data/villager-meta.js";
-import {
-  reloadSave,
-  resetFilters,
-  resetLimit,
-  toggleCard,
-  toggleProgressFor,
-  villagerState,
-} from "../composables/villagers-state.js";
+import { useIslandersStore } from "../stores/islanders.js";
 import CharacterFilters from "../components/CharacterFilters.vue";
 import CharacterTabs from "../components/CharacterTabs.vue";
 import VillagerCard from "../components/VillagerCard.vue";
@@ -46,9 +40,10 @@ const props = defineProps({
 });
 
 const mode = computed(() => props.mode);
-const filters = computed(() => villagerState.filters[mode.value]);
-const save = villagerState.save;
-const warning = villagerState.warning;
+const store = useIslandersStore();
+const filters = computed(() => store.filters[mode.value]);
+const save = toRef(store, "save");
+const warning = toRef(store, "warning");
 const assets = import.meta.env.BASE_URL + "assets/";
 const focusedId = ref("");
 const sentinel = ref(null);
@@ -75,7 +70,7 @@ const totalRecords = computed(() =>
       : archiveNpcs.length,
 );
 const shownRows = computed(() =>
-  rows.value.slice(0, villagerState.limits[mode.value]),
+  rows.value.slice(0, store.limits[mode.value]),
 );
 const remaining = computed(() => rows.value.length - shownRows.value.length);
 const resultCount = computed(
@@ -165,7 +160,7 @@ function cardFor(row) {
   return {
     met: metSet.value.has(row.id),
     photo: photoSet.value.has(row.id),
-    open: villagerState.openCards.has(row.id),
+    open: store.openCards.has(row.id),
   };
 }
 
@@ -176,25 +171,25 @@ function toggleStatus(track) {
     statusOrders[track][
       (statusOrders[track].indexOf(current) + 1) % statusOrders[track].length
     ];
-  resetLimit(mode.value);
+  store.resetLimit(mode.value);
 }
 
 function updateFilter(key, value) {
   filters.value[key] = value;
-  resetLimit(mode.value);
+  store.resetLimit(mode.value);
 }
 
 function onProgress(track, id, checked) {
-  toggleProgressFor(mode.value, track, id, checked);
+  store.toggleProgressFor(mode.value, track, id, checked);
 }
 
 function onRestore(restored) {
-  villagerState.save.value = restored;
-  villagerState.warning.value = "";
+  store.save = restored;
+  store.warning = "";
 }
 
 function reset() {
-  resetFilters(mode.value);
+  store.resetFilters(mode.value);
   focusedId.value = "";
   nextTick(() => document.querySelector("#character-query")?.focus());
 }
@@ -206,10 +201,10 @@ function observeSentinel() {
     (entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       const next = Math.min(
-        villagerState.limits[mode.value] + pageSize,
+        store.limits[mode.value] + pageSize,
         rows.value.length,
       );
-      villagerState.limits[mode.value] = next;
+      store.limits[mode.value] = next;
     },
     { rootMargin: "720px 0px", threshold: 0.01 },
   );
@@ -219,9 +214,9 @@ function observeSentinel() {
 function focusNpc(id) {
   const index = activeNpcs.findIndex((row) => row.id === id);
   if (index < 0) return;
-  resetFilters("npcs");
-  villagerState.openCards.add(id);
-  villagerState.limits.npcs = Math.max(
+  store.resetFilters("npcs");
+  store.openCards.add(id);
+  store.limits.npcs = Math.max(
     pageSize,
     Math.ceil((index + 1) / pageSize) * pageSize,
   );
@@ -239,14 +234,14 @@ function focusNpc(id) {
 
 function onStorage(event) {
   if (event.key === storageKey || event.key === null) {
-    reloadSave();
+    store.reloadSave();
   }
 }
 
 watch(
   filters,
   () => {
-    resetLimit(mode.value);
+    store.resetLimit(mode.value);
   },
   { deep: true },
 );
@@ -259,7 +254,7 @@ watch(
 watch(remaining, () => nextTick(observeSentinel));
 
 onMounted(() => {
-  reloadSave();
+  store.reloadSave();
   window.addEventListener("storage", onStorage);
   if (mode.value === "npcs" && props.npcFocus) focusNpc(props.npcFocus);
   nextTick(observeSentinel);
@@ -344,7 +339,7 @@ onBeforeUnmount(() => {
                 v-bind="cardFor(row)"
                 :focused="focusedId === row.id"
                 :lazy="index >= 2"
-                @toggle="toggleCard(row.id)"
+                @toggle="store.toggleCard(row.id)"
                 @progress="(track, checked) => onProgress(track, row.id, checked)"
               />
             </div>
@@ -359,7 +354,7 @@ onBeforeUnmount(() => {
             v-bind="cardFor(row)"
             :focused="focusedId === row.id"
             :lazy="index >= 2"
-            @toggle="toggleCard(row.id)"
+            @toggle="store.toggleCard(row.id)"
             @progress="(track, checked) => onProgress(track, row.id, checked)"
           />
         </div>

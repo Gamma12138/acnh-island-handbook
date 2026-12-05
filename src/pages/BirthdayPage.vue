@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch } from "vue";
-import "../villagers.css";
+import "../styles/villagers.css";
 import { icon } from "../icons.js";
 import { villagers } from "../villager-store.js";
 import {

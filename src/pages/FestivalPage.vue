@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from "vue";
-import "../villagers.css";
+import "../styles/villagers.css";
 import { icon } from "../icons.js";
 import eventGuide from "../data/event-guide.json";
 import { activeNpcs } from "../villager-store.js";

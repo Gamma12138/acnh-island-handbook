@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
-import "../music.css";
+import "../styles/music.css";
 import { icon } from "../icons.js";
 import {
   countOwned,

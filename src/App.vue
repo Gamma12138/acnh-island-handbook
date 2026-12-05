@@ -1,11 +1,17 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
-import "./style.css";
-import "./custom-select.css";
+import { RouterLink, useRoute } from "vue-router";
+import "./styles/style.css";
+import "./styles/custom-select.css";
 import { icon } from "./icons.js";
-import { installRouter, route, titleFor } from "./router.js";
+import { titleFor } from "./router.js";
 
+const route = useRoute();
+const view = computed(() => route.meta.view ?? "routes");
+const islanderTab = computed(() => route.meta.islanderTab ?? "villagers");
+const npcFocus = computed(() => String(route.query.npc ?? ""));
 const museumViews = new Set(["art", "museum", "fossils"]);
+
 const islanderLoaders = {
   villagers: () => import("./pages/VillagersPage.vue"),
   npcs: () => import("./pages/VillagersPage.vue"),
@@ -21,48 +27,42 @@ const loading = ref(true);
 const failed = ref(false);
 let loadToken = 0;
 
-function loaderFor(current) {
-  if (current.view === "routes" || current.view === "calculator") {
+function loaderFor(currentView, tab) {
+  if (currentView === "routes" || currentView === "calculator") {
     return import("./pages/FlowersPage.vue");
   }
-  if (current.view === "islanders") {
-    return islanderLoaders[current.islanderTab]();
-  }
-  if (current.view === "npcArchive") return import("./pages/VillagersPage.vue");
-  if (current.view === "cooking") return import("./pages/CookingPage.vue");
-  if (current.view === "cookingIngredients") {
+  if (currentView === "islanders") return islanderLoaders[tab]();
+  if (currentView === "npcArchive") return import("./pages/VillagersPage.vue");
+  if (currentView === "cooking") return import("./pages/CookingPage.vue");
+  if (currentView === "cookingIngredients") {
     return import("./pages/CookingIngredientsPage.vue");
   }
-  if (current.view === "museum") return import("./pages/MuseumPage.vue");
-  if (current.view === "art") return import("./pages/ArtPage.vue");
-  if (current.view === "fossils") return import("./pages/FossilPage.vue");
-  if (current.view === "songs") return import("./pages/MusicPage.vue");
+  if (currentView === "museum") return import("./pages/MuseumPage.vue");
+  if (currentView === "art") return import("./pages/ArtPage.vue");
+  if (currentView === "fossils") return import("./pages/FossilPage.vue");
+  if (currentView === "songs") return import("./pages/MusicPage.vue");
   return import("./pages/FlowersPage.vue");
 }
 
 const pageProps = computed(() => {
-  const current = route.value;
-  if (current.view === "routes" || current.view === "calculator") {
-    return { mode: current.view };
+  if (view.value === "routes" || view.value === "calculator") {
+    return { mode: view.value };
   }
-  if (current.view === "islanders") {
-    return { mode: current.islanderTab, npcFocus: current.npcFocus };
+  if (view.value === "islanders") {
+    return { mode: islanderTab.value, npcFocus: npcFocus.value };
   }
-  if (current.view === "npcArchive") return { mode: "archive" };
+  if (view.value === "npcArchive") return { mode: "archive" };
   return {};
 });
 
-const pageKey = computed(() => {
-  const current = route.value;
-  return `${current.view}:${current.islanderTab}:${current.npcFocus}`;
-});
-
-async function loadPage(current) {
+async function loadPage() {
   const token = ++loadToken;
+  const currentView = view.value;
+  const currentTab = islanderTab.value;
   loading.value = true;
   failed.value = false;
   try {
-    const module = await loaderFor(current);
+    const module = await loaderFor(currentView, currentTab);
     if (token !== loadToken) return;
     page.value = module.default;
     loading.value = false;
@@ -76,26 +76,25 @@ async function loadPage(current) {
 }
 
 watch(
-  route,
-  (current) => {
-    document.title = titleFor(current);
-    void loadPage(current);
+  () => route.fullPath,
+  () => {
+    document.title = titleFor(route);
+    void loadPage();
   },
   { immediate: true },
 );
 
 const help = computed(() => {
-  const view = route.value.view;
-  if (view === "songs") {
+  if (view.value === "songs") {
     return { label: "唱片存档", iconName: "music", dialog: "music-backup" };
   }
-  if (view === "islanders" || view === "npcArchive") {
+  if (view.value === "islanders" || view.value === "npcArchive") {
     return { label: "岛民存档", iconName: "users", dialog: "villager-backup" };
   }
-  if (museumViews.has(view)) {
+  if (museumViews.has(view.value)) {
     return { label: "博物馆存档", iconName: "museum", dialog: "museum-backup" };
   }
-  if (view === "routes" || view === "calculator") {
+  if (view.value === "routes" || view.value === "calculator") {
     return { label: "培育指南", iconName: "book", dialog: "flower-guide" };
   }
   return null;
@@ -104,14 +103,6 @@ const help = computed(() => {
 function openHelp() {
   if (!help.value) return;
   document.getElementById(help.value.dialog)?.showModal();
-}
-
-function onNavClick() {
-  window.scrollTo(0, 0);
-}
-
-function reload() {
-  window.location.reload();
 }
 
 function onDocumentClick(event) {
@@ -128,8 +119,11 @@ function onDocumentClick(event) {
   }
 }
 
+function reload() {
+  window.location.reload();
+}
+
 onMounted(() => {
-  installRouter();
   document.addEventListener("click", onDocumentClick);
 });
 
@@ -141,46 +135,38 @@ onBeforeUnmount(() => {
 <template>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#routes" data-home @click="onNavClick">
+      <RouterLink class="brand" to="/routes">
         <span class="brandmark" v-html="icon('leaf', 29)" />
         <span>动森岛屿手册<small>ISLAND HANDBOOK</small></span>
-      </a>
+      </RouterLink>
       <nav aria-label="主导航">
-        <a
-          href="#routes"
-          :aria-current="['routes', 'calculator'].includes(route.view) ? 'page' : undefined"
-          @click="onNavClick"
+        <RouterLink
+          to="/routes"
+          :aria-current="['routes', 'calculator'].includes(view) ? 'page' : undefined"
         >
           <span v-html="icon('sprout', 17)" />花卉培育
-        </a>
-        <a
-          href="#art"
-          :aria-current="museumViews.has(route.view) ? 'page' : undefined"
-          @click="onNavClick"
+        </RouterLink>
+        <RouterLink
+          to="/art"
+          :aria-current="museumViews.has(view) ? 'page' : undefined"
         >
           <span v-html="icon('museum', 17)" />博物馆收集
-        </a>
-        <a
-          href="#islanders"
-          :aria-current="['islanders', 'npcArchive'].includes(route.view) ? 'page' : undefined"
-          @click="onNavClick"
+        </RouterLink>
+        <RouterLink
+          to="/islanders"
+          :aria-current="['islanders', 'npcArchive'].includes(view) ? 'page' : undefined"
         >
           <span v-html="icon('users', 17)" />岛民与 NPC
-        </a>
-        <a
-          href="#songs"
-          :aria-current="route.view === 'songs' ? 'page' : undefined"
-          @click="onNavClick"
-        >
+        </RouterLink>
+        <RouterLink to="/songs" :aria-current="view === 'songs' ? 'page' : undefined">
           <span v-html="icon('music', 17)" />K.K. 唱片
-        </a>
-        <a
-          href="#cooking"
-          :aria-current="['cooking', 'cookingIngredients'].includes(route.view) ? 'page' : undefined"
-          @click="onNavClick"
+        </RouterLink>
+        <RouterLink
+          to="/cooking"
+          :aria-current="['cooking', 'cookingIngredients'].includes(view) ? 'page' : undefined"
         >
           <span v-html="icon('food', 17)" />料理
-        </a>
+        </RouterLink>
       </nav>
       <button v-if="help" class="help" type="button" @click="openHelp">
         <span v-html="icon(help.iconName, 16)" />
@@ -191,39 +177,37 @@ onBeforeUnmount(() => {
 
   <main>
     <div
-      v-if="museumViews.has(route.view)"
+      v-if="museumViews.has(view)"
       class="museum-tabs"
       role="tablist"
       aria-label="博物馆收集"
-      :style="{
-        '--tab-index': ['art', 'museum', 'fossils'].indexOf(route.view),
-      }"
+      :style="{ '--tab-index': ['art', 'museum', 'fossils'].indexOf(view) }"
     >
       <span class="tab-indicator" aria-hidden="true" />
-      <a
-        href="#art"
+      <RouterLink
+        to="/art"
         role="tab"
-        :aria-selected="route.view === 'art'"
-        :aria-current="route.view === 'art' ? 'page' : undefined"
+        :aria-selected="view === 'art'"
+        :aria-current="view === 'art' ? 'page' : undefined"
       >
         <span v-html="icon('art', 17)" /><span>艺术品</span>
-      </a>
-      <a
-        href="#museum"
+      </RouterLink>
+      <RouterLink
+        to="/museum"
         role="tab"
-        :aria-selected="route.view === 'museum'"
-        :aria-current="route.view === 'museum' ? 'page' : undefined"
+        :aria-selected="view === 'museum'"
+        :aria-current="view === 'museum' ? 'page' : undefined"
       >
         <span v-html="icon('book', 17)" /><span>生物图鉴</span>
-      </a>
-      <a
-        href="#fossils"
+      </RouterLink>
+      <RouterLink
+        to="/fossils"
         role="tab"
-        :aria-selected="route.view === 'fossils'"
-        :aria-current="route.view === 'fossils' ? 'page' : undefined"
+        :aria-selected="view === 'fossils'"
+        :aria-current="view === 'fossils' ? 'page' : undefined"
       >
         <span v-html="icon('fossil', 17)" /><span>化石</span>
-      </a>
+      </RouterLink>
     </div>
 
     <section v-if="loading" class="route-status" role="status" aria-live="polite">
@@ -241,12 +225,7 @@ onBeforeUnmount(() => {
         <button type="button" @click="reload">重新加载页面</button>
       </div>
     </section>
-    <component
-      :is="page"
-      v-else-if="page"
-      :key="pageKey"
-      v-bind="pageProps"
-    />
+    <component :is="page" v-else-if="page" :key="route.fullPath" v-bind="pageProps" />
   </main>
 
   <footer class="site-footer">

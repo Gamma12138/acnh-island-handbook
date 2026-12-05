@@ -1,4 +1,5 @@
 <script setup>
+import { RouterLink } from "vue-router";
 import { icon } from "../icons.js";
 import { activeNpcs, villagers } from "../villager-store.js";
 import eventGuide from "../data/event-guide.json";
@@ -14,42 +15,42 @@ const requestCount = eventGuide.requestGroups.reduce(
 </script>
 
 <template>
-  <a v-if="mode === 'archive'" class="archive-return" href="#islanders/npcs">
+  <RouterLink v-if="mode === 'archive'" class="archive-return" to="/islanders/npcs">
     <span v-html="icon('arrow', 15)" />返回固定 NPC
-  </a>
+  </RouterLink>
   <div v-else class="character-tabs" role="tablist" aria-label="角色类别">
-    <a
+    <RouterLink
+      to="/islanders/villagers"
       role="tab"
       :aria-selected="mode === 'villagers'"
-      :aria-current="mode === 'villagers' ? 'page' : 'false'"
-      href="#islanders/villagers"
+      :aria-current="mode === 'villagers' ? 'page' : undefined"
     >
       <span v-html="icon('users', 18)" />岛民<small>{{ villagers.length }}</small>
-    </a>
-    <a
+    </RouterLink>
+    <RouterLink
+      to="/islanders/npcs"
       role="tab"
       :aria-selected="mode === 'npcs'"
-      :aria-current="mode === 'npcs' ? 'page' : 'false'"
-      href="#islanders/npcs"
+      :aria-current="mode === 'npcs' ? 'page' : undefined"
     >
       <span v-html="icon('user', 18)" />固定 NPC<small>{{ activeNpcs.length }}</small>
-    </a>
-    <a
+    </RouterLink>
+    <RouterLink
+      to="/islanders/flow/villagers"
       role="tab"
       :aria-selected="mode === 'flow' || mode === 'flow/villagers'"
-      :aria-current="mode === 'flow' || mode === 'flow/villagers' ? 'page' : 'false'"
-      href="#islanders/flow/villagers"
+      :aria-current="mode === 'flow' || mode === 'flow/villagers' ? 'page' : undefined"
     >
       <span v-html="icon('layers', 18)" />解锁流程<small>2</small>
-    </a>
-    <a
+    </RouterLink>
+    <RouterLink
       class="character-tab-events"
+      to="/islanders/events/festivals"
       role="tab"
       :aria-selected="mode.startsWith('events/')"
-      :aria-current="mode.startsWith('events/') ? 'page' : 'false'"
-      href="#islanders/events/festivals"
+      :aria-current="mode.startsWith('events/') ? 'page' : undefined"
     >
       <span v-html="icon('events', 18)" />节日活动/NPC委托<small>{{ requestCount }}</small>
-    </a>
+    </RouterLink>
   </div>
 </template>

@@ -1,13 +1,13 @@
 <script setup>
 import { computed, nextTick, ref } from "vue";
-import "../cooking.css";
+import "../styles/cooking.css";
 import cooking from "../data/cooking.json";
 import {
   categoryLabels,
   sortLabels,
 } from "../data/cooking-groups.js";
 import { icon } from "../icons.js";
-import { cookingState, resetCookingState } from "../composables/cooking-state.js";
+import { useCookingStore } from "../stores/cooking.js";
 import CookingTabs from "../components/CookingTabs.vue";
 import IngredientPicker from "../components/IngredientPicker.vue";
 import RecipeCard from "../components/RecipeCard.vue";
@@ -16,7 +16,7 @@ import SelectMenu from "../components/SelectMenu.vue";
 const baseUrl = import.meta.env.BASE_URL;
 const imageUrl = (path) => baseUrl + path;
 const recipes = cooking.recipes;
-const state = cookingState;
+const state = useCookingStore();
 const queryInput = ref(null);
 
 const categoryOrder = ["all", "savory", "sweet"];
@@ -92,7 +92,7 @@ const resultTitle = computed(() =>
 );
 
 async function reset() {
-  resetCookingState();
+  state.reset();
   await nextTick();
   queryInput.value?.focus({ preventScroll: true });
 }

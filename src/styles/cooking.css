@@ -647,7 +647,7 @@
   background: #fbfcf5;
 }
 
-.cooking-card-foot span {
+.cooking-card-foot > span {
   display: inline-flex;
   min-height: 42px;
   align-items: center;
