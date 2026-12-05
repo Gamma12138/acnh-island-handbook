@@ -252,8 +252,7 @@ function recipeCard(recipe) {
       </header>
       <div class="cooking-ingredients" aria-label="${escapeHtml(recipe.nameZh)}食材">${ingredientChips(recipe)}</div>
       <footer class="cooking-card-foot">
-        <span>售出</span>
-        <span>${icon("bells", 14)}<strong>${recipe.sell}</strong> 铃钱</span>
+        <span aria-label="售价 ${recipe.sell} 铃钱">${icon("bells", 14)}<strong>${recipe.sell}</strong></span>
       </footer>
     </div>
   </article>`;
