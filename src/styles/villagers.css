@@ -3698,7 +3698,16 @@
   }
 
   .character-hero-copy {
-    padding: 27px 24px 18px;
+    padding: 20px 18px 12px;
+  }
+
+  .character-hero h1 {
+    font-size: clamp(34px, 10vw, 44px);
+  }
+
+  .character-hero-copy > p {
+    font-size: 15px;
+    line-height: 1.55;
   }
 
   .archive-group-heading {
@@ -3712,8 +3721,8 @@
   }
 
   .character-hero-art {
-    min-height: 212px;
-    margin: -4px 20px 33px;
+    min-height: 150px;
+    margin: -2px 18px 12px;
   }
 
   .character-hero-art:before {
@@ -3759,15 +3768,24 @@
   }
 
   .character-tabs {
-    left: 18px;
-    right: 18px;
-    bottom: 0;
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: 12px 18px 0;
   }
 
   .character-tabs a {
     min-width: 0;
+    min-height: 44px;
     flex: 1;
     padding: 9px 13px 8px;
+  }
+
+  .archive-return {
+    position: static;
+    margin: 14px 18px 0;
+    min-height: 44px;
   }
 
   .npc-flow-shell {
@@ -4388,5 +4406,14 @@
   .npc-card.is-focused,
   .load-spinner {
     animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .character-hero-art {
+    display: none;
+  }
+  .character-tabs {
+    margin-top: 14px;
   }
 }
