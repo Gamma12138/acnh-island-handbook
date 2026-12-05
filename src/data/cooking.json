@@ -20,7 +20,7 @@
       "nameEn": "aji fry",
       "nameZh": "酥炸竹荚鱼",
       "category": "savory",
-      "sell": 200,
+      "sell": 540,
       "image": "assets/cooking/recipes/943-aji-fry.webp",
       "ingredients": [
         {
@@ -42,7 +42,7 @@
       "nameEn": "anchoas al ajillo",
       "nameZh": "蒜香橄榄油凤尾鱼",
       "category": "savory",
-      "sell": 200,
+      "sell": 600,
       "image": "assets/cooking/recipes/958-anchoas-al-ajillo.webp",
       "ingredients": [
         {
@@ -59,7 +59,7 @@
       "nameEn": "apple jam",
       "nameZh": "苹果果酱",
       "category": "savory",
-      "sell": 200,
+      "sell": 450,
       "image": "assets/cooking/recipes/956-apple-jam.webp",
       "ingredients": [
         {
@@ -76,7 +76,7 @@
       "nameEn": "apple jelly",
       "nameZh": "苹果果冻",
       "category": "sweet",
-      "sell": 200,
+      "sell": 300,
       "image": "assets/cooking/recipes/880-apple-jelly.webp",
       "ingredients": [
         {
@@ -93,7 +93,7 @@
       "nameEn": "apple pie",
       "nameZh": "苹果派",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1880,
       "image": "assets/cooking/recipes/857-apple-pie.webp",
       "ingredients": [
         {
@@ -120,7 +120,7 @@
       "nameEn": "apple smoothie",
       "nameZh": "苹果冰沙",
       "category": "sweet",
-      "sell": 200,
+      "sell": 300,
       "image": "assets/cooking/recipes/909-apple-smoothie.webp",
       "ingredients": [
         {
@@ -137,7 +137,7 @@
       "nameEn": "apple tart",
       "nameZh": "苹果挞",
       "category": "sweet",
-      "sell": 200,
+      "sell": 780,
       "image": "assets/cooking/recipes/860-apple-tart.webp",
       "ingredients": [
         {
@@ -164,7 +164,7 @@
       "nameEn": "baked potatoes",
       "nameZh": "奶油土豆",
       "category": "savory",
-      "sell": 200,
+      "sell": 840,
       "image": "assets/cooking/recipes/966-baked-potatoes.webp",
       "ingredients": [
         {
@@ -181,7 +181,7 @@
       "nameEn": "bamboo-shoot soup",
       "nameZh": "竹笋汤",
       "category": "savory",
-      "sell": 200,
+      "sell": 1000,
       "image": "assets/cooking/recipes/856-bamboo-shoot-soup.webp",
       "ingredients": [
         {
@@ -198,7 +198,7 @@
       "nameEn": "barred-knifejaw carpaccio",
       "nameZh": "薄切生条石鲷",
       "category": "savory",
-      "sell": 200,
+      "sell": 6000,
       "image": "assets/cooking/recipes/948-barred-knifejaw-carpaccio.webp",
       "ingredients": [
         {
@@ -215,7 +215,7 @@
       "nameEn": "bread",
       "nameZh": "面包",
       "category": "savory",
-      "sell": 200,
+      "sell": 950,
       "image": "assets/cooking/recipes/975-bread.webp",
       "ingredients": [
         {
@@ -232,7 +232,7 @@
       "nameEn": "bread gratin",
       "nameZh": "焗烤面包",
       "category": "savory",
-      "sell": 200,
+      "sell": 1260,
       "image": "assets/cooking/recipes/846-bread-gratin.webp",
       "ingredients": [
         {
@@ -254,7 +254,7 @@
       "nameEn": "brown sugar",
       "nameZh": "黑糖",
       "category": "savory",
-      "sell": 200,
+      "sell": 210,
       "image": "assets/cooking/recipes/907-brown-sugar.webp",
       "ingredients": [
         {
@@ -271,7 +271,7 @@
       "nameEn": "brown-sugar cupcakes",
       "nameZh": "黑糖纸杯蛋糕",
       "category": "sweet",
-      "sell": 200,
+      "sell": 630,
       "image": "assets/cooking/recipes/920-brown-sugar-cupcakes.webp",
       "ingredients": [
         {
@@ -293,7 +293,7 @@
       "nameEn": "brown-sugar pound cake",
       "nameZh": "黑糖磅蛋糕",
       "category": "sweet",
-      "sell": 200,
+      "sell": 950,
       "image": "assets/cooking/recipes/911-brown-sugar-pound-cake.webp",
       "ingredients": [
         {
@@ -315,7 +315,7 @@
       "nameEn": "cake salé",
       "nameZh": "法式咸蛋糕",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1680,
       "image": "assets/cooking/recipes/1038-cake-sale.webp",
       "ingredients": [
         {
@@ -342,7 +342,7 @@
       "nameEn": "carpaccio di capesante",
       "nameZh": "薄切生虾夷扇贝",
       "category": "savory",
-      "sell": 200,
+      "sell": 2880,
       "image": "assets/cooking/recipes/952-carpaccio-di-capesante.webp",
       "ingredients": [
         {
@@ -359,7 +359,7 @@
       "nameEn": "carpaccio di marlin blu",
       "nameZh": "薄切生旗鱼",
       "category": "savory",
-      "sell": 200,
+      "sell": 12000,
       "image": "assets/cooking/recipes/947-carpaccio-di-marlin-blu.webp",
       "ingredients": [
         {
@@ -376,7 +376,7 @@
       "nameEn": "carpaccio di salmone",
       "nameZh": "薄切生鲑鱼",
       "category": "savory",
-      "sell": 200,
+      "sell": 840,
       "image": "assets/cooking/recipes/946-carpaccio-di-salmone.webp",
       "ingredients": [
         {
@@ -393,7 +393,7 @@
       "nameEn": "carrot bagel sandwich",
       "nameZh": "胡萝卜贝果三明治",
       "category": "savory",
-      "sell": 200,
+      "sell": 2210,
       "image": "assets/cooking/recipes/934-carrot-bagel-sandwich.webp",
       "ingredients": [
         {
@@ -415,7 +415,7 @@
       "nameEn": "carrot cake",
       "nameZh": "胡萝卜蛋糕",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1160,
       "image": "assets/cooking/recipes/859-carrot-cake.webp",
       "ingredients": [
         {
@@ -442,7 +442,7 @@
       "nameEn": "carrot juice",
       "nameZh": "胡萝卜汁",
       "category": "sweet",
-      "sell": 200,
+      "sell": 840,
       "image": "assets/cooking/recipes/893-carrot-juice.webp",
       "ingredients": [
         {
@@ -459,7 +459,7 @@
       "nameEn": "carrot potage",
       "nameZh": "胡萝卜浓汤",
       "category": "savory",
-      "sell": 200,
+      "sell": 1370,
       "image": "assets/cooking/recipes/844-carrot-potage.webp",
       "ingredients": [
         {
@@ -481,7 +481,7 @@
       "nameEn": "carrot scones",
       "nameZh": "胡萝卜司康饼",
       "category": "sweet",
-      "sell": 200,
+      "sell": 2000,
       "image": "assets/cooking/recipes/921-carrot-scones.webp",
       "ingredients": [
         {
@@ -508,7 +508,7 @@
       "nameEn": "carrot-tops curry",
       "nameZh": "胡萝卜叶咖喱",
       "category": "savory",
-      "sell": 200,
+      "sell": 2520,
       "image": "assets/cooking/recipes/930-carrot-tops-curry.webp",
       "ingredients": [
         {
@@ -530,7 +530,7 @@
       "nameEn": "champiñones al ajillo",
       "nameZh": "蒜香橄榄油蘑菇",
       "category": "savory",
-      "sell": 200,
+      "sell": 20040,
       "image": "assets/cooking/recipes/960-champinones-al-ajillo.webp",
       "ingredients": [
         {
@@ -562,7 +562,7 @@
       "nameEn": "cherry jam",
       "nameZh": "樱桃果酱",
       "category": "savory",
-      "sell": 200,
+      "sell": 450,
       "image": "assets/cooking/recipes/953-cherry-jam.webp",
       "ingredients": [
         {
@@ -579,7 +579,7 @@
       "nameEn": "cherry jelly",
       "nameZh": "樱桃果冻",
       "category": "sweet",
-      "sell": 200,
+      "sell": 300,
       "image": "assets/cooking/recipes/871-cherry-jelly.webp",
       "ingredients": [
         {
@@ -596,7 +596,7 @@
       "nameEn": "cherry pie",
       "nameZh": "樱桃派",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1880,
       "image": "assets/cooking/recipes/850-cherry-pie.webp",
       "ingredients": [
         {
@@ -623,7 +623,7 @@
       "nameEn": "cherry smoothie",
       "nameZh": "樱桃冰沙",
       "category": "sweet",
-      "sell": 200,
+      "sell": 300,
       "image": "assets/cooking/recipes/900-cherry-smoothie.webp",
       "ingredients": [
         {
@@ -640,7 +640,7 @@
       "nameEn": "cherry tart",
       "nameZh": "樱桃挞",
       "category": "sweet",
-      "sell": 200,
+      "sell": 780,
       "image": "assets/cooking/recipes/865-cherry-tart.webp",
       "ingredients": [
         {
@@ -667,7 +667,7 @@
       "nameEn": "clam chowder",
       "nameZh": "蛤蜊浓汤",
       "category": "savory",
-      "sell": 200,
+      "sell": 1020,
       "image": "assets/cooking/recipes/972-clam-chowder.webp",
       "ingredients": [
         {
@@ -689,7 +689,7 @@
       "nameEn": "coconut cookies",
       "nameZh": "椰子饼干",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1010,
       "image": "assets/cooking/recipes/898-coconut-cookies.webp",
       "ingredients": [
         {
@@ -716,7 +716,7 @@
       "nameEn": "coconut milk",
       "nameZh": "椰奶",
       "category": "sweet",
-      "sell": 200,
+      "sell": 750,
       "image": "assets/cooking/recipes/894-coconut-milk.webp",
       "ingredients": [
         {
@@ -733,7 +733,7 @@
       "nameEn": "coconut oil",
       "nameZh": "椰子油",
       "category": "savory",
-      "sell": 200,
+      "sell": 1130,
       "image": "assets/cooking/recipes/957-coconut-oil.webp",
       "ingredients": [
         {
@@ -750,7 +750,7 @@
       "nameEn": "coconut pancakes",
       "nameZh": "椰子美式松饼",
       "category": "sweet",
-      "sell": 200,
+      "sell": 2010,
       "image": "assets/cooking/recipes/938-coconut-pancakes.webp",
       "ingredients": [
         {
@@ -777,7 +777,7 @@
       "nameEn": "coconut pudding",
       "nameZh": "椰子布丁",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1070,
       "image": "assets/cooking/recipes/869-coconut-pudding.webp",
       "ingredients": [
         {
@@ -799,7 +799,7 @@
       "nameEn": "cookies",
       "nameZh": "饼干",
       "category": "sweet",
-      "sell": 200,
+      "sell": 630,
       "image": "assets/cooking/recipes/887-cookies.webp",
       "ingredients": [
         {
@@ -821,7 +821,7 @@
       "nameEn": "fish-and-chips",
       "nameZh": "炸鱼薯条",
       "category": "savory",
-      "sell": 200,
+      "sell": 1200,
       "image": "assets/cooking/recipes/915-fish-and-chips.webp",
       "ingredients": [
         {
@@ -843,7 +843,7 @@
       "nameEn": "flour",
       "nameZh": "面粉",
       "category": "savory",
-      "sell": 200,
+      "sell": 210,
       "image": "assets/cooking/recipes/903-flour.webp",
       "ingredients": [
         {
@@ -860,7 +860,7 @@
       "nameEn": "french fries",
       "nameZh": "炸薯条",
       "category": "savory",
-      "sell": 200,
+      "sell": 1260,
       "image": "assets/cooking/recipes/916-french-fries.webp",
       "ingredients": [
         {
@@ -877,7 +877,7 @@
       "nameEn": "frosted cookies",
       "nameZh": "糖霜饼干",
       "category": "sweet",
-      "sell": 200,
+      "sell": 950,
       "image": "assets/cooking/recipes/902-frosted-cookies.webp",
       "ingredients": [
         {
@@ -899,7 +899,7 @@
       "nameEn": "frosted pretzels",
       "nameZh": "糖霜扭结面包",
       "category": "sweet",
-      "sell": 200,
+      "sell": 950,
       "image": "assets/cooking/recipes/896-frosted-pretzels.webp",
       "ingredients": [
         {
@@ -921,7 +921,7 @@
       "nameEn": "fruit cupcakes",
       "nameZh": "水果纸杯蛋糕",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1870,
       "image": "assets/cooking/recipes/924-fruit-cupcakes.webp",
       "ingredients": [
         {
@@ -963,7 +963,7 @@
       "nameEn": "fruit pizza",
       "nameZh": "水果披萨",
       "category": "savory",
-      "sell": 200,
+      "sell": 2500,
       "image": "assets/cooking/recipes/969-fruit-pizza.webp",
       "ingredients": [
         {
@@ -1005,7 +1005,7 @@
       "nameEn": "fruit salad",
       "nameZh": "水果沙拉",
       "category": "savory",
-      "sell": 200,
+      "sell": 1550,
       "image": "assets/cooking/recipes/875-fruit-salad.webp",
       "ingredients": [
         {
@@ -1042,7 +1042,7 @@
       "nameEn": "fruit scones",
       "nameZh": "水果司康饼",
       "category": "sweet",
-      "sell": 200,
+      "sell": 2180,
       "image": "assets/cooking/recipes/923-fruit-scones.webp",
       "ingredients": [
         {
@@ -1084,7 +1084,7 @@
       "nameEn": "fruit-topped pancakes",
       "nameZh": "水果美式松饼",
       "category": "sweet",
-      "sell": 200,
+      "sell": 2180,
       "image": "assets/cooking/recipes/940-fruit-topped-pancakes.webp",
       "ingredients": [
         {
@@ -1126,7 +1126,7 @@
       "nameEn": "gnocchi di carote",
       "nameZh": "意式胡萝卜面疙瘩",
       "category": "savory",
-      "sell": 200,
+      "sell": 2210,
       "image": "assets/cooking/recipes/853-gnocchi-di-carote.webp",
       "ingredients": [
         {
@@ -1148,7 +1148,7 @@
       "nameEn": "gnocchi di patate",
       "nameZh": "意式土豆面疙瘩",
       "category": "savory",
-      "sell": 200,
+      "sell": 2210,
       "image": "assets/cooking/recipes/852-gnocchi-di-patate.webp",
       "ingredients": [
         {
@@ -1170,7 +1170,7 @@
       "nameEn": "gnocchi di zucca",
       "nameZh": "意式南瓜面疙瘩",
       "category": "savory",
-      "sell": 200,
+      "sell": 2210,
       "image": "assets/cooking/recipes/851-gnocchi-di-zucca.webp",
       "ingredients": [
         {
@@ -1192,7 +1192,7 @@
       "nameEn": "gratin",
       "nameZh": "奶汁烤菜",
       "category": "savory",
-      "sell": 200,
+      "sell": 2000,
       "image": "assets/cooking/recipes/971-gratin.webp",
       "ingredients": [
         {
@@ -1214,7 +1214,7 @@
       "nameEn": "grilled sea bass with herbs",
       "nameZh": "香草烤鲈鱼",
       "category": "savory",
-      "sell": 200,
+      "sell": 540,
       "image": "assets/cooking/recipes/945-grilled-sea-bass-with-herbs.webp",
       "ingredients": [
         {
@@ -1236,7 +1236,7 @@
       "nameEn": "jarred bamboo shoots",
       "nameZh": "水煮竹笋",
       "category": "savory",
-      "sell": 200,
+      "sell": 1500,
       "image": "assets/cooking/recipes/965-jarred-bamboo-shoots.webp",
       "ingredients": [
         {
@@ -1253,7 +1253,7 @@
       "nameEn": "jarred mushrooms",
       "nameZh": "佃煮蘑菇",
       "category": "savory",
-      "sell": 200,
+      "sell": 1200,
       "image": "assets/cooking/recipes/964-jarred-mushrooms.webp",
       "ingredients": [
         {
@@ -1270,7 +1270,7 @@
       "nameEn": "kabu ankake",
       "nameZh": "芡汁大头菜盅",
       "category": "savory",
-      "sell": 200,
+      "sell": 450,
       "image": "assets/cooking/recipes/892-kabu-ankake.webp",
       "ingredients": [
         {
@@ -1287,7 +1287,7 @@
       "nameEn": "karei no nitsuke",
       "nameZh": "酱煮鲽鱼",
       "category": "savory",
-      "sell": 200,
+      "sell": 360,
       "image": "assets/cooking/recipes/942-karei-no-nitsuke.webp",
       "ingredients": [
         {
@@ -1304,7 +1304,7 @@
       "nameEn": "minestrone soup",
       "nameZh": "意式蔬菜汤",
       "category": "savory",
-      "sell": 200,
+      "sell": 2100,
       "image": "assets/cooking/recipes/855-minestrone-soup.webp",
       "ingredients": [
         {
@@ -1331,7 +1331,7 @@
       "nameEn": "mixed-fruits bagel sandwich",
       "nameZh": "水果贝果三明治",
       "category": "savory",
-      "sell": 200,
+      "sell": 2180,
       "image": "assets/cooking/recipes/931-mixed-fruits-bagel-sandwich.webp",
       "ingredients": [
         {
@@ -1373,7 +1373,7 @@
       "nameEn": "mixed-fruits crepe",
       "nameZh": "水果可丽饼",
       "category": "sweet",
-      "sell": 200,
+      "sell": 2180,
       "image": "assets/cooking/recipes/884-mixed-fruits-crepe.webp",
       "ingredients": [
         {
@@ -1415,7 +1415,7 @@
       "nameEn": "mixed-fruits pie",
       "nameZh": "水果派",
       "category": "sweet",
-      "sell": 200,
+      "sell": 2500,
       "image": "assets/cooking/recipes/867-mixed-fruits-pie.webp",
       "ingredients": [
         {
@@ -1457,7 +1457,7 @@
       "nameEn": "mixed-fruits sandwich",
       "nameZh": "水果三明治",
       "category": "savory",
-      "sell": 200,
+      "sell": 2180,
       "image": "assets/cooking/recipes/868-mixed-fruits-sandwich.webp",
       "ingredients": [
         {
@@ -1489,7 +1489,7 @@
       "nameEn": "mixed-fruits tart",
       "nameZh": "水果挞",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1870,
       "image": "assets/cooking/recipes/863-mixed-fruits-tart.webp",
       "ingredients": [
         {
@@ -1531,7 +1531,7 @@
       "nameEn": "mushroom crepe",
       "nameZh": "蘑菇可丽饼",
       "category": "savory",
-      "sell": 200,
+      "sell": 1840,
       "image": "assets/cooking/recipes/873-mushroom-crepe.webp",
       "ingredients": [
         {
@@ -1558,7 +1558,7 @@
       "nameEn": "mushroom curry",
       "nameZh": "蘑菇咖喱",
       "category": "savory",
-      "sell": 200,
+      "sell": 2660,
       "image": "assets/cooking/recipes/936-mushroom-curry.webp",
       "ingredients": [
         {
@@ -1590,7 +1590,7 @@
       "nameEn": "mushroom pizza",
       "nameZh": "蘑菇披萨",
       "category": "savory",
-      "sell": 200,
+      "sell": 2860,
       "image": "assets/cooking/recipes/970-mushroom-pizza.webp",
       "ingredients": [
         {
@@ -1617,7 +1617,7 @@
       "nameEn": "mushroom potage",
       "nameZh": "蘑菇浓汤",
       "category": "savory",
-      "sell": 200,
+      "sell": 1220,
       "image": "assets/cooking/recipes/914-mushroom-potage.webp",
       "ingredients": [
         {
@@ -1644,7 +1644,7 @@
       "nameEn": "mushroom salad",
       "nameZh": "蘑菇沙拉",
       "category": "savory",
-      "sell": 200,
+      "sell": 1400,
       "image": "assets/cooking/recipes/881-mushroom-salad.webp",
       "ingredients": [
         {
@@ -1671,7 +1671,7 @@
       "nameEn": "olive-flounder meunière",
       "nameZh": "法式煎比目鱼排",
       "category": "savory",
-      "sell": 200,
+      "sell": 1470,
       "image": "assets/cooking/recipes/974-olive-flounder-meuniere.webp",
       "ingredients": [
         {
@@ -1693,7 +1693,7 @@
       "nameEn": "orange jelly",
       "nameZh": "橘子果冻",
       "category": "sweet",
-      "sell": 200,
+      "sell": 300,
       "image": "assets/cooking/recipes/876-orange-jelly.webp",
       "ingredients": [
         {
@@ -1710,7 +1710,7 @@
       "nameEn": "orange marmalade",
       "nameZh": "橘子果酱",
       "category": "savory",
-      "sell": 200,
+      "sell": 450,
       "image": "assets/cooking/recipes/949-orange-marmalade.webp",
       "ingredients": [
         {
@@ -1727,7 +1727,7 @@
       "nameEn": "orange pie",
       "nameZh": "橘子派",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1880,
       "image": "assets/cooking/recipes/847-orange-pie.webp",
       "ingredients": [
         {
@@ -1754,7 +1754,7 @@
       "nameEn": "orange pound cake",
       "nameZh": "橘子磅蛋糕",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1250,
       "image": "assets/cooking/recipes/888-orange-pound-cake.webp",
       "ingredients": [
         {
@@ -1781,7 +1781,7 @@
       "nameEn": "orange smoothie",
       "nameZh": "橘子冰沙",
       "category": "sweet",
-      "sell": 200,
+      "sell": 300,
       "image": "assets/cooking/recipes/910-orange-smoothie.webp",
       "ingredients": [
         {
@@ -1798,7 +1798,7 @@
       "nameEn": "orange tart",
       "nameZh": "橘子挞",
       "category": "sweet",
-      "sell": 200,
+      "sell": 780,
       "image": "assets/cooking/recipes/862-orange-tart.webp",
       "ingredients": [
         {
@@ -1825,7 +1825,7 @@
       "nameEn": "organic bread",
       "nameZh": "有机面包",
       "category": "savory",
-      "sell": 200,
+      "sell": 950,
       "image": "assets/cooking/recipes/976-organic-bread.webp",
       "ingredients": [
         {
@@ -1842,7 +1842,7 @@
       "nameEn": "pancakes",
       "nameZh": "美式松饼",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1260,
       "image": "assets/cooking/recipes/937-pancakes.webp",
       "ingredients": [
         {
@@ -1864,7 +1864,7 @@
       "nameEn": "peach jam",
       "nameZh": "桃子果酱",
       "category": "savory",
-      "sell": 200,
+      "sell": 450,
       "image": "assets/cooking/recipes/950-peach-jam.webp",
       "ingredients": [
         {
@@ -1881,7 +1881,7 @@
       "nameEn": "peach jelly",
       "nameZh": "桃子果冻",
       "category": "sweet",
-      "sell": 200,
+      "sell": 300,
       "image": "assets/cooking/recipes/872-peach-jelly.webp",
       "ingredients": [
         {
@@ -1898,7 +1898,7 @@
       "nameEn": "peach pie",
       "nameZh": "桃子派",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1880,
       "image": "assets/cooking/recipes/848-peach-pie.webp",
       "ingredients": [
         {
@@ -1925,7 +1925,7 @@
       "nameEn": "peach smoothie",
       "nameZh": "桃子冰沙",
       "category": "sweet",
-      "sell": 200,
+      "sell": 300,
       "image": "assets/cooking/recipes/908-peach-smoothie.webp",
       "ingredients": [
         {
@@ -1942,7 +1942,7 @@
       "nameEn": "peach tart",
       "nameZh": "桃子挞",
       "category": "sweet",
-      "sell": 200,
+      "sell": 780,
       "image": "assets/cooking/recipes/864-peach-tart.webp",
       "ingredients": [
         {
@@ -1969,7 +1969,7 @@
       "nameEn": "pear jam",
       "nameZh": "梨子果酱",
       "category": "savory",
-      "sell": 200,
+      "sell": 450,
       "image": "assets/cooking/recipes/951-pear-jam.webp",
       "ingredients": [
         {
@@ -1986,7 +1986,7 @@
       "nameEn": "pear jelly",
       "nameZh": "梨子果冻",
       "category": "sweet",
-      "sell": 200,
+      "sell": 300,
       "image": "assets/cooking/recipes/870-pear-jelly.webp",
       "ingredients": [
         {
@@ -2003,7 +2003,7 @@
       "nameEn": "pear pie",
       "nameZh": "梨子派",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1880,
       "image": "assets/cooking/recipes/849-pear-pie.webp",
       "ingredients": [
         {
@@ -2030,7 +2030,7 @@
       "nameEn": "pear smoothie",
       "nameZh": "梨子冰沙",
       "category": "sweet",
-      "sell": 200,
+      "sell": 300,
       "image": "assets/cooking/recipes/904-pear-smoothie.webp",
       "ingredients": [
         {
@@ -2047,7 +2047,7 @@
       "nameEn": "pear tart",
       "nameZh": "梨子挞",
       "category": "sweet",
-      "sell": 200,
+      "sell": 780,
       "image": "assets/cooking/recipes/866-pear-tart.webp",
       "ingredients": [
         {
@@ -2074,7 +2074,7 @@
       "nameEn": "pesce all'acqua pazza",
       "nameZh": "泰式水煮鲷鱼",
       "category": "savory",
-      "sell": 200,
+      "sell": 4140,
       "image": "assets/cooking/recipes/941-pesce-allacqua-pazza.webp",
       "ingredients": [
         {
@@ -2101,7 +2101,7 @@
       "nameEn": "pickled veggies",
       "nameZh": "西式腌蔬菜",
       "category": "savory",
-      "sell": 200,
+      "sell": 2100,
       "image": "assets/cooking/recipes/954-pickled-veggies.webp",
       "ingredients": [
         {
@@ -2133,7 +2133,7 @@
       "nameEn": "pizza margherita",
       "nameZh": "玛格丽特披萨",
       "category": "savory",
-      "sell": 200,
+      "sell": 2000,
       "image": "assets/cooking/recipes/967-pizza-margherita.webp",
       "ingredients": [
         {
@@ -2155,7 +2155,7 @@
       "nameEn": "plain cupcakes",
       "nameZh": "原味纸杯蛋糕",
       "category": "sweet",
-      "sell": 200,
+      "sell": 630,
       "image": "assets/cooking/recipes/926-plain-cupcakes.webp",
       "ingredients": [
         {
@@ -2177,7 +2177,7 @@
       "nameEn": "plain scones",
       "nameZh": "司康饼",
       "category": "sweet",
-      "sell": 200,
+      "sell": 950,
       "image": "assets/cooking/recipes/917-plain-scones.webp",
       "ingredients": [
         {
@@ -2199,7 +2199,7 @@
       "nameEn": "poke",
       "nameZh": "夏威夷盖饭",
       "category": "savory",
-      "sell": 200,
+      "sell": 1260,
       "image": "assets/cooking/recipes/878-poke.webp",
       "ingredients": [
         {
@@ -2221,7 +2221,7 @@
       "nameEn": "potato curry",
       "nameZh": "土豆咖喱",
       "category": "savory",
-      "sell": 200,
+      "sell": 2520,
       "image": "assets/cooking/recipes/935-potato-curry.webp",
       "ingredients": [
         {
@@ -2243,7 +2243,7 @@
       "nameEn": "potato galette",
       "nameZh": "土豆格雷派饼",
       "category": "savory",
-      "sell": 200,
+      "sell": 2210,
       "image": "assets/cooking/recipes/939-potato-galette.webp",
       "ingredients": [
         {
@@ -2265,7 +2265,7 @@
       "nameEn": "potato potage",
       "nameZh": "土豆浓汤",
       "category": "savory",
-      "sell": 200,
+      "sell": 1370,
       "image": "assets/cooking/recipes/845-potato-potage.webp",
       "ingredients": [
         {
@@ -2287,7 +2287,7 @@
       "nameEn": "pound cake",
       "nameZh": "磅蛋糕",
       "category": "sweet",
-      "sell": 200,
+      "sell": 950,
       "image": "assets/cooking/recipes/889-pound-cake.webp",
       "ingredients": [
         {
@@ -2309,7 +2309,7 @@
       "nameEn": "pretzels",
       "nameZh": "扭结面包",
       "category": "sweet",
-      "sell": 200,
+      "sell": 630,
       "image": "assets/cooking/recipes/895-pretzels.webp",
       "ingredients": [
         {
@@ -2331,7 +2331,7 @@
       "nameEn": "pull-apart bread",
       "nameZh": "手撕面包",
       "category": "savory",
-      "sell": 200,
+      "sell": 630,
       "image": "assets/cooking/recipes/962-pull-apart-bread.webp",
       "ingredients": [
         {
@@ -2348,7 +2348,7 @@
       "nameEn": "pumpkin bagel sandwich",
       "nameZh": "南瓜贝果三明治",
       "category": "savory",
-      "sell": 200,
+      "sell": 2210,
       "image": "assets/cooking/recipes/933-pumpkin-bagel-sandwich.webp",
       "ingredients": [
         {
@@ -2370,7 +2370,7 @@
       "nameEn": "pumpkin cupcakes",
       "nameZh": "南瓜纸杯蛋糕",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1680,
       "image": "assets/cooking/recipes/922-pumpkin-cupcakes.webp",
       "ingredients": [
         {
@@ -2397,7 +2397,7 @@
       "nameEn": "pumpkin curry",
       "nameZh": "南瓜咖喱",
       "category": "savory",
-      "sell": 200,
+      "sell": 2520,
       "image": "assets/cooking/recipes/929-pumpkin-curry.webp",
       "ingredients": [
         {
@@ -2419,7 +2419,7 @@
       "nameEn": "pumpkin pie",
       "nameZh": "南瓜派",
       "category": "savory",
-      "sell": 200,
+      "sell": 2630,
       "image": "assets/cooking/recipes/973-pumpkin-pie.webp",
       "ingredients": [
         {
@@ -2446,7 +2446,7 @@
       "nameEn": "pumpkin pound cake",
       "nameZh": "南瓜磅蛋糕",
       "category": "sweet",
-      "sell": 200,
+      "sell": 2000,
       "image": "assets/cooking/recipes/890-pumpkin-pound-cake.webp",
       "ingredients": [
         {
@@ -2473,7 +2473,7 @@
       "nameEn": "pumpkin scones",
       "nameZh": "南瓜司康饼",
       "category": "sweet",
-      "sell": 200,
+      "sell": 2000,
       "image": "assets/cooking/recipes/925-pumpkin-scones.webp",
       "ingredients": [
         {
@@ -2500,7 +2500,7 @@
       "nameEn": "pumpkin soup",
       "nameZh": "南瓜汤",
       "category": "savory",
-      "sell": 200,
+      "sell": 1260,
       "image": "assets/cooking/recipes/854-pumpkin-soup.webp",
       "ingredients": [
         {
@@ -2517,7 +2517,7 @@
       "nameEn": "Roost sablé cookie",
       "nameZh": "鸽巢莎布蕾饼干",
       "category": "sweet",
-      "sell": 200,
+      "sell": 950,
       "image": "assets/cooking/recipes/1018-roost-sable-cookie.webp",
       "ingredients": [
         {
@@ -2539,7 +2539,7 @@
       "nameEn": "salad",
       "nameZh": "沙拉",
       "category": "savory",
-      "sell": 200,
+      "sell": 2100,
       "image": "assets/cooking/recipes/913-salad.webp",
       "ingredients": [
         {
@@ -2571,7 +2571,7 @@
       "nameEn": "salad-stuffed tomato",
       "nameZh": "番茄沙拉盅",
       "category": "savory",
-      "sell": 200,
+      "sell": 1260,
       "image": "assets/cooking/recipes/897-salad-stuffed-tomato.webp",
       "ingredients": [
         {
@@ -2588,7 +2588,7 @@
       "nameEn": "salade de carottes râpées",
       "nameZh": "凉拌胡萝卜丝",
       "category": "savory",
-      "sell": 200,
+      "sell": 1260,
       "image": "assets/cooking/recipes/877-salade-de-carottes-rapees.webp",
       "ingredients": [
         {
@@ -2605,7 +2605,7 @@
       "nameEn": "salmon bagel sandwich",
       "nameZh": "鲑鱼贝果三明治",
       "category": "savory",
-      "sell": 200,
+      "sell": 1350,
       "image": "assets/cooking/recipes/927-salmon-bagel-sandwich.webp",
       "ingredients": [
         {
@@ -2627,7 +2627,7 @@
       "nameEn": "salmon sandwich",
       "nameZh": "鲑鱼三明治",
       "category": "savory",
-      "sell": 200,
+      "sell": 1350,
       "image": "assets/cooking/recipes/885-salmon-sandwich.webp",
       "ingredients": [
         {
@@ -2649,7 +2649,7 @@
       "nameEn": "sardines in oil",
       "nameZh": "油渍凤尾鱼",
       "category": "savory",
-      "sell": 200,
+      "sell": 300,
       "image": "assets/cooking/recipes/961-sardines-in-oil.webp",
       "ingredients": [
         {
@@ -2666,7 +2666,7 @@
       "nameEn": "sautéed olive flounder",
       "nameZh": "嫩煎比目鱼",
       "category": "savory",
-      "sell": 200,
+      "sell": 1320,
       "image": "assets/cooking/recipes/944-sauteed-olive-flounder.webp",
       "ingredients": [
         {
@@ -2688,7 +2688,7 @@
       "nameEn": "savory bread",
       "nameZh": "咸面包",
       "category": "savory",
-      "sell": 200,
+      "sell": 2520,
       "image": "assets/cooking/recipes/978-savory-bread.webp",
       "ingredients": [
         {
@@ -2720,7 +2720,7 @@
       "nameEn": "sea-bass pie",
       "nameZh": "鲈鱼派",
       "category": "savory",
-      "sell": 200,
+      "sell": 1240,
       "image": "assets/cooking/recipes/912-sea-bass-pie.webp",
       "ingredients": [
         {
@@ -2742,7 +2742,7 @@
       "nameEn": "seafood ajillo",
       "nameZh": "蒜香橄榄油海鲜",
       "category": "savory",
-      "sell": 200,
+      "sell": 5640,
       "image": "assets/cooking/recipes/963-seafood-ajillo.webp",
       "ingredients": [
         {
@@ -2769,7 +2769,7 @@
       "nameEn": "seafood pizza",
       "nameZh": "海鲜披萨",
       "category": "savory",
-      "sell": 200,
+      "sell": 4600,
       "image": "assets/cooking/recipes/968-seafood-pizza.webp",
       "ingredients": [
         {
@@ -2796,7 +2796,7 @@
       "nameEn": "seafood salad",
       "nameZh": "海鲜沙拉",
       "category": "savory",
-      "sell": 200,
+      "sell": 2280,
       "image": "assets/cooking/recipes/874-seafood-salad.webp",
       "ingredients": [
         {
@@ -2818,7 +2818,7 @@
       "nameEn": "seaweed soup",
       "nameZh": "裙带菜汤",
       "category": "savory",
-      "sell": 200,
+      "sell": 1440,
       "image": "assets/cooking/recipes/858-seaweed-soup.webp",
       "ingredients": [
         {
@@ -2835,7 +2835,7 @@
       "nameEn": "snack bread",
       "nameZh": "甜面包",
       "category": "savory",
-      "sell": 200,
+      "sell": 1260,
       "image": "assets/cooking/recipes/977-snack-bread.webp",
       "ingredients": [
         {
@@ -2857,7 +2857,7 @@
       "nameEn": "spaghetti marinara",
       "nameZh": "茄汁意大利面",
       "category": "savory",
-      "sell": 200,
+      "sell": 2210,
       "image": "assets/cooking/recipes/1034-spaghetti-marinara.webp",
       "ingredients": [
         {
@@ -2879,7 +2879,7 @@
       "nameEn": "spaghetti napolitan",
       "nameZh": "那不勒斯意大利面",
       "category": "savory",
-      "sell": 200,
+      "sell": 2210,
       "image": "assets/cooking/recipes/1033-spaghetti-napolitan.webp",
       "ingredients": [
         {
@@ -2901,7 +2901,7 @@
       "nameEn": "spooky cookies",
       "nameZh": "万圣节饼干",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1820,
       "image": "assets/cooking/recipes/1016-spooky-cookies.webp",
       "ingredients": [
         {
@@ -2938,7 +2938,7 @@
       "nameEn": "squid-ink curry",
       "nameZh": "鱿鱼墨汁咖喱",
       "category": "savory",
-      "sell": 200,
+      "sell": 1360,
       "image": "assets/cooking/recipes/928-squid-ink-curry.webp",
       "ingredients": [
         {
@@ -2960,7 +2960,7 @@
       "nameEn": "squid-ink spaghetti",
       "nameZh": "鱿鱼墨汁意大利面",
       "category": "savory",
-      "sell": 200,
+      "sell": 1360,
       "image": "assets/cooking/recipes/1035-squid-ink-spaghetti.webp",
       "ingredients": [
         {
@@ -2982,7 +2982,7 @@
       "nameEn": "sugar",
       "nameZh": "砂糖",
       "category": "savory",
-      "sell": 200,
+      "sell": 210,
       "image": "assets/cooking/recipes/906-sugar.webp",
       "ingredients": [
         {
@@ -2999,7 +2999,7 @@
       "nameEn": "sugar crepe",
       "nameZh": "甜味可丽饼",
       "category": "sweet",
-      "sell": 200,
+      "sell": 1260,
       "image": "assets/cooking/recipes/886-sugar-crepe.webp",
       "ingredients": [
         {
@@ -3021,7 +3021,7 @@
       "nameEn": "thumbprint jam cookies",
       "nameZh": "果酱饼干",
       "category": "sweet",
-      "sell": 200,
+      "sell": 630,
       "image": "assets/cooking/recipes/901-thumbprint-jam-cookies.webp",
       "ingredients": [
         {
@@ -3043,7 +3043,7 @@
       "nameEn": "tomates al ajillo",
       "nameZh": "蒜香橄榄油番茄",
       "category": "savory",
-      "sell": 200,
+      "sell": 1260,
       "image": "assets/cooking/recipes/959-tomates-al-ajillo.webp",
       "ingredients": [
         {
@@ -3060,7 +3060,7 @@
       "nameEn": "tomato bagel sandwich",
       "nameZh": "番茄贝果三明治",
       "category": "savory",
-      "sell": 200,
+      "sell": 2210,
       "image": "assets/cooking/recipes/919-tomato-bagel-sandwich.webp",
       "ingredients": [
         {
@@ -3082,7 +3082,7 @@
       "nameEn": "tomato curry",
       "nameZh": "番茄咖喱",
       "category": "savory",
-      "sell": 200,
+      "sell": 2520,
       "image": "assets/cooking/recipes/932-tomato-curry.webp",
       "ingredients": [
         {
@@ -3104,7 +3104,7 @@
       "nameEn": "tomato juice",
       "nameZh": "番茄汁",
       "category": "sweet",
-      "sell": 200,
+      "sell": 840,
       "image": "assets/cooking/recipes/891-tomato-juice.webp",
       "ingredients": [
         {
@@ -3121,7 +3121,7 @@
       "nameEn": "tomato puree",
       "nameZh": "番茄泥",
       "category": "savory",
-      "sell": 200,
+      "sell": 1260,
       "image": "assets/cooking/recipes/955-tomato-puree.webp",
       "ingredients": [
         {
@@ -3138,7 +3138,7 @@
       "nameEn": "turnip salad",
       "nameZh": "大头菜沙拉",
       "category": "savory",
-      "sell": 200,
+      "sell": 680,
       "image": "assets/cooking/recipes/879-turnip-salad.webp",
       "ingredients": [
         {
@@ -3160,7 +3160,7 @@
       "nameEn": "veggie cookies",
       "nameZh": "蔬菜饼干",
       "category": "sweet",
-      "sell": 200,
+      "sell": 2210,
       "image": "assets/cooking/recipes/899-veggie-cookies.webp",
       "ingredients": [
         {
@@ -3197,7 +3197,7 @@
       "nameEn": "veggie crepe",
       "nameZh": "蔬菜可丽饼",
       "category": "savory",
-      "sell": 200,
+      "sell": 1680,
       "image": "assets/cooking/recipes/882-veggie-crepe.webp",
       "ingredients": [
         {
@@ -3224,7 +3224,7 @@
       "nameEn": "veggie cupcakes",
       "nameZh": "蔬菜纸杯蛋糕",
       "category": "sweet",
-      "sell": 200,
+      "sell": 2210,
       "image": "assets/cooking/recipes/918-veggie-cupcakes.webp",
       "ingredients": [
         {
@@ -3261,7 +3261,7 @@
       "nameEn": "veggie quiche",
       "nameZh": "法式蔬菜咸派",
       "category": "savory",
-      "sell": 200,
+      "sell": 1370,
       "image": "assets/cooking/recipes/861-veggie-quiche.webp",
       "ingredients": [
         {
@@ -3288,7 +3288,7 @@
       "nameEn": "veggie sandwich",
       "nameZh": "蔬菜三明治",
       "category": "savory",
-      "sell": 200,
+      "sell": 1680,
       "image": "assets/cooking/recipes/883-veggie-sandwich.webp",
       "ingredients": [
         {
@@ -3315,7 +3315,7 @@
       "nameEn": "whole-wheat flour",
       "nameZh": "全麦面粉",
       "category": "savory",
-      "sell": 200,
+      "sell": 210,
       "image": "assets/cooking/recipes/905-whole-wheat-flour.webp",
       "ingredients": [
         {

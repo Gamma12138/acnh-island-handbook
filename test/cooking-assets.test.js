@@ -44,6 +44,18 @@ test("料理素材覆盖 141 道游戏料理", () => {
   );
 });
 
+test("料理售价使用成品出售价", () => {
+  const sells = new Map(
+    cooking.recipes.map((recipe) => [recipe.nameEn, recipe.sell]),
+  );
+  assert.equal(sells.get("aji fry"), 540);
+  assert.equal(sells.get("anchoas al ajillo"), 600);
+  assert.equal(sells.get("apple jelly"), 300);
+  assert.equal(sells.get("apple pie"), 1880);
+  assert.ok(cooking.recipes.every((recipe) => recipe.sell > 0));
+  assert.ok(new Set(cooking.recipes.map((recipe) => recipe.sell)).size > 1);
+});
+
 test("食材图鉴覆盖全部配方食材", () => {
   assert.equal(cooking.ingredients.length, 42);
   assert.equal(

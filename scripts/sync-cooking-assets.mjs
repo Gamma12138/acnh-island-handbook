@@ -188,6 +188,9 @@ async function main() {
     const recipeId = Number(recipe["Internal ID"]);
     const craftedItemId = Number(recipe["Crafted Item Internal ID"]);
     const craftedItem = itemsById.get(craftedItemId);
+    if (!Number.isFinite(craftedItem?.sell)) {
+      throw new Error(`料理缺少成品售价：${recipe.Name}`);
+    }
     const nameZh = craftedItem?.translations?.cNzh ?? recipe.Name;
     const key = `${recipeId}-${slug(recipe.Name)}`;
     const relativeImage = `assets/cooking/recipes/${key}.webp`;
@@ -202,7 +205,7 @@ async function main() {
       nameEn: recipe.Name,
       nameZh,
       category: recipe.Category.toLowerCase(),
-      sell: recipe.Sell,
+      sell: craftedItem.sell,
       image: relativeImage,
       ingredients: recipeIngredients(recipe, itemsByName),
     };
