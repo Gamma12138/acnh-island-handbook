@@ -19,8 +19,12 @@
     "sync:facilities": "node scripts/sync-facilities.mjs"
   },
   "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
     "sharp": "^0.35.6",
     "vite": "catalog:",
     "vite-plus": "catalog:"
+  },
+  "dependencies": {
+    "vue": "^3.5.47"
   }
 }

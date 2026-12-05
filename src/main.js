@@ -30,11 +30,20 @@ const pageLoaders = {
   art: () => import("./art.js"),
   fossils: () => import("./fossils.js"),
   songs: () => import("./music.js"),
-  cooking: () => import("./cooking.js"),
-  cookingIngredients: () => import("./cooking.js"),
   islanders: () => import("./villagers.js"),
   npcArchive: () => import("./villagers.js"),
 };
+const vuePageLoaders = {
+  cooking: () => import("./pages/CookingPage.vue"),
+  cookingIngredients: () => import("./pages/CookingIngredientsPage.vue"),
+};
+let vueApp = null;
+
+function unmountVuePage() {
+  if (!vueApp) return;
+  vueApp.unmount();
+  vueApp = null;
+}
 const loadedPageModules = new Map();
 const pageModulePromises = new Map();
 const img = (sp, c, cls = "") =>
@@ -326,8 +335,6 @@ function pageContent(module, view, islanderTab) {
   if (view === "islanders") return module.villagersPage(islanderTab);
   if (view === "npcArchive") return module.villagersPage("archive");
   if (view === "songs") return module.musicPage();
-  if (view === "cooking") return module.cookingPage();
-  if (view === "cookingIngredients") return module.cookingIngredientsPage();
   return hero() + selection() + (view === "routes" ? routes() : calculator());
 }
 
@@ -338,12 +345,38 @@ function mountPage(module, view, islanderTab, npcFocus) {
   if (view === "islanders") module.mountVillagers(islanderTab, npcFocus);
   if (view === "npcArchive") module.mountVillagers("archive");
   if (view === "songs") module.mountMusic();
-  if (view === "cooking") module.mountCooking();
-  if (view === "cookingIngredients") module.mountCookingIngredients();
+}
+
+async function renderVuePage(view, request, restoreTabFocus = false) {
+  app.innerHTML = pageFrame(view, loadingPage(), true);
+  let component;
+  try {
+    const [runtime, module] = await Promise.all([
+      import("vue"),
+      vuePageLoaders[view](),
+    ]);
+    if (request !== renderRequest) return;
+    component = module.default;
+    app.innerHTML = pageFrame(view, '<div id="vue-page"></div>');
+    vueApp = runtime.createApp(component);
+    vueApp.mount("#vue-page");
+  } catch (error) {
+    console.error("[vue] page failed to load", error);
+    if (request !== renderRequest) return;
+    app.innerHTML = pageFrame(view, failedPage());
+    return;
+  }
+  renderedPage = view;
+  if (restoreTabFocus) {
+    app
+      .querySelector('.cooking-tabs [aria-current="page"]')
+      ?.focus({ preventScroll: true });
+  }
 }
 
 async function render(focus, restoreTabFocus = false) {
   const request = ++renderRequest;
+  unmountVuePage();
   const targetView = state.view;
   const targetIslanderTab = state.islanderTab;
   const targetNpcFocus = state.npcFocus;
@@ -365,6 +398,11 @@ async function render(focus, restoreTabFocus = false) {
     "events/birthdays": "生日日历",
   }[targetIslanderTab] ?? "岛民图鉴";
   document.title = ({art:"艺术品收集", fossils:"化石收藏", songs:"K.K. 唱片收藏", cooking:"料理图鉴", cookingIngredients:"料理食材图鉴", museum:"生物图鉴", islanders: islanderTitle, npcArchive:"历代缺席 NPC 档案", calculator:"配种计算器", routes:"花卉培育"})[targetView] + " · 动森岛屿手册";
+
+  if (vuePageLoaders[targetView]) {
+    await renderVuePage(targetView, request, restoreTabFocus);
+    return;
+  }
 
   let module = loadedPageModules.get(targetView);
   if (pageLoaders[targetView] && !module) {
