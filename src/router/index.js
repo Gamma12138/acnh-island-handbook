@@ -107,7 +107,7 @@ export function islanderTitle(tab) {
   return (
     {
       villagers: "岛民图鉴",
-      npcs: "固定 NPC 图鉴",
+      npcs: "NPC 图鉴",
       flow: "NPC 解锁流程",
       "flow/villagers": "岛民相处流程",
       "events/festivals": "节日活动",

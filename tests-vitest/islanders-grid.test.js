@@ -35,6 +35,13 @@ describe("islander card layout", () => {
     expect(results.find(".character-grid").exists()).toBe(false);
   });
 
+  it("uses the NPC 图鉴 title for the NPC mode", async () => {
+    const wrapper = mountPage("npcs");
+    await flushPromises();
+
+    expect(wrapper.get("#islanders-title").text()).toBe("NPC 图鉴");
+  });
+
   it("keeps archive groups as their own grids", async () => {
     const wrapper = mountPage("archive");
     await flushPromises();
