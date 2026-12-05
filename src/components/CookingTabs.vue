@@ -1,7 +1,7 @@
 <script setup>
 import { RouterLink } from "vue-router";
 import cooking from "../data/cooking.json";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 
 defineProps({
   active: { type: String, required: true },

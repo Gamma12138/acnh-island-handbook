@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 
 let menuCounter = 0;
 

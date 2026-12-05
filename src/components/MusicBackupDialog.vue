@@ -1,13 +1,13 @@
 <script setup>
 import { ref } from "vue";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import {
   countOwned,
   loadSave,
   parseSave,
   saveArchive,
   songs,
-} from "../music-store.js";
+} from "../domain/music.js";
 
 const emit = defineEmits(["restore"]);
 const dialog = ref(null);

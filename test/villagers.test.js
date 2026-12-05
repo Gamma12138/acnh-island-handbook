@@ -15,7 +15,7 @@ import {
   parseSave,
   toggleProgress,
   villagers,
-} from "../src/villager-store.js";
+} from "../src/domain/villagers.js";
 
 const baseFilters = {
   query: "",

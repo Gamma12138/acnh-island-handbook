@@ -1,11 +1,11 @@
 <script setup>
 import { computed } from "vue";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import {
   activeNpcs,
   archiveNpcs,
   villagers,
-} from "../villager-store.js";
+} from "../domain/villagers.js";
 import { uniqueOptions, fieldLabels, statusLabels } from "../data/villager-meta.js";
 import SelectMenu from "./SelectMenu.vue";
 

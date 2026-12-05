@@ -1,6 +1,6 @@
 <script setup>
-import { icon } from "../icons.js";
-import { artworkKinds } from "../museum-store.js";
+import { icon } from "../utils/icons.js";
+import { artworkKinds } from "../domain/museum.js";
 
 const props = defineProps({
   row: { type: Object, required: true },

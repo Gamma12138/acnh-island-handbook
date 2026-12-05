@@ -1,4 +1,4 @@
-import songEntries from "./data/songs.json" with { type: "json" };
+import songEntries from "../data/songs.json" with { type: "json" };
 
 export const songs = songEntries;
 export const storageKey = "acnh-island-handbook.songs.v1";

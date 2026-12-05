@@ -6,7 +6,7 @@ import {
   categoryLabels,
   sortLabels,
 } from "../data/cooking-groups.js";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import { useCookingStore } from "../stores/cooking.js";
 import CookingTabs from "../components/CookingTabs.vue";
 import IngredientPicker from "../components/IngredientPicker.vue";

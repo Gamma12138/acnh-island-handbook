@@ -52,7 +52,7 @@ rsync -az --delete --exclude=.git --exclude=node_modules --exclude=dist \
 
 ## 项目结构
 
-`src/data/` 保存花色表、种子和路线，`src/genetics.js` 计算遗传分布与概率范围。`src/App.vue` 负责站点外壳，`src/router.js` 定义 Vue Router 的 hash 路由，`src/pages/` 是各功能页面 SFC，`src/components/` 保存共享控件，`src/stores/` 保存 Pinia 的跨页面状态，`src/styles/` 集中存放样式。`src/main.js` 只负责挂载 Vue 应用。路线与计算器共享同一份基因数据
+`src/data/` 保存花色表、种子和路线，`src/utils/genetics.js` 计算遗传分布与概率范围。`src/App.vue` 负责站点外壳，`src/router/` 定义 Vue Router 的 hash 路由，`src/views/` 是各功能页面 SFC，`src/components/` 保存共享控件，`src/stores/` 保存 Pinia 的跨页面状态，`src/domain/` 保存游戏规则与本地存档，`src/utils/` 保存通用工具，`src/styles/` 集中存放样式。`src/main.js` 只负责挂载 Vue 应用。路线与计算器共享同一份基因数据
 
 ## 生物图鉴与捐赠存档
 
@@ -133,7 +133,7 @@ rsync -az --delete --exclude=.git --exclude=node_modules --exclude=dist \
 运行 `pnpm setup:design` 会把固定版本的 Impeccable 安装到本机的 `.agents/skills/impeccable/`。安装结果和 Codex 钩子属于开发工具，不纳入 Git。在本项目的 Codex 对话中可使用 `$impeccable polish` 打磨界面，在 Windows 上运行以下命令可检查页面源码
 
 ```powershell
-& ./.agents/skills/impeccable/scripts/impeccable.cmd detect src/App.vue src/main.js src/pages src/components src/styles index.html
+& ./.agents/skills/impeccable/scripts/impeccable.cmd detect src/App.vue src/main.js src/views src/components src/domain src/utils src/styles index.html
 ```
 
 ## 许可

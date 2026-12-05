@@ -1,7 +1,7 @@
 <script setup>
 import { RouterLink } from "vue-router";
-import { icon } from "../icons.js";
-import { activeNpcs, villagers } from "../villager-store.js";
+import { icon } from "../utils/icons.js";
+import { activeNpcs, villagers } from "../domain/villagers.js";
 import eventGuide from "../data/event-guide.json";
 
 defineProps({

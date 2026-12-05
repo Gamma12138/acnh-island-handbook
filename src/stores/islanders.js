@@ -4,7 +4,7 @@ import {
   loadSave,
   saveArchive,
   toggleProgress,
-} from "../villager-store.js";
+} from "../domain/villagers.js";
 import {
   emptyFilters,
   modeGroup,

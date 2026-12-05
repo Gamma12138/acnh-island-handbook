@@ -1,5 +1,5 @@
-import villagerEntries from "./data/villagers.json" with { type: "json" };
-import npcEntries from "./data/npcs.json" with { type: "json" };
+import villagerEntries from "../data/villagers.json" with { type: "json" };
+import npcEntries from "../data/npcs.json" with { type: "json" };
 
 export const villagers = villagerEntries;
 export const npcs = npcEntries;

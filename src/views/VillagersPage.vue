@@ -9,7 +9,7 @@ import {
   watch,
 } from "vue";
 import "../styles/villagers.css";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import {
   activeNpcs,
   archiveCameoNpcs,
@@ -20,7 +20,7 @@ import {
   progressSet,
   storageKey,
   villagers,
-} from "../villager-store.js";
+} from "../domain/villagers.js";
 import {
   modeGroup,
   pageSize,

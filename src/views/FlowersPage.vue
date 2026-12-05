@@ -16,8 +16,8 @@ import {
   phenotype,
   resolveSource,
   variants,
-} from "../genetics.js";
-import { icon } from "../icons.js";
+} from "../utils/genetics.js";
+import { icon } from "../utils/icons.js";
 import { useFlowerStore } from "../stores/flowers.js";
 import SelectMenu from "../components/SelectMenu.vue";
 

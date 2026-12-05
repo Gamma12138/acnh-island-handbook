@@ -1,8 +1,8 @@
 <script setup>
 import { RouterLink } from "vue-router";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import eventGuide from "../data/event-guide.json";
-import { villagers } from "../villager-store.js";
+import { villagers } from "../domain/villagers.js";
 
 const props = defineProps({
   mode: { type: String, required: true },

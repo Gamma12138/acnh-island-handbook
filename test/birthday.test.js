@@ -8,7 +8,7 @@ import {
   loadPlayerBirthday,
   nextBirthday,
   savePlayerBirthday,
-} from "../src/birthday.js";
+} from "../src/domain/birthday.js";
 
 const villagers = JSON.parse(
   await readFile(new URL("../src/data/villagers.json", import.meta.url), "utf8"),

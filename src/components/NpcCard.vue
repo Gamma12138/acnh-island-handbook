@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import {
   accessFor,
   facilityKey,

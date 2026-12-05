@@ -3,7 +3,7 @@ import {
   critterKinds,
   emptySave,
   parseSave,
-} from "./museum-store.js";
+} from "./museum.js";
 
 export const catalog = critters;
 export const kinds = critterKinds;

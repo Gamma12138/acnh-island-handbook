@@ -7,7 +7,7 @@ import {
   dateKey,
   resolveEventRanges,
   westernEaster,
-} from "../src/event-calendar.js";
+} from "../src/utils/event-calendar.js";
 
 const eventsById = new Map(
   eventGuide.shoppingEvents.map((event) => [event.id, event]),

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import "../styles/music.css";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import {
   countOwned,
   emptySave,
@@ -10,7 +10,7 @@ import {
   saveArchive,
   songs,
   storageKey,
-} from "../music-store.js";
+} from "../domain/music.js";
 import MusicBackupDialog from "../components/MusicBackupDialog.vue";
 
 const assets = import.meta.env.BASE_URL + "assets/";

@@ -1,5 +1,5 @@
 <script setup>
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import eventGuide from "../data/event-guide.json";
 
 defineProps({

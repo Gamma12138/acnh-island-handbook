@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import cooking from "../data/cooking.json";
 import { ingredientCategoryLabels } from "../data/cooking-groups.js";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 
 const props = defineProps({
   modelValue: { type: String, default: "all" },

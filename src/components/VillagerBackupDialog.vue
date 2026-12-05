@@ -1,12 +1,12 @@
 <script setup>
 import { ref } from "vue";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import {
   archiveSummary,
   loadSave,
   parseSave,
   saveArchive,
-} from "../villager-store.js";
+} from "../domain/villagers.js";
 
 const emit = defineEmits(["restore"]);
 const dialog = ref(null);

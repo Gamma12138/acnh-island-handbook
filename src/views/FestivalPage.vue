@@ -1,15 +1,15 @@
 <script setup>
 import { computed, ref } from "vue";
 import "../styles/villagers.css";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import eventGuide from "../data/event-guide.json";
-import { activeNpcs } from "../villager-store.js";
+import { activeNpcs } from "../domain/villagers.js";
 import {
   eventRangesForBothHemispheres,
   formatRange,
   rangeContains,
   rangesIntersectMonth,
-} from "../event-calendar.js";
+} from "../utils/event-calendar.js";
 import CharacterHero from "../components/CharacterHero.vue";
 import EventTabs from "../components/EventTabs.vue";
 import EventSources from "../components/EventSources.vue";

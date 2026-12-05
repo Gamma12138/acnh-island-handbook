@@ -10,7 +10,7 @@ import {
   crossPools,
   groupColors,
   calculate,
-} from "../src/genetics.js";
+} from "../src/utils/genetics.js";
 
 const total = (values) => Object.values(values).reduce((a, b) => a + b, 0);
 test("Official flower labels preserve species-specific colour names", () => {

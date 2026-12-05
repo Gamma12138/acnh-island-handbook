@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import "../styles/fossils.css";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import {
   countFossils,
   emptySave,
@@ -10,7 +10,7 @@ import {
   matchingFossils,
   saveArchive,
   storageKey,
-} from "../museum-store.js";
+} from "../domain/museum.js";
 import MuseumBackupDialog from "../components/MuseumBackupDialog.vue";
 
 const assets = import.meta.env.BASE_URL + "assets/";

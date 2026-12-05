@@ -4,7 +4,7 @@ import cooking from "../data/cooking.json";
 import {
   ingredientAtlasCategories,
 } from "../data/cooking-groups.js";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import CookingTabs from "../components/CookingTabs.vue";
 
 const baseUrl = import.meta.env.BASE_URL;

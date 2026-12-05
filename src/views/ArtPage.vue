@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import "../styles/art.css";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import {
   artworkKinds,
   artworks,
@@ -11,7 +11,7 @@ import {
   matchingArtworks,
   saveArchive,
   storageKey,
-} from "../museum-store.js";
+} from "../domain/museum.js";
 import ArtCard from "../components/ArtCard.vue";
 import MuseumBackupDialog from "../components/MuseumBackupDialog.vue";
 

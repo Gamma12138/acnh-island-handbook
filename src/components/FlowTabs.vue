@@ -1,6 +1,6 @@
 <script setup>
 import { RouterLink } from "vue-router";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import npcFlow from "../data/npc-flow.json";
 import villagerFlow from "../data/villager-flow.json";
 

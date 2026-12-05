@@ -1,7 +1,7 @@
 <script setup>
 import "../styles/villagers.css";
-import { icon } from "../icons.js";
-import { activeNpcs } from "../villager-store.js";
+import { icon } from "../utils/icons.js";
+import { activeNpcs } from "../domain/villagers.js";
 import npcFlow from "../data/npc-flow.json";
 import CharacterHero from "../components/CharacterHero.vue";
 import FlowTabs from "../components/FlowTabs.vue";

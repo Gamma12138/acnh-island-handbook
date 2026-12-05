@@ -1,8 +1,8 @@
 <script setup>
 import { computed, ref, watch } from "vue";
 import "../styles/villagers.css";
-import { icon } from "../icons.js";
-import { villagers } from "../villager-store.js";
+import { icon } from "../utils/icons.js";
+import { villagers } from "../domain/villagers.js";
 import {
   birthdaysInMonth,
   daysInMonth,
@@ -10,7 +10,7 @@ import {
   loadPlayerBirthday,
   nextBirthday,
   savePlayerBirthday,
-} from "../birthday.js";
+} from "../domain/birthday.js";
 import CharacterHero from "../components/CharacterHero.vue";
 import EventTabs from "../components/EventTabs.vue";
 import SelectMenu from "../components/SelectMenu.vue";

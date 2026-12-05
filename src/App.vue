@@ -3,8 +3,8 @@ import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vu
 import { RouterLink, useRoute } from "vue-router";
 import "./styles/style.css";
 import "./styles/custom-select.css";
-import { icon } from "./icons.js";
-import { titleFor } from "./router.js";
+import { icon } from "./utils/icons.js";
+import { titleFor } from "./router/index.js";
 
 const route = useRoute();
 const view = computed(() => route.meta.view ?? "routes");
@@ -13,13 +13,13 @@ const npcFocus = computed(() => String(route.query.npc ?? ""));
 const museumViews = new Set(["art", "museum", "fossils"]);
 
 const islanderLoaders = {
-  villagers: () => import("./pages/VillagersPage.vue"),
-  npcs: () => import("./pages/VillagersPage.vue"),
-  flow: () => import("./pages/NpcFlowPage.vue"),
-  "flow/villagers": () => import("./pages/VillagerFlowPage.vue"),
-  "events/festivals": () => import("./pages/FestivalPage.vue"),
-  "events/requests": () => import("./pages/RequestsPage.vue"),
-  "events/birthdays": () => import("./pages/BirthdayPage.vue"),
+  villagers: () => import("./views/VillagersPage.vue"),
+  npcs: () => import("./views/VillagersPage.vue"),
+  flow: () => import("./views/NpcFlowPage.vue"),
+  "flow/villagers": () => import("./views/VillagerFlowPage.vue"),
+  "events/festivals": () => import("./views/FestivalPage.vue"),
+  "events/requests": () => import("./views/RequestsPage.vue"),
+  "events/birthdays": () => import("./views/BirthdayPage.vue"),
 };
 
 const page = shallowRef(null);
@@ -29,19 +29,19 @@ let loadToken = 0;
 
 function loaderFor(currentView, tab) {
   if (currentView === "routes" || currentView === "calculator") {
-    return import("./pages/FlowersPage.vue");
+    return import("./views/FlowersPage.vue");
   }
   if (currentView === "islanders") return islanderLoaders[tab]();
-  if (currentView === "npcArchive") return import("./pages/VillagersPage.vue");
-  if (currentView === "cooking") return import("./pages/CookingPage.vue");
+  if (currentView === "npcArchive") return import("./views/VillagersPage.vue");
+  if (currentView === "cooking") return import("./views/CookingPage.vue");
   if (currentView === "cookingIngredients") {
-    return import("./pages/CookingIngredientsPage.vue");
+    return import("./views/CookingIngredientsPage.vue");
   }
-  if (currentView === "museum") return import("./pages/MuseumPage.vue");
-  if (currentView === "art") return import("./pages/ArtPage.vue");
-  if (currentView === "fossils") return import("./pages/FossilPage.vue");
-  if (currentView === "songs") return import("./pages/MusicPage.vue");
-  return import("./pages/FlowersPage.vue");
+  if (currentView === "museum") return import("./views/MuseumPage.vue");
+  if (currentView === "art") return import("./views/ArtPage.vue");
+  if (currentView === "fossils") return import("./views/FossilPage.vue");
+  if (currentView === "songs") return import("./views/MusicPage.vue");
+  return import("./views/FlowersPage.vue");
 }
 
 const pageProps = computed(() => {

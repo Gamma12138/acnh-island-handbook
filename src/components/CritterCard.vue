@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from "vue";
-import { icon } from "../icons.js";
-import { kinds, monthLabel, periods } from "../catalog-data.js";
+import { icon } from "../utils/icons.js";
+import { kinds, monthLabel, periods } from "../domain/catalog.js";
 import ShadowDiagram from "./ShadowDiagram.vue";
 
 const props = defineProps({

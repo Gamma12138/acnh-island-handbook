@@ -1,5 +1,5 @@
-import table from "./data/phenotypes.json" with { type: "json" };
-import { flowers } from "./data/flowers.js";
+import table from "../data/phenotypes.json" with { type: "json" };
+import { flowers } from "../data/flowers.js";
 
 export const phenotype = table;
 // Teaching notation: each table digit counts uppercase copies at that locus.

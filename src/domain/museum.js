@@ -1,7 +1,7 @@
-import critterEntries from "./data/critters.json" with { type: "json" };
-import artworkEntries from "./data/artworks.json" with { type: "json" };
-import fossilEntries from "./data/fossils.json" with { type: "json" };
-import { scientificNames } from "./scientific-names.js";
+import critterEntries from "../data/critters.json" with { type: "json" };
+import artworkEntries from "../data/artworks.json" with { type: "json" };
+import fossilEntries from "../data/fossils.json" with { type: "json" };
+import { scientificNames } from "../data/scientific-names.js";
 
 export const critters = critterEntries.map((row) => ({
   ...row,

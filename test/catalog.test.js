@@ -7,20 +7,20 @@ import {
   matching,
   periods,
   emptySave,
-} from "../src/catalog-data.js";
+} from "../src/domain/catalog.js";
 import {
   artworks,
   fossils,
   matchingArtworks,
   matchingFossils,
   parseSave,
-} from "../src/museum-store.js";
+} from "../src/domain/museum.js";
 import {
   emptySave as emptySongSave,
   matchingSongs,
   parseSave as parseSongSave,
   songs,
-} from "../src/music-store.js";
+} from "../src/domain/music.js";
 
 test("All 200 entries have local WebPs, Chinese and scientific names, and 24 month columns", () => {
   for (const [kind, n] of Object.entries({ fish: 80, bug: 80, sea: 40 })) {

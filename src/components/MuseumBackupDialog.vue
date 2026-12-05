@@ -1,12 +1,12 @@
 <script setup>
 import { ref } from "vue";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import {
   archiveSummary,
   loadSave,
   parseSave,
   saveArchive,
-} from "../museum-store.js";
+} from "../domain/museum.js";
 
 const emit = defineEmits(["restore"]);
 const dialog = ref(null);

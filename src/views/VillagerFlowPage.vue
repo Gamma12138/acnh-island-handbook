@@ -1,8 +1,8 @@
 <script setup>
 import "../styles/villagers.css";
 import { RouterLink } from "vue-router";
-import { icon } from "../icons.js";
-import { villagers } from "../villager-store.js";
+import { icon } from "../utils/icons.js";
+import { villagers } from "../domain/villagers.js";
 import villagerFlow from "../data/villager-flow.json";
 import CharacterHero from "../components/CharacterHero.vue";
 import FlowTabs from "../components/FlowTabs.vue";

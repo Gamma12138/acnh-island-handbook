@@ -1,19 +1,19 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import "../styles/catalog.css";
-import { icon } from "../icons.js";
+import { icon } from "../utils/icons.js";
 import {
   catalog,
   emptySave,
   kinds,
   matching,
-} from "../catalog-data.js";
+} from "../domain/catalog.js";
 import {
   countCritters,
   loadSave,
   saveArchive,
   storageKey,
-} from "../museum-store.js";
+} from "../domain/museum.js";
 import CritterCard from "../components/CritterCard.vue";
 import MuseumBackupDialog from "../components/MuseumBackupDialog.vue";
 import SelectMenu from "../components/SelectMenu.vue";
