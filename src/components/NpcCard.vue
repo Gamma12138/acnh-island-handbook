@@ -132,10 +132,6 @@ const canTrackPhoto = computed(() => photoSources.value.length > 0);
           <span v-html="icon('camera', 14)" />{{ photo ? "照片已归档" : "官方照片素材" }}
         </figcaption>
       </figure>
-      <section v-if="canTrackPhoto" class="npc-photo-source">
-        <small>照片来源</small>
-        <p>{{ photoSources.join("、") }}</p>
-      </section>
       <section class="npc-role-note">
         <span>在这里做什么</span>
         <p>{{ row.description }}</p>
@@ -150,6 +146,10 @@ const canTrackPhoto = computed(() => photoSources.value.length > 0);
           />
           <span>{{ row.location }}</span>
         </div>
+      </section>
+      <section v-if="canTrackPhoto" class="npc-photo-source">
+        <small>照片来源</small>
+        <p>{{ photoSources.join("、") }}</p>
       </section>
       <section v-if="unlock" class="npc-unlock-note" :aria-labelledby="`unlock-${row.id}`">
         <span class="npc-unlock-icon" v-html="icon('unlock', 16)" />
