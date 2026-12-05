@@ -8,8 +8,10 @@
     "dev": "vp dev",
     "build": "vp build && node scripts/check-build-size.mjs",
     "preview": "vp preview",
-    "test": "node --test test server/test",
+    "test": "node --test test server/test && vp test",
+    "test:unit": "node --test test server/test",
     "test:web": "node --test test",
+    "test:ui": "vp test",
     "test:api": "pnpm --filter @acnh/api test",
     "dev:api": "pnpm --filter @acnh/api dev",
     "start:api": "pnpm --filter @acnh/api start",
@@ -20,6 +22,8 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
     "sharp": "^0.35.6",
     "vite": "catalog:",
     "vite-plus": "catalog:"

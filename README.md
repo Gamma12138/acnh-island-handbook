@@ -12,7 +12,7 @@ pnpm setup:design
 pnpm dev
 ```
 
-前端工具链使用 Vite+：`pnpm dev` / `pnpm build` / `pnpm preview` 分别调用 `vp dev` / `vp build` / `vp preview`。`pnpm test` 继续跑 node:test，`pnpm exec vp test` 跑 Vitest（目前没有 Vitest 用例）。`pnpm setup:design` 为 Codex 安装固定版本的项目级 Impeccable 技能，已安装时可重复执行。`pnpm build` 生成静态站点到 `dist/`。
+前端工具链使用 Vite+：`pnpm dev` / `pnpm build` / `pnpm preview` 分别调用 `vp dev` / `vp build` / `vp preview`。`pnpm test` 先跑 node:test，再跑 Vitest 的组件测试；`pnpm test:ui` 可单独运行 Vitest。`pnpm setup:design` 为 Codex 安装固定版本的项目级 Impeccable 技能，已安装时可重复执行。`pnpm build` 生成静态站点到 `dist/`。
 
 ## Docker 部署
 
