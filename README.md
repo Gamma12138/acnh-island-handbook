@@ -1,6 +1,6 @@
 # 动森岛屿手册
 
-《集合啦！动物森友会》玩家的中文岛屿手册。站点包含花卉培育、博物馆收集、岛民与固定 NPC、K.K. 唱片和料理图鉴，博物馆收集以二级页签提供艺术品、生物图鉴与化石，配种计算器作为花卉培育页内的试算工具，从路线卡或页面入口进入。页面使用 Vue 3 单文件组件，Vue Router 负责 hash 路由，Pinia 保存跨页面筛选与界面状态，构建与工具链由 Vite+ 统一管理。
+《集合啦！动物森友会》玩家的中文岛屿手册。站点包含花卉培育、博物馆收集、岛民与固定 NPC、K.K. 唱片和料理图鉴，博物馆收集以二级页签提供艺术品、生物图鉴与化石，配种计算器作为花卉培育页内的试算工具，从路线卡或页面入口进入。页面使用 Vue 3 单文件组件，Vue Router 负责 hash 路由，Pinia 保存跨页面筛选与界面状态，构建与工具链由 Vite+ 统一管理
 
 ## 运行
 
@@ -12,11 +12,11 @@ pnpm setup:design
 pnpm dev
 ```
 
-前端工具链使用 Vite+：`pnpm dev` / `pnpm build` / `pnpm preview` 分别调用 `vp dev` / `vp build` / `vp preview`。`pnpm test` 先跑 node:test，再跑 Vitest 的组件测试；`pnpm test:ui` 可单独运行 Vitest。`pnpm setup:design` 为 Codex 安装固定版本的项目级 Impeccable 技能，已安装时可重复执行。`pnpm build` 生成静态站点到 `dist/`。
+前端工具链使用 Vite+：`pnpm dev` / `pnpm build` / `pnpm preview` 分别调用 `vp dev` / `vp build` / `vp preview`。`pnpm test` 先跑 node:test，再跑 Vitest 的组件测试；`pnpm test:ui` 可单独运行 Vitest。`pnpm setup:design` 为 Codex 安装固定版本的项目级 Impeccable 技能，已安装时可重复执行。`pnpm build` 生成静态站点到 `dist/`
 
 ## Docker 部署
 
-仓库内的 `Dockerfile`、`docker-compose.yml` 和 `deploy/nginx.conf` 用于容器化部署。构建阶段在 Node 22 中执行 `pnpm build`，运行阶段由 nginx 提供 `dist/` 下的静态文件，容器 80 端口映射到宿主机 8082，并带 `/healthz` 健康检查。
+仓库内的 `Dockerfile`、`docker-compose.yml` 和 `deploy/nginx.conf` 用于容器化部署。构建阶段在 Node 22 中执行 `pnpm build`，运行阶段由 nginx 提供 `dist/` 下的静态文件，容器 80 端口映射到宿主机 8082，并带 `/healthz` 健康检查
 
 在树莓派的 `~/containers/acnh-island-handbook` 目录执行：
 
@@ -24,7 +24,7 @@ pnpm dev
 docker compose up -d --build
 ```
 
-随后访问 `http://<树莓派地址>:8082`。更新源码后重新执行同一条命令即可重建镜像并重启容器；`docker compose logs -f` 查看日志，`docker compose down` 停止服务。
+随后访问 `http://<树莓派地址>:8082`。更新源码后重新执行同一条命令即可重建镜像并重启容器；`docker compose logs -f` 查看日志，`docker compose down` 停止服务
 
 从开发机同步源码时排除依赖、构建产物和 Git 元数据，构建在容器内完成：
 
