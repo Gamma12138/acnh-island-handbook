@@ -27,6 +27,7 @@ import {
   statusOrders,
 } from "../data/villager-meta.js";
 import { useIslandersStore } from "../stores/islanders.js";
+import { hasPhoto } from "../data/npc-photo-sources.js";
 import CharacterFilters from "../components/CharacterFilters.vue";
 import CharacterTabs from "../components/CharacterTabs.vue";
 import VillagerCard from "../components/VillagerCard.vue";
@@ -109,10 +110,10 @@ const heroCopy = computed(() => {
     };
   }
   return {
-    kicker: "LEGACY FRIENDS • SERIES ARCHIVE",
+    kicker: "历代旧友 • 系列档案",
     title: "非常驻 NPC 档案",
-    copy: "从 Nintendo 64 到 Nintendo 3DS，回顾这些角色曾经经营店铺、主持活动与提供服务的旧日身影；其中 15 位可通过 amiibo 在本作短暂重逢",
-    postmark: "ARCHIVE",
+    copy: "从任天堂 64 到任天堂 3DS，回顾这些角色曾经经营店铺、主持活动与提供服务的旧日身影；其中 15 位可通过联动卡片短暂重逢，并可在快乐家乐园取得照片",
+    postmark: "档案",
     cards: ["Blanca", "Farley", "Serena"].map((nameEn) =>
       archiveNpcs.find((row) => row.nameEn === nameEn),
     ),
@@ -125,7 +126,7 @@ const archiveGroups = computed(() => {
     {
       status: "amiibo-cameo",
       title: "仍能短暂重逢",
-      copy: "通过 amiibo，可以在本作留下短暂相遇与照片记录",
+      copy: "通过联动卡片可短暂重逢并解锁海报；快乐家乐园中完成对应度假屋后可取得照片",
     },
     {
       status: "absent",
@@ -143,16 +144,24 @@ const archiveGroups = computed(() => {
 const progressTotals = computed(() => {
   const total =
     mode.value === "archive" ? archiveCameoNpcs.length : totalRecords.value;
+  const photoTotal =
+    mode.value === "villagers"
+      ? villagers.length
+      : mode.value === "archive"
+        ? archiveCameoNpcs.filter((row) => hasPhoto(row.id)).length
+        : activeNpcs.filter((row) => hasPhoto(row.id)).length;
+  const photos =
+    mode.value === "villagers"
+      ? countProgress(save.value, "photos", group.value)
+      : [...photoSet.value].filter((id) => hasPhoto(id)).length;
   return {
     met:
       mode.value === "archive"
         ? metSet.value.size
         : countProgress(save.value, "met", group.value),
-    photos:
-      mode.value === "archive"
-        ? photoSet.value.size
-        : countProgress(save.value, "photos", group.value),
+    photos,
     total,
+    photoTotal,
   };
 });
 
@@ -279,11 +288,11 @@ onBeforeUnmount(() => {
             <span><span v-html="icon('users', 16)" />{{ archiveCameoNpcs.length }} 位可短暂重逢</span>
             <span><span v-html="icon('book', 16)" />{{ archiveNpcs.length - archiveCameoNpcs.length }} 位仅存旧档</span>
             <span><span v-html="icon('users', 16)" />已相遇 <strong id="met-total">{{ progressTotals.met }} / {{ progressTotals.total }}</strong></span>
-            <span><span v-html="icon('camera', 16)" />已有照片 <strong id="photo-total">{{ progressTotals.photos }} / {{ progressTotals.total }}</strong></span>
+            <span><span v-html="icon('camera', 16)" />已有照片 <strong id="photo-total">{{ progressTotals.photos }} / {{ progressTotals.photoTotal }}</strong></span>
           </template>
           <template v-else>
             <span><span v-html="icon('users', 16)" />已相遇 <strong id="met-total">{{ progressTotals.met }} / {{ progressTotals.total }}</strong></span>
-            <span><span v-html="icon('camera', 16)" />已有照片 <strong id="photo-total">{{ progressTotals.photos }} / {{ progressTotals.total }}</strong></span>
+            <span><span v-html="icon('camera', 16)" />已有照片 <strong id="photo-total">{{ progressTotals.photos }} / {{ progressTotals.photoTotal }}</strong></span>
           </template>
         </div>
       </div>

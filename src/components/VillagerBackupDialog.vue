@@ -91,7 +91,7 @@ function onClose() {
     <div class="dialog-head">
       <div>
         <h2 id="villager-backup-title">岛民存档</h2>
-        <p>岛民、固定 NPC 与隐藏 Amiibo 档案共用这份记录</p>
+        <p>岛民、固定 NPC 与隐藏旧友档案共用这份记录</p>
       </div>
       <button type="button" data-close-villager-backup aria-label="关闭岛民存档窗口" @click="close">
         <span v-html="icon('close')" />

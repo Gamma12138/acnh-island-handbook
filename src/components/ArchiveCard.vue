@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from "vue";
 import { icon } from "../utils/icons.js";
+import { photoSourcesFor } from "../data/npc-photo-sources.js";
 
 const props = defineProps({
   row: { type: Object, required: true },
@@ -14,8 +15,13 @@ const emit = defineEmits(["toggle", "progress"]);
 
 const assets = import.meta.env.BASE_URL + "assets/";
 const canTrack = computed(() => props.row.archiveStatus === "amiibo-cameo");
+const photoSources = computed(() => photoSourcesFor(props.row.id));
+const hasPhoto = computed(() => photoSources.value.length > 0);
+const currentStatusText = computed(() =>
+  (props.row.currentStatus ?? "").replace(/amiibo/gi, "联动卡片"),
+);
 const statusCopy = computed(() =>
-  props.row.archiveStatus === "amiibo-cameo" ? "amiibo 客串" : "本作完全缺席",
+  props.row.archiveStatus === "amiibo-cameo" ? "可短暂重逢" : "本作完全缺席",
 );
 </script>
 
@@ -48,7 +54,6 @@ const statusCopy = computed(() =>
           >{{ statusCopy }}</span>
         </div>
         <h3>{{ row.name }}</h3>
-        <p v-if="row.nameEn !== row.name" lang="en">{{ row.nameEn }}</p>
         <span class="birthday-chip">
           <span v-html="icon('calendar', 13)" />{{ row.birthday ?? "生日不明" }}
         </span>
@@ -62,7 +67,7 @@ const statusCopy = computed(() =>
       </div>
       <div>
         <dt><span class="character-fact-icon" v-html="icon('book', 14)" /><span>本作现状</span></dt>
-        <dd>{{ row.currentStatus }}</dd>
+        <dd>{{ currentStatusText }}</dd>
       </div>
     </dl>
     <div class="archive-tags" aria-label="登场主机与代表作品">
@@ -74,7 +79,7 @@ const statusCopy = computed(() =>
         <strong>{{ item.platform }}</strong><span aria-hidden="true">·</span>{{ item.game }}
       </span>
     </div>
-    <div class="character-toolbar">
+    <div class="character-toolbar" :class="{ 'no-photo': !hasPhoto }">
       <template v-if="canTrack">
         <label
           class="character-progress"
@@ -93,6 +98,7 @@ const statusCopy = computed(() =>
           <span>相遇</span>
         </label>
         <label
+          v-if="hasPhoto"
           class="character-progress"
           :class="{ 'is-complete': photo }"
           :title="photo ? `取消${row.name}的照片记录` : `记录已经获得${row.name}的照片`"
@@ -124,6 +130,9 @@ const statusCopy = computed(() =>
         <span v-html="icon('down', 15)" />
       </button>
     </div>
+    <p v-if="canTrack" class="npc-photo-source">
+      照片：{{ photoSources.join("、") }}
+    </p>
     <div class="character-detail npc-detail archive-detail" :id="`detail-${row.id}`" :hidden="!open">
       <figure class="npc-photo">
         <img
@@ -141,7 +150,7 @@ const statusCopy = computed(() =>
       <section class="archive-detail-copy">
         <div class="archive-current-status">
           <small>本作现状</small>
-          <p>{{ row.currentStatus }}</p>
+          <p>{{ currentStatusText }}</p>
         </div>
         <ol class="archive-history" :aria-label="`${row.name}实际功能年表`">
           <li v-for="item in row.functionalHistory" :key="`${item.platform}-${item.game}-${item.role}`">

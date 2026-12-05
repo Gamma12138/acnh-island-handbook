@@ -8,6 +8,7 @@ import {
   tipFor,
   unlockFor,
 } from "../data/npc-details.js";
+import { photoSourcesFor } from "../data/npc-photo-sources.js";
 
 const props = defineProps({
   row: { type: Object, required: true },
@@ -25,6 +26,8 @@ const facility = computed(() => facilityKey(props.row));
 const unlock = computed(() => unlockFor(props.row));
 const tip = computed(() => tipFor(props.row));
 const residency = computed(() => residencyFor(props.row));
+const photoSources = computed(() => photoSourcesFor(props.row.id));
+const canTrackPhoto = computed(() => photoSources.value.length > 0);
 </script>
 
 <template>
@@ -51,10 +54,9 @@ const residency = computed(() => residencyFor(props.row));
       <div class="character-identity">
         <div class="character-meta-row">
           <span class="character-kind">{{ row.category }}</span>
-          <span v-if="access.version" class="character-version">Ver. {{ access.version }}</span>
+          <span v-if="access.version" class="character-version">版本 {{ access.version }}</span>
         </div>
         <h3>{{ row.name }}</h3>
-        <p lang="en">{{ row.nameEn }}</p>
         <span class="birthday-chip">
           <span v-html="icon('calendar', 13)" />{{ row.birthday || "生日不明" }}
         </span>
@@ -70,7 +72,7 @@ const residency = computed(() => residencyFor(props.row));
         <dd>{{ row.location }}</dd>
       </div>
     </dl>
-    <div class="character-toolbar">
+    <div class="character-toolbar" :class="{ 'no-photo': !canTrackPhoto }">
       <label
         class="character-progress"
         :class="{ 'is-complete': met }"
@@ -88,6 +90,7 @@ const residency = computed(() => residencyFor(props.row));
         <span>相遇</span>
       </label>
       <label
+        v-if="canTrackPhoto"
         class="character-progress"
         :class="{ 'is-complete': photo }"
         :title="photo ? `取消${row.name}的照片记录` : `记录已经获得${row.name}的照片`"
@@ -115,6 +118,10 @@ const residency = computed(() => residencyFor(props.row));
         <span v-html="icon('down', 15)" />
       </button>
     </div>
+    <p class="npc-photo-source" :class="{ 'is-empty': !canTrackPhoto }">
+      <template v-if="canTrackPhoto">照片：{{ photoSources.join("、") }}</template>
+      <template v-else>本作没有可获得的照片</template>
+    </p>
     <div class="character-detail npc-detail" :id="`detail-${row.id}`" :hidden="!open">
       <figure class="npc-photo">
         <img
