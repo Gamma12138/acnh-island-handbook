@@ -614,10 +614,10 @@
         {
           "id": "hotel-orders",
           "title": "酒店 DIY 订单",
-          "npcIds": ["npc-kps", "npc-kpg"],
+          "npcIds": ["npc-kpp"],
           "trigger": "酒店开放后检查码头收货箱",
           "reward": "酒店券与酒店限定兑换",
-          "steps": ["查看订单要求的 DIY 物品与数量", "自行准备材料并制作", "把成品送入收货箱，领取酒店券"]
+          "steps": ["在码头 DIY 收货箱或 DIY 应用查看订单要求的物品与数量", "自行准备材料并制作", "把成品送入收货箱，由航平送往岛外并领取酒店券"]
         },
         {
           "id": "paradise-villa",

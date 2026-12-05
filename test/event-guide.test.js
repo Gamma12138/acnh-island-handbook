@@ -91,6 +91,24 @@ test("request groups only reference known NPC IDs and keep stable unique request
   }
 });
 
+test("daily villager requests describe the verified New Horizons mechanics", () => {
+  const requests = new Map(
+    eventGuide.requestGroups
+      .flatMap((group) => group.requests)
+      .map((request) => [request.id, request]),
+  );
+
+  assert.equal(requests.get("item-request").title, "捕捉指定生物");
+  assert.match(requests.get("treasure-hunt").trigger, /3 或 6 分钟/);
+  assert.match(requests.get("treasure-hunt").steps.join(""), /星形裂纹/);
+  assert.match(requests.get("lost-item").trigger, /书本、记事本或小包/);
+  assert.match(requests.get("lost-item").steps.join(""), /不会直接显示失主名字/);
+  assert.match(requests.get("medicine").steps.join(""), /立即康复/);
+  assert.match(requests.get("invite-over").trigger, /2\.0/);
+  assert.match(requests.get("visit-player").trigger, /2\.0/);
+  assert.deepEqual(requests.get("hotel-orders").npcIds, ["npc-kpp"]);
+});
+
 test("Western Easter calculation covers ordinary and leap-year dates", () => {
   assert.equal(dateKey(westernEaster(2026)), "2026-04-05");
   assert.equal(dateKey(westernEaster(2027)), "2027-03-28");
