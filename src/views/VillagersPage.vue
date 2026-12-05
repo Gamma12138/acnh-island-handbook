@@ -371,7 +371,7 @@ onBeforeUnmount(() => {
       <div v-else class="character-empty">
         <span v-html="icon('search', 34)" />
         <h3>没有符合条件的角色</h3>
-        <p>{{ mode === "archive" ? "换个名字、职责或作品，或放宽本作状态、主机和进度筛选。" : "换个关键词，或放宽相遇、照片和类别筛选。" }}</p>
+        <p>{{ mode === "archive" ? "换个名字、职责或作品，或放宽本作状态、主机和进度筛选" : "换个关键词，或放宽相遇、照片和类别筛选" }}</p>
         <button type="button" @click="reset">
           重置{{ mode === "villagers" ? "岛民" : mode === "npcs" ? "NPC" : "档案" }}筛选
         </button>

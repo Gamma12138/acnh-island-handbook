@@ -72,7 +72,7 @@ const assets = import.meta.env.BASE_URL + "assets/";
         <span v-html="icon('checked', 18)" />
         <div>
           <strong>无赝品版本</strong>
-          <p>这件作品在游戏中没有对应的赝品变体，展品外观不会因真伪而变化。</p>
+          <p>这件作品在游戏中没有对应的赝品变体，展品外观不会因真伪而变化</p>
         </div>
       </div>
       <template v-else>

@@ -400,7 +400,7 @@ defineExpose({ openGuide });
                 </tr>
               </tfoot>
             </table>
-            <p class="formula-key">亲本栏显示该株携带这组基因的概率。后代栏按一次成功杂交计算。</p>
+            <p class="formula-key">亲本栏显示该株携带这组基因的概率。后代栏按一次成功杂交计算</p>
           </div>
         </details>
         <div class="step-foot">
@@ -420,10 +420,10 @@ defineExpose({ openGuide });
           <img :src="`${assets}gold-can.webp`" alt="" draggable="false" />
           <span v-html="icon('arrow')" />
           <img :src="img('rose', 'gold')" alt="" draggable="false" />
-          <p>面向黑玫瑰，让它位于浇水范围的中心格。带有金色浇水标记的黑玫瑰触发繁殖时，有 50% 机会长出金玫瑰。产出金玫瑰后需要重新标记。</p>
+          <p>面向黑玫瑰，让它位于浇水范围的中心格。带有金色浇水标记的黑玫瑰触发繁殖时，有 50% 机会长出金玫瑰。产出金玫瑰后需要重新标记</p>
         </div>
       </article>
-      <p class="prob-note">步骤中的概率指两株亲本成功杂交一次后，得到目标花色的机会。</p>
+      <p class="prob-note">步骤中的概率指两株亲本成功杂交一次后，得到目标花色的机会</p>
     </section>
     <aside class="notes">
       <span class="tape" aria-hidden="true" />
@@ -436,7 +436,7 @@ defineExpose({ openGuide });
         </div>
       </div>
       <h3>给新花留一格空地</h3>
-      <p>让两株亲本相邻种植，周围留出空地。与其他同种花隔开，方便确认后代的来源。</p>
+      <p>让两株亲本相邻种植，周围留出空地。与其他同种花隔开，方便确认后代的来源</p>
       <button @click="openGuide">查看培育指南 <span v-html="icon('book', 15)" /></button>
     </aside>
   </div>
@@ -479,8 +479,8 @@ defineExpose({ openGuide });
           <button @click="goRoutes"><span v-html="icon('layers', 16)" />查看当前路线</button>
         </div>
         <h3>后代花色</h3>
-        <p class="result-help">成功杂交一次后的概率，点开花色可查看基因型。</p>
-        <p v-if="uncertain" class="range-note">来源未知的亲本可能携带不同基因。范围表示各组合的最低与最高概率。</p>
+        <p class="result-help">成功杂交一次后的概率，点开花色可查看基因型</p>
+        <p v-if="uncertain" class="range-note">来源未知的亲本可能携带不同基因。范围表示各组合的最低与最高概率</p>
         <details v-for="row in resultRows" :key="row.color" class="result">
           <summary>
             <img :src="img(state.sp, row.color)" alt="" draggable="false" />
@@ -513,7 +513,7 @@ defineExpose({ openGuide });
         </div>
       </div>
       <h3>给新花留一格空地</h3>
-      <p>让两株亲本相邻种植，周围留出空地。与其他同种花隔开，方便确认后代的来源。</p>
+      <p>让两株亲本相邻种植，周围留出空地。与其他同种花隔开，方便确认后代的来源</p>
       <button @click="openGuide">查看培育指南 <span v-html="icon('book', 15)" /></button>
     </aside>
   </div>
@@ -525,7 +525,7 @@ defineExpose({ openGuide });
     </div>
     <details class="guide-topic" open>
       <summary>从种子袋开始<i class="chevron" /></summary>
-      <div><p>商店种子有固定的基因型。两株颜色一样的花可能携带不同基因，按路线保留指定步骤的新花。</p></div>
+      <div><p>商店种子有固定的基因型。两株颜色一样的花可能携带不同基因，按路线保留指定步骤的新花</p></div>
     </details>
     <details class="guide-topic">
       <summary>怎样读 AA、Aa、aa？<i class="chevron" /></summary>
@@ -536,21 +536,21 @@ defineExpose({ openGuide });
           <thead><tr><th scope="col">配子</th><th scope="col">A</th><th scope="col">a</th></tr></thead>
           <tbody><tr><th scope="row">A</th><td>AA</td><td>Aa</td></tr><tr><th scope="row">a</th><td>Aa</td><td>aa</td></tr></tbody>
         </table>
-        <p>所以 AA、Aa、aa 的概率分别是 ¼、½、¼。若两株都是 Aa Bb，要得到 AA BB，两个位点必须同时命中，概率为 ¼ × ¼ = 1/16。</p>
-        <p>本手册用 A、B、C 依次表示游戏的前三个位点，玫瑰另有第四个位点 D。数字 0、1、2 表示这一对里有几个大写字母，例如 1110 写成 Aa Bb Cc dd。花色要由该花种的整组基因查表确定。</p>
+        <p>所以 AA、Aa、aa 的概率分别是 ¼、½、¼。若两株都是 Aa Bb，要得到 AA BB，两个位点必须同时命中，概率为 ¼ × ¼ = 1/16</p>
+        <p>本手册用 A、B、C 依次表示游戏的前三个位点，玫瑰另有第四个位点 D。数字 0、1、2 表示这一对里有几个大写字母，例如 1110 写成 Aa Bb Cc dd。花色要由该花种的整组基因查表确定</p>
       </div>
     </details>
     <details class="guide-topic">
       <summary>成对种植，每天浇水<i class="chevron" /></summary>
-      <div><p>将两株同种花相邻放置，与其他同种花隔开，周围至少留一个可生长的空格。进入花苞期后，浇水或下雨都能让花在次日有机会繁殖。</p></div>
+      <div><p>将两株同种花相邻放置，与其他同种花隔开，周围至少留一个可生长的空格。进入花苞期后，浇水或下雨都能让花在次日有机会繁殖</p></div>
     </details>
     <details class="guide-topic">
       <summary>区分杂交和克隆<i class="chevron" /></summary>
-      <div><p>单株也可能繁殖出基因相同的克隆花。若两株亲本来自同一步骤，路线概率按分别培育的两株计算。只有在基因型已经确定时，用它的克隆株配对才一定得到同样的概率。</p></div>
+      <div><p>单株也可能繁殖出基因相同的克隆花。若两株亲本来自同一步骤，路线概率按分别培育的两株计算。只有在基因型已经确定时，用它的克隆株配对才一定得到同样的概率</p></div>
     </details>
     <details class="guide-topic">
       <summary>读懂概率<i class="chevron" /></summary>
-      <div><p>路线给出一次成功杂交的结果分布。每天是否长出新花还受浇水等条件影响。计算器默认按普通杂交计算，金玫瑰的特殊条件请看金色路线。</p></div>
+      <div><p>路线给出一次成功杂交的结果分布。每天是否长出新花还受浇水等条件影响。计算器默认按普通杂交计算，金玫瑰的特殊条件请看金色路线</p></div>
     </details>
     <div class="references">
       <a href="https://aiterusawato.github.io/satogu/acnh/flowers/advanced.html" target="_blank" rel="noreferrer">花卉繁殖研究 ↗</a>

@@ -40,9 +40,9 @@ function exportBackup() {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     error.value = "";
-    preview.value = "已导出当前浏览器中的全部岛民与 NPC 进度。";
+    preview.value = "已导出当前浏览器中的全部岛民与 NPC 进度";
   } catch {
-    preview.value = "本机存档无法读取，暂时不能导出。";
+    preview.value = "本机存档无法读取，暂时不能导出";
     error.value = "error";
   }
 }
@@ -57,11 +57,11 @@ async function onFile(event) {
   try {
     const data = parseSave(await file.text());
     pending.value = data;
-    preview.value = `将替换为这份存档：${archiveSummary(data)}。`;
+    preview.value = `将替换为这份存档：${archiveSummary(data)}`;
     actionsVisible.value = true;
   } catch {
     error.value = "error";
-    preview.value = "无法读取这份备份，请选择有效的岛民 JSON 存档。";
+    preview.value = "无法读取这份备份，请选择有效的岛民 JSON 存档";
   }
 }
 
@@ -75,7 +75,7 @@ function confirmRestore() {
     emit("restore", restored);
   } catch {
     error.value = "error";
-    preview.value = "浏览器未能写入这份备份，当前进度保持不变。";
+    preview.value = "浏览器未能写入这份备份，当前进度保持不变";
   }
 }
 
@@ -98,7 +98,7 @@ function onClose() {
       </button>
     </div>
     <div class="backup-body">
-      <p>相遇与照片状态自动保存在当前浏览器。导出文件可在其他设备恢复完整进度。</p>
+      <p>相遇与照片状态自动保存在当前浏览器。导出文件可在其他设备恢复完整进度</p>
       <button type="button" data-villager-export @click="exportBackup">导出 JSON 备份</button>
       <label class="import-label">
         导入备份

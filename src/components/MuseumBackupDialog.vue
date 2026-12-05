@@ -40,10 +40,10 @@ function exportBackup() {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     error.value = "";
-    preview.value = "已导出当前浏览器中的全部博物馆进度。";
+    preview.value = "已导出当前浏览器中的全部博物馆进度";
   } catch {
     error.value = "error";
-    preview.value = "本机存档无法读取，暂时不能导出。";
+    preview.value = "本机存档无法读取，暂时不能导出";
   }
 }
 
@@ -59,12 +59,11 @@ async function onFile(event) {
     pending.value = data;
     preview.value =
       `将替换为${data.hemisphere === "north" ? "北半球" : "南半球"}存档：` +
-      archiveSummary(data) +
-      "。";
+      archiveSummary(data);
     actionsVisible.value = true;
   } catch {
     error.value = "error";
-    preview.value = "无法读取这份备份，请选择有效的博物馆 JSON 存档。";
+    preview.value = "无法读取这份备份，请选择有效的博物馆 JSON 存档";
   }
 }
 
@@ -78,7 +77,7 @@ function confirmRestore() {
     emit("restore", restored);
   } catch {
     error.value = "error";
-    preview.value = "浏览器未能写入这份备份，当前进度保持不变。";
+    preview.value = "浏览器未能写入这份备份，当前进度保持不变";
   }
 }
 
@@ -101,7 +100,7 @@ function onClose() {
       </button>
     </div>
     <div class="backup-body">
-      <p>进度自动保存在当前浏览器。导出文件可备份全部博物馆进度，也能在其他设备上恢复。</p>
+      <p>进度自动保存在当前浏览器。导出文件可备份全部博物馆进度，也能在其他设备上恢复</p>
       <button type="button" data-export @click="exportBackup">导出 JSON 备份</button>
       <label class="import-label">
         导入备份

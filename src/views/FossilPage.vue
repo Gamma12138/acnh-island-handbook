@@ -29,7 +29,7 @@ function reloadSave() {
     save.value = loadSave();
     warning.value = "";
   } catch {
-    warning.value = "本机博物馆存档无法读取，可打开博物馆存档尝试恢复。";
+    warning.value = "本机博物馆存档无法读取，可打开博物馆存档尝试恢复";
   }
 }
 
@@ -38,7 +38,7 @@ function writeSave(next) {
     save.value = saveArchive(next);
     warning.value = "";
   } catch {
-    warning.value = "浏览器未能保存更改，请检查网站存储权限。";
+    warning.value = "浏览器未能保存更改，请检查网站存储权限";
   }
 }
 

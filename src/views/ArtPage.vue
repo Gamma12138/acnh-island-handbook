@@ -43,7 +43,7 @@ function reloadSave() {
     save.value = loadSave();
     warning.value = "";
   } catch {
-    warning.value = "本机博物馆存档无法读取，可打开博物馆存档尝试恢复。";
+    warning.value = "本机博物馆存档无法读取，可打开博物馆存档尝试恢复";
   }
 }
 
@@ -52,7 +52,7 @@ function writeSave(next) {
     save.value = saveArchive(next);
     warning.value = "";
   } catch {
-    warning.value = "浏览器未能保存更改，请检查网站存储权限。";
+    warning.value = "浏览器未能保存更改，请检查网站存储权限";
   }
 }
 
@@ -167,7 +167,7 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
       <div v-else class="art-empty">
         <span v-html="icon('art', 35)" />
         <h3>没有符合条件的艺术品</h3>
-        <p>试试清除搜索词，或改看全部艺术品。</p>
+        <p>试试清除搜索词，或改看全部艺术品</p>
         <button type="button" @click="reset">查看全部艺术品</button>
       </div>
     </div>

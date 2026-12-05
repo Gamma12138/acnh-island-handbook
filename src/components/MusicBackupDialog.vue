@@ -41,10 +41,10 @@ function exportBackup() {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     error.value = "";
-    preview.value = "已导出当前浏览器中的全部唱片进度。";
+    preview.value = "已导出当前浏览器中的全部唱片进度";
   } catch {
     error.value = "error";
-    preview.value = "本机唱片存档无法读取，暂时不能导出。";
+    preview.value = "本机唱片存档无法读取，暂时不能导出";
   }
 }
 
@@ -58,11 +58,11 @@ async function onFile(event) {
   try {
     const data = parseSave(await file.text());
     pending.value = data;
-    preview.value = `将替换为已拥有 ${countOwned(data)} / ${songs.length} 张唱片的存档。`;
+    preview.value = `将替换为已拥有 ${countOwned(data)} / ${songs.length} 张唱片的存档`;
     actionsVisible.value = true;
   } catch {
     error.value = "error";
-    preview.value = "无法读取这份备份，请选择有效的 K.K. 唱片 JSON 存档。";
+    preview.value = "无法读取这份备份，请选择有效的 K.K. 唱片 JSON 存档";
   }
 }
 
@@ -76,7 +76,7 @@ function confirmRestore() {
     emit("restore", restored);
   } catch {
     error.value = "error";
-    preview.value = "浏览器未能写入这份备份，当前进度保持不变。";
+    preview.value = "浏览器未能写入这份备份，当前进度保持不变";
   }
 }
 
@@ -99,7 +99,7 @@ function onClose() {
       </button>
     </div>
     <div class="backup-body">
-      <p>唱片拥有状态自动保存在当前浏览器。导出文件可在其他设备恢复这份唱片收藏。</p>
+      <p>唱片拥有状态自动保存在当前浏览器。导出文件可在其他设备恢复这份唱片收藏</p>
       <button type="button" data-music-export @click="exportBackup">导出 JSON 备份</button>
       <label class="import-label">
         导入备份

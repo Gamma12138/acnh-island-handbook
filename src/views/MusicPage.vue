@@ -28,7 +28,7 @@ function reloadSave() {
     save.value = loadSave();
     warning.value = "";
   } catch {
-    warning.value = "本机唱片存档无法读取，可打开唱片存档尝试恢复。";
+    warning.value = "本机唱片存档无法读取，可打开唱片存档尝试恢复";
   }
 }
 
@@ -37,7 +37,7 @@ function writeSave(next) {
     save.value = saveArchive(next);
     warning.value = "";
   } catch {
-    warning.value = "浏览器未能保存更改，请检查网站存储权限。";
+    warning.value = "浏览器未能保存更改，请检查网站存储权限";
   }
 }
 
@@ -144,7 +144,7 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
       <div v-else class="music-empty">
         <span v-html="icon('music', 34)" />
         <h3>没有符合条件的唱片</h3>
-        <p>试试清除搜索词，或改看全部唱片。</p>
+        <p>试试清除搜索词，或改看全部唱片</p>
         <button type="button" @click="reset">查看全部唱片</button>
       </div>
     </div>

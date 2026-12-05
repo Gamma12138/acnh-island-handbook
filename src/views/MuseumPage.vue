@@ -88,7 +88,7 @@ function reloadSave() {
     save.value = loadSave();
     warning.value = "";
   } catch {
-    warning.value = "本机存档无法读取。可从备份恢复。";
+    warning.value = "本机存档无法读取。可从备份恢复";
   }
 }
 
@@ -97,7 +97,7 @@ function writeSave(next) {
     save.value = saveArchive(next);
     warning.value = "";
   } catch {
-    warning.value = "浏览器未能保存更改，请检查网站存储权限。";
+    warning.value = "浏览器未能保存更改，请检查网站存储权限";
   }
 }
 
@@ -252,7 +252,7 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
       </template>
       <div v-else class="catalog-empty">
         <h3>没有符合条件的生物</h3>
-        <p>可以查看全年，或清除名称、时段和捐赠筛选。</p>
+        <p>可以查看全年，或清除名称、时段和捐赠筛选</p>
         <button @click="reset">查看此类全部生物</button>
       </div>
     </div>
