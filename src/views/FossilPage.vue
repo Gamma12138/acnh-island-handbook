@@ -133,7 +133,9 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
                   :checked="donated.has(row.id)"
                   @change="toggleDonate(row, $event.target.checked)"
                 />
-                <span v-html="icon(donated.has(row.id) ? 'checked' : 'museum', 18)" />{{ donated.has(row.id) ? "已捐赠" : "捐赠" }}
+                <span>
+                  <span v-html="icon(donated.has(row.id) ? 'checked' : 'museum', 18)" />{{ donated.has(row.id) ? "已捐赠" : "捐赠" }}
+                </span>
               </label>
               <span class="fossil-sell" :aria-label="`${row.name}鉴定后售价 ${formatNumber(row.sell)} 铃钱`" title="鉴定后可在商店出售">
                 <span v-html="icon('bells', 16)" />

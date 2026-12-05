@@ -277,7 +277,7 @@
   height: 1px;
   opacity: 0;
 }
-.fossil-donation span {
+.fossil-donation > span {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -288,8 +288,14 @@
   background: #fbfcf5;
   font-size: 13px;
   font-weight: 750;
+  white-space: nowrap;
 }
-.fossil-donation:hover span {
+.fossil-donation > span > span {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+.fossil-donation:hover > span {
   background: #f0f4e8;
 }
 .fossil-donation input:checked + span {
