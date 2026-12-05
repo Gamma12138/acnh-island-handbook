@@ -2085,7 +2085,7 @@
   gap: 7px;
 }
 
-.birthday-inputs label {
+.birthday-field {
   display: grid;
   gap: 5px;
   color: #5b6853;
@@ -2093,17 +2093,17 @@
   font-weight: 800;
 }
 
-.birthday-inputs select {
+.birthday-field .custom-select-trigger {
   min-height: 38px;
   padding: 7px 30px 7px 10px;
   border: 1px solid #cbd4bc;
   border-radius: 9px 7px 10px 6px;
   background: #fffdf4;
   color: #354f3c;
-  font: 800 12.5px/1 "DM Sans", "Noto Sans SC", sans-serif;
+  font: 800 13px/1 "DM Sans", "Noto Sans SC", sans-serif;
 }
 
-.birthday-inputs select:disabled {
+.birthday-field .custom-select-trigger:disabled {
   color: #7a8172;
   cursor: not-allowed;
   opacity: 0.72;
@@ -2127,7 +2127,7 @@
   background: #274f3b;
 }
 
-.birthday-inputs select:focus-visible,
+.birthday-field .custom-select-trigger:focus-visible,
 .birthday-save:focus-visible,
 .birthday-month-strip button:focus-visible,
 .birthday-person:focus-visible {
@@ -2543,7 +2543,7 @@
   min-height: 36px;
   align-items: center;
   gap: 6px;
-  padding: 0 29px 0 10px;
+  padding: 0 8px 0 10px;
   border-radius: 7px;
   background: #f5f3e7;
   color: #65705f;
@@ -2554,22 +2554,29 @@
   color: #596650;
 }
 
-.character-filter select {
-  max-width: 98px;
-  appearance: none;
+.character-filter .custom-select {
+  min-width: 0;
+  max-width: 128px;
+  flex: 1;
+}
+
+.character-filter .custom-select-trigger {
+  min-height: 34px;
+  padding: 0;
   border: 0;
-  outline: 0;
+  border-radius: 0;
   background: transparent;
+  box-shadow: none;
+}
+
+.character-filter .custom-select-value {
   color: #3f5140;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 750;
 }
 
-.character-filter i {
-  position: absolute;
-  right: 8px;
-  display: grid;
-  pointer-events: none;
+.character-filter .custom-select-chevron {
+  width: 15px;
 }
 
 #character-warning {
@@ -3872,7 +3879,7 @@
     min-width: 0;
   }
 
-  .character-filter select {
+.character-filter .custom-select {
     min-width: 0;
     max-width: 100%;
     flex: 1;
@@ -3964,11 +3971,11 @@
     flex-wrap: wrap;
   }
 
-  .birthday-inputs label {
+  .birthday-field {
     flex: 1 1 118px;
   }
 
-  .birthday-inputs select,
+  .birthday-field .custom-select,
   .birthday-save {
     width: 100%;
   }

@@ -123,39 +123,55 @@
 }
 
 .cooking-tabs {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+  position: relative;
+  display: grid;
+  width: min(470px, 100%);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid #d4d6c3;
+  border-radius: 13px;
+  background: #edeedd;
+  box-shadow: 0 5px 14px #314c3512;
+}
+
+.cooking-tabs .tab-indicator {
+  width: calc(100% / 2);
 }
 
 .cooking-tabs a {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
-  min-height: 38px;
+  min-width: 0;
+  min-height: 40px;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  padding: 0 13px;
-  border-bottom: 2px solid transparent;
-  color: #5b6b57;
-  font-size: 12px;
+  padding: 8px 13px;
+  border-radius: 0;
+  color: #52624f;
+  font-size: 14px;
   font-weight: 850;
   text-decoration: none;
-  transition:
-    color 160ms ease,
-    border-color 160ms ease;
 }
 
 .cooking-tabs a small {
-  color: #7a816f;
-  font: 800 8px/1.4 "Courier Prime", "Courier New", monospace;
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: #ffffff85;
+  color: #52614f;
+  font: 800 12px/1.4 "Courier Prime", "Courier New", monospace;
 }
 
 .cooking-tabs a[aria-current="page"] {
-  border-color: var(--cooking-green);
-  color: var(--cooking-green);
+  background: transparent;
+  color: #294f3a;
+  box-shadow: none;
 }
 
 .cooking-tabs a[aria-current="page"] small {
-  color: #8b7132;
+  background: #dce8cb;
+  color: #345d43;
 }
 
 .cooking-controls {
@@ -169,7 +185,7 @@
 }
 
 .cooking-search,
-.cooking-select,
+.cooking-select .custom-select-trigger,
 .cooking-picker-trigger {
   display: flex;
   min-height: 44px;
@@ -184,7 +200,8 @@
 }
 
 .cooking-search:focus-within,
-.cooking-select:focus-within,
+.cooking-select .custom-select-trigger:focus-visible,
+.cooking-select .custom-select-trigger[aria-expanded="true"],
 .cooking-picker-trigger:focus-visible,
 .cooking-picker-trigger[aria-expanded="true"] {
   border-color: #7f9a76;
@@ -192,8 +209,7 @@
   box-shadow: 0 0 0 3px #7f9a7620;
 }
 
-.cooking-search input,
-.cooking-select select {
+.cooking-search input {
   min-width: 0;
   flex: 1;
   border: 0;
@@ -212,16 +228,16 @@
   position: relative;
 }
 
-.cooking-select > span {
+.cooking-select .custom-select-caption {
   flex: 0 0 auto;
   color: #737b69;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
 }
 
-.cooking-select select {
+.cooking-select .custom-select-value {
   cursor: pointer;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
 }
 
@@ -267,7 +283,7 @@
 .cooking-picker-selected strong {
   overflow: hidden;
   color: #405843;
-  font-size: 11px;
+  font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -275,7 +291,7 @@
 .cooking-picker-caption {
   flex: 0 0 auto;
   color: #747c6c;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
 }
 
@@ -324,7 +340,7 @@
   background: transparent;
   color: #405843;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .cooking-ingredient-dropdown-head > button {
@@ -407,19 +423,19 @@
 }
 
 .cooking-ingredient-options strong {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .cooking-ingredient-options small {
   margin-top: 1px;
   color: #7d8572;
-  font-size: 7.5px;
+  font-size: 9.5px;
 }
 
 .cooking-ingredient-no-results {
   padding: 18px 10px 10px;
   color: #737d6c;
-  font-size: 11px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -461,7 +477,7 @@
   border-radius: 0;
   background: transparent;
   color: #4d624b;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 850;
   transition: color 180ms ease;
 }
@@ -472,7 +488,7 @@
 
 .cooking-category-tabs button small {
   color: #616d58;
-  font: 800 8px/1.4 "Courier Prime", "Courier New", monospace;
+  font: 800 10px/1.4 "Courier Prime", "Courier New", monospace;
 }
 
 .cooking-category-tabs button[aria-pressed="true"] {
@@ -502,10 +518,13 @@
   font-size: 25px;
 }
 
-.cooking-result-head > p {
-  color: #65705e;
-  font: 800 10px/1.4 "Courier Prime", "Courier New", monospace;
-  text-align: right;
+.cooking-result-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 #cooking-results {
@@ -975,7 +994,7 @@
   }
 
   .cooking-search,
-  .cooking-select,
+  .cooking-select .custom-select-trigger,
   .cooking-picker-trigger {
     min-height: 42px;
     padding: 6px 9px;
@@ -995,10 +1014,6 @@
     flex-direction: column;
     gap: 2px;
     margin-top: 15px;
-  }
-
-  .cooking-result-head > p {
-    text-align: left;
   }
 
   .cooking-grid {
@@ -1083,8 +1098,11 @@
 @media (prefers-reduced-motion: reduce) {
   .cooking-card-art,
   .cooking-picker-trigger > svg,
-  .cooking-tabs a,
   .cooking-ingredient-grid article {
     transition: none;
+  }
+
+  .cooking-tabs .tab-indicator {
+    animation: none;
   }
 }

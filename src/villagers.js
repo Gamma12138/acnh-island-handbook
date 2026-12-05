@@ -1,4 +1,10 @@
 import "./villagers.css";
+import {
+  customSelect,
+  setCustomSelectDisabled,
+  setCustomSelectOptions,
+  syncCustomSelect,
+} from "./custom-select.js";
 import { icon } from "./icons.js";
 import {
   activeNpcs,
@@ -167,12 +173,10 @@ function uniqueOptions(rows, field, labelMap = {}) {
   const values = [...new Set(rows.map((row) => row[field]).filter(Boolean))].sort(
     (a, b) => (labelMap[a] ?? a).localeCompare(labelMap[b] ?? b, "zh-CN"),
   );
-  return values
-    .map(
-      (value) =>
-        `<option value="${value}">${labelMap[value] ?? value}</option>`,
-    )
-    .join("");
+  return values.map((value) => ({
+    value,
+    label: labelMap[value] ?? value,
+  }));
 }
 
 const fieldLabels = {
@@ -240,7 +244,13 @@ const fieldLabels = {
 };
 
 function selectControl(label, name, options, current, allLabel) {
-  return `<label class="character-filter"><span>${label}</span><select data-character-filter="${name}" aria-label="${label}筛选"><option value="all">${allLabel}</option>${options}</select><i aria-hidden="true">${icon("down", 13)}</i></label>`;
+  return `<div class="character-filter"><span>${label}</span>${customSelect({
+    value: current,
+    options: [{ value: "all", label: allLabel }, ...options],
+    ariaLabel: `${label}筛选`,
+    className: "character-select",
+    data: { "character-filter": name },
+  })}</div>`;
 }
 
 function villageFilters(filters) {
@@ -249,7 +259,7 @@ function villageFilters(filters) {
     ${selectControl("性格", "personality", uniqueOptions(villagers, "personalityEn", fieldLabels.personalityEn), filters.personality, "全部性格")}
     ${selectControl("性别", "gender", uniqueOptions(villagers, "genderEn", fieldLabels.genderEn), filters.gender, "全部性别")}
     ${selectControl("爱好", "hobby", uniqueOptions(villagers, "hobbyEn", fieldLabels.hobbyEn), filters.hobby, "全部爱好")}
-    ${selectControl("生日月", "birthdayMonth", Array.from({ length: 12 }, (_, index) => `<option value="${index + 1}">${index + 1} 月</option>`).join(""), filters.birthdayMonth, "全部月份")}
+    ${selectControl("生日月", "birthdayMonth", Array.from({ length: 12 }, (_, index) => ({ value: index + 1, label: `${index + 1} 月` })), filters.birthdayMonth, "全部月份")}
   `;
 }
 
@@ -260,7 +270,7 @@ function npcFilters(filters) {
   return selectControl(
     "职责",
     "category",
-    categories.map((value) => `<option value="${value}">${value}</option>`).join(""),
+    categories.map((value) => ({ value, label: value })),
     filters.category,
     "全部职责",
   );
@@ -289,25 +299,24 @@ function archiveFilters(filters) {
     ${selectControl(
       "本作状态",
       "archiveStatus",
-      `<option value="amiibo-cameo">可短暂重逢</option><option value="absent">完全缺席</option>`,
+      [
+        { value: "amiibo-cameo", label: "可短暂重逢" },
+        { value: "absent", label: "完全缺席" },
+      ],
       filters.archiveStatus,
       "全部状态",
     )}
     ${selectControl(
       "主机",
       "platform",
-      platforms
-        .map((platform) => `<option value="${platform}">${platform}</option>`)
-        .join(""),
+      platforms.map((platform) => ({ value: platform, label: platform })),
       filters.platform,
       "全部主机",
     )}
     ${selectControl(
       "作品",
       "game",
-      games
-        .map((game) => `<option value="${game}">${game}</option>`)
-        .join(""),
+      games.map((game) => ({ value: game, label: game })),
       filters.game,
       "全部作品",
     )}
@@ -864,16 +873,17 @@ function birthdayMonthButtons(selected) {
     .join("");
 }
 
-function birthdayDayOptions(month, selectedDay = "") {
-  if (!isValidBirthday(month, 1)) return '<option value="">先选月份</option>';
+function birthdayDayOptions(month) {
+  if (!isValidBirthday(month, 1)) {
+    return [{ value: "", label: "先选月份" }];
+  }
   return [
-    '<option value="">选择日期</option>',
-    ...Array.from(
-      { length: daysInMonth(Number(month)) },
-      (_, index) =>
-        `<option value="${index + 1}" ${Number(selectedDay) === index + 1 ? "selected" : ""}>${index + 1} 日</option>`,
-    ),
-  ].join("");
+    { value: "", label: "选择日期" },
+    ...Array.from({ length: daysInMonth(Number(month)) }, (_, index) => ({
+      value: index + 1,
+      label: `${index + 1} 日`,
+    })),
+  ];
 }
 
 function birthdayStatusMarkup(birthday = playerBirthday) {
@@ -893,6 +903,27 @@ function birthdayStatusMarkup(birthday = playerBirthday) {
 function playerBirthdayPanel() {
   const month = playerBirthday?.month || "";
   const day = playerBirthday?.day || "";
+  const monthSelect = customSelect({
+    id: "player-birthday-month",
+    value: month,
+    options: [
+      { value: "", label: "选择月份" },
+      ...Array.from({ length: 12 }, (_, index) => ({
+        value: index + 1,
+        label: `${index + 1} 月`,
+      })),
+    ],
+    ariaLabel: "生日月份",
+    data: { "player-birthday-month": true },
+  });
+  const daySelect = customSelect({
+    id: "player-birthday-day",
+    value: day,
+    options: birthdayDayOptions(month),
+    ariaLabel: "生日日期",
+    data: { "player-birthday-day": true },
+    disabled: !month,
+  });
   return `<section class="birthday-player-panel" aria-labelledby="player-birthday-title">
     <div class="birthday-panel-copy">
       <span>${icon("cake", 16)}我的生日</span>
@@ -900,12 +931,8 @@ function playerBirthdayPanel() {
       <p>生日数据只保存在当前浏览器，不会上传，也不会影响岛民相遇与照片进度</p>
     </div>
     <div class="birthday-inputs">
-      <label>月份<select id="player-birthday-month" data-player-birthday-month><option value="">选择月份</option>${Array.from(
-        { length: 12 },
-        (_, index) =>
-          `<option value="${index + 1}" ${Number(month) === index + 1 ? "selected" : ""}>${index + 1} 月</option>`,
-      ).join("")}</select></label>
-      <label>日期<select id="player-birthday-day" data-player-birthday-day ${month ? "" : "disabled"}>${birthdayDayOptions(month, day)}</select></label>
+      <div class="birthday-field"><span>月份</span>${monthSelect}</div>
+      <div class="birthday-field"><span>日期</span>${daySelect}</div>
       <button type="button" class="birthday-save" data-save-player-birthday>${icon("checked", 15)}保存生日</button>
     </div>
     <div class="birthday-player-status" id="birthday-player-status" aria-live="polite">${birthdayStatusMarkup()}</div>
@@ -1695,6 +1722,7 @@ function syncFilterControls(mode) {
   if (query) query.value = filters.query;
   for (const select of document.querySelectorAll("[data-character-filter]")) {
     select.value = filters[select.dataset.characterFilter];
+    syncCustomSelect(select);
   }
   for (const button of document.querySelectorAll("[data-character-status]")) {
     const track = button.dataset.characterStatus;
@@ -1723,8 +1751,18 @@ export function mountVillagers(mode = mountedMode, focusNpcId = "") {
         const daySelect = root.querySelector("[data-player-birthday-day]");
         if (!daySelect) return;
         const previousDay = daySelect.value;
-        daySelect.innerHTML = birthdayDayOptions(month, previousDay);
-        daySelect.disabled = !isValidBirthday(month, 1);
+        const selectedDay =
+          isValidBirthday(month, 1) &&
+          Number(previousDay) > 0 &&
+          Number(previousDay) <= daysInMonth(month)
+            ? previousDay
+            : "";
+        setCustomSelectOptions(
+          daySelect,
+          birthdayDayOptions(month),
+          selectedDay,
+        );
+        setCustomSelectDisabled(daySelect, !isValidBirthday(month, 1));
       });
       root.addEventListener("click", (event) => {
         const saveButton = event.target.closest("[data-save-player-birthday]");

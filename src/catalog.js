@@ -1,4 +1,5 @@
 import "./catalog.css";
+import { customSelect, setCustomSelectValue } from "./custom-select.js";
 import {
   catalog,
   kinds,
@@ -77,8 +78,6 @@ const total = (kind) => catalog.filter((row) => row.kind === kind).length;
 const count = (kind, data) => countCritters(data, kind);
 const countAll = (data) =>
   Object.keys(kinds).reduce((sum, kind) => sum + count(kind, data), 0);
-const option = (v, label, chosen, className = "") =>
-  `<option value="${v}"${className ? ` class="${className}"` : ""} ${chosen ? "selected" : ""}>${label}</option>`;
 const hemiName = (hemisphere) => (hemisphere === "north" ? "北半球" : "南半球");
 const hemisphereIcon =
   '<span class="hemisphere-icon"><svg aria-hidden="true" focusable="false" viewBox="3.7 3.7 24.6 24.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle class="hemisphere-outline" cx="16" cy="16" r="11"/><path class="hemisphere-fill hemisphere-north" d="M5 16a11 11 0 0 1 22 0Z"/><path class="hemisphere-fill hemisphere-south" d="M5 16a11 11 0 0 0 22 0Z"/><g class="hemisphere-meridians"><path class="hemisphere-equator" d="M5 16h22"/><ellipse cx="16" cy="16" rx="4.8" ry="11"/><path d="M16 5c4.6 4.5 4.6 17.5 0 22M16 5c-4.6 4.5-4.6 17.5 0 22"/></g><g class="hemisphere-letters" aria-hidden="true"><text class="hemisphere-letter hemisphere-letter-north" x="16" y="11.2">N</text><text class="hemisphere-letter hemisphere-letter-south" x="16" y="25.2">S</text></g><path class="hemisphere-sweep" d="M16 5a11 11 0 0 1 11 11"/><g class="hemisphere-marker" aria-hidden="true"><circle class="hemisphere-marker-halo" cx="24.3" cy="10.4" r="3.15"/><circle class="hemisphere-marker-dot" cx="24.3" cy="10.4" r="1.35"/></g></svg></span>';
@@ -105,23 +104,41 @@ function categories() {
 export function museumPage() {
   reloadSave();
   const monthOptions = [
-    option(0, "全年", !filters.month),
-    ...Array.from({ length: 12 }, (_, index) => {
-      const month = index + 1;
-      return option(
-        month,
-        month + "月",
-        filters.month === month,
-        month === currentMonth ? "catalog-current-option" : "",
-      );
-    }),
-  ].join("");
+    { value: 0, label: "全年" },
+    ...Array.from({ length: 12 }, (_, index) => ({
+      value: index + 1,
+      label: `${index + 1}月`,
+      className:
+        index + 1 === currentMonth ? "catalog-current-option" : "",
+    })),
+  ];
   const hourOptions = [
-    option("", "不限时段", filters.hour === null),
-    ...Array.from({ length: 24 }, (_, hour) =>
-      option(hour, String(hour).padStart(2, "0") + ":00", filters.hour === hour),
-    ),
-  ].join("");
+    { value: "", label: "不限时段" },
+    ...Array.from({ length: 24 }, (_, hour) => ({
+      value: hour,
+      label: String(hour).padStart(2, "0") + ":00",
+    })),
+  ];
+  const monthSelect = customSelect({
+    id: "critter-month",
+    value: filters.month,
+    options: monthOptions,
+    ariaLabel: "月份",
+    className: "catalog-select catalog-month",
+    leadingHtml: `<span class="catalog-select-icon">${icon("calendar", 17)}</span>`,
+    displayHtml: monthDisplay(filters.month),
+    displayAttributes: { "month-display": true },
+  });
+  const hourSelect = customSelect({
+    id: "critter-hour",
+    value: filters.hour ?? "",
+    options: hourOptions,
+    ariaLabel: "时段",
+    className: "catalog-select catalog-hour",
+    leadingHtml: `<span class="catalog-select-icon">${icon("clock", 17)}</span>`,
+    displayHtml: hourDisplay(filters.hour),
+    displayAttributes: { "hour-display": true },
+  });
   return `<section id="museum"><div class="museum-title">
     <div class="museum-hero-copy">
       <span class="museum-kicker">ISLAND MUSEUM FIELD GUIDE</span>
@@ -137,8 +154,8 @@ export function museumPage() {
     <div class="museum-controls"><div class="museum-switches"><div class="catalog-kinds" role="group" aria-label="生物类别">${categories()}</div>
     <button class="hemisphere-toggle" type="button" data-hemisphere="${save.hemisphere}" aria-pressed="${save.hemisphere === "south"}" aria-label="当前：${hemiName(save.hemisphere)}。点击切换到${hemiName(save.hemisphere === "north" ? "south" : "north")}" title="${hemiName(save.hemisphere)}">${hemisphereIcon}</button></div>
     <div class="catalog-filters"><label class="catalog-search" aria-label="搜索生物">${icon("search", 17)}<input type="search" id="critter-query" placeholder="中文名" aria-label="搜索生物"></label>
-    <label class="catalog-select catalog-month" title="月份"><span class="catalog-select-icon">${icon("calendar", 17)}</span><span class="catalog-select-value" data-month-display aria-hidden="true">${monthDisplay(filters.month)}</span><select id="critter-month" aria-label="月份">${monthOptions}</select><span class="catalog-select-arrow">${icon("down", 15)}</span></label>
-    <label class="catalog-select catalog-hour" title="时段"><span class="catalog-select-icon">${icon("clock", 17)}</span><span class="catalog-select-value" data-hour-display aria-hidden="true">${hourDisplay(filters.hour)}</span><select id="critter-hour" aria-label="时段">${hourOptions}</select><span class="catalog-select-arrow">${icon("down", 15)}</span></label>
+    ${monthSelect}
+    ${hourSelect}
     <button class="catalog-status" id="critter-status" type="button" data-status="${filters.status}" aria-label="馆藏状态：${catalogStatusLabels[filters.status]}，点击切换">${catalogStatusLabels[filters.status]}</button></div></div>
     <p id="save-warning" role="status"></p><div class="catalog-heading"><div><h2 id="catalog-name"></h2><span id="catalog-count" role="status"></span></div><span id="museum-progress"></span></div>
     <div id="catalog-list"></div>${museumBackupDialog()}</section>`;
@@ -326,8 +343,8 @@ export function mountMuseum() {
         query: "",
         status: "all",
       });
-      $("#critter-month").value = "0";
-      $("#critter-hour").value = "";
+      setCustomSelectValue($("#critter-month"), "0");
+      setCustomSelectValue($("#critter-hour"), "");
       $("#critter-query").value = "";
       setCatalogStatus("all");
       refresh();

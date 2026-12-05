@@ -1,4 +1,5 @@
 import "./style.css";
+import "./custom-select.css";
 import {
   flowers,
   colors,
@@ -6,8 +7,11 @@ import {
   routeNodes,
   sourceColor,
 } from "./data/flowers.js";
+import { customSelect, installCustomSelects } from "./custom-select.js";
 import { alleleFormula, calculate, crossGenes, phenotype, resolveSource, variants } from "./genetics.js";
 import { icon } from "./icons.js";
+
+installCustomSelects();
 
 const assets = import.meta.env.BASE_URL + "assets/";
 const state = {
@@ -186,40 +190,43 @@ function routes() {
     ${order.map((id, i) => step(id, i, order)).join("")}${target === "gold" ? goldCard(order.length + 1) : ""}
     <p class="prob-note">步骤中的概率指两株亲本成功杂交一次后，得到目标花色的机会。</p></section>${notes()}</div>`;
 }
-function parentOptions(selected) {
+function parentOptions() {
   const { sp } = state,
     s = flowers[sp],
     order = getOrder();
   const group = (name, arr) =>
-    `<optgroup label="${name}">${arr.map(([id, label]) => `<option value="${id}" ${id === selected ? "selected" : ""}>${label}</option>`).join("")}</optgroup>`;
-  return (
+    ({
+      label: name,
+      options: arr.map(([value, label]) => ({ value, label })),
+    });
+  return [
     group(
       "商店种子",
       Object.keys(s.seeds).map((c) => [
         "seed:" + c,
         flowerName(sp, c) + " · 种子",
       ]),
-    ) +
+    ),
     group(
       "当前路线的后代",
       order.map((id, i) => [
         id,
         `第 ${i + 1} 步 · ${flowerName(sp, s.nodes[id].color)}`,
       ]),
-    ) +
+    ),
     group(
       "来源未知",
       Object.keys(colors)
         .filter((c) => Object.values(phenotype[sp]).includes(c))
         .map((c) => ["unknown:" + c, flowerName(sp, c) + " · 来源未知"]),
-    ) +
+    ),
     group(
       "已知基因型",
       Object.entries(phenotype[sp])
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([g, c]) => ["gene:" + g, alleleFormula(g) + " · " + g + " · " + flowerName(sp, c)]),
-    )
-  );
+    ),
+  ];
 }
 function selectedColor(id) {
   if (id.startsWith("gene:")) return phenotype[state.sp][id.slice(5)];
@@ -232,7 +239,14 @@ function calculator() {
   const parent = (id, side) => {
     const pools = variants(sp, id);
     const caption = pools.length === 1 ? poolLabel(pools[0]) : `来源未知 · ${pools.length} 种可能基因型`;
-    return `<label class="parent-input">${img(sp, selectedColor(id))}<span>亲本 ${side.toUpperCase()}<select data-parent="${side}">${parentOptions(id)}</select><small class="parent-genes">${caption}</small></span></label>`;
+    const control = customSelect({
+      value: id,
+      options: parentOptions(),
+      ariaLabel: `亲本 ${side.toUpperCase()}`,
+      className: "parent-select",
+      data: { parent: side },
+    });
+    return `<div class="parent-input">${img(sp, selectedColor(id))}<div class="parent-copy"><span>亲本 ${side.toUpperCase()}</span>${control}<small class="parent-genes">${caption}</small></div></div>`;
   };
   const rows = Object.entries(result.colors)
     .sort((a, b) => b[1].max - a[1].max)
@@ -261,7 +275,7 @@ function guide() {
 <details class="guide-topic"><summary>读懂概率<i class="chevron"></i></summary><div><p>路线给出一次成功杂交的结果分布。每天是否长出新花还受浇水等条件影响。计算器默认按普通杂交计算，金玫瑰的特殊条件请看金色路线。</p></div></details>
     <div class="references"><a href="https://aiterusawato.github.io/satogu/acnh/flowers/advanced.html" target="_blank" rel="noreferrer">花卉繁殖研究 ↗</a><a href="https://yuexr.github.io/acnh/bluerose.html" target="_blank" rel="noreferrer">蓝玫瑰路线来源 ↗</a></div></dialog>`;
 }
-const secondaryTabs = ".museum-tabs, .event-subtabs, .flow-subtabs";
+const secondaryTabs = ".museum-tabs, .event-subtabs, .flow-subtabs, .cooking-tabs";
 let renderedPage;
 let renderRequest = 0;
 
@@ -339,7 +353,7 @@ async function render(focus, restoreTabFocus = false) {
   const oldIndicator = oldTabs && oldTabs.querySelector(".tab-indicator");
   const oldPosition = oldIndicator?.offsetWidth
     ? new DOMMatrixReadOnly(getComputedStyle(oldIndicator).transform).m41 /
-      (oldTabs.clientWidth / 3)
+      oldIndicator.offsetWidth
     : null;
   const islanderTitle = {
     villagers: "岛民图鉴",

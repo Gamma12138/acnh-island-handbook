@@ -23,14 +23,12 @@ body {
   background-image: radial-gradient(#c9cfb975 0.75px, transparent 0.9px);
   background-size: 8px 8px;
 }
-button,
-select {
+button {
   font: inherit;
   color: inherit;
 }
 button,
 a,
-select,
 summary {
   -webkit-tap-highlight-color: transparent;
 }
@@ -46,13 +44,11 @@ button {
 }
 a,
 button,
-select,
 summary {
   touch-action: manipulation;
 }
 button:focus-visible,
 a:focus-visible,
-select:focus-visible,
 summary:focus-visible {
   outline: 3px solid #bf8232;
   outline-offset: 3px;
@@ -884,21 +880,33 @@ dialog p {
   width: 45px;
   height: 45px;
 }
-.parent-input span {
+.parent-copy {
   min-width: 0;
   flex: 1;
+}
+
+.parent-copy > span {
+  display: block;
   font-size: 14px;
   font-weight: 700;
 }
-.parent-input select {
-  display: block;
-  width: 100%;
-  padding: 7px 24px 7px 7px;
+
+.parent-select {
+  margin-top: 5px;
+}
+
+.parent-select .custom-select-trigger {
+  min-height: 36px;
+  padding: 7px 28px 7px 7px;
   border-radius: 6px;
   background: #fffef6;
   border: 1px solid #d2d9c8;
-  margin-top: 5px;
   font-size: 14px;
+}
+
+.parent-select .custom-select-value {
+  font-size: 14px;
+  font-weight: 500;
 }
 .calc-actions {
   display: flex;
@@ -1365,7 +1373,7 @@ dialog h3 {
     height: 34px;
     width: 34px;
   }
-  .parent-input select {
+  .parent-select .custom-select-trigger {
     font-size: 13px;
     padding-left: 2px;
   }
@@ -1532,5 +1540,5 @@ dialog { padding: 0; }
   .parents > b { display: none; }
   .parent-input { flex-direction: row; align-items: center; gap: 10px; padding: 10px; }
   .parent-input img { align-self: center; }
-  .parent-input select { font-size: 14px; min-height: 36px; }
+  .parent-select .custom-select-trigger { font-size: 14px; min-height: 36px; }
 }

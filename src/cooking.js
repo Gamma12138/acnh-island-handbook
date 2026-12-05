@@ -1,5 +1,6 @@
 import "./cooking.css";
 import cooking from "./data/cooking.json";
+import { customSelect, setCustomSelectValue } from "./custom-select.js";
 import { icon } from "./icons.js";
 
 const baseUrl = import.meta.env.BASE_URL;
@@ -200,6 +201,18 @@ function ingredientPicker() {
 }
 
 function controls() {
+  const sortSelect = customSelect({
+    id: "cooking-sort",
+    value: filters.sort,
+    options: Object.entries(sortLabels).map(([value, label]) => ({
+      value,
+      label,
+    })),
+    ariaLabel: "料理排序",
+    className: "cooking-select",
+    caption: "排序",
+    leadingHtml: icon("layers", 16),
+  });
   return `<section class="cooking-controls" aria-label="料理筛选">
     <div class="cooking-search-row">
       <label class="cooking-search" aria-label="搜索料理">
@@ -207,16 +220,7 @@ function controls() {
         <input id="cooking-query" type="search" value="${escapeHtml(filters.query)}" placeholder="料理名、英文名或食材">
       </label>
       ${ingredientPicker()}
-      <label class="cooking-select">${icon("layers", 16)}<span>排序</span>
-        <select id="cooking-sort" aria-label="料理排序">
-          ${Object.entries(sortLabels)
-            .map(
-              ([value, label]) =>
-                `<option value="${value}" ${filters.sort === value ? "selected" : ""}>${label}</option>`,
-            )
-            .join("")}
-        </select>
-      </label>
+      ${sortSelect}
     </div>
   </section>`;
 }
@@ -308,7 +312,7 @@ function resetCooking() {
   });
   const root = document.querySelector("#cooking");
   root.querySelector("#cooking-query").value = "";
-  root.querySelector("#cooking-sort").value = "name";
+  setCustomSelectValue(root.querySelector("#cooking-sort"), "name");
   updateIngredientPicker(root);
   updateResults();
   root.querySelector("#cooking-query").focus({ preventScroll: true });
@@ -409,10 +413,20 @@ function ingredientAtlasGroups() {
 }
 
 function cookingTabs(activeView) {
-  return `<nav class="cooking-tabs" aria-label="料理内容">
-    <a href="#cooking" ${activeView === "cooking" ? 'aria-current="page"' : ""}>${icon("food", 16)}料理食谱<small>${cooking.counts.recipes}</small></a>
-    <a href="#cooking/ingredients" ${activeView === "ingredients" ? 'aria-current="page"' : ""}>${icon("leaf", 16)}食材图鉴<small>${cooking.counts.ingredients}</small></a>
-  </nav>`;
+  const tabs = [
+    ["cooking", "料理食谱", "food", cooking.counts.recipes],
+    ["ingredients", "食材图鉴", "leaf", cooking.counts.ingredients],
+  ];
+  const activeIndex = tabs.findIndex(([view]) => view === activeView);
+  return `<div class="cooking-tabs" role="tablist" aria-label="料理内容" style="--tab-index:${activeIndex}">
+    <span class="tab-indicator" aria-hidden="true"></span>
+    ${tabs
+      .map(([view, label, iconName, count]) => {
+        const active = view === activeView;
+        return `<a role="tab" aria-selected="${active}" ${active ? 'aria-current="page"' : ""} href="${view === "cooking" ? "#cooking" : "#cooking/ingredients"}">${icon(iconName, 17)}<span>${label}</span><small>${count}</small></a>`;
+      })
+      .join("")}
+  </div>`;
 }
 
 function ingredientAtlasSection() {
@@ -449,8 +463,8 @@ export function cookingPage() {
     ${controls()}
     <div class="cooking-result-head">
       <h2 id="cooking-result-title">全部料理</h2>
-      <p id="cooking-result-count" role="status" aria-live="polite"></p>
     </div>
+    <p id="cooking-result-count" class="cooking-result-status" role="status" aria-live="polite"></p>
     <div id="cooking-results"></div>
     <footer class="cooking-source">
       <a href="${escapeHtml(cooking.sources.recipes)}" target="_blank" rel="noreferrer">数据来源 ${icon("arrow", 13)}</a>
