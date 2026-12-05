@@ -1,0 +1,57 @@
+<script setup>
+import { icon } from "../icons.js";
+import eventGuide from "../data/event-guide.json";
+import { villagers } from "../villager-store.js";
+
+const props = defineProps({
+  mode: { type: String, required: true },
+});
+const requestCount = eventGuide.requestGroups.reduce(
+  (total, group) => total + group.requests.length,
+  0,
+);
+const tabs = [
+  {
+    mode: "events/festivals",
+    label: "节日活动",
+    icon: "calendar",
+    count: eventGuide.festivals.length + eventGuide.shoppingEvents.length,
+  },
+  {
+    mode: "events/requests",
+    label: "NPC 委托",
+    icon: "gift",
+    count: requestCount,
+  },
+  {
+    mode: "events/birthdays",
+    label: "生日日历",
+    icon: "cake",
+    count: villagers.length,
+  },
+];
+const activeIndex = tabs.findIndex((tab) => tab.mode === props.mode);
+</script>
+
+<template>
+  <div
+    class="event-subtabs"
+    role="tablist"
+    aria-label="节日活动、NPC 委托与生日日历"
+    :style="{ '--tab-index': activeIndex }"
+  >
+    <span class="tab-indicator" aria-hidden="true" />
+    <a
+      v-for="tab in tabs"
+      :key="tab.mode"
+      role="tab"
+      :aria-selected="mode === tab.mode"
+      :aria-current="mode === tab.mode ? 'page' : undefined"
+      :href="`#islanders/${tab.mode}`"
+    >
+      <span v-html="icon(tab.icon, 17)" />
+      <span>{{ tab.label }}</span>
+      <small>{{ tab.count }}</small>
+    </a>
+  </div>
+</template>

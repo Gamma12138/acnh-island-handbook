@@ -30,14 +30,21 @@ const pageLoaders = {
   art: () => import("./art.js"),
   fossils: () => import("./fossils.js"),
   songs: () => import("./music.js"),
-  islanders: () => import("./villagers.js"),
-  npcArchive: () => import("./villagers.js"),
 };
 const vuePageLoaders = {
   cooking: () => import("./pages/CookingPage.vue"),
   cookingIngredients: () => import("./pages/CookingIngredientsPage.vue"),
   islanders: () => import("./pages/VillagersPage.vue"),
   npcArchive: () => import("./pages/VillagersPage.vue"),
+};
+const islanderVueLoaders = {
+  villagers: () => import("./pages/VillagersPage.vue"),
+  npcs: () => import("./pages/VillagersPage.vue"),
+  flow: () => import("./pages/NpcFlowPage.vue"),
+  "flow/villagers": () => import("./pages/VillagerFlowPage.vue"),
+  "events/festivals": () => import("./pages/FestivalPage.vue"),
+  "events/requests": () => import("./pages/RequestsPage.vue"),
+  "events/birthdays": () => import("./pages/BirthdayPage.vue"),
 };
 let vueApp = null;
 
@@ -349,14 +356,17 @@ function mountPage(module, view, islanderTab, npcFocus) {
   if (view === "songs") module.mountMusic();
 }
 
-async function renderVuePage(view, request, restoreTabFocus = false, props = {}) {
+async function renderVuePage(
+  view,
+  request,
+  restoreTabFocus = false,
+  props = {},
+  loader = vuePageLoaders[view],
+) {
   app.innerHTML = pageFrame(view, loadingPage(), true);
   let component;
   try {
-    const [runtime, module] = await Promise.all([
-      import("vue"),
-      vuePageLoaders[view](),
-    ]);
+    const [runtime, module] = await Promise.all([import("vue"), loader()]);
     if (request !== renderRequest) return;
     component = module.default;
     app.innerHTML = pageFrame(view, '<div id="vue-page"></div>');
@@ -371,7 +381,9 @@ async function renderVuePage(view, request, restoreTabFocus = false, props = {})
   renderedPage = view;
   if (restoreTabFocus) {
     app
-      .querySelector('.cooking-tabs [aria-current="page"]')
+      .querySelector(
+        '.cooking-tabs [aria-current="page"], .flow-subtabs [aria-current="page"], .event-subtabs [aria-current="page"]',
+      )
       ?.focus({ preventScroll: true });
   }
 }
@@ -403,30 +415,16 @@ async function render(focus, restoreTabFocus = false) {
 
   if (vuePageLoaders[targetView]) {
     if (targetView === "islanders") {
-      if (!["villagers", "npcs"].includes(targetIslanderTab)) {
-        let module = loadedPageModules.get(targetView);
-        if (!module) {
-          try {
-            module = await loadPageModule(targetView);
-          } catch {
-            if (request !== renderRequest) return;
-            app.innerHTML = pageFrame(targetView, failedPage());
-            return;
-          }
-          if (request !== renderRequest) return;
-        }
-        app.innerHTML = pageFrame(
-          targetView,
-          pageContent(module, targetView, targetIslanderTab),
-        );
-        mountPage(module, targetView, targetIslanderTab, targetNpcFocus);
-        renderedPage = targetView === "islanders" ? targetIslanderTab : targetView;
-        return;
-      }
-      await renderVuePage(targetView, request, restoreTabFocus, {
-        mode: targetIslanderTab,
-        npcFocus: targetNpcFocus,
-      });
+      await renderVuePage(
+        targetView,
+        request,
+        restoreTabFocus,
+        {
+          mode: targetIslanderTab,
+          npcFocus: targetNpcFocus,
+        },
+        islanderVueLoaders[targetIslanderTab],
+      );
       return;
     }
     await renderVuePage(targetView, request, restoreTabFocus, {
