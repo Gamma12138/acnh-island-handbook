@@ -23,7 +23,7 @@ const groups = ingredientAtlasCategories.map((group) => ({
 </script>
 
 <template>
-  <section id="cooking-ingredients">
+  <section id="view-cooking-ingredients">
     <CookingTabs active="ingredients" />
     <section class="cooking-ingredient-section" aria-labelledby="cooking-ingredient-title">
       <header>

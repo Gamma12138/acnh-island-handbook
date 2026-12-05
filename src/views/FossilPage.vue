@@ -77,7 +77,7 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
 </script>
 
 <template>
-  <section id="fossils" aria-labelledby="fossil-title">
+  <section id="view-fossils" aria-labelledby="fossil-title">
     <div class="fossil-hero">
       <div class="fossil-hero-copy">
         <span class="hero-kicker">MUSEUM PALEONTOLOGY WING</span>

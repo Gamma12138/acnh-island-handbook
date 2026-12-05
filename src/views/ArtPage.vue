@@ -96,7 +96,7 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
 </script>
 
 <template>
-  <section id="art" aria-labelledby="art-title">
+  <section id="view-art" aria-labelledby="art-title">
     <div class="art-hero">
       <div class="art-hero-copy">
         <span class="hero-kicker">REDD'S ART CATALOGUE</span>

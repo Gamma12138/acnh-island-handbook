@@ -114,7 +114,7 @@ function saveBirthday() {
 </script>
 
 <template>
-  <section id="islanders" data-character-mode="events/birthdays" aria-labelledby="islanders-title">
+  <section id="view-islanders" data-character-mode="events/birthdays" aria-labelledby="islanders-title">
     <CharacterHero
       mode="events/birthdays"
       kicker="ISLAND BIRTHDAY CALENDAR"

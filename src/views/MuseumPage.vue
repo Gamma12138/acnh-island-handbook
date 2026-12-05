@@ -146,7 +146,7 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
 </script>
 
 <template>
-  <section id="museum">
+  <section id="view-museum">
     <div class="museum-title">
       <div class="museum-hero-copy">
         <span class="museum-kicker">ISLAND MUSEUM FIELD GUIDE</span>

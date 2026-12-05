@@ -142,7 +142,7 @@ function eventPeople(event) {
 </script>
 
 <template>
-  <section id="islanders" data-character-mode="events/festivals" aria-labelledby="islanders-title">
+  <section id="view-islanders" data-character-mode="events/festivals" aria-labelledby="islanders-title">
     <CharacterHero
       mode="events/festivals"
       kicker="ISLAND EVENT CALENDAR"

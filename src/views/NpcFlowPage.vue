@@ -15,7 +15,7 @@ const cards = ["Mabel", "Brewster", "Lottie"].map((nameEn) =>
 </script>
 
 <template>
-  <section id="islanders" data-character-mode="flow" aria-labelledby="islanders-title">
+  <section id="view-islanders" data-character-mode="flow" aria-labelledby="islanders-title">
     <CharacterHero
       mode="flow"
       kicker="ISLAND MILESTONES"

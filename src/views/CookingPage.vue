@@ -99,7 +99,7 @@ async function reset() {
 </script>
 
 <template>
-  <section id="cooking" aria-labelledby="cooking-title">
+  <section id="view-cooking" aria-labelledby="cooking-title">
     <header class="cooking-hero">
       <div class="cooking-hero-copy">
         <h1 id="cooking-title">料理图鉴</h1>

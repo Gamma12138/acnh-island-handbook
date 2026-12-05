@@ -268,7 +268,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="islanders" :data-character-mode="mode" aria-labelledby="islanders-title">
+  <section id="view-islanders" :data-character-mode="mode" aria-labelledby="islanders-title">
     <div class="character-hero">
       <div class="character-hero-copy">
         <span class="character-kicker">{{ heroCopy.kicker }}</span>

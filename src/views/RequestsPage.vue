@@ -32,7 +32,7 @@ function eventPeople(request) {
 </script>
 
 <template>
-  <section id="islanders" data-character-mode="events/requests" aria-labelledby="islanders-title">
+  <section id="view-islanders" data-character-mode="events/requests" aria-labelledby="islanders-title">
     <CharacterHero
       mode="events/requests"
       kicker="ISLAND REQUEST BOARD"

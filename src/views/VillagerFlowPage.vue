@@ -16,7 +16,7 @@ const cards = villagerFlow.heroVillagerIds
 </script>
 
 <template>
-  <section id="islanders" data-character-mode="flow/villagers" aria-labelledby="islanders-title">
+  <section id="view-islanders" data-character-mode="flow/villagers" aria-labelledby="islanders-title">
     <CharacterHero
       mode="flow/villagers"
       kicker="NEIGHBOR FRIENDSHIP ROUTE"

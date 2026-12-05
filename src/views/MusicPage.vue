@@ -76,7 +76,7 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
 </script>
 
 <template>
-  <section id="music" aria-labelledby="music-title">
+  <section id="view-music" aria-labelledby="music-title">
     <div class="music-hero">
       <div class="music-hero-copy">
         <span class="music-kicker">K.K. SLIDER AIRCHECKS</span>
