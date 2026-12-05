@@ -19,7 +19,7 @@ describe("NPC photo availability", () => {
 
     expect(wrapper.find('[data-progress-track="photos"]').exists()).toBe(true);
     expect(wrapper.get(".npc-photo-source").text()).toBe(
-      "照片：傅达（鸽巢）、快乐家乐园",
+      "照片：傅达（解锁鸽巢）、快乐家乐园",
     );
   });
 

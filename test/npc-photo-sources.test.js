@@ -33,7 +33,7 @@ test("npc photo source labels use Chinese names only", () => {
   }
 
   assert.deepEqual(photoSourcesFor("npc-pge"), [
-    "傅达（鸽巢）",
+    "傅达（解锁鸽巢）",
     "快乐家乐园",
   ]);
   assert.deepEqual(photoSourcesFor("npc-dnk"), []);

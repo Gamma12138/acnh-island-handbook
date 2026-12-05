@@ -6,7 +6,7 @@ const hhp = ["快乐家乐园"];
  */
 export const npcPhotoSources = {
   "npc-owl": hhp,
-  "npc-pge": ["傅达（鸽巢）", "快乐家乐园"],
+  "npc-pge": ["傅达（解锁鸽巢）", "快乐家乐园"],
   "npc-bey": hhp,
   "npc-ows": hhp,
   "npc-dnk": [],
