@@ -75,6 +75,26 @@ test("festival and shopping IDs and item references are complete and unique", ()
   assert.equal(itemsById.get("zodiac-boar").nameEn, "Zodiac boar figurine");
 });
 
+test("Turkey Day includes four base dishes, upgrades, and rewards", () => {
+  const turkeyDay = eventGuide.festivals.find(
+    (event) => event.id === "turkey-day",
+  );
+  assert.equal(turkeyDay.time, "09:00–24:00");
+  assert.equal(turkeyDay.recipeGuide.recipes.length, 4);
+  assert.deepEqual(
+    turkeyDay.recipeGuide.recipes.map((recipe) => recipe.secret),
+    ["虾夷扇贝 ×1", "未交的另外两种颜色南瓜各 ×1", "珍宝蟹 ×1", "条石鲷 ×1"],
+  );
+  for (const recipe of turkeyDay.recipeGuide.recipes) {
+    assert.ok(recipe.baseNorth);
+    assert.ok(recipe.baseSouth);
+    assert.ok(recipe.baseReward);
+    assert.ok(recipe.secretReward);
+    assert.match(recipe.image, /^cooking\/recipes\/.+\.webp$/);
+  }
+  assert.equal(turkeyDay.recipeGuide.notes.length, 3);
+});
+
 test("request groups only reference known NPC IDs and keep stable unique request IDs", () => {
   const activeIds = new Set(npcData.map((row) => row.id));
   const requests = eventGuide.requestGroups.flatMap((group) => group.requests);

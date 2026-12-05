@@ -1,0 +1,3536 @@
+{
+  "version": 1,
+  "counts": {
+    "recipes": 141,
+    "savory": 86,
+    "sweet": 55,
+    "plantIngredients": 23
+  },
+  "sources": {
+    "recipes": "https://raw.githubusercontent.com/Norviah/animal-crossing/master/json/raw/data/Recipes.json",
+    "items": "https://raw.githubusercontent.com/Norviah/animal-crossing/master/json/combined/Items.min.json",
+    "seaCreatures": "https://raw.githubusercontent.com/Norviah/animal-crossing/master/json/raw/data/Sea%20Creatures.json"
+  },
+  "recipes": [
+    {
+      "id": "recipe-943",
+      "recipeInternalId": 943,
+      "craftedItemId": 14163,
+      "nameEn": "aji fry",
+      "nameZh": "酥炸竹荚鱼",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/943-aji-fry.webp",
+      "ingredients": [
+        {
+          "nameEn": "horse mackerel",
+          "nameZh": "horse mackerel",
+          "quantity": 1
+        },
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-958",
+      "recipeInternalId": 958,
+      "craftedItemId": 14178,
+      "nameEn": "anchoas al ajillo",
+      "nameZh": "蒜香橄榄油凤尾鱼",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/958-anchoas-al-ajillo.webp",
+      "ingredients": [
+        {
+          "nameEn": "anchovy",
+          "nameZh": "anchovy",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-956",
+      "recipeInternalId": 956,
+      "craftedItemId": 14176,
+      "nameEn": "apple jam",
+      "nameZh": "苹果果酱",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/956-apple-jam.webp",
+      "ingredients": [
+        {
+          "nameEn": "apple",
+          "nameZh": "苹果",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-880",
+      "recipeInternalId": 880,
+      "craftedItemId": 13971,
+      "nameEn": "apple jelly",
+      "nameZh": "苹果果冻",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/880-apple-jelly.webp",
+      "ingredients": [
+        {
+          "nameEn": "apple",
+          "nameZh": "苹果",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-857",
+      "recipeInternalId": 857,
+      "craftedItemId": 13944,
+      "nameEn": "apple pie",
+      "nameZh": "苹果派",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/857-apple-pie.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 2
+        },
+        {
+          "nameEn": "apple",
+          "nameZh": "苹果",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-909",
+      "recipeInternalId": 909,
+      "craftedItemId": 14000,
+      "nameEn": "apple smoothie",
+      "nameZh": "苹果冰沙",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/909-apple-smoothie.webp",
+      "ingredients": [
+        {
+          "nameEn": "apple",
+          "nameZh": "苹果",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-860",
+      "recipeInternalId": 860,
+      "craftedItemId": 13947,
+      "nameEn": "apple tart",
+      "nameZh": "苹果挞",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/860-apple-tart.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "apple",
+          "nameZh": "苹果",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-966",
+      "recipeInternalId": 966,
+      "craftedItemId": 14465,
+      "nameEn": "baked potatoes",
+      "nameZh": "奶油土豆",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/966-baked-potatoes.webp",
+      "ingredients": [
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-856",
+      "recipeInternalId": 856,
+      "craftedItemId": 13943,
+      "nameEn": "bamboo-shoot soup",
+      "nameZh": "竹笋汤",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/856-bamboo-shoot-soup.webp",
+      "ingredients": [
+        {
+          "nameEn": "bamboo shoot",
+          "nameZh": "竹笋",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-948",
+      "recipeInternalId": 948,
+      "craftedItemId": 14168,
+      "nameEn": "barred-knifejaw carpaccio",
+      "nameZh": "薄切生条石鲷",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/948-barred-knifejaw-carpaccio.webp",
+      "ingredients": [
+        {
+          "nameEn": "barred knifejaw",
+          "nameZh": "barred knifejaw",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-975",
+      "recipeInternalId": 975,
+      "craftedItemId": 12822,
+      "nameEn": "bread",
+      "nameZh": "面包",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/975-bread.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-846",
+      "recipeInternalId": 846,
+      "craftedItemId": 13933,
+      "nameEn": "bread gratin",
+      "nameZh": "焗烤面包",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/846-bread-gratin.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "whole-wheat flour",
+          "nameZh": "全麦面粉",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-907",
+      "recipeInternalId": 907,
+      "craftedItemId": 13998,
+      "nameEn": "brown sugar",
+      "nameZh": "黑糖",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/907-brown-sugar.webp",
+      "ingredients": [
+        {
+          "nameEn": "sugarcane",
+          "nameZh": "甘蔗",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "id": "recipe-920",
+      "recipeInternalId": 920,
+      "craftedItemId": 14112,
+      "nameEn": "brown-sugar cupcakes",
+      "nameZh": "黑糖纸杯蛋糕",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/920-brown-sugar-cupcakes.webp",
+      "ingredients": [
+        {
+          "nameEn": "whole-wheat flour",
+          "nameZh": "全麦面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "brown sugar",
+          "nameZh": "黑糖",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-911",
+      "recipeInternalId": 911,
+      "craftedItemId": 14002,
+      "nameEn": "brown-sugar pound cake",
+      "nameZh": "黑糖磅蛋糕",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/911-brown-sugar-pound-cake.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "brown sugar",
+          "nameZh": "黑糖",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-1038",
+      "recipeInternalId": 1038,
+      "craftedItemId": 14716,
+      "nameEn": "cake salé",
+      "nameZh": "法式咸蛋糕",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/1038-cake-sale.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 1
+        },
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-952",
+      "recipeInternalId": 952,
+      "craftedItemId": 14172,
+      "nameEn": "carpaccio di capesante",
+      "nameZh": "薄切生虾夷扇贝",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/952-carpaccio-di-capesante.webp",
+      "ingredients": [
+        {
+          "nameEn": "scallop",
+          "nameZh": "scallop",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-947",
+      "recipeInternalId": 947,
+      "craftedItemId": 14167,
+      "nameEn": "carpaccio di marlin blu",
+      "nameZh": "薄切生旗鱼",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/947-carpaccio-di-marlin-blu.webp",
+      "ingredients": [
+        {
+          "nameEn": "blue marlin",
+          "nameZh": "blue marlin",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-946",
+      "recipeInternalId": 946,
+      "craftedItemId": 14166,
+      "nameEn": "carpaccio di salmone",
+      "nameZh": "薄切生鲑鱼",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/946-carpaccio-di-salmone.webp",
+      "ingredients": [
+        {
+          "nameEn": "salmon",
+          "nameZh": "salmon",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-934",
+      "recipeInternalId": 934,
+      "craftedItemId": 14126,
+      "nameEn": "carrot bagel sandwich",
+      "nameZh": "胡萝卜贝果三明治",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/934-carrot-bagel-sandwich.webp",
+      "ingredients": [
+        {
+          "nameEn": "whole-wheat flour",
+          "nameZh": "全麦面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-859",
+      "recipeInternalId": 859,
+      "craftedItemId": 13946,
+      "nameEn": "carrot cake",
+      "nameZh": "胡萝卜蛋糕",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/859-carrot-cake.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-893",
+      "recipeInternalId": 893,
+      "craftedItemId": 13984,
+      "nameEn": "carrot juice",
+      "nameZh": "胡萝卜汁",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/893-carrot-juice.webp",
+      "ingredients": [
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-844",
+      "recipeInternalId": 844,
+      "craftedItemId": 13931,
+      "nameEn": "carrot potage",
+      "nameZh": "胡萝卜浓汤",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/844-carrot-potage.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-921",
+      "recipeInternalId": 921,
+      "craftedItemId": 14113,
+      "nameEn": "carrot scones",
+      "nameZh": "胡萝卜司康饼",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/921-carrot-scones.webp",
+      "ingredients": [
+        {
+          "nameEn": "whole-wheat flour",
+          "nameZh": "全麦面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-930",
+      "recipeInternalId": 930,
+      "craftedItemId": 14122,
+      "nameEn": "carrot-tops curry",
+      "nameZh": "胡萝卜叶咖喱",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/930-carrot-tops-curry.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-960",
+      "recipeInternalId": 960,
+      "craftedItemId": 14180,
+      "nameEn": "champiñones al ajillo",
+      "nameZh": "蒜香橄榄油蘑菇",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/960-champinones-al-ajillo.webp",
+      "ingredients": [
+        {
+          "nameEn": "round mushroom",
+          "nameZh": "圆形蘑菇",
+          "quantity": 1
+        },
+        {
+          "nameEn": "flat mushroom",
+          "nameZh": "扁平蘑菇",
+          "quantity": 1
+        },
+        {
+          "nameEn": "skinny mushroom",
+          "nameZh": "瘦小蘑菇",
+          "quantity": 1
+        },
+        {
+          "nameEn": "rare mushroom",
+          "nameZh": "珍贵蘑菇",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-953",
+      "recipeInternalId": 953,
+      "craftedItemId": 14173,
+      "nameEn": "cherry jam",
+      "nameZh": "樱桃果酱",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/953-cherry-jam.webp",
+      "ingredients": [
+        {
+          "nameEn": "cherry",
+          "nameZh": "樱桃",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-871",
+      "recipeInternalId": 871,
+      "craftedItemId": 13962,
+      "nameEn": "cherry jelly",
+      "nameZh": "樱桃果冻",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/871-cherry-jelly.webp",
+      "ingredients": [
+        {
+          "nameEn": "cherry",
+          "nameZh": "樱桃",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-850",
+      "recipeInternalId": 850,
+      "craftedItemId": 13937,
+      "nameEn": "cherry pie",
+      "nameZh": "樱桃派",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/850-cherry-pie.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 2
+        },
+        {
+          "nameEn": "cherry",
+          "nameZh": "樱桃",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-900",
+      "recipeInternalId": 900,
+      "craftedItemId": 13991,
+      "nameEn": "cherry smoothie",
+      "nameZh": "樱桃冰沙",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/900-cherry-smoothie.webp",
+      "ingredients": [
+        {
+          "nameEn": "cherry",
+          "nameZh": "樱桃",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-865",
+      "recipeInternalId": 865,
+      "craftedItemId": 13952,
+      "nameEn": "cherry tart",
+      "nameZh": "樱桃挞",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/865-cherry-tart.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "cherry",
+          "nameZh": "樱桃",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-972",
+      "recipeInternalId": 972,
+      "craftedItemId": 13328,
+      "nameEn": "clam chowder",
+      "nameZh": "蛤蜊浓汤",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/972-clam-chowder.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "manila clam",
+          "nameZh": "蛤蜊",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-898",
+      "recipeInternalId": 898,
+      "craftedItemId": 13989,
+      "nameEn": "coconut cookies",
+      "nameZh": "椰子饼干",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/898-coconut-cookies.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "coconut",
+          "nameZh": "椰子",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-894",
+      "recipeInternalId": 894,
+      "craftedItemId": 13985,
+      "nameEn": "coconut milk",
+      "nameZh": "椰奶",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/894-coconut-milk.webp",
+      "ingredients": [
+        {
+          "nameEn": "coconut",
+          "nameZh": "椰子",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-957",
+      "recipeInternalId": 957,
+      "craftedItemId": 14177,
+      "nameEn": "coconut oil",
+      "nameZh": "椰子油",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/957-coconut-oil.webp",
+      "ingredients": [
+        {
+          "nameEn": "coconut",
+          "nameZh": "椰子",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-938",
+      "recipeInternalId": 938,
+      "craftedItemId": 14130,
+      "nameEn": "coconut pancakes",
+      "nameZh": "椰子美式松饼",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/938-coconut-pancakes.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 2
+        },
+        {
+          "nameEn": "coconut",
+          "nameZh": "椰子",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-869",
+      "recipeInternalId": 869,
+      "craftedItemId": 13960,
+      "nameEn": "coconut pudding",
+      "nameZh": "椰子布丁",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/869-coconut-pudding.webp",
+      "ingredients": [
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "coconut",
+          "nameZh": "椰子",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-887",
+      "recipeInternalId": 887,
+      "craftedItemId": 13978,
+      "nameEn": "cookies",
+      "nameZh": "饼干",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/887-cookies.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-915",
+      "recipeInternalId": 915,
+      "craftedItemId": 14104,
+      "nameEn": "fish-and-chips",
+      "nameZh": "炸鱼薯条",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/915-fish-and-chips.webp",
+      "ingredients": [
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 2
+        },
+        {
+          "nameEn": "dab",
+          "nameZh": "dab",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-903",
+      "recipeInternalId": 903,
+      "craftedItemId": 13994,
+      "nameEn": "flour",
+      "nameZh": "面粉",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/903-flour.webp",
+      "ingredients": [
+        {
+          "nameEn": "wheat",
+          "nameZh": "小麦",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "id": "recipe-916",
+      "recipeInternalId": 916,
+      "craftedItemId": 14105,
+      "nameEn": "french fries",
+      "nameZh": "炸薯条",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/916-french-fries.webp",
+      "ingredients": [
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-902",
+      "recipeInternalId": 902,
+      "craftedItemId": 13993,
+      "nameEn": "frosted cookies",
+      "nameZh": "糖霜饼干",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/902-frosted-cookies.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-896",
+      "recipeInternalId": 896,
+      "craftedItemId": 13987,
+      "nameEn": "frosted pretzels",
+      "nameZh": "糖霜扭结面包",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/896-frosted-pretzels.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-924",
+      "recipeInternalId": 924,
+      "craftedItemId": 14116,
+      "nameEn": "fruit cupcakes",
+      "nameZh": "水果纸杯蛋糕",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/924-fruit-cupcakes.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "apple",
+          "nameZh": "苹果",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "cherry",
+          "nameZh": "樱桃",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-969",
+      "recipeInternalId": 969,
+      "craftedItemId": 14697,
+      "nameEn": "fruit pizza",
+      "nameZh": "水果披萨",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/969-fruit-pizza.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "apple",
+          "nameZh": "苹果",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "cherry",
+          "nameZh": "樱桃",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-875",
+      "recipeInternalId": 875,
+      "craftedItemId": 13966,
+      "nameEn": "fruit salad",
+      "nameZh": "水果沙拉",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/875-fruit-salad.webp",
+      "ingredients": [
+        {
+          "nameEn": "apple",
+          "nameZh": "苹果",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "cherry",
+          "nameZh": "樱桃",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-923",
+      "recipeInternalId": 923,
+      "craftedItemId": 14115,
+      "nameEn": "fruit scones",
+      "nameZh": "水果司康饼",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/923-fruit-scones.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "apple",
+          "nameZh": "苹果",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "cherry",
+          "nameZh": "樱桃",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-940",
+      "recipeInternalId": 940,
+      "craftedItemId": 14132,
+      "nameEn": "fruit-topped pancakes",
+      "nameZh": "水果美式松饼",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/940-fruit-topped-pancakes.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "apple",
+          "nameZh": "苹果",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "cherry",
+          "nameZh": "樱桃",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-853",
+      "recipeInternalId": 853,
+      "craftedItemId": 13940,
+      "nameEn": "gnocchi di carote",
+      "nameZh": "意式胡萝卜面疙瘩",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/853-gnocchi-di-carote.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-852",
+      "recipeInternalId": 852,
+      "craftedItemId": 13939,
+      "nameEn": "gnocchi di patate",
+      "nameZh": "意式土豆面疙瘩",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/852-gnocchi-di-patate.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-851",
+      "recipeInternalId": 851,
+      "craftedItemId": 13938,
+      "nameEn": "gnocchi di zucca",
+      "nameZh": "意式南瓜面疙瘩",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/851-gnocchi-di-zucca.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "orange pumpkin",
+          "nameZh": "橘色南瓜",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-971",
+      "recipeInternalId": 971,
+      "craftedItemId": 13327,
+      "nameEn": "gratin",
+      "nameZh": "奶汁烤菜",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/971-gratin.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-945",
+      "recipeInternalId": 945,
+      "craftedItemId": 14165,
+      "nameEn": "grilled sea bass with herbs",
+      "nameZh": "香草烤鲈鱼",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/945-grilled-sea-bass-with-herbs.webp",
+      "ingredients": [
+        {
+          "nameEn": "sea bass",
+          "nameZh": "sea bass",
+          "quantity": 1
+        },
+        {
+          "nameEn": "clump of weeds",
+          "nameZh": "杂草",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "id": "recipe-965",
+      "recipeInternalId": 965,
+      "craftedItemId": 14186,
+      "nameEn": "jarred bamboo shoots",
+      "nameZh": "水煮竹笋",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/965-jarred-bamboo-shoots.webp",
+      "ingredients": [
+        {
+          "nameEn": "bamboo shoot",
+          "nameZh": "竹笋",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-964",
+      "recipeInternalId": 964,
+      "craftedItemId": 14185,
+      "nameEn": "jarred mushrooms",
+      "nameZh": "佃煮蘑菇",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/964-jarred-mushrooms.webp",
+      "ingredients": [
+        {
+          "nameEn": "skinny mushroom",
+          "nameZh": "瘦小蘑菇",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-892",
+      "recipeInternalId": 892,
+      "craftedItemId": 13983,
+      "nameEn": "kabu ankake",
+      "nameZh": "芡汁大头菜盅",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/892-kabu-ankake.webp",
+      "ingredients": [
+        {
+          "nameEn": "10 turnips",
+          "nameZh": "大头菜",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-942",
+      "recipeInternalId": 942,
+      "craftedItemId": 14162,
+      "nameEn": "karei no nitsuke",
+      "nameZh": "酱煮鲽鱼",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/942-karei-no-nitsuke.webp",
+      "ingredients": [
+        {
+          "nameEn": "dab",
+          "nameZh": "dab",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-855",
+      "recipeInternalId": 855,
+      "craftedItemId": 13942,
+      "nameEn": "minestrone soup",
+      "nameZh": "意式蔬菜汤",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/855-minestrone-soup.webp",
+      "ingredients": [
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 2
+        },
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 1
+        },
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-931",
+      "recipeInternalId": 931,
+      "craftedItemId": 14123,
+      "nameEn": "mixed-fruits bagel sandwich",
+      "nameZh": "水果贝果三明治",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/931-mixed-fruits-bagel-sandwich.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "apple",
+          "nameZh": "苹果",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "cherry",
+          "nameZh": "樱桃",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-884",
+      "recipeInternalId": 884,
+      "craftedItemId": 13975,
+      "nameEn": "mixed-fruits crepe",
+      "nameZh": "水果可丽饼",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/884-mixed-fruits-crepe.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "apple",
+          "nameZh": "苹果",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "cherry",
+          "nameZh": "樱桃",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-867",
+      "recipeInternalId": 867,
+      "craftedItemId": 13957,
+      "nameEn": "mixed-fruits pie",
+      "nameZh": "水果派",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/867-mixed-fruits-pie.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "apple",
+          "nameZh": "苹果",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "cherry",
+          "nameZh": "樱桃",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-868",
+      "recipeInternalId": 868,
+      "craftedItemId": 13959,
+      "nameEn": "mixed-fruits sandwich",
+      "nameZh": "水果三明治",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/868-mixed-fruits-sandwich.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-863",
+      "recipeInternalId": 863,
+      "craftedItemId": 13950,
+      "nameEn": "mixed-fruits tart",
+      "nameZh": "水果挞",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/863-mixed-fruits-tart.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "apple",
+          "nameZh": "苹果",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 1
+        },
+        {
+          "nameEn": "cherry",
+          "nameZh": "樱桃",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-873",
+      "recipeInternalId": 873,
+      "craftedItemId": 13964,
+      "nameEn": "mushroom crepe",
+      "nameZh": "蘑菇可丽饼",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/873-mushroom-crepe.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "round mushroom",
+          "nameZh": "圆形蘑菇",
+          "quantity": 1
+        },
+        {
+          "nameEn": "skinny mushroom",
+          "nameZh": "瘦小蘑菇",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-936",
+      "recipeInternalId": 936,
+      "craftedItemId": 14128,
+      "nameEn": "mushroom curry",
+      "nameZh": "蘑菇咖喱",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/936-mushroom-curry.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "round mushroom",
+          "nameZh": "圆形蘑菇",
+          "quantity": 1
+        },
+        {
+          "nameEn": "flat mushroom",
+          "nameZh": "扁平蘑菇",
+          "quantity": 1
+        },
+        {
+          "nameEn": "skinny mushroom",
+          "nameZh": "瘦小蘑菇",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-970",
+      "recipeInternalId": 970,
+      "craftedItemId": 14698,
+      "nameEn": "mushroom pizza",
+      "nameZh": "蘑菇披萨",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/970-mushroom-pizza.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "round mushroom",
+          "nameZh": "圆形蘑菇",
+          "quantity": 2
+        },
+        {
+          "nameEn": "flat mushroom",
+          "nameZh": "扁平蘑菇",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-914",
+      "recipeInternalId": 914,
+      "craftedItemId": 14048,
+      "nameEn": "mushroom potage",
+      "nameZh": "蘑菇浓汤",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/914-mushroom-potage.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "round mushroom",
+          "nameZh": "圆形蘑菇",
+          "quantity": 1
+        },
+        {
+          "nameEn": "flat mushroom",
+          "nameZh": "扁平蘑菇",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-881",
+      "recipeInternalId": 881,
+      "craftedItemId": 13972,
+      "nameEn": "mushroom salad",
+      "nameZh": "蘑菇沙拉",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/881-mushroom-salad.webp",
+      "ingredients": [
+        {
+          "nameEn": "round mushroom",
+          "nameZh": "圆形蘑菇",
+          "quantity": 1
+        },
+        {
+          "nameEn": "flat mushroom",
+          "nameZh": "扁平蘑菇",
+          "quantity": 1
+        },
+        {
+          "nameEn": "skinny mushroom",
+          "nameZh": "瘦小蘑菇",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-974",
+      "recipeInternalId": 974,
+      "craftedItemId": 13330,
+      "nameEn": "olive-flounder meunière",
+      "nameZh": "法式煎比目鱼排",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/974-olive-flounder-meuniere.webp",
+      "ingredients": [
+        {
+          "nameEn": "olive flounder",
+          "nameZh": "olive flounder",
+          "quantity": 1
+        },
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-876",
+      "recipeInternalId": 876,
+      "craftedItemId": 13967,
+      "nameEn": "orange jelly",
+      "nameZh": "橘子果冻",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/876-orange-jelly.webp",
+      "ingredients": [
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-949",
+      "recipeInternalId": 949,
+      "craftedItemId": 14169,
+      "nameEn": "orange marmalade",
+      "nameZh": "橘子果酱",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/949-orange-marmalade.webp",
+      "ingredients": [
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-847",
+      "recipeInternalId": 847,
+      "craftedItemId": 13934,
+      "nameEn": "orange pie",
+      "nameZh": "橘子派",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/847-orange-pie.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 2
+        },
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-888",
+      "recipeInternalId": 888,
+      "craftedItemId": 13979,
+      "nameEn": "orange pound cake",
+      "nameZh": "橘子磅蛋糕",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/888-orange-pound-cake.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-910",
+      "recipeInternalId": 910,
+      "craftedItemId": 14001,
+      "nameEn": "orange smoothie",
+      "nameZh": "橘子冰沙",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/910-orange-smoothie.webp",
+      "ingredients": [
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-862",
+      "recipeInternalId": 862,
+      "craftedItemId": 13949,
+      "nameEn": "orange tart",
+      "nameZh": "橘子挞",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/862-orange-tart.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange",
+          "nameZh": "橘子",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-976",
+      "recipeInternalId": 976,
+      "craftedItemId": 12823,
+      "nameEn": "organic bread",
+      "nameZh": "有机面包",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/976-organic-bread.webp",
+      "ingredients": [
+        {
+          "nameEn": "whole-wheat flour",
+          "nameZh": "全麦面粉",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-937",
+      "recipeInternalId": 937,
+      "craftedItemId": 14129,
+      "nameEn": "pancakes",
+      "nameZh": "美式松饼",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/937-pancakes.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-950",
+      "recipeInternalId": 950,
+      "craftedItemId": 14170,
+      "nameEn": "peach jam",
+      "nameZh": "桃子果酱",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/950-peach-jam.webp",
+      "ingredients": [
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-872",
+      "recipeInternalId": 872,
+      "craftedItemId": 13963,
+      "nameEn": "peach jelly",
+      "nameZh": "桃子果冻",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/872-peach-jelly.webp",
+      "ingredients": [
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-848",
+      "recipeInternalId": 848,
+      "craftedItemId": 13935,
+      "nameEn": "peach pie",
+      "nameZh": "桃子派",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/848-peach-pie.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 2
+        },
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-908",
+      "recipeInternalId": 908,
+      "craftedItemId": 13999,
+      "nameEn": "peach smoothie",
+      "nameZh": "桃子冰沙",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/908-peach-smoothie.webp",
+      "ingredients": [
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-864",
+      "recipeInternalId": 864,
+      "craftedItemId": 13951,
+      "nameEn": "peach tart",
+      "nameZh": "桃子挞",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/864-peach-tart.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "peach",
+          "nameZh": "桃子",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-951",
+      "recipeInternalId": 951,
+      "craftedItemId": 14171,
+      "nameEn": "pear jam",
+      "nameZh": "梨子果酱",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/951-pear-jam.webp",
+      "ingredients": [
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-870",
+      "recipeInternalId": 870,
+      "craftedItemId": 13961,
+      "nameEn": "pear jelly",
+      "nameZh": "梨子果冻",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/870-pear-jelly.webp",
+      "ingredients": [
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-849",
+      "recipeInternalId": 849,
+      "craftedItemId": 13936,
+      "nameEn": "pear pie",
+      "nameZh": "梨子派",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/849-pear-pie.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 2
+        },
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-904",
+      "recipeInternalId": 904,
+      "craftedItemId": 13995,
+      "nameEn": "pear smoothie",
+      "nameZh": "梨子冰沙",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/904-pear-smoothie.webp",
+      "ingredients": [
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-866",
+      "recipeInternalId": 866,
+      "craftedItemId": 13953,
+      "nameEn": "pear tart",
+      "nameZh": "梨子挞",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/866-pear-tart.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "pear",
+          "nameZh": "梨子",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-941",
+      "recipeInternalId": 941,
+      "craftedItemId": 14161,
+      "nameEn": "pesce all'acqua pazza",
+      "nameZh": "泰式水煮鲷鱼",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/941-pesce-allacqua-pazza.webp",
+      "ingredients": [
+        {
+          "nameEn": "red snapper",
+          "nameZh": "red snapper",
+          "quantity": 1
+        },
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 1
+        },
+        {
+          "nameEn": "manila clam",
+          "nameZh": "蛤蜊",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-954",
+      "recipeInternalId": 954,
+      "craftedItemId": 14174,
+      "nameEn": "pickled veggies",
+      "nameZh": "西式腌蔬菜",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/954-pickled-veggies.webp",
+      "ingredients": [
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 1
+        },
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 1
+        },
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange pumpkin",
+          "nameZh": "橘色南瓜",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-967",
+      "recipeInternalId": 967,
+      "craftedItemId": 14466,
+      "nameEn": "pizza margherita",
+      "nameZh": "玛格丽特披萨",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/967-pizza-margherita.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-926",
+      "recipeInternalId": 926,
+      "craftedItemId": 14118,
+      "nameEn": "plain cupcakes",
+      "nameZh": "原味纸杯蛋糕",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/926-plain-cupcakes.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-917",
+      "recipeInternalId": 917,
+      "craftedItemId": 14109,
+      "nameEn": "plain scones",
+      "nameZh": "司康饼",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/917-plain-scones.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-878",
+      "recipeInternalId": 878,
+      "craftedItemId": 13969,
+      "nameEn": "poke",
+      "nameZh": "夏威夷盖饭",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/878-poke.webp",
+      "ingredients": [
+        {
+          "nameEn": "salmon",
+          "nameZh": "salmon",
+          "quantity": 1
+        },
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-935",
+      "recipeInternalId": 935,
+      "craftedItemId": 14127,
+      "nameEn": "potato curry",
+      "nameZh": "土豆咖喱",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/935-potato-curry.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-939",
+      "recipeInternalId": 939,
+      "craftedItemId": 14131,
+      "nameEn": "potato galette",
+      "nameZh": "土豆格雷派饼",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/939-potato-galette.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-845",
+      "recipeInternalId": 845,
+      "craftedItemId": 13932,
+      "nameEn": "potato potage",
+      "nameZh": "土豆浓汤",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/845-potato-potage.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-889",
+      "recipeInternalId": 889,
+      "craftedItemId": 13980,
+      "nameEn": "pound cake",
+      "nameZh": "磅蛋糕",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/889-pound-cake.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-895",
+      "recipeInternalId": 895,
+      "craftedItemId": 13986,
+      "nameEn": "pretzels",
+      "nameZh": "扭结面包",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/895-pretzels.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-962",
+      "recipeInternalId": 962,
+      "craftedItemId": 14182,
+      "nameEn": "pull-apart bread",
+      "nameZh": "手撕面包",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/962-pull-apart-bread.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-933",
+      "recipeInternalId": 933,
+      "craftedItemId": 14125,
+      "nameEn": "pumpkin bagel sandwich",
+      "nameZh": "南瓜贝果三明治",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/933-pumpkin-bagel-sandwich.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "orange pumpkin",
+          "nameZh": "橘色南瓜",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-922",
+      "recipeInternalId": 922,
+      "craftedItemId": 14114,
+      "nameEn": "pumpkin cupcakes",
+      "nameZh": "南瓜纸杯蛋糕",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/922-pumpkin-cupcakes.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange pumpkin",
+          "nameZh": "橘色南瓜",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-929",
+      "recipeInternalId": 929,
+      "craftedItemId": 14121,
+      "nameEn": "pumpkin curry",
+      "nameZh": "南瓜咖喱",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/929-pumpkin-curry.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "orange pumpkin",
+          "nameZh": "橘色南瓜",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-973",
+      "recipeInternalId": 973,
+      "craftedItemId": 13329,
+      "nameEn": "pumpkin pie",
+      "nameZh": "南瓜派",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/973-pumpkin-pie.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 2
+        },
+        {
+          "nameEn": "orange pumpkin",
+          "nameZh": "橘色南瓜",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-890",
+      "recipeInternalId": 890,
+      "craftedItemId": 13981,
+      "nameEn": "pumpkin pound cake",
+      "nameZh": "南瓜磅蛋糕",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/890-pumpkin-pound-cake.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange pumpkin",
+          "nameZh": "橘色南瓜",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-925",
+      "recipeInternalId": 925,
+      "craftedItemId": 14117,
+      "nameEn": "pumpkin scones",
+      "nameZh": "南瓜司康饼",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/925-pumpkin-scones.webp",
+      "ingredients": [
+        {
+          "nameEn": "whole-wheat flour",
+          "nameZh": "全麦面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange pumpkin",
+          "nameZh": "橘色南瓜",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-854",
+      "recipeInternalId": 854,
+      "craftedItemId": 13941,
+      "nameEn": "pumpkin soup",
+      "nameZh": "南瓜汤",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/854-pumpkin-soup.webp",
+      "ingredients": [
+        {
+          "nameEn": "orange pumpkin",
+          "nameZh": "橘色南瓜",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-1018",
+      "recipeInternalId": 1018,
+      "craftedItemId": 14565,
+      "nameEn": "Roost sablé cookie",
+      "nameZh": "鸽巢莎布蕾饼干",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/1018-roost-sable-cookie.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-913",
+      "recipeInternalId": 913,
+      "craftedItemId": 14010,
+      "nameEn": "salad",
+      "nameZh": "沙拉",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/913-salad.webp",
+      "ingredients": [
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 1
+        },
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 1
+        },
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange pumpkin",
+          "nameZh": "橘色南瓜",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-897",
+      "recipeInternalId": 897,
+      "craftedItemId": 13988,
+      "nameEn": "salad-stuffed tomato",
+      "nameZh": "番茄沙拉盅",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/897-salad-stuffed-tomato.webp",
+      "ingredients": [
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-877",
+      "recipeInternalId": 877,
+      "craftedItemId": 13968,
+      "nameEn": "salade de carottes râpées",
+      "nameZh": "凉拌胡萝卜丝",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/877-salade-de-carottes-rapees.webp",
+      "ingredients": [
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-927",
+      "recipeInternalId": 927,
+      "craftedItemId": 14119,
+      "nameEn": "salmon bagel sandwich",
+      "nameZh": "鲑鱼贝果三明治",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/927-salmon-bagel-sandwich.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "salmon",
+          "nameZh": "salmon",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-885",
+      "recipeInternalId": 885,
+      "craftedItemId": 13976,
+      "nameEn": "salmon sandwich",
+      "nameZh": "鲑鱼三明治",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/885-salmon-sandwich.webp",
+      "ingredients": [
+        {
+          "nameEn": "whole-wheat flour",
+          "nameZh": "全麦面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "salmon",
+          "nameZh": "salmon",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-961",
+      "recipeInternalId": 961,
+      "craftedItemId": 14181,
+      "nameEn": "sardines in oil",
+      "nameZh": "油渍凤尾鱼",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/961-sardines-in-oil.webp",
+      "ingredients": [
+        {
+          "nameEn": "anchovy",
+          "nameZh": "anchovy",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-944",
+      "recipeInternalId": 944,
+      "craftedItemId": 14164,
+      "nameEn": "sautéed olive flounder",
+      "nameZh": "嫩煎比目鱼",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/944-sauteed-olive-flounder.webp",
+      "ingredients": [
+        {
+          "nameEn": "olive flounder",
+          "nameZh": "olive flounder",
+          "quantity": 1
+        },
+        {
+          "nameEn": "skinny mushroom",
+          "nameZh": "瘦小蘑菇",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-978",
+      "recipeInternalId": 978,
+      "craftedItemId": 12813,
+      "nameEn": "savory bread",
+      "nameZh": "咸面包",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/978-savory-bread.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 1
+        },
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 1
+        },
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-912",
+      "recipeInternalId": 912,
+      "craftedItemId": 14003,
+      "nameEn": "sea-bass pie",
+      "nameZh": "鲈鱼派",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/912-sea-bass-pie.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "sea bass",
+          "nameZh": "sea bass",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-963",
+      "recipeInternalId": 963,
+      "craftedItemId": 14183,
+      "nameEn": "seafood ajillo",
+      "nameZh": "蒜香橄榄油海鲜",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/963-seafood-ajillo.webp",
+      "ingredients": [
+        {
+          "nameEn": "tiger prawn",
+          "nameZh": "tiger prawn",
+          "quantity": 1
+        },
+        {
+          "nameEn": "squid",
+          "nameZh": "squid",
+          "quantity": 1
+        },
+        {
+          "nameEn": "scallop",
+          "nameZh": "scallop",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-968",
+      "recipeInternalId": 968,
+      "craftedItemId": 14696,
+      "nameEn": "seafood pizza",
+      "nameZh": "海鲜披萨",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/968-seafood-pizza.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "tiger prawn",
+          "nameZh": "tiger prawn",
+          "quantity": 1
+        },
+        {
+          "nameEn": "manila clam",
+          "nameZh": "蛤蜊",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-874",
+      "recipeInternalId": 874,
+      "craftedItemId": 13965,
+      "nameEn": "seafood salad",
+      "nameZh": "海鲜沙拉",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/874-seafood-salad.webp",
+      "ingredients": [
+        {
+          "nameEn": "squid",
+          "nameZh": "squid",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sweet shrimp",
+          "nameZh": "sweet shrimp",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-858",
+      "recipeInternalId": 858,
+      "craftedItemId": 13945,
+      "nameEn": "seaweed soup",
+      "nameZh": "裙带菜汤",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/858-seaweed-soup.webp",
+      "ingredients": [
+        {
+          "nameEn": "seaweed",
+          "nameZh": "seaweed",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-977",
+      "recipeInternalId": 977,
+      "craftedItemId": 12824,
+      "nameEn": "snack bread",
+      "nameZh": "甜面包",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/977-snack-bread.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-1034",
+      "recipeInternalId": 1034,
+      "craftedItemId": 12838,
+      "nameEn": "spaghetti marinara",
+      "nameZh": "茄汁意大利面",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/1034-spaghetti-marinara.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "tomato puree",
+          "nameZh": "番茄泥",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-1033",
+      "recipeInternalId": 1033,
+      "craftedItemId": 12840,
+      "nameEn": "spaghetti napolitan",
+      "nameZh": "那不勒斯意大利面",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/1033-spaghetti-napolitan.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "tomato puree",
+          "nameZh": "番茄泥",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-1016",
+      "recipeInternalId": 1016,
+      "craftedItemId": 14552,
+      "nameEn": "spooky cookies",
+      "nameZh": "万圣节饼干",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/1016-spooky-cookies.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange pumpkin",
+          "nameZh": "橘色南瓜",
+          "quantity": 1
+        },
+        {
+          "nameEn": "yellow pumpkin",
+          "nameZh": "黄色南瓜",
+          "quantity": 1
+        },
+        {
+          "nameEn": "white pumpkin",
+          "nameZh": "白色南瓜",
+          "quantity": 1
+        },
+        {
+          "nameEn": "green pumpkin",
+          "nameZh": "绿色南瓜",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-928",
+      "recipeInternalId": 928,
+      "craftedItemId": 14120,
+      "nameEn": "squid-ink curry",
+      "nameZh": "鱿鱼墨汁咖喱",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/928-squid-ink-curry.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "squid",
+          "nameZh": "squid",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-1035",
+      "recipeInternalId": 1035,
+      "craftedItemId": 12835,
+      "nameEn": "squid-ink spaghetti",
+      "nameZh": "鱿鱼墨汁意大利面",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/1035-squid-ink-spaghetti.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "squid",
+          "nameZh": "squid",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-906",
+      "recipeInternalId": 906,
+      "craftedItemId": 13997,
+      "nameEn": "sugar",
+      "nameZh": "砂糖",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/906-sugar.webp",
+      "ingredients": [
+        {
+          "nameEn": "sugarcane",
+          "nameZh": "甘蔗",
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "id": "recipe-886",
+      "recipeInternalId": 886,
+      "craftedItemId": 13977,
+      "nameEn": "sugar crepe",
+      "nameZh": "甜味可丽饼",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/886-sugar-crepe.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-901",
+      "recipeInternalId": 901,
+      "craftedItemId": 13992,
+      "nameEn": "thumbprint jam cookies",
+      "nameZh": "果酱饼干",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/901-thumbprint-jam-cookies.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-959",
+      "recipeInternalId": 959,
+      "craftedItemId": 14179,
+      "nameEn": "tomates al ajillo",
+      "nameZh": "蒜香橄榄油番茄",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/959-tomates-al-ajillo.webp",
+      "ingredients": [
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-919",
+      "recipeInternalId": 919,
+      "craftedItemId": 14111,
+      "nameEn": "tomato bagel sandwich",
+      "nameZh": "番茄贝果三明治",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/919-tomato-bagel-sandwich.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-932",
+      "recipeInternalId": 932,
+      "craftedItemId": 14124,
+      "nameEn": "tomato curry",
+      "nameZh": "番茄咖喱",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/932-tomato-curry.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 3
+        },
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-891",
+      "recipeInternalId": 891,
+      "craftedItemId": 13982,
+      "nameEn": "tomato juice",
+      "nameZh": "番茄汁",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/891-tomato-juice.webp",
+      "ingredients": [
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "recipe-955",
+      "recipeInternalId": 955,
+      "craftedItemId": 14175,
+      "nameEn": "tomato puree",
+      "nameZh": "番茄泥",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/955-tomato-puree.webp",
+      "ingredients": [
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "recipe-879",
+      "recipeInternalId": 879,
+      "craftedItemId": 13970,
+      "nameEn": "turnip salad",
+      "nameZh": "大头菜沙拉",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/879-turnip-salad.webp",
+      "ingredients": [
+        {
+          "nameEn": "10 turnips",
+          "nameZh": "大头菜",
+          "quantity": 1
+        },
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-899",
+      "recipeInternalId": 899,
+      "craftedItemId": 13990,
+      "nameEn": "veggie cookies",
+      "nameZh": "蔬菜饼干",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/899-veggie-cookies.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 1
+        },
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange pumpkin",
+          "nameZh": "橘色南瓜",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-882",
+      "recipeInternalId": 882,
+      "craftedItemId": 13973,
+      "nameEn": "veggie crepe",
+      "nameZh": "蔬菜可丽饼",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/882-veggie-crepe.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange pumpkin",
+          "nameZh": "橘色南瓜",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-918",
+      "recipeInternalId": 918,
+      "craftedItemId": 14110,
+      "nameEn": "veggie cupcakes",
+      "nameZh": "蔬菜纸杯蛋糕",
+      "category": "sweet",
+      "sell": 200,
+      "image": "assets/cooking/recipes/918-veggie-cupcakes.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "sugar",
+          "nameZh": "砂糖",
+          "quantity": 1
+        },
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 1
+        },
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 1
+        },
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-861",
+      "recipeInternalId": 861,
+      "craftedItemId": 13948,
+      "nameEn": "veggie quiche",
+      "nameZh": "法式蔬菜咸派",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/861-veggie-quiche.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 1
+        },
+        {
+          "nameEn": "potato",
+          "nameZh": "土豆",
+          "quantity": 1
+        },
+        {
+          "nameEn": "orange pumpkin",
+          "nameZh": "橘色南瓜",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-883",
+      "recipeInternalId": 883,
+      "craftedItemId": 13974,
+      "nameEn": "veggie sandwich",
+      "nameZh": "蔬菜三明治",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/883-veggie-sandwich.webp",
+      "ingredients": [
+        {
+          "nameEn": "flour",
+          "nameZh": "面粉",
+          "quantity": 2
+        },
+        {
+          "nameEn": "tomato",
+          "nameZh": "番茄",
+          "quantity": 1
+        },
+        {
+          "nameEn": "carrot",
+          "nameZh": "胡萝卜",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe-905",
+      "recipeInternalId": 905,
+      "craftedItemId": 13996,
+      "nameEn": "whole-wheat flour",
+      "nameZh": "全麦面粉",
+      "category": "savory",
+      "sell": 200,
+      "image": "assets/cooking/recipes/905-whole-wheat-flour.webp",
+      "ingredients": [
+        {
+          "nameEn": "wheat",
+          "nameZh": "小麦",
+          "quantity": 5
+        }
+      ]
+    }
+  ],
+  "plantIngredients": [
+    {
+      "id": "item-7734",
+      "internalId": 7734,
+      "nameEn": "10 turnips",
+      "canonicalNameEn": "turnips",
+      "nameZh": "大头菜",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/7734-turnips.webp"
+    },
+    {
+      "id": "item-2213",
+      "internalId": 2213,
+      "nameEn": "apple",
+      "canonicalNameEn": "apple",
+      "nameZh": "苹果",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/2213-apple.webp"
+    },
+    {
+      "id": "item-2295",
+      "internalId": 2295,
+      "nameEn": "bamboo shoot",
+      "canonicalNameEn": "bamboo shoot",
+      "nameZh": "竹笋",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/2295-bamboo-shoot.webp"
+    },
+    {
+      "id": "item-3044",
+      "internalId": 3044,
+      "nameEn": "carrot",
+      "canonicalNameEn": "carrot",
+      "nameZh": "胡萝卜",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/3044-carrot.webp"
+    },
+    {
+      "id": "item-2287",
+      "internalId": 2287,
+      "nameEn": "cherry",
+      "canonicalNameEn": "cherry",
+      "nameZh": "樱桃",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/2287-cherry.webp"
+    },
+    {
+      "id": "item-2624",
+      "internalId": 2624,
+      "nameEn": "clump of weeds",
+      "canonicalNameEn": "clump of weeds",
+      "nameZh": "杂草",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/2624-clump-of-weeds.webp"
+    },
+    {
+      "id": "item-2288",
+      "internalId": 2288,
+      "nameEn": "coconut",
+      "canonicalNameEn": "coconut",
+      "nameZh": "椰子",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/2288-coconut.webp"
+    },
+    {
+      "id": "item-3279",
+      "internalId": 3279,
+      "nameEn": "flat mushroom",
+      "canonicalNameEn": "flat mushroom",
+      "nameZh": "扁平蘑菇",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/3279-flat-mushroom.webp"
+    },
+    {
+      "id": "item-4527",
+      "internalId": 4527,
+      "nameEn": "green pumpkin",
+      "canonicalNameEn": "green pumpkin",
+      "nameZh": "绿色南瓜",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/4527-green-pumpkin.webp"
+    },
+    {
+      "id": "item-2214",
+      "internalId": 2214,
+      "nameEn": "orange",
+      "canonicalNameEn": "orange",
+      "nameZh": "橘子",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/2214-orange.webp"
+    },
+    {
+      "id": "item-4525",
+      "internalId": 4525,
+      "nameEn": "orange pumpkin",
+      "canonicalNameEn": "orange pumpkin",
+      "nameZh": "橘色南瓜",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/4525-orange-pumpkin.webp"
+    },
+    {
+      "id": "item-2286",
+      "internalId": 2286,
+      "nameEn": "peach",
+      "canonicalNameEn": "peach",
+      "nameZh": "桃子",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/2286-peach.webp"
+    },
+    {
+      "id": "item-2285",
+      "internalId": 2285,
+      "nameEn": "pear",
+      "canonicalNameEn": "pear",
+      "nameZh": "梨子",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/2285-pear.webp"
+    },
+    {
+      "id": "item-3039",
+      "internalId": 3039,
+      "nameEn": "potato",
+      "canonicalNameEn": "potato",
+      "nameZh": "土豆",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/3039-potato.webp"
+    },
+    {
+      "id": "item-3280",
+      "internalId": 3280,
+      "nameEn": "rare mushroom",
+      "canonicalNameEn": "rare mushroom",
+      "nameZh": "珍贵蘑菇",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/3280-rare-mushroom.webp"
+    },
+    {
+      "id": "item-3277",
+      "internalId": 3277,
+      "nameEn": "round mushroom",
+      "canonicalNameEn": "round mushroom",
+      "nameZh": "圆形蘑菇",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/3277-round-mushroom.webp"
+    },
+    {
+      "id": "sea-creature-2620",
+      "internalId": 2620,
+      "nameEn": "seaweed",
+      "nameZh": "海苔",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/2620-seaweed.webp"
+    },
+    {
+      "id": "item-3278",
+      "internalId": 3278,
+      "nameEn": "skinny mushroom",
+      "canonicalNameEn": "skinny mushroom",
+      "nameZh": "瘦小蘑菇",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/3278-skinny-mushroom.webp"
+    },
+    {
+      "id": "item-3034",
+      "internalId": 3034,
+      "nameEn": "sugarcane",
+      "canonicalNameEn": "sugarcane",
+      "nameZh": "甘蔗",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/3034-sugarcane.webp"
+    },
+    {
+      "id": "item-2570",
+      "internalId": 2570,
+      "nameEn": "tomato",
+      "canonicalNameEn": "tomato",
+      "nameZh": "番茄",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/2570-tomato.webp"
+    },
+    {
+      "id": "item-3029",
+      "internalId": 3029,
+      "nameEn": "wheat",
+      "canonicalNameEn": "wheat",
+      "nameZh": "小麦",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/3029-wheat.webp"
+    },
+    {
+      "id": "item-4528",
+      "internalId": 4528,
+      "nameEn": "white pumpkin",
+      "canonicalNameEn": "white pumpkin",
+      "nameZh": "白色南瓜",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/4528-white-pumpkin.webp"
+    },
+    {
+      "id": "item-4526",
+      "internalId": 4526,
+      "nameEn": "yellow pumpkin",
+      "canonicalNameEn": "yellow pumpkin",
+      "nameZh": "黄色南瓜",
+      "category": "plant",
+      "image": "assets/cooking/ingredients/4526-yellow-pumpkin.webp"
+    }
+  ]
+}

@@ -243,20 +243,66 @@
       "name": "感恩节",
       "nameEn": "Turkey Day",
       "tag": "料理活动",
-      "summary": "帮富蓝寻找隐藏食材，完成四道节日料理",
+      "summary": "帮富蓝完成四道基础料理，再提交隐藏食材让料理发光并领取升级奖励",
       "dateRule": {
         "type": "nth-weekday",
         "occurrences": [
           { "month": 11, "weekday": 4, "nth": 4 }
         ]
       },
-      "time": "全天",
+      "time": "09:00–24:00",
       "place": "岛屿广场",
       "npcIds": ["npc-tuk"],
+      "recipeGuide": {
+        "intro": "先交基础食材完成料理，再追加隐藏食材。升级后的料理会在广场餐桌上发光，并额外获得奖励",
+        "recipes": [
+          {
+            "name": "蛤蜊浓汤",
+            "baseNorth": "蛤蜊 ×3",
+            "baseSouth": "蛤蜊 ×3",
+            "secret": "虾夷扇贝 ×1",
+            "baseReward": "感恩节地毯",
+            "secretReward": "随机感恩节 DIY 成品",
+            "image": "cooking/recipes/972-clam-chowder.webp"
+          },
+          {
+            "name": "南瓜派",
+            "baseNorth": "橙色南瓜 ×1 + 绿/白/黄南瓜任选 ×1",
+            "baseSouth": "橙色南瓜 ×1 + 绿/白/黄南瓜任选 ×1",
+            "secret": "未交的另外两种颜色南瓜各 ×1",
+            "baseReward": "感恩节壁纸",
+            "secretReward": "随机感恩节 DIY 成品",
+            "image": "cooking/recipes/973-pumpkin-pie.webp"
+          },
+          {
+            "name": "奶汁焗菜",
+            "baseNorth": "贻贝/胡萝卜/马铃薯任选 ×1 + 扁平、圆形或瘦小蘑菇/牡蛎任选 ×1",
+            "baseSouth": "鱿鱼 ×1 + 海胆/胡萝卜/马铃薯任选 ×1",
+            "secret": "珍宝蟹 ×1",
+            "baseReward": "感恩节地板",
+            "secretReward": "随机感恩节 DIY 成品",
+            "image": "cooking/recipes/971-gratin.webp"
+          },
+          {
+            "name": "法式香煎鱼",
+            "baseNorth": "鲈鱼 ×1 + 面粉/鲽鱼/比目鱼/鲷鱼任选 ×1",
+            "baseSouth": "鲈鱼 ×1 + 面粉/比目鱼/鲷鱼任选 ×1",
+            "secret": "条石鲷 ×1",
+            "baseReward": "丰饶之角",
+            "secretReward": "整套 8 个感恩节 DIY 方程式",
+            "image": "cooking/recipes/974-olive-flounder-meuniere.webp"
+          }
+        ],
+        "notes": [
+          "料理会按顺序上桌；每次完成基础料理后，先留意富蓝是否邀请你继续追加隐藏食材",
+          "物品栏里带着对应的隐藏食材再与富蓝交谈，提交后即可完成该道料理的闪光升级",
+          "四道基础料理完成后还会获得感恩节料理方程式包，之后可在厨房自行制作这些料理"
+        ]
+      },
       "steps": [
-        "与富蓝交谈取得当日料理清单，先从岛上收集常见食材",
-        "缺少稀有食材时向岛民询问，可能获得南瓜、蘑菇、海鲜或水果线索",
-        "四道料理全部完成后领取感恩节家具与料理方程式，活动后可自行制作"
+        "在广场与富蓝交谈，按当天提示依次准备蛤蜊浓汤、南瓜派、奶汁焗菜和法式香煎鱼",
+        "缺少食材时进入岛民家中，用正在烹饪的岛民需要的鱼或海产交换料理食材，并询问隐藏食材线索",
+        "四道基础料理完成后继续提交各自的隐藏食材，全部升级后再领取感恩节 DIY 方程式包"
       ]
     },
     {

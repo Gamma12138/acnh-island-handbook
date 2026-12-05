@@ -82,6 +82,8 @@ pnpm dev
 
 重点活动可按月份筛选，卡片直接列出参与步骤与相关 NPC。Nook Shopping 可按月份和商品类型组合筛选，全年视图展示全部 92 件商品。NPC 委托按特殊来访、岛民日常、季节事件和度假区任务分组，展开后显示完整流程并可跳到对应 NPC 档案
 
+感恩节卡片细分四道料理的基础食材、南北半球差异、隐藏食材与闪光升级奖励。料理和植物原料素材已统一编译为本地 WebP，运行 `pnpm sync:cooking` 可重新同步 86 道咸味料理、55 道甜味料理及 23 种配方中实际使用的植物原料。完整数据与稳定 ID 位于 [料理清单](src/data/cooking.json)，原始图片地址位于[料理素材清单](public/assets/cooking/sources.json)
+
 活动与委托页面只提供查询，不新增完成状态。活动日期、商品档期和委托步骤按 [Nookipedia 活动日历](https://nookipedia.com/wiki/Event/New_Horizons)、[Nook Shopping 季节活动](https://nookipedia.com/wiki/Nook_Shopping_seasonal_event)、[岛民请求](https://nookipedia.com/wiki/Request)、[度假酒店](https://nookipedia.com/wiki/Resort_Hotel)和[快乐家乐园](https://nookipedia.com/wiki/Animal_Crossing%3A_New_Horizons_%E2%80%93_Happy_Home_Paradise)核对
 
 「生日日历」按 12 个月列出全部 417 名岛民的生日，并允许玩家把生日保存在当前浏览器。保存后会显示下一次生日倒计时，当前月份也会出现玩家生日卡

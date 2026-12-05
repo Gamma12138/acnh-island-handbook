@@ -814,6 +814,55 @@ function eventPersonLinks(npcIds) {
     .join("");
 }
 
+function festivalRecipeGuide(event) {
+  const guide = event.recipeGuide;
+  if (!guide) return "";
+  return `<section class="festival-recipes" aria-label="${escapeHtml(event.name)}料理与升级食材">
+    <header>
+      <div>
+        <h4>${icon("food", 16)}四道料理与隐藏食材</h4>
+        <p>${escapeHtml(guide.intro)}</p>
+      </div>
+      <span>基础 → 隐藏 → 闪光升级</span>
+    </header>
+    <div class="festival-recipe-list">
+      ${guide.recipes
+        .map((recipe, index) => {
+          const sameBase = recipe.baseNorth === recipe.baseSouth;
+          return `<article class="festival-recipe-row">
+            <span class="festival-recipe-index" aria-hidden="true">No. ${String(index + 1).padStart(2, "0")}</span>
+            <div class="festival-recipe-art">
+              <img src="${assets}${recipe.image}" alt="${escapeHtml(recipe.name)}料理图" width="72" height="72" loading="lazy" decoding="async">
+            </div>
+            <div class="festival-recipe-name">
+              <h5>${escapeHtml(recipe.name)}</h5>
+              <small>基础奖励 · ${escapeHtml(recipe.baseReward)}</small>
+            </div>
+            <div class="festival-recipe-detail">
+              <div class="festival-recipe-base">
+                <strong>基础食材</strong>
+                ${
+                  sameBase
+                    ? `<p>${escapeHtml(recipe.baseNorth)}</p>`
+                    : `<p><b>北</b>${escapeHtml(recipe.baseNorth)}</p><p><b>南</b>${escapeHtml(recipe.baseSouth)}</p>`
+                }
+              </div>
+              <div class="festival-recipe-secret">
+                <strong>升级食材</strong>
+                <p>${icon("sparkle", 14)}${escapeHtml(recipe.secret)}</p>
+                <small>升级奖励 · ${escapeHtml(recipe.secretReward)}</small>
+              </div>
+            </div>
+          </article>`;
+        })
+        .join("")}
+    </div>
+    <ul class="festival-recipe-notes">
+      ${guide.notes.map((note) => `<li>${escapeHtml(note)}</li>`).join("")}
+    </ul>
+  </section>`;
+}
+
 function festivalCard(event, index) {
   const status = eventStatus(event);
   const visiblyCurrent = rangesIntersectMonth(

@@ -906,6 +906,219 @@
   object-fit: cover;
 }
 
+.festival-recipes {
+  margin: 0 12px;
+  padding: 12px 2px 14px;
+  border-top: 1px dashed #ccd2bd;
+  border-bottom: 1px dashed #ccd2bd;
+}
+
+.festival-recipes > header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.festival-recipes h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #38543d;
+  font-size: 14px;
+}
+
+.festival-recipes h4 svg {
+  color: #697e52;
+}
+
+.festival-recipes > header p {
+  max-width: 610px;
+  margin-top: 4px;
+  color: #586552;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.festival-recipes > header > span {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border: 1px solid #c9d3ba;
+  border-radius: 999px;
+  background: #fffdf3;
+  color: #4b6247;
+  font: 850 12px/1 "Courier Prime", "Courier New", monospace;
+  white-space: nowrap;
+}
+
+.festival-recipe-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+  margin-top: 12px;
+  border-top: 1px dashed #ced2bf;
+}
+
+.festival-recipe-row {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: center;
+  gap: 8px;
+  padding: 13px 6px;
+}
+
+.festival-recipe-row:not(:nth-last-child(-n + 2)) {
+  border-bottom: 1px dotted #d5d7c7;
+}
+
+.festival-recipe-row:nth-child(odd) {
+  border-right: 1px dotted #d5d7c7;
+}
+
+.festival-recipe-art {
+  position: relative;
+  width: 88px;
+  height: 88px;
+}
+
+.festival-recipe-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.festival-recipe-index {
+  position: absolute;
+  top: 9px;
+  right: 3px;
+  min-width: 40px;
+  padding: 4px 6px 3px;
+  border: 1px solid #cbd5be;
+  border-radius: 5px 5px 5px 2px;
+  background: #ecf1e1;
+  color: #38553d;
+  font: 850 9px/1 "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.festival-recipe-name {
+  width: 100%;
+  min-width: 0;
+  padding-top: 2px;
+  text-align: center;
+}
+
+.festival-recipe-name h5 {
+  color: #334f3b;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.festival-recipe-name small {
+  display: block;
+  margin-top: 4px;
+  color: #61705a;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.festival-recipe-detail {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.festival-recipe-base,
+.festival-recipe-secret {
+  min-width: 0;
+  padding: 0 0 0 9px;
+  border-left: 2px solid #bdcbb0;
+}
+
+.festival-recipe-secret {
+  border-left-color: #c8b478;
+}
+
+.festival-recipe-base > strong,
+.festival-recipe-secret > strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #5c684f;
+  font-size: 12px;
+}
+
+.festival-recipe-base p {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  color: #4f5f4a;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.festival-recipe-base p + p {
+  margin-top: 3px;
+}
+
+.festival-recipe-base b {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7ebdc;
+  color: #435c44;
+  font: 900 11px/1 "Courier Prime", "Courier New", monospace;
+}
+
+.festival-recipe-secret p {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  color: #785f2d;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.festival-recipe-secret svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #9b7d34;
+}
+
+.festival-recipe-secret small {
+  display: block;
+  margin-top: 3px;
+  color: #65705d;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.festival-recipe-notes {
+  display: grid;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 9px 10px 9px 27px;
+  border-radius: 8px;
+  background: #fffdf4c2;
+  color: #586450;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.festival-recipe-notes li::marker {
+  color: #78906a;
+}
+
 .festival-flow {
   position: relative;
   margin: 0 12px;
@@ -2961,6 +3174,15 @@
     gap: 5px;
   }
 
+  .festival-recipes > header {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .festival-recipes > header > span {
+    align-self: flex-start;
+  }
+
   .festival-card-head {
     grid-template-columns: auto minmax(0, 1fr);
   }
@@ -3048,6 +3270,37 @@
 
   .event-subtabs a svg {
     display: none;
+  }
+
+  .festival-recipes {
+    margin-inline: 8px;
+    padding-inline: 0;
+  }
+
+  .festival-tips {
+    margin-inline: 8px;
+    padding-left: 18px;
+  }
+
+  .festival-recipe-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .festival-recipe-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .festival-recipe-row:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .festival-recipe-row:not(:last-child) {
+    border-bottom: 1px dotted #d5d7c7;
+  }
+
+  .festival-recipe-art {
+    width: 82px;
+    height: 82px;
   }
 
   .birthday-person {
