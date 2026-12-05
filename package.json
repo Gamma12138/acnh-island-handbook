@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/check-build-size.mjs",
     "preview": "vite preview",
     "test": "node --test",
     "setup:design": "npx --yes impeccable@4.13.2 install --yes --scope=project --providers=codex",

@@ -206,6 +206,62 @@ nav a[aria-current]:after {
     transform: translateY(4px);
   }
 }
+.route-status {
+  display: flex;
+  width: min(640px, 100%);
+  min-height: 148px;
+  align-items: center;
+  gap: 18px;
+  margin: 48px auto;
+  padding: 28px 32px;
+  border: 1px solid #d8ddca;
+  border-radius: 18px;
+  background: #fffdf4;
+  box-shadow: 0 12px 34px #314c3512;
+}
+.route-status-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 3px solid #dce6d3;
+  border-top-color: #497556;
+  border-radius: 50%;
+  color: #7a5336;
+  font-size: 22px;
+  font-weight: 900;
+  animation: route-load-spin 900ms linear infinite;
+}
+.route-status strong {
+  display: block;
+  color: #294f3a;
+  font-size: 17px;
+}
+.route-status p {
+  margin-top: 5px;
+  color: #6c745f;
+  font-size: 13px;
+}
+.route-status-error .route-status-mark {
+  border: 0;
+  background: #f7e3c8;
+  animation: none;
+}
+.route-status-error button {
+  margin-top: 14px;
+  padding: 8px 14px;
+  border: 1px solid #b8c9b4;
+  border-radius: 9px;
+  background: #eef5e8;
+  color: #315a42;
+  font-weight: 800;
+}
+@keyframes route-load-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
 .detail-enter:not([hidden]),
 .request-card[open] > .request-card-body,
 .formula[open] > .formula-sheet {

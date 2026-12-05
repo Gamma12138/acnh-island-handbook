@@ -1,8 +1,3 @@
-import { museumPage, mountMuseum } from "./catalog.js";
-import { artPage, mountArt } from "./art.js";
-import { fossilPage, mountFossils } from "./fossils.js";
-import { musicPage, mountMusic } from "./music.js";
-import { villagersPage, mountVillagers } from "./villagers.js";
 import "./style.css";
 import {
   flowers,
@@ -26,6 +21,16 @@ const state = {
 };
 const app = document.querySelector("#app");
 const museumViews = new Set(["art", "museum", "fossils"]);
+const pageLoaders = {
+  museum: () => import("./catalog.js"),
+  art: () => import("./art.js"),
+  fossils: () => import("./fossils.js"),
+  songs: () => import("./music.js"),
+  islanders: () => import("./villagers.js"),
+  npcArchive: () => import("./villagers.js"),
+};
+const loadedPageModules = new Map();
+const pageModulePromises = new Map();
 const img = (sp, c, cls = "") =>
   `<img class="${cls}" src="${assets}flowers/${sp}-${c}.webp" alt="" draggable="false">`;
 const art = (file, cls = "") =>
@@ -256,9 +261,73 @@ function guide() {
 }
 const secondaryTabs = ".museum-tabs, .event-subtabs";
 let renderedPage;
+let renderRequest = 0;
 
-function render(focus, restoreTabFocus = false) {
-  const page = state.view === "islanders" ? state.islanderTab : state.view;
+function pageFrame(view, content, loading = false) {
+  return (
+    header() +
+    `<main${loading ? ' aria-busy="true"' : ""}>${museumViews.has(view) ? museumTabs() : ""}${content}</main>` +
+    `<footer><span>${icon("leaf", 15)}动森岛屿手册</span><small>游戏素材 © Nintendo · 玩家制作</small></footer>` +
+    (["routes", "calculator"].includes(view) && !loading ? guide() : "")
+  );
+}
+
+function loadingPage() {
+  return `<section class="route-status" role="status" aria-live="polite">
+    <span class="route-status-mark" aria-hidden="true"></span>
+    <div><strong>正在加载页面</strong><p>首次进入时会载入该页面需要的数据</p></div>
+  </section>`;
+}
+
+function failedPage() {
+  return `<section class="route-status route-status-error" role="alert">
+    <span class="route-status-mark" aria-hidden="true">!</span>
+    <div><strong>页面加载失败</strong><p>网络连接可能中断，请重新加载后再试</p><button type="button" data-route-reload>重新加载页面</button></div>
+  </section>`;
+}
+
+function loadPageModule(view) {
+  if (!pageLoaders[view]) return null;
+  if (!pageModulePromises.has(view)) {
+    const pending = pageLoaders[view]()
+      .then((module) => {
+        loadedPageModules.set(view, module);
+        return module;
+      })
+      .catch((error) => {
+        pageModulePromises.delete(view);
+        throw error;
+      });
+    pageModulePromises.set(view, pending);
+  }
+  return pageModulePromises.get(view);
+}
+
+function pageContent(module, view, islanderTab) {
+  if (view === "museum") return module.museumPage();
+  if (view === "art") return module.artPage();
+  if (view === "fossils") return module.fossilPage();
+  if (view === "islanders") return module.villagersPage(islanderTab);
+  if (view === "npcArchive") return module.villagersPage("archive");
+  if (view === "songs") return module.musicPage();
+  return hero() + selection() + (view === "routes" ? routes() : calculator());
+}
+
+function mountPage(module, view, islanderTab, npcFocus) {
+  if (view === "museum") module.mountMuseum();
+  if (view === "art") module.mountArt();
+  if (view === "fossils") module.mountFossils();
+  if (view === "islanders") module.mountVillagers(islanderTab, npcFocus);
+  if (view === "npcArchive") module.mountVillagers("archive");
+  if (view === "songs") module.mountMusic();
+}
+
+async function render(focus, restoreTabFocus = false) {
+  const request = ++renderRequest;
+  const targetView = state.view;
+  const targetIslanderTab = state.islanderTab;
+  const targetNpcFocus = state.npcFocus;
+  const page = targetView === "islanders" ? targetIslanderTab : targetView;
   const pageChanged = renderedPage !== undefined && renderedPage !== page;
   const oldTabs = pageChanged && app.querySelector(secondaryTabs);
   const oldIndicator = oldTabs && oldTabs.querySelector(".tab-indicator");
@@ -273,35 +342,28 @@ function render(focus, restoreTabFocus = false) {
     "events/festivals": "节日活动",
     "events/requests": "NPC 委托",
     "events/birthdays": "生日日历",
-  }[state.islanderTab] ?? "岛民图鉴";
-  document.title = ({art:"艺术品收集", fossils:"化石收藏", songs:"K.K. 唱片收藏", museum:"生物图鉴", islanders: islanderTitle, npcArchive:"历代缺席 NPC 档案", calculator:"配种计算器", routes:"花卉培育"})[state.view] + " · 动森岛屿手册";
-  const content =
-    state.view === "museum"
-      ? museumPage()
-      : state.view === "art"
-        ? artPage()
-        : state.view === "fossils"
-          ? fossilPage()
-        : state.view === "islanders"
-          ? villagersPage(state.islanderTab)
-        : state.view === "npcArchive"
-          ? villagersPage("archive")
-        : state.view === "songs"
-          ? musicPage()
-        : hero() + selection() + (state.view === "routes" ? routes() : calculator());
-  app.innerHTML =
-    header() +
-    `<main>${museumViews.has(state.view) ? museumTabs() : ""}${content}</main><footer><span>${icon("leaf", 15)}动森岛屿手册</span><small>游戏素材 © Nintendo · 玩家制作</small></footer>` +
-    (["museum", "art", "fossils", "islanders", "npcArchive", "songs"].includes(state.view) ? "" : guide());
-  if (state.view === "museum") mountMuseum();
-  if (state.view === "art") mountArt();
-  if (state.view === "fossils") mountFossils();
-  if (state.view === "islanders") mountVillagers(state.islanderTab, state.npcFocus);
-  if (state.view === "npcArchive") mountVillagers("archive");
-  if (state.view === "songs") mountMusic();
+  }[targetIslanderTab] ?? "岛民图鉴";
+  document.title = ({art:"艺术品收集", fossils:"化石收藏", songs:"K.K. 唱片收藏", museum:"生物图鉴", islanders: islanderTitle, npcArchive:"历代缺席 NPC 档案", calculator:"配种计算器", routes:"花卉培育"})[targetView] + " · 动森岛屿手册";
+
+  let module = loadedPageModules.get(targetView);
+  if (pageLoaders[targetView] && !module) {
+    app.innerHTML = pageFrame(targetView, loadingPage(), true);
+    try {
+      module = await loadPageModule(targetView);
+    } catch {
+      if (request !== renderRequest) return;
+      app.innerHTML = pageFrame(targetView, failedPage());
+      return;
+    }
+    if (request !== renderRequest) return;
+  }
+
+  const content = pageContent(module, targetView, targetIslanderTab);
+  app.innerHTML = pageFrame(targetView, content);
+  mountPage(module, targetView, targetIslanderTab, targetNpcFocus);
   const tabs = app.querySelector(secondaryTabs);
   if (pageChanged) {
-    const sections = state.view === "islanders"
+    const sections = targetView === "islanders"
       ? app.querySelectorAll("#islanders > :not(dialog, .character-hero, .event-guide-shell), .character-hero-copy, .character-hero-art, #event-guide-content")
       : app.querySelectorAll("main > :not(.museum-tabs, dialog)");
     for (const section of sections) section.classList.add("view-enter");
@@ -328,10 +390,11 @@ function viewFromHash() {
   if (location.hash === "#npc-archive") return "npcArchive";
   return ["#calculator","#art","#fossils","#songs","#museum"].includes(location.hash) ? location.hash.slice(1) : "routes";
 }
-function showView(view, scroll = false) {
+async function showView(view, scroll = false) {
   state.view = view;
   if (location.hash !== "#" + view) history.pushState(null, "", "#" + view);
-  render();
+  await render();
+  if (state.view !== view) return;
   if (!scroll)
     app.querySelector("nav [aria-current]")?.focus({ preventScroll: true });
   if (scroll) {
@@ -344,13 +407,14 @@ function showView(view, scroll = false) {
 app.addEventListener("click", (e) => {
   const el = e.target.closest("button,a");
   if (!el) return;
+  if (el.hasAttribute("data-route-reload")) return location.reload();
   if (el.matches('a[role="tab"]') && el.closest(secondaryTabs)) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (el.hash === location.hash) return;
     history.pushState(null, "", el.hash);
     state.view = viewFromHash();
-    render(undefined, true);
+    void render(undefined, true);
     return;
   }
   if (el.matches('[aria-expanded="true"][aria-controls]')) {
@@ -364,7 +428,7 @@ app.addEventListener("click", (e) => {
   if (el.hasAttribute("data-dismiss")) return el.closest("dialog").close();
   if (el.hasAttribute("data-home") || el.closest("nav")) {
     e.preventDefault();
-    showView(el.hash.slice(1));
+    void showView(el.hash.slice(1));
     window.scrollTo(0, 0);
     return;
   }
@@ -373,7 +437,7 @@ app.addEventListener("click", (e) => {
     state.sp = el.dataset.species;
     state.target = flowers[state.sp].targets[0];
     state.a = state.b = "seed:white";
-    render('[data-species="' + state.sp + '"]');
+    void render('[data-species="' + state.sp + '"]');
   } else if (el.dataset.target) {
     if (state.target === el.dataset.target) return;
     state.target = el.dataset.target;
@@ -381,22 +445,22 @@ app.addEventListener("click", (e) => {
       if (!state[side].includes(":") && !getOrder().includes(state[side]))
         state[side] = "seed:white";
     }
-    render('[data-target="' + state.target + '"]');
+    void render('[data-target="' + state.target + '"]');
   } else if (el.dataset.use) {
     [state.a, state.b] = flowers[state.sp].nodes[el.dataset.use].parents;
-    showView("calculator", true);
+    void showView("calculator", true);
   } else if (el.hasAttribute("data-open-calculator")) {
-    showView("calculator", true);
+    void showView("calculator", true);
   } else if (el.hasAttribute("data-swap")) {
     [state.a, state.b] = [state.b, state.a];
-    render("[data-swap]");
-  } else if (el.hasAttribute("data-view-route")) showView("routes", true);
+    void render("[data-swap]");
+  } else if (el.hasAttribute("data-view-route")) void showView("routes", true);
 });
 app.addEventListener("change", (e) => {
   if (e.target.matches("[data-parent]")) {
     const side = e.target.dataset.parent;
     state[side] = e.target.value;
-    render('[data-parent="' + side + '"]');
+    void render('[data-parent="' + side + '"]');
   }
 });
 
@@ -459,7 +523,7 @@ app.addEventListener("click", (e) => {
 });
 window.addEventListener("hashchange", () => {
   state.view = viewFromHash();
-  render();
+  void render();
 });
 state.view = viewFromHash();
-render();
+void render();
