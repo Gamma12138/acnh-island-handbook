@@ -1125,7 +1125,7 @@ function villagerCard(row, met, photo, lazy) {
     </div>
     <div class="character-detail" id="detail-${row.id}" ${open ? "" : "hidden"}>
       <div class="character-memorabilia">
-        <figure><img src="${assets}${row.house}" alt="${row.name}的房屋外观" width="720" height="405" loading="lazy" decoding="async"><figcaption>${icon("home", 14)}房屋外观</figcaption></figure>
+        <figure><img src="${assets}${row.house}" alt="${row.name}的房屋外观" width="720" height="720" loading="lazy" decoding="async"><figcaption>${icon("home", 14)}房屋外观</figcaption></figure>
         <figure class="photo-card"><img src="${assets}${row.photo}" alt="${row.name}的相片" width="640" height="640" loading="lazy" decoding="async"><figcaption>${icon("camera", 14)}${photo ? "这份相片已记录" : "尚未记录照片"}</figcaption></figure>
       </div>
       <div class="character-detail-grid">
