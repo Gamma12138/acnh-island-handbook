@@ -54,7 +54,7 @@ const canTrackPhoto = computed(() => photoSources.value.length > 0);
       <div class="character-identity">
         <div class="character-meta-row">
           <span class="character-kind">{{ row.category }}</span>
-          <span v-if="access.version" class="character-version">版本 {{ access.version }}</span>
+          <span v-if="access.version" class="character-version">Ver. {{ access.version }}</span>
         </div>
         <h3>{{ row.name }}</h3>
         <span class="birthday-chip">
