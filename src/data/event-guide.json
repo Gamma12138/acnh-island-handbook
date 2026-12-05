@@ -499,10 +499,18 @@
           "steps": ["与绵儿交谈取得主题", "按主题穿搭并展示", "获得评价与奖励，裁缝屋兑换券可换限定服装"]
         },
         {
+          "id": "cj-seasports",
+          "title": "俞司廷的钓鱼挑战与鱼类收购",
+          "npcIds": ["npc-bey"],
+          "trigger": "服务处广场随机来访并先接取钓鱼挑战",
+          "reward": "完成当天挑战后，按 Nook 商店 1.5 倍价格收购鱼类",
+          "steps": ["接取海上运动挑战：连续钓上 3 条符合指定尺寸要求的鱼，或连续钓上 5 条任意鱼", "从接取挑战起保持连续；跑钩或钓到不符合尺寸要求的鱼会中断当前连数", "完成后与俞司廷确认并开启当天鱼类收购；未完成挑战前不能向他出售鱼类"]
+        },
+        {
           "id": "cj-challenge",
           "title": "俞司廷的鱼类模型",
           "npcIds": ["npc-bey"],
-          "trigger": "服务处广场随机来访或钓鱼大赛期间",
+          "trigger": "服务处广场随机来访",
           "reward": "对应鱼类模型",
           "steps": ["与俞司廷交谈并选择要制作的鱼类模型", "交给他 3 条同种鱼；每次来访每天只能委托一款", "次日从邮箱领取模型"]
         },
@@ -674,6 +682,14 @@
     {
       "label": "Nookipedia：快乐家乐园设施",
       "url": "https://nookipedia.com/wiki/Facility"
+    },
+    {
+      "label": "Nookipedia：俞司廷",
+      "url": "https://nookipedia.com/wiki/CJ"
+    },
+    {
+      "label": "Nookipedia：龙克斯",
+      "url": "https://nookipedia.com/wiki/Flick"
     }
   ]
 }

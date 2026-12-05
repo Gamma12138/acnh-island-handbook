@@ -26,7 +26,7 @@ test("event guide contains the planned festival, shopping and request totals", (
       (total, group) => total + group.requests.length,
       0,
     ),
-    21,
+    22,
   );
 
   assert.deepEqual(
@@ -78,7 +78,7 @@ test("festival and shopping IDs and item references are complete and unique", ()
 test("request groups only reference known NPC IDs and keep stable unique request IDs", () => {
   const activeIds = new Set(npcData.map((row) => row.id));
   const requests = eventGuide.requestGroups.flatMap((group) => group.requests);
-  assert.equal(new Set(requests.map((request) => request.id)).size, 21);
+  assert.equal(new Set(requests.map((request) => request.id)).size, 22);
 
   for (const request of requests) {
     assert.ok(request.title);
@@ -102,10 +102,25 @@ test("daily villager requests describe the verified New Horizons mechanics", () 
   assert.match(requests.get("treasure-hunt").trigger, /3 或 6 分钟/);
   assert.match(requests.get("treasure-hunt").steps.join(""), /星形裂纹/);
   assert.match(requests.get("lost-item").trigger, /书本、记事本或小包/);
-  assert.match(requests.get("lost-item").steps.join(""), /不会直接显示失主名字/);
+  assert.doesNotMatch(
+    requests.get("lost-item").steps.join(""),
+    /不会直接显示失主名字/,
+  );
   assert.match(requests.get("medicine").steps.join(""), /立即康复/);
   assert.match(requests.get("invite-over").trigger, /2\.0/);
   assert.match(requests.get("visit-player").trigger, /2\.0/);
+  assert.match(requests.get("invite-over").reward, /比大小/);
+  assert.match(requests.get("visit-player").steps.join(""), /比大小/);
+  assert.match(requests.get("paradise-villa").steps.join(""), /工作服.*纪念巧克力.*amiibo/);
+  assert.match(requests.get("paradise-facilities").trigger, /6、12、25、30/);
+  assert.match(requests.get("roommates").trigger, /16 位客户/);
+  assert.doesNotMatch(requests.get("cj-challenge").reward, /图案|高价卖鱼/);
+  assert.match(requests.get("cj-challenge").steps.join(""), /3 条同种鱼/);
+  assert.match(requests.get("cj-seasports").steps.join(""), /连续钓上 3 条.*连续钓上 5 条/);
+  assert.match(requests.get("cj-seasports").steps.join(""), /未完成挑战前不能.*出售鱼类/);
+  assert.equal(requests.get("cj-challenge").trigger, "服务处广场随机来访");
+  assert.doesNotMatch(requests.get("flick-commission").reward, /系列物品|高价/);
+  assert.match(requests.get("flick-commission").steps.join(""), /3 只同种昆虫/);
   assert.deepEqual(requests.get("hotel-orders").npcIds, ["npc-kpp"]);
 });
 
