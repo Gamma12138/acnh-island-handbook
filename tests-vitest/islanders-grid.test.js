@@ -39,6 +39,7 @@ describe("islander card layout", () => {
     const wrapper = mountPage("archive");
     await flushPromises();
 
+    expect(wrapper.get("#islanders-title").text()).toBe("非常驻 NPC 档案");
     expect(wrapper.findAll(".archive-group .character-grid").length).toBeGreaterThan(0);
     expect(wrapper.findAll(".character-card").length).toBeGreaterThan(0);
   });

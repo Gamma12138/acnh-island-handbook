@@ -129,7 +129,7 @@ export function titleFor(route) {
           cooking: "料理图鉴",
           cookingIngredients: "料理食材图鉴",
           museum: "生物图鉴",
-          npcArchive: "历代缺席 NPC 档案",
+          npcArchive: "非常驻 NPC 档案",
           calculator: "配种计算器",
           routes: "花卉培育",
         }[view];

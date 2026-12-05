@@ -109,9 +109,9 @@ const heroCopy = computed(() => {
     };
   }
   return {
-    kicker: "LOST FRIENDS • LEGACY ARCHIVE",
-    title: "历代缺席 NPC 档案",
-    copy: "从 Nintendo 64 到 Nintendo 3DS，重看这些特殊角色曾经经营店铺、主持活动与提供服务的旧日身影",
+    kicker: "LEGACY FRIENDS • SERIES ARCHIVE",
+    title: "非常驻 NPC 档案",
+    copy: "从 Nintendo 64 到 Nintendo 3DS，回顾这些角色曾经经营店铺、主持活动与提供服务的旧日身影；其中 15 位可通过 amiibo 在本作短暂重逢",
     postmark: "ARCHIVE",
     cards: ["Blanca", "Farley", "Serena"].map((nameEn) =>
       archiveNpcs.find((row) => row.nameEn === nameEn),
