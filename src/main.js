@@ -259,7 +259,7 @@ function guide() {
 <details class="guide-topic"><summary>读懂概率<i class="chevron"></i></summary><div><p>路线给出一次成功杂交的结果分布。每天是否长出新花还受浇水等条件影响。计算器默认按普通杂交计算，金玫瑰的特殊条件请看金色路线。</p></div></details>
     <div class="references"><a href="https://aiterusawato.github.io/satogu/acnh/flowers/advanced.html" target="_blank" rel="noreferrer">花卉繁殖研究 ↗</a><a href="https://yuexr.github.io/acnh/bluerose.html" target="_blank" rel="noreferrer">蓝玫瑰路线来源 ↗</a></div></dialog>`;
 }
-const secondaryTabs = ".museum-tabs, .event-subtabs";
+const secondaryTabs = ".museum-tabs, .event-subtabs, .flow-subtabs";
 let renderedPage;
 let renderRequest = 0;
 
@@ -339,6 +339,7 @@ async function render(focus, restoreTabFocus = false) {
     villagers: "岛民图鉴",
     npcs: "固定 NPC 图鉴",
     flow: "NPC 解锁流程",
+    "flow/villagers": "岛民相处流程",
     "events/festivals": "节日活动",
     "events/requests": "NPC 委托",
     "events/birthdays": "生日日历",
@@ -381,7 +382,7 @@ async function render(focus, restoreTabFocus = false) {
   if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
 }
 function viewFromHash() {
-  const islanderRoute = location.hash.match(/^#islanders(?:\/(villagers|npcs|flow|events\/festivals|events\/requests|events\/birthdays))?(?:\?npc=([a-z0-9-]+))?$/);
+  const islanderRoute = location.hash.match(/^#islanders(?:\/(villagers|npcs|flow\/villagers|flow|events\/festivals|events\/requests|events\/birthdays))?(?:\?npc=([a-z0-9-]+))?$/);
   if (islanderRoute) {
     state.islanderTab = islanderRoute[1] || "villagers";
     state.npcFocus = islanderRoute[2] || "";

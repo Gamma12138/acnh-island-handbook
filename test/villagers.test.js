@@ -5,6 +5,7 @@ import villagersData from "../src/data/villagers.json" with { type: "json" };
 import npcData from "../src/data/npcs.json" with { type: "json" };
 import npcAccessData from "../src/data/npc-access.json" with { type: "json" };
 import npcFlowData from "../src/data/npc-flow.json" with { type: "json" };
+import villagerFlowData from "../src/data/villager-flow.json" with { type: "json" };
 import {
   activeNpcs,
   archiveNpcs,
@@ -259,6 +260,59 @@ test("NPC flow separates base game, free updates and Happy Home Paradise", () =>
       .every((step) => step.version === "3.0"),
   );
   assert.equal(npcFlowData.sources.length, 3);
+});
+
+test("Villager friendship flow covers arrival, gifts and photo odds", () => {
+  assert.equal(villagerFlowData.caseVillagerId, "villager-pig17");
+  assert.equal(
+    villagers.find((row) => row.id === villagerFlowData.caseVillagerId)?.name,
+    "古乃欣",
+  );
+  assert.deepEqual(
+    villagerFlowData.heroVillagerIds.map(
+      (id) => villagers.find((row) => row.id === id)?.personality,
+    ),
+    ["大姐姐", "运动", "元气"],
+  );
+  assert.deepEqual(
+    villagerFlowData.phases.map((phase) => phase.id),
+    ["arrival", "greeting", "gifts", "favors", "photo"],
+  );
+  assert.equal(
+    new Set(villagerFlowData.phases.map((phase) => phase.id)).size,
+    villagerFlowData.phases.length,
+  );
+  for (const phase of villagerFlowData.phases) {
+    assert.ok(phase.title);
+    assert.ok(phase.summary.length >= 18);
+    assert.ok(phase.steps.length >= 3);
+    assert.ok(phase.caseNote.includes("古乃欣") || phase.caseNote.length >= 18);
+    for (const step of phase.steps) {
+      assert.ok(step.title);
+      assert.ok(step.detail.length >= 24);
+    }
+  }
+  assert.deepEqual(
+    villagerFlowData.stages.map((stage) => stage.score),
+    ["25", "30", "60", "100", "150", "200", "255"],
+  );
+  assert.match(
+    villagerFlowData.stages.find((stage) => stage.score === "150").detail,
+    /6%/,
+  );
+  assert.match(
+    villagerFlowData.stages.find((stage) => stage.score === "255").detail,
+    /10\.2%/,
+  );
+  assert.equal(villagerFlowData.gifts.length, 6);
+  assert.equal(villagerFlowData.dailyRoutine.length, 4);
+  assert.equal(villagerFlowData.cautions.length, 4);
+  assert.equal(villagerFlowData.sources.length, 3);
+  assert.ok(
+    villagerFlowData.sources.every((source) =>
+      source.url.startsWith("https://nookipedia.com/wiki/"),
+    ),
+  );
 });
 
 test("Islander filters combine search, profile, status and birthday month", () => {

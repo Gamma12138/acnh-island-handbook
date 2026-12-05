@@ -39,6 +39,7 @@ import {
 import eventGuide from "./data/event-guide.json";
 import npcAccess from "./data/npc-access.json";
 import npcFlow from "./data/npc-flow.json";
+import villagerFlow from "./data/villager-flow.json";
 
 const assets = import.meta.env.BASE_URL + "assets/";
 const escapeHtml = (value) =>
@@ -339,6 +340,11 @@ function heroCards(mode) {
       activeNpcs.find((row) => row.nameEn === "Lottie"),
     ];
   }
+  if (mode === "flow/villagers") {
+    return villagerFlow.heroVillagerIds.map((id) =>
+      villagers.find((row) => row.id === id),
+    ).filter(Boolean);
+  }
   if (mode === "events/festivals") {
     return [
       activeNpcs.find((row) => row.nameEn === "Pavé"),
@@ -371,22 +377,27 @@ function isEventMode(mode) {
   return eventModeIds.includes(mode);
 }
 
+function isFlowMode(mode) {
+  return mode === "flow" || mode === "flow/villagers";
+}
+
 function characterTabs(mode) {
   if (mode === "archive") {
     return `<a class="archive-return" href="#islanders/npcs">${icon("arrow", 15)}返回固定 NPC</a>`;
   }
   const eventActive = isEventMode(mode);
+  const flowActive = isFlowMode(mode);
   return `<div class="character-tabs" role="tablist" aria-label="角色类别">
     <a role="tab" aria-selected="${mode === "villagers"}" aria-current="${mode === "villagers" ? "page" : "false"}" href="#islanders/villagers">${icon("users", 18)}岛民<small>${villagers.length}</small></a>
     <a role="tab" aria-selected="${mode === "npcs"}" aria-current="${mode === "npcs" ? "page" : "false"}" href="#islanders/npcs">${icon("user", 18)}固定 NPC<small>${activeNpcs.length}</small></a>
-    <a role="tab" aria-selected="${mode === "flow"}" aria-current="${mode === "flow" ? "page" : "false"}" href="#islanders/flow">${icon("layers", 18)}解锁流程<small>3</small></a>
+    <a role="tab" aria-selected="${flowActive}" aria-current="${flowActive ? "page" : "false"}" href="#islanders/flow/villagers">${icon("layers", 18)}解锁流程<small>2</small></a>
     <a class="character-tab-events" role="tab" aria-selected="${eventActive}" aria-current="${eventActive ? "page" : "false"}" href="#islanders/events/festivals">${icon("events", 18)}节日活动/NPC委托<small>${requestCount}</small></a>
   </div>`;
 }
 
 function hero(mode, filters) {
-  const rows = mode === "flow" || isEventMode(mode) ? [] : modeRows(mode);
-  const group = mode === "flow" || isEventMode(mode) ? "" : modeGroup(mode);
+  const rows = isFlowMode(mode) || isEventMode(mode) ? [] : modeRows(mode);
+  const group = isFlowMode(mode) || isEventMode(mode) ? "" : modeGroup(mode);
   const title =
     mode === "villagers"
       ? "岛民图鉴"
@@ -394,6 +405,8 @@ function hero(mode, filters) {
         ? "固定 NPC 图鉴"
         : mode === "flow"
           ? "NPC 解锁流程"
+          : mode === "flow/villagers"
+            ? "岛民相处流程"
           : mode === "events/festivals"
             ? "节日活动"
             : mode === "events/requests"
@@ -408,6 +421,8 @@ function hero(mode, filters) {
         ? "ISLAND SERVICE DIRECTORY"
         : mode === "flow"
           ? "ISLAND MILESTONES"
+          : mode === "flow/villagers"
+            ? "NEIGHBOR FRIENDSHIP ROUTE"
           : mode === "events/festivals"
             ? "ISLAND EVENT CALENDAR"
             : mode === "events/requests"
@@ -422,6 +437,8 @@ function hero(mode, filters) {
         ? "整理服务处、商店、活动与度假区里的熟悉面孔，记录你遇见过谁"
         : mode === "flow"
           ? "从服务处和博物馆出发，沿本体主线、免费更新与快乐家乐园 DLC 看懂谁会何时登场"
+          : mode === "flow/villagers"
+            ? "从初次搬入、每日问候和送礼开始，沿好感门槛一路理解岛民请求、专属互动与照片判定"
           : mode === "events/festivals"
             ? "按小岛日期查看重点节日，再把 Nook Shopping 的全年季节档期收进同一张活动日历"
             : mode === "events/requests"
@@ -432,6 +449,8 @@ function hero(mode, filters) {
   const progress =
     mode === "flow"
       ? `<span>${icon("layers", 16)}3 段路线</span><span>${icon("unlock", 16)}本体 → 免费更新 → DLC</span>`
+      : mode === "flow/villagers"
+        ? `<span>${icon("heart", 16)}${villagerFlow.phases.length} 个相处阶段</span><span>${icon("gift", 16)}30 点解锁送礼</span><span>${icon("camera", 16)}150 点开始有照片</span>`
       : mode === "events/festivals"
         ? `<span>${icon("calendar", 16)}${eventGuide.festivals.length} 个重点活动</span><span>${icon("gift", 16)}${eventGuide.shoppingEvents.length} 档季节商品</span><span>${icon("ticket", 16)}${currentYear} 年自动排期</span>`
         : mode === "events/requests"
@@ -455,11 +474,11 @@ function hero(mode, filters) {
       </div>
     </div>
     <div class="character-hero-art" aria-hidden="true">
-      <span class="hero-postmark">${mode === "archive" ? "ARCHIVE" : mode === "flow" ? "ROUTE MAP" : mode === "events/birthdays" ? "BIRTHDAY BOARD" : isEventMode(mode) ? "EVENT BOARD" : "WELCOME"}</span>
+      <span class="hero-postmark">${mode === "archive" ? "ARCHIVE" : mode === "flow" ? "ROUTE MAP" : mode === "flow/villagers" ? "FRIENDSHIP ROUTE" : mode === "events/birthdays" ? "BIRTHDAY BOARD" : isEventMode(mode) ? "EVENT BOARD" : "WELCOME"}</span>
       ${heroCards(mode)
         .map(
           (row, index) =>
-            `<figure class="hero-portrait p${index + 1}"><img src="${assets}${row.icon}" alt="" width="320" height="320"><figcaption>${row.name}</figcaption></figure>`,
+            `<figure class="hero-portrait p${index + 1}"><img src="${assets}${row.icon}" alt="" width="320" height="320"><figcaption>${row.name}${mode === "flow/villagers" ? `<small>${escapeHtml(row.personality)}</small>` : ""}</figcaption></figure>`,
         )
         .join("")}
     </div>
@@ -605,6 +624,7 @@ function npcFlowStep(step, index) {
 function npcFlowPage() {
   return `<section id="islanders" data-character-mode="flow" aria-labelledby="islanders-title">
     ${hero("flow")}
+    ${flowSecondaryTabs("flow")}
     <div class="npc-flow-shell">
       <aside class="npc-flow-notice">
         <span class="npc-flow-notice-icon">${icon("layers", 22)}</span>
@@ -640,6 +660,152 @@ function npcFlowPage() {
         </div>
         <div class="npc-flow-source-links">
           ${npcFlow.sources
+            .map(
+              (source) => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.label)} ${icon("arrow", 13)}</a>`,
+            )
+            .join("")}
+        </div>
+      </section>
+    </div>
+    ${villagerBackupDialog()}
+  </section>`;
+}
+
+function flowSecondaryTabs(mode) {
+  const tabs = [
+    ["flow/villagers", "岛民相处", "heart", villagerFlow.phases.length],
+    ["flow", "NPC 解锁", "layers", npcFlow.phases.length],
+  ];
+  const activeIndex = tabs.findIndex(([modeId]) => mode === modeId);
+  return `<div class="flow-subtabs" role="tablist" aria-label="解锁流程类别" style="--tab-index:${activeIndex}">
+    <span class="tab-indicator" aria-hidden="true"></span>${tabs.map(([modeId, label, iconName, count]) => {
+      const active = mode === modeId;
+      return `<a role="tab" aria-selected="${active}" ${active ? 'aria-current="page"' : ""} href="#islanders/${modeId}">${icon(iconName, 17)}<span>${label}</span><small>${count}</small></a>`;
+    }).join("")}
+  </div>`;
+}
+
+function villagerFlowPhase(phase) {
+  return `<article class="villager-flow-phase phase-${escapeHtml(phase.id)}">
+    <header>
+      <span aria-hidden="true">${escapeHtml(phase.number)}</span>
+      <div>
+        <h3>${escapeHtml(phase.title)}</h3>
+        <p>${escapeHtml(phase.summary)}</p>
+      </div>
+    </header>
+    <ul>
+      ${phase.steps
+        .map(
+          (step) => `<li><strong>${escapeHtml(step.title)}</strong><p>${escapeHtml(step.detail)}</p></li>`,
+        )
+        .join("")}
+    </ul>
+    <p class="villager-flow-case-note"><span>古乃欣</span>${escapeHtml(phase.caseNote)}</p>
+  </article>`;
+}
+
+function villagerFlowCase(row) {
+  if (!row) return "";
+  return `<aside class="villager-flow-case" aria-labelledby="villager-flow-case-title">
+    <figure>
+      <img src="${assets}${escapeHtml(row.photo)}" alt="${escapeHtml(row.name)}的照片素材" width="640" height="640" loading="lazy" decoding="async">
+      <figcaption>${icon("camera", 14)}关系走到照片阶段后，最终获得的就是这类居民照片</figcaption>
+    </figure>
+    <div class="villager-flow-case-copy">
+      <span class="villager-flow-case-kicker">EXAMPLE NEIGHBOR</span>
+      <h2 id="villager-flow-case-title">${escapeHtml(row.name)}<small lang="en">${escapeHtml(row.nameEn)}</small></h2>
+      <p>${escapeHtml(row.personality)} · ${escapeHtml(row.hobby)} · ${escapeHtml(row.species)}</p>
+      <dl>
+        <div><dt>生日</dt><dd>${escapeHtml(row.birthday)}</dd></div>
+        <div><dt>偏好颜色</dt><dd>${row.colors.map(escapeHtml).join(" / ")}</dd></div>
+        <div><dt>偏好风格</dt><dd>${row.styles.map(escapeHtml).join(" / ")}</dd></div>
+        <div><dt>喜欢的歌</dt><dd>${escapeHtml(row.favoriteSong)}</dd></div>
+      </dl>
+      <a href="#islanders/villagers">在岛民图鉴查看古乃欣 ${icon("arrow", 13)}</a>
+    </div>
+  </aside>`;
+}
+
+function villagerFlowPage() {
+  const caseVillager = villagers.find((row) => row.id === villagerFlow.caseVillagerId);
+  return `<section id="islanders" data-character-mode="flow/villagers" aria-labelledby="islanders-title">
+    ${hero("flow/villagers")}
+    ${flowSecondaryTabs("flow/villagers")}
+    <div class="villager-flow-shell">
+      <section class="villager-flow-lead" aria-labelledby="villager-flow-lead-title">
+        <div class="villager-flow-lead-copy">
+          <span>${icon("heart", 17)}RELATIONSHIP BASICS</span>
+          <h2 id="villager-flow-lead-title">${escapeHtml(villagerFlow.intro.title)}</h2>
+          <p>${escapeHtml(villagerFlow.intro.summary)}</p>
+          <ol>
+            ${villagerFlow.dailyRoutine
+              .map(
+                (item, index) => `<li><span aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><div><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.detail)}</p></div></li>`,
+              )
+              .join("")}
+          </ol>
+        </div>
+        ${villagerFlowCase(caseVillager)}
+      </section>
+      <section class="villager-flow-route" aria-labelledby="villager-flow-route-title">
+        <header class="villager-flow-section-head">
+          <div>
+            <span>${icon("layers", 16)}FIVE PHASES</span>
+            <h2 id="villager-flow-route-title">岛民从相识到照片的完整流程</h2>
+          </div>
+          <p>同一位岛民的好感独立计算。下面的例子以古乃欣说明，但礼物偏好需要按每位居民自己的资料调整</p>
+        </header>
+        <div class="villager-flow-board">
+          ${villagerFlow.phases.map(villagerFlowPhase).join("")}
+        </div>
+      </section>
+      <section class="villager-friendship-stages" aria-labelledby="villager-friendship-stages-title">
+        <header class="villager-flow-section-head">
+          <div>
+            <span>${icon("unlock", 16)}FRIENDSHIP LEVELS</span>
+            <h2 id="villager-friendship-stages-title">好感门槛与解锁互动</h2>
+          </div>
+          <p>好感范围是 0–255。照片从 150 点开始出现概率，255 点也不是保底</p>
+        </header>
+        <div class="villager-stage-track">
+          ${villagerFlow.stages
+            .map(
+              (stage) => `<article><span>${escapeHtml(stage.score)}</span><small>${escapeHtml(stage.range)}</small><h3>${escapeHtml(stage.title)}</h3><p>${escapeHtml(stage.detail)}</p></article>`,
+            )
+            .join("")}
+        </div>
+      </section>
+      <section class="villager-gift-guide" aria-labelledby="villager-gift-guide-title">
+        <header class="villager-flow-section-head">
+          <div>
+            <span>${icon("gift", 16)}GIFT POINTS</span>
+            <h2 id="villager-gift-guide-title">送礼好感度机制</h2>
+          </div>
+          <p>达到 30 点后每天送一次。基础分、包装和价值加成会相加，但无需把每日礼物变成昂贵收藏品消耗</p>
+        </header>
+        <div class="villager-gift-rules">
+          ${villagerFlow.gifts
+            .map(
+              (gift) => `<article><div><h3>${escapeHtml(gift.label)}</h3><strong>${escapeHtml(gift.score)}</strong></div><p>${escapeHtml(gift.detail)}</p></article>`,
+            )
+            .join("")}
+        </div>
+        <aside class="villager-gift-caution">
+          <div>
+            <span>${icon("help", 17)}会降低好感的做法</span>
+            <h3>不要用负面互动换进度</h3>
+          </div>
+          <ul>${villagerFlow.cautions.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+        </aside>
+      </section>
+      <section class="npc-flow-sources" aria-labelledby="villager-flow-sources-title">
+        <div>
+          <span>资料来源</span>
+          <h2 id="villager-flow-sources-title">好感与搬入机制核对</h2>
+        </div>
+        <div class="npc-flow-source-links">
+          ${villagerFlow.sources
             .map(
               (source) => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.label)} ${icon("arrow", 13)}</a>`,
             )
@@ -1481,6 +1647,7 @@ export function villagersPage(mode = "villagers") {
   reloadSave();
   mountedMode = mode;
   if (mode === "flow") return npcFlowPage();
+  if (mode === "flow/villagers") return villagerFlowPage();
   if (isEventMode(mode)) return eventGuidePage(mode);
   const filters = filtersByMode[mode];
   return `<section id="islanders" data-character-mode="${mode}" aria-labelledby="islanders-title">
@@ -1547,7 +1714,7 @@ function resetVisibleLimit(mode) {
 
 export function mountVillagers(mode = mountedMode, focusNpcId = "") {
   const root = document.querySelector("#islanders");
-  if (!root || mode === "flow") return;
+  if (!root || isFlowMode(mode)) return;
   if (isEventMode(mode)) {
     if (mode === "events/birthdays") {
       root.addEventListener("change", (event) => {
