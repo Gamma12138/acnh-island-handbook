@@ -128,8 +128,8 @@ const canTrackPhoto = computed(() => photoSources.value.length > 0);
           loading="lazy"
           decoding="async"
         />
-        <figcaption>
-          <span v-html="icon('camera', 14)" />{{ photo ? "照片已归档" : "官方照片素材" }}
+        <figcaption v-if="photo">
+          <span v-html="icon('camera', 14)" />照片已归档
         </figcaption>
       </figure>
       <section class="npc-role-note">

@@ -129,8 +129,8 @@ const assets = import.meta.env.BASE_URL + "assets/";
             loading="lazy"
             decoding="async"
           />
-          <figcaption>
-            <span v-html="icon('camera', 14)" />{{ photo ? "这份相片已记录" : "尚未记录照片" }}
+          <figcaption v-if="photo">
+            <span v-html="icon('camera', 14)" />照片已归档
           </figcaption>
         </figure>
       </div>
