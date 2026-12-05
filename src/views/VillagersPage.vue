@@ -100,7 +100,7 @@ const heroCopy = computed(() => {
   }
   if (mode.value === "npcs") {
     return {
-      kicker: "岛屿服务名录",
+      kicker: "ISLAND SERVICE DIRECTORY",
       title: "NPC 图鉴",
       copy: "整理服务处、商店、活动与度假区里的熟悉面孔，记录你遇见过谁",
       postmark: "WELCOME",
@@ -110,10 +110,10 @@ const heroCopy = computed(() => {
     };
   }
   return {
-    kicker: "历代旧友 • 系列档案",
+    kicker: "LEGACY FRIENDS • SERIES ARCHIVE",
     title: "非常驻 NPC 档案",
     copy: "从任天堂 64 到任天堂 3DS，回顾这些角色曾经经营店铺、主持活动与提供服务的旧日身影；其中 15 位可通过联动卡片短暂重逢，并可在快乐家乐园取得照片",
-    postmark: "档案",
+    postmark: "ARCHIVE",
     cards: ["Blanca", "Farley", "Serena"].map((nameEn) =>
       archiveNpcs.find((row) => row.nameEn === nameEn),
     ),
