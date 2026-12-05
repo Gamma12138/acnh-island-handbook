@@ -601,23 +601,23 @@
       "id": "facilities-dlc",
       "title": "设施与 DLC",
       "eyebrow": "RESORT & PARADISE PLANNING",
-      "summary": "度假酒店与快乐家乐园的长期委托",
+      "summary": "度假旅馆与快乐家乐园的长期委托",
       "requests": [
         {
           "id": "hotel-rooms",
-          "title": "布置度假酒店客房",
+          "title": "布置度假旅馆客房",
           "npcIds": ["npc-kpm", "npc-kps"],
-          "trigger": "解锁度假酒店并与前台交谈",
-          "reward": "酒店券、客房解锁与每日出航机会",
-          "steps": ["从前台选择客房并阅读主题要求", "使用现有家具完成布置并拍摄验收", "完成 8 间客房与贵宾房后，每天可用 100 张酒店券额外出航一次"]
+          "trigger": "解锁度假旅馆并与前台交谈",
+          "reward": "旅馆优惠券、客房解锁与每日出航机会",
+          "steps": ["从前台选择客房并阅读主题要求", "使用现有家具完成布置并拍摄验收", "完成 8 间客房与贵宾房后，每天可用 100 张旅馆优惠券额外出航一次"]
         },
         {
           "id": "hotel-orders",
-          "title": "酒店 DIY 订单",
+          "title": "旅馆 DIY 订单",
           "npcIds": ["npc-kpp"],
-          "trigger": "酒店开放后检查码头收货箱",
-          "reward": "酒店券与酒店限定兑换",
-          "steps": ["在码头 DIY 收货箱或 DIY 应用查看订单要求的物品与数量", "自行准备材料并制作", "把成品送入收货箱，由航平送往岛外并领取酒店券"]
+          "trigger": "旅馆开放后检查码头收货箱",
+          "reward": "旅馆优惠券与旅馆限定兑换",
+          "steps": ["在码头 DIY 收货箱或 DIY 应用查看订单要求的物品与数量", "自行准备材料并制作", "把成品送入收货箱，由航平送往岛外并领取旅馆优惠券"]
         },
         {
           "id": "paradise-villa",
@@ -660,7 +660,7 @@
       "url": "https://nookipedia.com/wiki/Request"
     },
     {
-      "label": "Nookipedia：度假酒店",
+      "label": "Nookipedia：度假旅馆",
       "url": "https://nookipedia.com/wiki/Resort_Hotel"
     },
     {

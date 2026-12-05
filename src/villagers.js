@@ -466,7 +466,7 @@ function facilityIcon(row) {
   ) {
     return "nooks-cranny";
   }
-  if (location.includes("酒店")) return "hotel";
+  if (location.includes("旅馆")) return "hotel";
   if (location.includes("机场")) return "airport";
   if (
     location.includes("服务处") ||
