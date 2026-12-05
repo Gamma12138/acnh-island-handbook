@@ -25,6 +25,7 @@ const state = {
   b: "seed:white",
 };
 const app = document.querySelector("#app");
+const museumViews = new Set(["art", "museum", "fossils"]);
 const img = (sp, c, cls = "") =>
   `<img class="${cls}" src="${assets}flowers/${sp}-${c}.webp" alt="" draggable="false">`;
 const art = (file, cls = "") =>
@@ -53,8 +54,23 @@ function hero() {
 }
 function header() {
   return `<header><div class="header-inner"><a class="brand" href="#routes" data-home><span class="brandmark">${icon("leaf", 29)}</span><span>动森岛屿手册<small>ISLAND HANDBOOK</small></span></a>
-  <nav aria-label="主导航"><a href="#routes" ${["routes", "calculator"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("sprout", 17)}花卉培育</a><a href="#art" ${state.view === "art" ? 'aria-current="page"' : ""}>${icon("art",17)}艺术品</a><a href="#museum" ${state.view === "museum" ? 'aria-current="page"' : ""}>${icon("book",17)}生物图鉴</a><a href="#fossils" ${state.view === "fossils" ? 'aria-current="page"' : ""}>${icon("fossil",17)}化石</a><a href="#islanders" ${["islanders", "npcArchive"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("users",17)}岛民与 NPC</a><a href="#songs" ${state.view === "songs" ? 'aria-current="page"' : ""}>${icon("music",17)}K.K. 唱片</a></nav>
-  ${state.view === "songs" ? `<button data-music-backup class="help">${icon("music", 16)}<span>唱片存档</span></button>` : ["islanders", "npcArchive"].includes(state.view) ? `<button data-villager-backup class="help">${icon("users", 16)}<span>岛民存档</span></button>` : ["museum", "art", "fossils"].includes(state.view) ? `<button data-backup class="help">${icon("museum", 16)}<span>博物馆存档</span></button>` : `<button data-guide class="help">${icon("book", 16)}<span>培育指南</span></button>`}</div></header>`;
+  <nav aria-label="主导航"><a href="#routes" ${["routes", "calculator"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("sprout", 17)}花卉培育</a><a href="#art" ${museumViews.has(state.view) ? 'aria-current="page"' : ""}>${icon("museum",17)}博物馆收集</a><a href="#islanders" ${["islanders", "npcArchive"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("users",17)}岛民与 NPC</a><a href="#songs" ${state.view === "songs" ? 'aria-current="page"' : ""}>${icon("music",17)}K.K. 唱片</a></nav>
+  ${state.view === "songs" ? `<button data-music-backup class="help">${icon("music", 16)}<span>唱片存档</span></button>` : ["islanders", "npcArchive"].includes(state.view) ? `<button data-villager-backup class="help">${icon("users", 16)}<span>岛民存档</span></button>` : museumViews.has(state.view) ? `<button data-backup class="help">${icon("museum", 16)}<span>博物馆存档</span></button>` : `<button data-guide class="help">${icon("book", 16)}<span>培育指南</span></button>`}</div></header>`;
+}
+function museumTabs() {
+  const tabs = [
+    ["art", "艺术品", "art"],
+    ["museum", "生物图鉴", "book"],
+    ["fossils", "化石", "fossil"],
+  ];
+  const activeIndex = tabs.findIndex(([view]) => state.view === view);
+  return `<div class="museum-tabs" role="tablist" aria-label="博物馆收集" style="--tab-index:${activeIndex}">
+    <span class="tab-indicator" aria-hidden="true"></span>${tabs
+    .map(([view, label, iconName]) => {
+      const active = state.view === view;
+      return `<a role="tab" href="#${view}" aria-selected="${active}" ${active ? 'aria-current="page"' : ""}>${icon(iconName, 17)}<span>${label}</span></a>`;
+    })
+    .join("")}</div>`;
 }
 function selection() {
   const { sp, target, view } = state;
@@ -238,7 +254,18 @@ function guide() {
 <details class="guide-topic"><summary>读懂概率<i class="chevron"></i></summary><div><p>路线给出一次成功杂交的结果分布。每天是否长出新花还受浇水等条件影响。计算器默认按普通杂交计算，金玫瑰的特殊条件请看金色路线。</p></div></details>
     <div class="references"><a href="https://aiterusawato.github.io/satogu/acnh/flowers/advanced.html" target="_blank" rel="noreferrer">花卉繁殖研究 ↗</a><a href="https://yuexr.github.io/acnh/bluerose.html" target="_blank" rel="noreferrer">蓝玫瑰路线来源 ↗</a></div></dialog>`;
 }
-function render(focus) {
+const secondaryTabs = ".museum-tabs, .event-subtabs";
+let renderedPage;
+
+function render(focus, restoreTabFocus = false) {
+  const page = state.view === "islanders" ? state.islanderTab : state.view;
+  const pageChanged = renderedPage !== undefined && renderedPage !== page;
+  const oldTabs = pageChanged && app.querySelector(secondaryTabs);
+  const oldIndicator = oldTabs && oldTabs.querySelector(".tab-indicator");
+  const oldPosition = oldIndicator?.offsetWidth
+    ? new DOMMatrixReadOnly(getComputedStyle(oldIndicator).transform).m41 /
+      (oldTabs.clientWidth / 3)
+    : null;
   const islanderTitle = {
     villagers: "岛民图鉴",
     npcs: "固定 NPC 图鉴",
@@ -264,7 +291,7 @@ function render(focus) {
         : hero() + selection() + (state.view === "routes" ? routes() : calculator());
   app.innerHTML =
     header() +
-    `<main>${content}</main><footer><span>${icon("leaf", 15)}动森岛屿手册</span><small>游戏素材 © Nintendo · 玩家制作</small></footer>` +
+    `<main>${museumViews.has(state.view) ? museumTabs() : ""}${content}</main><footer><span>${icon("leaf", 15)}动森岛屿手册</span><small>游戏素材 © Nintendo · 玩家制作</small></footer>` +
     (["museum", "art", "fossils", "islanders", "npcArchive", "songs"].includes(state.view) ? "" : guide());
   if (state.view === "museum") mountMuseum();
   if (state.view === "art") mountArt();
@@ -272,6 +299,23 @@ function render(focus) {
   if (state.view === "islanders") mountVillagers(state.islanderTab, state.npcFocus);
   if (state.view === "npcArchive") mountVillagers("archive");
   if (state.view === "songs") mountMusic();
+  const tabs = app.querySelector(secondaryTabs);
+  if (pageChanged) {
+    const sections = state.view === "islanders"
+      ? app.querySelectorAll("#islanders > :not(dialog, .character-hero, .event-guide-shell), .character-hero-copy, .character-hero-art, #event-guide-content")
+      : app.querySelectorAll("main > :not(.museum-tabs, dialog)");
+    for (const section of sections) section.classList.add("view-enter");
+
+    if (tabs && oldPosition !== null && tabs.className === oldTabs.className) {
+      const indicator = tabs.querySelector(".tab-indicator");
+      indicator.style.setProperty("--previous-tab-index", oldPosition);
+      indicator.classList.add("is-sliding");
+    }
+  }
+  renderedPage = page;
+  if (restoreTabFocus) {
+    tabs?.querySelector('[aria-current="page"]')?.focus({ preventScroll: true });
+  }
   if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
 }
 function viewFromHash() {
@@ -300,6 +344,18 @@ function showView(view, scroll = false) {
 app.addEventListener("click", (e) => {
   const el = e.target.closest("button,a");
   if (!el) return;
+  if (el.matches('a[role="tab"]') && el.closest(secondaryTabs)) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (el.hash === location.hash) return;
+    history.pushState(null, "", el.hash);
+    state.view = viewFromHash();
+    render(undefined, true);
+    return;
+  }
+  if (el.matches('[aria-expanded="true"][aria-controls]')) {
+    document.getElementById(el.getAttribute("aria-controls"))?.classList.add("detail-enter");
+  }
   if (el.hasAttribute("data-music-backup")) return app.querySelector("#music-backup")?.showModal();
   if (el.hasAttribute("data-villager-backup")) return app.querySelector("#villager-backup")?.showModal();
   if (el.hasAttribute("data-backup")) return app.querySelector("#museum-backup").showModal();
@@ -343,6 +399,49 @@ app.addEventListener("change", (e) => {
     render('[data-parent="' + side + '"]');
   }
 });
+
+// These controls are replaced when their lists render, so carry over their previous colors.
+const progressControl = "[data-art-donate], [data-fossil-donate], [data-donate], [data-progress-track], [data-own-song]";
+const progressPaint = ".artifact-donation, .fossil-donation span, .donation-mark, .song-check";
+const rebuiltFilter = "[data-event-month-filter], [data-event-type-filter], [data-birthday-month], [data-target]";
+
+function animateRebuiltControl(control, paint, findReplacement) {
+  if (!paint || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const { backgroundColor, color, borderColor } = getComputedStyle(paint);
+  requestAnimationFrame(() => {
+    if (control.isConnected) return;
+    const replacement = findReplacement();
+    if (!replacement) return;
+    replacement.style.setProperty("--previous-background", backgroundColor);
+    replacement.style.setProperty("--previous-color", color);
+    replacement.style.setProperty("--previous-border", borderColor);
+    replacement.classList.add("state-feedback");
+  });
+}
+
+app.addEventListener("change", (event) => {
+  const input = event.target;
+  if (!input.matches(progressControl)) return;
+  const label = input.closest("label");
+  const selector = `input[aria-label="${CSS.escape(input.getAttribute("aria-label"))}"]`;
+  animateRebuiltControl(input, label.querySelector(progressPaint) ?? label, () => {
+    const replacement = app.querySelector(selector);
+    if (replacement?.checked !== input.checked) return;
+    const nextLabel = replacement.closest("label");
+    return nextLabel.querySelector(progressPaint) ?? nextLabel;
+  });
+}, { capture: true });
+
+app.addEventListener("click", (event) => {
+  const button = event.target.closest(rebuiltFilter);
+  if (!button || button.getAttribute("aria-pressed") === "true") return;
+  const selector = [...button.attributes]
+    .filter(({ name }) => name.startsWith("data-"))
+    .map(({ name, value }) => `[${name}="${CSS.escape(value)}"]`)
+    .join("");
+  animateRebuiltControl(button, button, () => app.querySelector(`${selector}[aria-pressed="true"]`));
+}, { capture: true });
+
 app.addEventListener("click", (e) => {
   if (
     e.target.tagName === "DIALOG" &&

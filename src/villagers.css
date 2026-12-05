@@ -581,22 +581,30 @@
 }
 
 .event-subtabs {
-  display: inline-flex;
-  gap: 5px;
-  padding: 5px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid #d4d6c3;
-  border-radius: 13px 11px 14px 10px;
+  border-radius: 13px;
   background: #edeedd;
   box-shadow: 0 5px 14px #314c3512;
 }
 
 .event-subtabs a {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
+  min-width: 0;
   align-items: center;
+  justify-content: center;
   gap: 7px;
   min-height: 40px;
   padding: 8px 13px;
-  border-radius: 9px 8px 10px 7px;
+  border-radius: 0;
   color: #52624f;
   font-size: 13px;
   font-weight: 850;
@@ -612,11 +620,9 @@
 }
 
 .event-subtabs a[aria-current="page"] {
-  background: #fffdf4;
+  background: transparent;
   color: #294f3a;
-  box-shadow:
-    0 2px 7px #334b3417,
-    inset 0 -2px 0 #86a074;
+  box-shadow: none;
 }
 
 .event-subtabs a[aria-current="page"] small {
@@ -3134,11 +3140,10 @@
   }
 
   .event-subtabs {
-    display: flex;
+    display: grid;
   }
 
   .event-subtabs a {
-    flex: 1;
     justify-content: center;
   }
 

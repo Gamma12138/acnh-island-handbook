@@ -85,7 +85,7 @@ export function fossilPage() {
   return `<section id="fossils" aria-labelledby="fossil-title">
     <div class="fossil-hero">
       <div class="fossil-hero-copy">
-        <span class="fossil-kicker">MUSEUM PALEONTOLOGY WING</span>
+        <span class="hero-kicker">MUSEUM PALEONTOLOGY WING</span>
         <h1 id="fossil-title">化石收藏</h1>
         <p>鉴定岛上的化石，把远古生命的线索补进博物馆</p>
         <div class="fossil-progress"><span>化石馆藏</span><strong id="fossil-hero-progress">已捐赠 ${countFossils(save)} / ${fossils.length}</strong></div>

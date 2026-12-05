@@ -8,6 +8,12 @@
   --ink: #324c3b;
   --line: #dcded0;
   --soft: #f4f5e9;
+  --motion-page: 240ms;
+  --motion-slide: 220ms;
+  --motion-dialog: 180ms;
+  --motion-detail: 160ms;
+  --motion-feedback: 120ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 * {
   box-sizing: border-box;
@@ -141,6 +147,98 @@ nav a[aria-current]:after {
   bottom: 0;
   left: 0;
   right: 0;
+}
+.museum-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  gap: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #d4d8c4;
+  border-radius: 13px;
+  background: #eef0e1;
+  box-shadow: 0 5px 14px #314c3512;
+}
+.tab-indicator {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto 0 0;
+  width: calc(100% / 3);
+  background: #fffdf4;
+  transform: translateX(calc(var(--tab-index) * 100%));
+  pointer-events: none;
+}
+.tab-indicator.is-sliding {
+  animation: tab-slide var(--motion-slide) var(--motion-ease);
+}
+@keyframes tab-slide {
+  from { transform: translateX(calc(var(--previous-tab-index) * 100%)); }
+}
+.museum-tabs a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 0;
+  color: #52624f;
+  font-size: 13px;
+  font-weight: 850;
+  text-decoration: none;
+}
+.museum-tabs a[aria-current="page"] {
+  background: transparent;
+  color: #294f3a;
+  box-shadow: none;
+}
+.view-enter {
+  animation: view-enter var(--motion-page) var(--motion-ease);
+}
+@keyframes view-enter {
+  from {
+    opacity: 0.8;
+    transform: translateY(4px);
+  }
+}
+.detail-enter:not([hidden]),
+.request-card[open] > .request-card-body,
+.formula[open] > .formula-sheet {
+  animation: content-fade var(--motion-detail) var(--motion-ease);
+}
+:is(.request-card, .formula) .chevron,
+:is(.artifact-toolbar, .critter-tools) [aria-expanded] svg,
+.character-detail-toggle svg {
+  transition: transform var(--motion-detail) var(--motion-ease);
+}
+dialog[open],
+dialog[open]::backdrop {
+  animation: content-fade var(--motion-dialog) var(--motion-ease);
+}
+@keyframes content-fade {
+  from { opacity: 0; }
+}
+:is(.art-kinds, .catalog-kinds) button[aria-pressed],
+:is(.art-status, .catalog-status, .fossil-status, .music-status),
+.character-status[data-status],
+main button[data-target] {
+  transition: background-color var(--motion-feedback) ease-out,
+    color var(--motion-feedback) ease-out, border-color var(--motion-feedback) ease-out;
+}
+.state-feedback {
+  animation: state-feedback var(--motion-feedback) ease-out;
+}
+@keyframes state-feedback {
+  from {
+    background-color: var(--previous-background);
+    color: var(--previous-color);
+    border-color: var(--previous-border);
+  }
 }
 .help {
   margin-left: auto;
@@ -976,6 +1074,10 @@ dialog h3 {
     padding: 10px 0;
     font-size: 14px;
   }
+  .museum-tabs {
+    display: grid;
+    width: 100%;
+  }
   main {
     padding-top: 16px;
   }
@@ -988,6 +1090,14 @@ dialog h3 {
   }
   .hero h1 {
     font-size: 34px;
+  }
+  .museum-tabs a {
+    gap: 5px;
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+  .museum-tabs a svg {
+    display: none;
   }
   .hero-copy p {
     font-size: 14px;
@@ -1215,7 +1325,11 @@ dialog h3 {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after,
+  dialog::backdrop {
+    animation: none !important;
     transition: none !important;
   }
 }
