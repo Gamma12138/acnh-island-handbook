@@ -140,8 +140,8 @@ const statusCopy = computed(() =>
           loading="lazy"
           decoding="async"
         />
-        <figcaption>
-          <span v-html="icon('book', 14)" />{{ canTrack && photo ? "照片已归档" : "旧日档案" }}
+        <figcaption v-if="photo">
+          <span v-html="icon('camera', 14)" />照片已归档
         </figcaption>
       </figure>
       <section class="archive-detail-copy">
