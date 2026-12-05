@@ -993,15 +993,13 @@
   padding: 11px 9px 14px 22px;
   border-top: 1px dashed #ccd2bd;
   background:
-    linear-gradient(90deg, #efe4bb 0 3px, transparent 3px) 6px 0 / 3px 100%
+    linear-gradient(90deg, #efe4bb 0 3px, transparent 3px) 1px 0 / 3px 100%
       no-repeat;
 }
 
 .festival-tips-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
 }
 
 .festival-tips h4 {
@@ -1015,11 +1013,6 @@
 
 .festival-tips h4 svg {
   color: #9b8448;
-}
-
-.festival-tips-head > span {
-  color: #62583a;
-  font: 800 11px/1 "Courier Prime", "Courier New", monospace;
 }
 
 .festival-tips ul {
