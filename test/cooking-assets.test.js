@@ -109,7 +109,7 @@ test("料理食材使用游戏内中文名称", () => {
     "blue marlin": "旗鱼",
     "horse mackerel": "竹荚鱼",
     scallop: "虾夷扇贝",
-    seaweed: "海苔",
+    seaweed: "裙带菜",
     "tiger prawn": "斑节虾",
   })) {
     assert.equal(ingredientNames.get(nameEn), nameZh);
@@ -126,4 +126,26 @@ test("料理与全部食材均保存为本地 WebP", () => {
     assert.ok(existsSync(file), `素材不存在：${entry.image}`);
     assert.equal(readFileSync(file).subarray(8, 12).toString(), "WEBP");
   }
+});
+
+test("料理页局部导航不会被主导航路由拦截", () => {
+  const mainSource = readFileSync(path.join(root, "src", "main.js"), "utf8");
+  assert.match(
+    mainSource,
+    /el\.hasAttribute\("data-home"\) \|\| el\.closest\("header nav"\)/,
+  );
+  assert.doesNotMatch(
+    mainSource,
+    /el\.hasAttribute\("data-home"\) \|\| el\.closest\("nav"\)/,
+  );
+});
+
+test("站点头尾样式不会污染页面内部结构", () => {
+  const mainSource = readFileSync(path.join(root, "src", "main.js"), "utf8");
+  const styleSource = readFileSync(path.join(root, "src", "style.css"), "utf8");
+  assert.match(styleSource, /\.site-header\s*\{/);
+  assert.match(mainSource, /<footer class="site-footer">/);
+  assert.match(styleSource, /\.site-footer\s*\{/);
+  assert.doesNotMatch(styleSource, /^header\s*\{/m);
+  assert.doesNotMatch(styleSource, /^footer\s*\{/m);
 });

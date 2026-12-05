@@ -60,9 +60,9 @@ function hero() {
     <div class="hero-stamp">${icon("sprout", 32)}</div></div></section>`;
 }
 function header() {
-  return `<header><div class="header-inner"><a class="brand" href="#routes" data-home><span class="brandmark">${icon("leaf", 29)}</span><span>动森岛屿手册<small>ISLAND HANDBOOK</small></span></a>
+  return `<header class="site-header"><div class="header-inner"><a class="brand" href="#routes" data-home><span class="brandmark">${icon("leaf", 29)}</span><span>动森岛屿手册<small>ISLAND HANDBOOK</small></span></a>
   <nav aria-label="主导航"><a href="#routes" ${["routes", "calculator"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("sprout", 17)}花卉培育</a><a href="#art" ${museumViews.has(state.view) ? 'aria-current="page"' : ""}>${icon("museum",17)}博物馆收集</a><a href="#islanders" ${["islanders", "npcArchive"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("users",17)}岛民与 NPC</a><a href="#songs" ${state.view === "songs" ? 'aria-current="page"' : ""}>${icon("music",17)}K.K. 唱片</a><a href="#cooking" ${["cooking", "cookingIngredients"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("food",17)}料理</a></nav>
-  ${state.view === "songs" ? `<button data-music-backup class="help">${icon("music", 16)}<span>唱片存档</span></button>` : state.view === "cooking" ? `<a href="#cooking/ingredients" class="help">${icon("leaf", 16)}<span>食材图鉴</span></a>` : state.view === "cookingIngredients" ? `<a href="#cooking" class="help">${icon("food", 16)}<span>返回料理</span></a>` : ["islanders", "npcArchive"].includes(state.view) ? `<button data-villager-backup class="help">${icon("users", 16)}<span>岛民存档</span></button>` : museumViews.has(state.view) ? `<button data-backup class="help">${icon("museum", 16)}<span>博物馆存档</span></button>` : `<button data-guide class="help">${icon("book", 16)}<span>培育指南</span></button>`}</div></header>`;
+  ${state.view === "songs" ? `<button data-music-backup class="help">${icon("music", 16)}<span>唱片存档</span></button>` : ["cooking", "cookingIngredients"].includes(state.view) ? "" : ["islanders", "npcArchive"].includes(state.view) ? `<button data-villager-backup class="help">${icon("users", 16)}<span>岛民存档</span></button>` : museumViews.has(state.view) ? `<button data-backup class="help">${icon("museum", 16)}<span>博物馆存档</span></button>` : `<button data-guide class="help">${icon("book", 16)}<span>培育指南</span></button>`}</div></header>`;
 }
 function museumTabs() {
   const tabs = [
@@ -269,7 +269,7 @@ function pageFrame(view, content, loading = false) {
   return (
     header() +
     `<main${loading ? ' aria-busy="true"' : ""}>${museumViews.has(view) ? museumTabs() : ""}${content}</main>` +
-    `<footer><span>${icon("leaf", 15)}动森岛屿手册</span><small>游戏素材 © Nintendo · 玩家制作</small></footer>` +
+    `<footer class="site-footer"><span>${icon("leaf", 15)}动森岛屿手册</span><small>游戏素材 © Nintendo · 玩家制作</small></footer>` +
     (["routes", "calculator"].includes(view) && !loading ? guide() : "")
   );
 }
@@ -434,7 +434,7 @@ app.addEventListener("click", (e) => {
   if (el.hasAttribute("data-guide"))
     return app.querySelector("dialog").showModal();
   if (el.hasAttribute("data-dismiss")) return el.closest("dialog").close();
-  if (el.hasAttribute("data-home") || el.closest("nav")) {
+  if (el.hasAttribute("data-home") || el.closest("header nav")) {
     e.preventDefault();
     void showView(el.hash.slice(1));
     window.scrollTo(0, 0);

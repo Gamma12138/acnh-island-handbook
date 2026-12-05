@@ -2823,7 +2823,7 @@
       "ingredients": [
         {
           "nameEn": "seaweed",
-          "nameZh": "海苔",
+          "nameZh": "裙带菜",
           "quantity": 2
         }
       ]
@@ -3598,7 +3598,7 @@
       "id": "sea-creature-2620",
       "internalId": 2620,
       "nameEn": "seaweed",
-      "nameZh": "海苔",
+      "nameZh": "裙带菜",
       "category": "plant",
       "recipeCount": 1,
       "image": "assets/cooking/ingredients/2620-seaweed.webp"
@@ -3879,7 +3879,7 @@
       "id": "sea-creature-2620",
       "internalId": 2620,
       "nameEn": "seaweed",
-      "nameZh": "海苔",
+      "nameZh": "裙带菜",
       "category": "plant",
       "recipeCount": 1,
       "image": "assets/cooking/ingredients/2620-seaweed.webp"

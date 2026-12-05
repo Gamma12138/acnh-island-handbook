@@ -17,6 +17,68 @@ const ingredientCategoryLabels = {
   seafood: "海鲜食材",
   pantry: "基础加工",
 };
+const ingredientAtlasCategories = [
+  {
+    id: "plant",
+    label: ingredientCategoryLabels.plant,
+    names: [
+      "apple",
+      "cherry",
+      "coconut",
+      "orange",
+      "peach",
+      "pear",
+      "green pumpkin",
+      "orange pumpkin",
+      "white pumpkin",
+      "yellow pumpkin",
+      "flat mushroom",
+      "rare mushroom",
+      "round mushroom",
+      "skinny mushroom",
+      "carrot",
+      "potato",
+      "sugarcane",
+      "tomato",
+      "wheat",
+      "10 turnips",
+      "bamboo shoot",
+      "clump of weeds",
+      "seaweed",
+    ],
+  },
+  {
+    id: "seafood",
+    label: ingredientCategoryLabels.seafood,
+    names: [
+      "salmon",
+      "anchovy",
+      "barred knifejaw",
+      "blue marlin",
+      "dab",
+      "horse mackerel",
+      "olive flounder",
+      "red snapper",
+      "sea bass",
+      "scallop",
+      "squid",
+      "sweet shrimp",
+      "tiger prawn",
+      "manila clam",
+    ],
+  },
+  {
+    id: "pantry",
+    label: ingredientCategoryLabels.pantry,
+    names: [
+      "brown sugar",
+      "sugar",
+      "flour",
+      "whole-wheat flour",
+      "tomato puree",
+    ],
+  },
+];
 const sortLabels = {
   name: "中文名",
   ingredients: "食材数量",
@@ -28,6 +90,7 @@ const filters = {
   ingredient: "all",
   sort: "name",
 };
+const categoryOrder = ["all", "savory", "sweet"];
 
 const escapeHtml = (value) =>
   String(value).replace(
@@ -83,12 +146,12 @@ function matchingRecipes() {
   });
 }
 
-function heroDish(nameEn, label, index) {
+function heroDish(nameEn, index) {
   const recipe = recipes.find((row) => row.nameEn === nameEn);
   if (!recipe) return "";
   return `<figure class="cooking-hero-dish p${index}">
     <img src="${imageUrl(recipe.image)}" alt="" width="256" height="256" decoding="async">
-    <figcaption><small>${escapeHtml(label)}</small><strong>${escapeHtml(recipe.nameZh)}</strong></figcaption>
+    <figcaption><strong>${escapeHtml(recipe.nameZh)}</strong></figcaption>
   </figure>`;
 }
 
@@ -155,29 +218,32 @@ function controls() {
         </select>
       </label>
     </div>
-    <div class="cooking-category-row" role="group" aria-label="料理类别">
-      ${categoryButton("all", "全部料理", "food", recipes.length)}
-      ${categoryButton("savory", "咸味料理", "food", cooking.counts.savory)}
-      ${categoryButton("sweet", "甜味料理", "cake", cooking.counts.sweet)}
-    </div>
   </section>`;
+}
+
+function categoryTabs() {
+  const activeIndex = Math.max(0, categoryOrder.indexOf(filters.category));
+  return `<div class="cooking-category-tabs" role="group" aria-label="料理类别" style="--category-index:${activeIndex}">
+    <span class="cooking-category-indicator" aria-hidden="true"></span>
+    ${categoryButton("all", "全部", "food", recipes.length)}
+    ${categoryButton("savory", "咸味", "food", cooking.counts.savory)}
+    ${categoryButton("sweet", "甜味", "cake", cooking.counts.sweet)}
+  </div>`;
 }
 
 function ingredientChips(recipe) {
   return recipe.ingredients
     .map(
       (ingredient) =>
-        `<span><i aria-hidden="true"></i>${escapeHtml(ingredient.nameZh)}<small>×${ingredient.quantity}</small></span>`,
+        `<span><i aria-hidden="true"></i><b>${escapeHtml(ingredient.nameZh)}</b><small>×${ingredient.quantity}</small></span>`,
     )
     .join("");
 }
 
 function recipeCard(recipe) {
-  const category = categoryLabels[recipe.category];
   return `<article class="cooking-card category-${escapeHtml(recipe.category)}">
     <figure class="cooking-card-art">
       <img src="${imageUrl(recipe.image)}" alt="${escapeHtml(recipe.nameZh)}料理图" width="256" height="256" loading="lazy" decoding="async">
-      <figcaption>${icon(recipe.category === "sweet" ? "cake" : "food", 14)}${category}</figcaption>
     </figure>
     <div class="cooking-card-copy">
       <header>
@@ -185,8 +251,9 @@ function recipeCard(recipe) {
         <small lang="en">${escapeHtml(recipe.nameEn)}</small>
       </header>
       <div class="cooking-ingredients" aria-label="${escapeHtml(recipe.nameZh)}食材">${ingredientChips(recipe)}</div>
-      <footer>
-        <span>售价 <strong>${recipe.sell}</strong> 铃钱</span>
+      <footer class="cooking-card-foot">
+        <span>售出</span>
+        <span>${icon("bells", 14)}<strong>${recipe.sell}</strong> 铃钱</span>
       </footer>
     </div>
   </article>`;
@@ -208,9 +275,23 @@ function updateResults() {
   const rows = matchingRecipes();
   const results = document.querySelector("#cooking-results");
   const count = document.querySelector("#cooking-result-count");
+  const title = document.querySelector("#cooking-result-title");
+  const categoryTabsElement = document.querySelector(".cooking-category-tabs");
   if (!results || !count) return;
   results.innerHTML = resultsMarkup(rows);
-  count.textContent = `找到 ${rows.length} 道料理`;
+  count.textContent = `${rows.length} 道料理`;
+  if (title) {
+    title.textContent =
+      filters.category === "sweet"
+        ? "甜味料理"
+        : filters.category === "savory"
+          ? "咸味料理"
+          : "全部料理";
+  }
+  if (categoryTabsElement) {
+    const activeIndex = Math.max(0, categoryOrder.indexOf(filters.category));
+    categoryTabsElement.style.setProperty("--category-index", String(activeIndex));
+  }
   for (const button of document.querySelectorAll("[data-cooking-category]")) {
     button.setAttribute(
       "aria-pressed",
@@ -277,14 +358,14 @@ function filterIngredientOptions(root, query) {
 }
 
 function ingredientAtlasGroups() {
-  return ["plant", "seafood", "pantry"]
-    .map((category) => {
-      const rows = ingredients.filter(
-        (ingredient) => ingredient.category === category,
-      );
-      return `<section class="cooking-ingredient-group" aria-labelledby="cooking-ingredient-${category}">
+  return ingredientAtlasCategories
+    .map((group) => {
+      const rows = group.names
+        .map((nameEn) => ingredientByName.get(nameEn))
+        .filter(Boolean);
+      return `<section class="cooking-ingredient-group" aria-labelledby="cooking-ingredient-${group.id}">
         <header>
-          <h3 id="cooking-ingredient-${category}">${ingredientCategoryLabels[category]}</h3>
+          <h3 id="cooking-ingredient-${group.id}">${group.label}</h3>
           <span>${rows.length} 种</span>
         </header>
         <div class="cooking-ingredient-grid">
@@ -315,11 +396,9 @@ function ingredientAtlasSection() {
   return `<section class="cooking-ingredient-section" aria-labelledby="cooking-ingredient-title">
     <header>
       <div>
-        <span>${icon("sprout", 16)}INGREDIENT ATLAS</span>
-        <h1 id="cooking-ingredient-title">料理食材图鉴</h1>
-        <p>收录配方实际使用的 ${cooking.counts.ingredients} 种食材，按植物原料、海鲜食材与基础加工分类。每项都使用本机保存的 WebP 素材</p>
+        <h1 id="cooking-ingredient-title">食材图鉴</h1>
+        <p>${cooking.counts.ingredients} 种配方食材，按用途分组查找</p>
       </div>
-      <strong>${cooking.counts.ingredients}</strong>
     </header>
     <div class="cooking-ingredient-groups">${ingredientAtlasGroups()}</div>
   </section>`;
@@ -329,38 +408,29 @@ export function cookingPage() {
   return `<section id="cooking" data-cooking-page aria-labelledby="cooking-title">
     <header class="cooking-hero">
       <div class="cooking-hero-copy">
-        <span class="cooking-kicker">ISLAND KITCHEN • 141 RECIPES</span>
         <h1 id="cooking-title">料理图鉴</h1>
-        <p>按菜名或食材查找 2.0 版本加入的全部料理，先把需要的原料和小岛能稳定取得的作物凑齐</p>
-        <div class="cooking-hero-stats">
-          <span>${icon("food", 16)}${cooking.counts.recipes} 道料理</span>
-          <span>${icon("food", 16)}${cooking.counts.savory} 道咸味</span>
-          <span>${icon("cake", 16)}${cooking.counts.sweet} 道甜味</span>
-          <span>${icon("leaf", 16)}${cooking.counts.ingredients} 种食材</span>
-        </div>
+        <p>收录 2.0 版本新增的 ${cooking.counts.recipes} 道料理，按名称、食材与甜咸类别快速定位配方</p>
       </div>
       <div class="cooking-hero-art" aria-hidden="true">
-        <span class="cooking-hero-postmark">KITCHEN NOTES</span>
-        ${heroDish("apple pie", "FRUIT", 1)}
-        ${heroDish("mushroom potage", "SOUP", 2)}
-        ${heroDish("tomato curry", "HEARTY", 3)}
-        ${heroDish("fruit pizza", "SWEET", 4)}
-        ${heroDish("pumpkin bagel sandwich", "SAVORY", 5)}
+        ${heroDish("apple pie", 1)}
+        ${heroDish("mushroom potage", 2)}
+        ${heroDish("tomato curry", 3)}
+        ${heroDish("fruit pizza", 4)}
+        ${heroDish("pumpkin bagel sandwich", 5)}
       </div>
     </header>
-    ${cookingTabs("cooking")}
+    <div class="cooking-content-bar">
+      ${cookingTabs("cooking")}
+      ${categoryTabs()}
+    </div>
     ${controls()}
     <div class="cooking-result-head">
-      <div>
-        <span>${icon("book", 16)}RECIPE INDEX</span>
-        <h2>全部料理</h2>
-      </div>
+      <h2 id="cooking-result-title">全部料理</h2>
       <p id="cooking-result-count" role="status" aria-live="polite"></p>
     </div>
     <div id="cooking-results"></div>
     <footer class="cooking-source">
-      <p>料理数量、中文名、食材与售价根据游戏数据整理。图片已统一转换为本地 WebP</p>
-      <a href="${escapeHtml(cooking.sources.recipes)}" target="_blank" rel="noreferrer">料理数据来源 ${icon("arrow", 13)}</a>
+      <a href="${escapeHtml(cooking.sources.recipes)}" target="_blank" rel="noreferrer">数据来源 ${icon("arrow", 13)}</a>
     </footer>
   </section>`;
 }
@@ -370,8 +440,7 @@ export function cookingIngredientsPage() {
     ${cookingTabs("ingredients")}
     ${ingredientAtlasSection()}
     <footer class="cooking-source">
-      <p>食材名称、分类与料理用量根据游戏数据整理。图片已统一转换为本地 WebP</p>
-      <a href="#cooking">返回料理图鉴 ${icon("arrow", 13)}</a>
+      <a href="${escapeHtml(cooking.sources.recipes)}" target="_blank" rel="noreferrer">数据来源 ${icon("arrow", 13)}</a>
     </footer>
   </section>`;
 }

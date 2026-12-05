@@ -77,11 +77,11 @@ a svg {
 }
 .header-inner,
 main,
-footer {
+.site-footer {
   width: min(1144px, calc(100% - 80px));
   margin-inline: auto;
 }
-header {
+.site-header {
   background: #fffef7;
   border-bottom: 1px solid #d9dfce;
 }
@@ -966,7 +966,7 @@ dialog p {
 .gene-list code {
   letter-spacing: 2px;
 }
-footer {
+.site-footer {
   padding: 20px 0 28px;
   border-top: 1px solid var(--line);
   display: flex;
@@ -975,12 +975,12 @@ footer {
   color: #445742;
   font-size: 14px;
 }
-footer span {
+.site-footer span {
   display: flex;
   align-items: center;
   gap: 6px;
 }
-footer small {
+.site-footer small {
   font-size: 12px;
 }
 dialog {
@@ -1028,7 +1028,7 @@ dialog h3 {
 @media (max-width: 1000px) {
   .header-inner,
   main,
-  footer {
+  .site-footer {
     width: calc(100% - 44px);
   }
   .header-inner {
@@ -1089,7 +1089,7 @@ dialog h3 {
 @media (max-width: 740px) {
   .header-inner,
   main,
-  footer {
+  .site-footer {
     width: calc(100% - 32px);
   }
   .header-inner {
