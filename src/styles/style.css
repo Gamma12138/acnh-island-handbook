@@ -1611,3 +1611,19 @@ dialog { padding: 0; }
     min-height: 44px;
   }
 }
+
+@media (max-width: 740px) {
+  .targets button,
+  .section-action,
+  .step-foot button,
+  .calc-actions button,
+  .notes button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 740px) {
+  .parent-select .custom-select-trigger {
+    min-height: 44px;
+  }
+}

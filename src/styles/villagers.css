@@ -4439,4 +4439,12 @@
   .birthday-save {
     min-height: 44px;
   }
+
+  .festival-people a,
+  .request-people a,
+  .npc-flow-people a,
+  .event-sources a,
+  .npc-flow-source-links a {
+    min-height: 44px;
+  }
 }
