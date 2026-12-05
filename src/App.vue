@@ -1,5 +1,13 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  shallowRef,
+  watch,
+} from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import "./styles/style.css";
 import "./styles/custom-select.css";
@@ -25,7 +33,9 @@ const islanderLoaders = {
 const page = shallowRef(null);
 const loading = ref(true);
 const failed = ref(false);
+const mainEl = ref(null);
 let loadToken = 0;
+let initialLoad = true;
 
 function loaderFor(currentView, tab) {
   if (currentView === "routes" || currentView === "calculator") {
@@ -66,6 +76,11 @@ async function loadPage() {
     if (token !== loadToken) return;
     page.value = module.default;
     loading.value = false;
+    if (initialLoad) {
+      initialLoad = false;
+    } else {
+      void nextTick(() => mainEl.value?.focus({ preventScroll: true }));
+    }
   } catch (error) {
     console.error("[vue] page failed to load", error);
     if (token !== loadToken) return;
@@ -175,7 +190,7 @@ onBeforeUnmount(() => {
     </div>
   </header>
 
-  <main>
+  <main ref="mainEl" tabindex="-1">
     <div
       v-if="museumViews.has(view)"
       class="museum-tabs"

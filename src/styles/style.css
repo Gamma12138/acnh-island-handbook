@@ -309,6 +309,9 @@ main button[data-target] {
 main {
   padding: 26px 0 38px;
 }
+main:focus {
+  outline: none;
+}
 .hero {
   position: relative;
   isolation: isolate;
