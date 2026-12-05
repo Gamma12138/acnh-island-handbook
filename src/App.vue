@@ -9,7 +9,7 @@ import {
 } from "vue";
 import { RouterLink, RouterView, useRoute } from "vue-router";
 import "./styles/style.css";
-import "./styles/custom-select.css";
+import "./styles/select-menu.css";
 import { icon } from "./utils/icons.js";
 import { router, titleFor } from "./router/index.js";
 
