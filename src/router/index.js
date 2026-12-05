@@ -84,12 +84,23 @@ const routes = [
   },
 ];
 
+const history = createWebHashHistory();
+const createHref = history.createHref.bind(history);
+history.createHref = (to) => createHref(to).replace(/^#\//, "#");
+
 export const router = createRouter({
-  history: createWebHashHistory(),
+  history,
   routes,
   scrollBehavior(to, from, savedPosition) {
     return savedPosition ?? { top: 0 };
   },
+});
+
+router.afterEach(() => {
+  const hash = window.location.hash;
+  if (hash.startsWith("#/")) {
+    window.history.replaceState(window.history.state, "", `#${hash.slice(2)}`);
+  }
 });
 
 export function islanderTitle(tab) {
