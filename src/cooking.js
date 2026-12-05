@@ -417,9 +417,7 @@ function cookingTabs(activeView) {
     ["cooking", "料理食谱", "food", cooking.counts.recipes],
     ["ingredients", "食材图鉴", "leaf", cooking.counts.ingredients],
   ];
-  const activeIndex = tabs.findIndex(([view]) => view === activeView);
-  return `<div class="cooking-tabs" role="tablist" aria-label="料理内容" style="--tab-index:${activeIndex}">
-    <span class="tab-indicator" aria-hidden="true"></span>
+  return `<div class="cooking-tabs" role="tablist" aria-label="料理内容">
     ${tabs
       .map(([view, label, iconName, count]) => {
         const active = view === activeView;
@@ -446,7 +444,7 @@ export function cookingPage() {
     <header class="cooking-hero">
       <div class="cooking-hero-copy">
         <h1 id="cooking-title">料理图鉴</h1>
-        <p>收录 2.0 版本新增的 ${cooking.counts.recipes} 道料理，按名称、食材与甜咸类别快速定位配方</p>
+        <p>循着岛上的四季食材，把 2.0 版本的每一道料理端上餐桌</p>
       </div>
       <div class="cooking-hero-art" aria-hidden="true">
         ${heroDish("apple pie", 1)}
