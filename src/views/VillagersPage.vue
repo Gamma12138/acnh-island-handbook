@@ -100,7 +100,7 @@ const heroCopy = computed(() => {
   }
   if (mode.value === "npcs") {
     return {
-      kicker: "ISLAND SERVICE DIRECTORY",
+      kicker: "岛屿服务名录",
       title: "NPC 图鉴",
       copy: "整理服务处、商店、活动与度假区里的熟悉面孔，记录你遇见过谁",
       postmark: "WELCOME",

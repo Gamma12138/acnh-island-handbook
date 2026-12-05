@@ -20,7 +20,7 @@ const placeholder = computed(() =>
     ? "中文名、英文名或口头禅"
     : props.mode === "archive"
       ? "名字、职责、主机或作品"
-      : "中文名、英文名或职责",
+      : "中文名或职责",
 );
 const statuses = computed(() => [
   {
