@@ -25,10 +25,19 @@ const open = ref(false);
 
 const selectedLabel = computed(
   () =>
-    props.options.find(
+    flatOptions.value.find(
       (option) => String(option.value) === String(props.modelValue),
     )?.label ?? "请选择",
 );
+
+const flatOptions = computed(() => {
+  const flat = [];
+  for (const option of props.options) {
+    if (Array.isArray(option.options)) flat.push(...option.options);
+    else flat.push(option);
+  }
+  return flat;
+});
 
 function optionElements() {
   return [...(optionsEl.value?.querySelectorAll('[role="option"]') ?? [])];
@@ -67,7 +76,7 @@ function position() {
 function focusOption(offset = 0) {
   const options = optionElements();
   if (!options.length) return;
-  const selectedIndex = props.options.findIndex(
+  const selectedIndex = flatOptions.value.findIndex(
     (option) => String(option.value) === String(props.modelValue),
   );
   const index = Math.max(
@@ -199,19 +208,42 @@ onBeforeUnmount(() => {
         role="listbox"
         :aria-label="ariaLabel"
       >
-        <button
-          v-for="option in options"
-          :key="option.value"
-          class="custom-select-option"
-          :class="option.className"
-          type="button"
-          role="option"
-          :aria-selected="String(option.value) === String(modelValue)"
-          @click.stop="choose(option)"
-          @keydown="onOptionKeydown"
-        >
-          {{ option.label }}
-        </button>
+        <template v-for="(option, index) in options" :key="option.value ?? `group-${index}`">
+          <div
+            v-if="Array.isArray(option.options)"
+            class="custom-select-group"
+            role="group"
+            :aria-labelledby="`${menuId}-group-${index}`"
+          >
+            <span class="custom-select-group-label" :id="`${menuId}-group-${index}`">{{ option.label }}</span>
+            <button
+              v-for="child in option.options"
+              :key="child.value"
+              class="custom-select-option"
+              :class="child.className"
+              type="button"
+              role="option"
+              :aria-selected="String(child.value) === String(modelValue)"
+              @click.stop="choose(child)"
+              @keydown="onOptionKeydown"
+            >
+              {{ child.label }}
+            </button>
+          </div>
+          <button
+            v-else
+            :key="option.value"
+            class="custom-select-option"
+            :class="option.className"
+            type="button"
+            role="option"
+            :aria-selected="String(option.value) === String(modelValue)"
+            @click.stop="choose(option)"
+            @keydown="onOptionKeydown"
+          >
+            {{ option.label }}
+          </button>
+        </template>
       </div>
     </div>
   </div>
