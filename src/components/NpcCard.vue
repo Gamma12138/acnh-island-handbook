@@ -118,10 +118,6 @@ const canTrackPhoto = computed(() => photoSources.value.length > 0);
         <span v-html="icon('down', 15)" />
       </button>
     </div>
-    <p class="npc-photo-source" :class="{ 'is-empty': !canTrackPhoto }">
-      <template v-if="canTrackPhoto">照片：{{ photoSources.join("、") }}</template>
-      <template v-else>本作没有可获得的照片</template>
-    </p>
     <div class="character-detail npc-detail" :id="`detail-${row.id}`" :hidden="!open">
       <figure class="npc-photo">
         <img
@@ -136,6 +132,10 @@ const canTrackPhoto = computed(() => photoSources.value.length > 0);
           <span v-html="icon('camera', 14)" />{{ photo ? "照片已归档" : "官方照片素材" }}
         </figcaption>
       </figure>
+      <section v-if="canTrackPhoto" class="npc-photo-source">
+        <small>照片来源</small>
+        <p>{{ photoSources.join("、") }}</p>
+      </section>
       <section class="npc-role-note">
         <span>在这里做什么</span>
         <p>{{ row.description }}</p>

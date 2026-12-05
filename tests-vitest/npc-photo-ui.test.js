@@ -18,8 +18,8 @@ describe("NPC photo availability", () => {
     const wrapper = mountNpc("npc-pge");
 
     expect(wrapper.find('[data-progress-track="photos"]').exists()).toBe(true);
-    expect(wrapper.get(".npc-photo-source").text()).toBe(
-      "照片：傅达（解锁鸽巢）、快乐家乐园",
+    expect(wrapper.get(".npc-photo-source").text()).toContain(
+      "傅达（解锁鸽巢）、快乐家乐园",
     );
   });
 
@@ -27,16 +27,14 @@ describe("NPC photo availability", () => {
     const wrapper = mountNpc("npc-dnk");
 
     expect(wrapper.find('[data-progress-track="photos"]').exists()).toBe(false);
-    expect(wrapper.get(".npc-photo-source").text()).toBe(
-      "本作没有可获得的照片",
-    );
+    expect(wrapper.find(".npc-photo-source").exists()).toBe(false);
   });
 
   it("labels the archive photo source as 快乐家乐园", () => {
     const row = npc("npc-mka");
     const wrapper = mount(ArchiveCard, { props: { row } });
 
-    expect(wrapper.get(".npc-photo-source").text()).toBe("照片：快乐家乐园");
+    expect(wrapper.get(".npc-photo-source").text()).toContain("快乐家乐园");
     expect(wrapper.get(".archive-status").text()).toBe("可短暂重逢");
   });
 });

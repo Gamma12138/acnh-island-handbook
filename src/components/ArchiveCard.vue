@@ -130,9 +130,6 @@ const statusCopy = computed(() =>
         <span v-html="icon('down', 15)" />
       </button>
     </div>
-    <p v-if="canTrack" class="npc-photo-source">
-      照片：{{ photoSources.join("、") }}
-    </p>
     <div class="character-detail npc-detail archive-detail" :id="`detail-${row.id}`" :hidden="!open">
       <figure class="npc-photo">
         <img
@@ -151,6 +148,10 @@ const statusCopy = computed(() =>
         <div class="archive-current-status">
           <small>本作现状</small>
           <p>{{ currentStatusText }}</p>
+        </div>
+        <div v-if="hasPhoto" class="npc-photo-source">
+          <small>照片来源</small>
+          <p>{{ photoSources.join("、") }}</p>
         </div>
         <ol class="archive-history" :aria-label="`${row.name}实际功能年表`">
           <li v-for="item in row.functionalHistory" :key="`${item.platform}-${item.game}-${item.role}`">
