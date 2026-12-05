@@ -1,12 +1,13 @@
 {
   "name": "acnh-island-handbook",
-  "private": true,
   "version": "1.0.0",
+  "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.25.1",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && node scripts/check-build-size.mjs",
-    "preview": "vite preview",
+    "dev": "vp dev",
+    "build": "vp build && node scripts/check-build-size.mjs",
+    "preview": "vp preview",
     "test": "node --test test server/test",
     "test:web": "node --test test",
     "test:api": "pnpm --filter @acnh/api test",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "sharp": "^0.35.6",
-    "vite": "^7.3.0"
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
   }
 }

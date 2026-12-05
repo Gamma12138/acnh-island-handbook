@@ -3,4 +3,8 @@ packages:
 
 allowBuilds:
   esbuild: true
-
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plus: 1.9.0
+overrides:
+  vite@*: "catalog:"
