@@ -93,7 +93,7 @@ const assets = import.meta.env.BASE_URL + "assets/";
           </figure>
         </div>
         <p v-if="row.forgeryVariants > 1" class="art-variant-note">
-          这件作品有 {{ row.forgeryVariants }} 种赝品变化。游戏图标可能共用一张，鉴别时请同时核对上方列出的差异。
+          这件作品有 {{ row.forgeryVariants }} 种赝品变化。游戏图标可能共用一张，鉴别时请同时核对上方列出的差异
         </p>
       </template>
     </div>
