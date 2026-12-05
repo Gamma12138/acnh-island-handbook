@@ -25,13 +25,12 @@ const state = {
 };
 const app = document.querySelector("#app");
 const museumViews = new Set(["art", "museum", "fossils"]);
-const pageLoaders = {
-  museum: () => import("./catalog.js"),
-  art: () => import("./art.js"),
-  fossils: () => import("./fossils.js"),
-  songs: () => import("./music.js"),
-};
+const pageLoaders = {};
 const vuePageLoaders = {
+  museum: () => import("./pages/MuseumPage.vue"),
+  art: () => import("./pages/ArtPage.vue"),
+  fossils: () => import("./pages/FossilPage.vue"),
+  songs: () => import("./pages/MusicPage.vue"),
   cooking: () => import("./pages/CookingPage.vue"),
   cookingIngredients: () => import("./pages/CookingIngredientsPage.vue"),
   islanders: () => import("./pages/VillagersPage.vue"),
