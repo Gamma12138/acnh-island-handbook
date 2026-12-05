@@ -1,51 +1,88 @@
 import { createRouter, createWebHashHistory } from "vue-router";
 
+const FlowersPage = () => import("../views/FlowersPage.vue");
+const VillagersPage = () => import("../views/VillagersPage.vue");
+const NpcFlowPage = () => import("../views/NpcFlowPage.vue");
+const VillagerFlowPage = () => import("../views/VillagerFlowPage.vue");
+const FestivalPage = () => import("../views/FestivalPage.vue");
+const RequestsPage = () => import("../views/RequestsPage.vue");
+const BirthdayPage = () => import("../views/BirthdayPage.vue");
+const CookingPage = () => import("../views/CookingPage.vue");
+const CookingIngredientsPage = () => import("../views/CookingIngredientsPage.vue");
+const MuseumPage = () => import("../views/MuseumPage.vue");
+const ArtPage = () => import("../views/ArtPage.vue");
+const FossilPage = () => import("../views/FossilPage.vue");
+const MusicPage = () => import("../views/MusicPage.vue");
+
 const routes = [
-  { path: "/", meta: { view: "routes", mode: "routes" } },
-  { path: "/routes", meta: { view: "routes", mode: "routes" } },
-  { path: "/calculator", meta: { view: "calculator", mode: "calculator" } },
-  { path: "/art", meta: { view: "art" } },
-  { path: "/museum", meta: { view: "museum" } },
-  { path: "/fossils", meta: { view: "fossils" } },
-  { path: "/songs", meta: { view: "songs" } },
-  { path: "/cooking", meta: { view: "cooking" } },
-  { path: "/cooking/ingredients", meta: { view: "cookingIngredients" } },
+  { path: "/", component: FlowersPage, meta: { view: "routes", mode: "routes" } },
+  { path: "/routes", component: FlowersPage, meta: { view: "routes", mode: "routes" } },
+  {
+    path: "/calculator",
+    component: FlowersPage,
+    meta: { view: "calculator", mode: "calculator" },
+  },
+  { path: "/art", component: ArtPage, meta: { view: "art" } },
+  { path: "/museum", component: MuseumPage, meta: { view: "museum" } },
+  { path: "/fossils", component: FossilPage, meta: { view: "fossils" } },
+  { path: "/songs", component: MusicPage, meta: { view: "songs" } },
+  { path: "/cooking", component: CookingPage, meta: { view: "cooking" } },
+  {
+    path: "/cooking/ingredients",
+    component: CookingIngredientsPage,
+    meta: { view: "cookingIngredients" },
+  },
   {
     path: "/islanders",
+    component: VillagersPage,
     meta: { view: "islanders", islanderTab: "villagers" },
   },
   {
     path: "/islanders/villagers",
+    component: VillagersPage,
     meta: { view: "islanders", islanderTab: "villagers" },
   },
-  { path: "/islanders/npcs", meta: { view: "islanders", islanderTab: "npcs" } },
-  { path: "/islanders/flow", meta: { view: "islanders", islanderTab: "flow" } },
+  {
+    path: "/islanders/npcs",
+    component: VillagersPage,
+    meta: { view: "islanders", islanderTab: "npcs" },
+  },
+  {
+    path: "/islanders/flow",
+    component: NpcFlowPage,
+    meta: { view: "islanders", islanderTab: "flow" },
+  },
   {
     path: "/islanders/flow/villagers",
+    component: VillagerFlowPage,
     meta: { view: "islanders", islanderTab: "flow/villagers" },
   },
   {
     path: "/islanders/events/festivals",
+    component: FestivalPage,
     meta: { view: "islanders", islanderTab: "events/festivals" },
   },
   {
     path: "/islanders/events/requests",
+    component: RequestsPage,
     meta: { view: "islanders", islanderTab: "events/requests" },
   },
   {
     path: "/islanders/events/birthdays",
+    component: BirthdayPage,
     meta: { view: "islanders", islanderTab: "events/birthdays" },
   },
   {
     path: "/npc-archive",
+    component: VillagersPage,
     meta: { view: "npcArchive", islanderTab: "villagers", mode: "archive" },
   },
-  { path: "/:pathMatch(.*)*", meta: { view: "routes", mode: "routes" } },
+  {
+    path: "/:pathMatch(.*)*",
+    component: FlowersPage,
+    meta: { view: "routes", mode: "routes" },
+  },
 ];
-
-const EmptyRoute = { render: () => null };
-// Vue Router 5 ignores records without a component; App still owns page loading.
-for (const record of routes) record.component = EmptyRoute;
 
 export const router = createRouter({
   history: createWebHashHistory(),
