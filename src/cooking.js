@@ -314,6 +314,29 @@ function resetCooking() {
   root.querySelector("#cooking-query").focus({ preventScroll: true });
 }
 
+function fitIngredientDropdown(root) {
+  const trigger = root.querySelector("[data-ingredient-trigger]");
+  const dropdown = root.querySelector("[data-ingredient-dropdown]");
+  const options = root.querySelector(".cooking-ingredient-options");
+  if (!trigger || !dropdown || !options || dropdown.hidden) return;
+
+  const triggerRect = trigger.getBoundingClientRect();
+  const dropdownChrome = dropdown.offsetHeight - options.offsetHeight;
+  const availableHeight = window.innerHeight - triggerRect.bottom - 22;
+  const optionsHeight = Math.max(
+    72,
+    Math.min(
+      360,
+      window.innerHeight * 0.52,
+      availableHeight - dropdownChrome,
+    ),
+  );
+  dropdown.style.setProperty(
+    "--cooking-options-max-height",
+    `${Math.floor(optionsHeight)}px`,
+  );
+}
+
 function setIngredientPickerOpen(root, open) {
   const trigger = root.querySelector("[data-ingredient-trigger]");
   const dropdown = root.querySelector("[data-ingredient-dropdown]");
@@ -321,6 +344,7 @@ function setIngredientPickerOpen(root, open) {
   trigger.setAttribute("aria-expanded", String(open));
   dropdown.hidden = !open;
   if (open) {
+    fitIngredientDropdown(root);
     const search = root.querySelector("[data-ingredient-search-input]");
     search.value = "";
     filterIngredientOptions(root, "");
