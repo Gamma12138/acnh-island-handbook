@@ -472,3 +472,13 @@
     font-size: 12px;
   }
 }
+
+@media (max-width: 740px) {
+  .fossil-search input {
+    font-size: 16px;
+  }
+
+  .fossil-status {
+    min-height: 44px;
+  }
+}

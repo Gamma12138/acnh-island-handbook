@@ -1599,3 +1599,15 @@ dialog { padding: 0; }
     min-height: 44px;
   }
 }
+
+@media (max-width: 740px) {
+  .museum-tabs a {
+    min-height: 44px;
+  }
+
+  #museum-backup .import-label input,
+  #music-backup .import-label input {
+    width: 100%;
+    min-height: 44px;
+  }
+}

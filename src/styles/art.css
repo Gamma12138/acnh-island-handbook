@@ -1017,3 +1017,16 @@
     display: none;
   }
 }
+
+@media (max-width: 740px) {
+  .art-search input {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .art-status,
+  .art-kinds button,
+  .artifact-original {
+    min-height: 44px;
+  }
+}

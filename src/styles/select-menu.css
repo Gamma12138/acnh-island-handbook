@@ -136,3 +136,9 @@
 .custom-select.is-disabled {
   pointer-events: none;
 }
+
+@media (max-width: 740px) {
+  .custom-select-trigger {
+    min-height: 44px;
+  }
+}

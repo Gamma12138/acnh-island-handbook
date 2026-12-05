@@ -4417,3 +4417,26 @@
     margin-top: 14px;
   }
 }
+
+@media (max-width: 740px) {
+  .character-search,
+  .character-status,
+  .character-filter,
+  .character-filter .custom-select-trigger,
+  .character-detail-toggle,
+  .flow-subtabs a,
+  .event-subtabs a,
+  .event-month-strip button,
+  .event-type-strip button {
+    min-height: 44px;
+  }
+
+  .character-search input {
+    font-size: 16px;
+  }
+
+  .birthday-field .custom-select-trigger,
+  .birthday-save {
+    min-height: 44px;
+  }
+}
