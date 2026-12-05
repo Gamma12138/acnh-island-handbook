@@ -975,17 +975,48 @@
     "name": "无脸猫",
     "nameEn": "Blanca",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "历任变装游戏与愚人节来访",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "2/8",
     "group": "archive",
     "icon": "npcs/mka-icon.webp",
     "photo": "npcs/mka-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/mka.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpMka.png"
-    }
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpMka.png",
+      "profile": "https://nookipedia.com/wiki/Blanca"
+    },
+    "species": "猫",
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo GameCube",
+        "game": "Animal Crossing / どうぶつの森+",
+        "role": "通过通信来访，在城镇中游荡并请玩家绘制新脸"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "どうぶつの森e+",
+        "role": "通过通信来访，在城镇中游荡并请玩家绘制新脸"
+      },
+      {
+        "platform": "Nintendo DS",
+        "game": "Animal Crossing: Wild World",
+        "role": "入住旅途中出现，请玩家替她画一张新脸"
+      },
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "通过线上通信来访，请玩家绘制新脸"
+      },
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "愚人节变装成岛民，让玩家辨认真正的居民"
+      }
+    ]
   },
   {
     "id": "npc-dgb",
@@ -993,17 +1024,53 @@
     "name": "警察叔叔",
     "nameEn": "Booker",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "报警站与失物招领",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "4/23",
     "group": "archive",
     "icon": "npcs/dgb-icon.webp",
     "photo": "npcs/dgb-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/dgb.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpDgb.png"
-    }
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpDgb.png",
+      "profile": "https://nookipedia.com/wiki/Booker"
+    },
+    "species": "狗",
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo 64",
+        "game": "どうぶつの森",
+        "role": "驻守警察局，发布岛内信息"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "Animal Crossing / どうぶつの森+",
+        "role": "驻守警察局，负责岛内信息和失物招领"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "どうぶつの森e+",
+        "role": "驻守警察局，负责岛内信息和失物招领"
+      },
+      {
+        "platform": "Nintendo DS",
+        "game": "Animal Crossing: Wild World",
+        "role": "在检查站值守，管理寄存与失物招领"
+      },
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "在检查站值守，协助多人联机和失物招领"
+      },
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "驻守警察局，提供访客信息和失物招领"
+      }
+    ]
   },
   {
     "id": "npc-bev",
@@ -1011,17 +1078,48 @@
     "name": "俞正",
     "nameEn": "Chip",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "钓鱼大赛主持人",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "12/9",
     "group": "archive",
     "icon": "npcs/bev-icon.webp",
     "photo": "npcs/bev-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/bev.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpBev.png"
-    }
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpBev.png",
+      "profile": "https://nookipedia.com/wiki/Chip"
+    },
+    "species": "河狸",
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo 64",
+        "game": "どうぶつの森",
+        "role": "主持钓鱼大赛并颁发奖品"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "Animal Crossing / どうぶつの森+",
+        "role": "主持钓鱼大赛并颁发奖品"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "どうぶつの森e+",
+        "role": "主持钓鱼大赛并颁发奖品"
+      },
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "主持钓鱼大赛并颁发奖品"
+      },
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "主持钓鱼大赛并颁发奖品"
+      }
+    ]
   },
   {
     "id": "npc-dga",
@@ -1029,17 +1127,53 @@
     "name": "警察叔叔",
     "nameEn": "Copper",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "报警站与多人联机",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "6/28",
     "group": "archive",
     "icon": "npcs/dga-icon.webp",
     "photo": "npcs/dga-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/dga.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpDga.png"
-    }
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpDga.png",
+      "profile": "https://nookipedia.com/wiki/Copper"
+    },
+    "species": "狗",
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo 64",
+        "game": "どうぶつの森",
+        "role": "在警察局值班，负责多人联机与岛内广播"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "Animal Crossing / どうぶつの森+",
+        "role": "在警察局值班，负责多人联机和访客信息"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "どうぶつの森e+",
+        "role": "在警察局值班，负责多人联机和访客信息"
+      },
+      {
+        "platform": "Nintendo DS",
+        "game": "Animal Crossing: Wild World",
+        "role": "在检查站值守，协助多人联机"
+      },
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "在检查站值守，协助多人联机"
+      },
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "驻守警察局，提供访客信息和失物招领"
+      }
+    ]
   },
   {
     "id": "npc-szo",
@@ -1047,35 +1181,67 @@
     "name": "西施德",
     "nameEn": "Digby",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "ハッピーホーム展示場（Happy Home Showcase）管理员",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "12/20",
     "group": "archive",
     "icon": "npcs/szo-icon.webp",
     "photo": "npcs/szo-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/szo.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpSzo.png"
-    }
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpSzo.png",
+      "profile": "https://nookipedia.com/wiki/Digby"
+    },
+    "species": "狗",
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "管理ハッピーホーム展示場（Happy Home Showcase），展示StreetPass玩家的住宅并组织参观"
+      }
+    ]
   },
   {
     "id": "npc-upa",
     "gameId": "upa",
     "name": "笑匠",
     "nameEn": "Shrunk",
+    "species": "蝾螈",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "喜剧表演与表情教学",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "1/2",
     "group": "archive",
     "icon": "npcs/upa-icon.webp",
     "photo": "npcs/upa-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/upa.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpUpa.png"
-    }
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpUpa.png",
+      "profile": "https://nookipedia.com/wiki/Shrunk"
+    },
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo DS",
+        "game": "Animal Crossing: Wild World",
+        "role": "随机出现在城镇中，通过喜剧表演让玩家学习表情"
+      },
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "在剧场 Marquee 登台，通过喜剧表演让玩家学习表情"
+      },
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "在 Club LOL 登台，通过喜剧表演让玩家学习表情"
+      }
+    ]
   },
   {
     "id": "npc-grf",
@@ -1083,17 +1249,53 @@
     "name": "葛瑞斯",
     "nameEn": "Gracie",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "时尚活动与限定商店",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "11/14",
     "group": "archive",
     "icon": "npcs/grf-icon.webp",
     "photo": "npcs/grf-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/grf.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpGrf.png"
-    }
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpGrf.png",
+      "profile": "https://nookipedia.com/wiki/Gracie"
+    },
+    "species": "长颈鹿",
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo 64",
+        "game": "どうぶつの森",
+        "role": "随机来访，洗车后赠送限定服饰"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "Animal Crossing / どうぶつの森+",
+        "role": "随机来访，洗车后赠送限定服饰"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "どうぶつの森e+",
+        "role": "随机来访，洗车后赠送限定服饰"
+      },
+      {
+        "platform": "Nintendo DS",
+        "game": "Animal Crossing: Wild World",
+        "role": "主持时尚问答，出售限定服饰"
+      },
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "经营GracieGrace，出售限定服饰和家具"
+      },
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "经营GracieGrace，并通过时尚检查赠送服饰"
+      }
+    ]
   },
   {
     "id": "npc-lom",
@@ -1101,17 +1303,38 @@
     "name": "咪露",
     "nameEn": "Katie",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "跨城镇来访",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "10/22",
     "group": "archive",
     "icon": "npcs/lom-icon.webp",
     "photo": "npcs/lom-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/lom.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpLom.png"
-    }
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpLom.png",
+      "profile": "https://nookipedia.com/wiki/Katie"
+    },
+    "species": "猫",
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo DS",
+        "game": "Animal Crossing: Wild World",
+        "role": "走失后请玩家带她去找母亲Kaitlin"
+      },
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "走失后请玩家带她去找母亲Kaitlin"
+      },
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "旅途中随机来访，请玩家带她前往另一座城镇"
+      }
+    ]
   },
   {
     "id": "npc-ott",
@@ -1119,17 +1342,38 @@
     "name": "阿本先生",
     "nameEn": "Lyle",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "保险与住宅评分",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "6/6",
     "group": "archive",
     "icon": "npcs/ott-icon.webp",
     "photo": "npcs/ott-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/ott.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpOtt.png"
-    }
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpOtt.png",
+      "profile": "https://nookipedia.com/wiki/Lyle"
+    },
+    "species": "鼬鼠",
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo DS",
+        "game": "Animal Crossing: Wild World",
+        "role": "在住宅外办理保险业务，并决定Redd来访日"
+      },
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "担任Happy Room Academy代表，提供住宅评分"
+      },
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "担任Happy Home Academy和Nook's Homes代表"
+      }
+    ]
   },
   {
     "id": "npc-plk",
@@ -1137,17 +1381,53 @@
     "name": "宋信子",
     "nameEn": "Pelly",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "邮局白班职员",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "3/19",
     "group": "archive",
     "icon": "npcs/plk-icon.webp",
     "photo": "npcs/plk-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/plk.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpPlk.png"
-    }
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpPlk.png",
+      "profile": "https://nookipedia.com/wiki/Pelly"
+    },
+    "species": "鹈鹕",
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo 64",
+        "game": "どうぶつの森",
+        "role": "在邮局上白班，办理邮件和储蓄业务"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "Animal Crossing / どうぶつの森+",
+        "role": "在邮局上白班，办理邮件和储蓄业务"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "どうぶつの森e+",
+        "role": "在邮局上白班，办理邮件和储蓄业务"
+      },
+      {
+        "platform": "Nintendo DS",
+        "game": "Animal Crossing: Wild World",
+        "role": "在邮局上白班，办理邮件和储蓄业务"
+      },
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "在邮局上白班，办理邮件和储蓄业务"
+      },
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "在邮局上白班，办理邮件和储蓄业务"
+      }
+    ]
   },
   {
     "id": "npc-plo",
@@ -1155,17 +1435,53 @@
     "name": "程信雄",
     "nameEn": "Pete",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "邮件投递员",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "3/8",
     "group": "archive",
     "icon": "npcs/plo-icon.webp",
     "photo": "npcs/plo-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/plo.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpPlo.png"
-    }
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpPlo.png",
+      "profile": "https://nookipedia.com/wiki/Pete"
+    },
+    "species": "鹈鹕",
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo 64",
+        "game": "どうぶつの森",
+        "role": "在固定时段飞越城镇并投递玩家邮件"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "Animal Crossing / どうぶつの森+",
+        "role": "在固定时段飞越城镇并投递玩家邮件"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "どうぶつの森e+",
+        "role": "在固定时段飞越城镇并投递玩家邮件"
+      },
+      {
+        "platform": "Nintendo DS",
+        "game": "Animal Crossing: Wild World",
+        "role": "在固定时段飞越城镇并投递玩家邮件"
+      },
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "在固定时段飞越城镇并投递玩家邮件"
+      },
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "在固定时段飞越城镇并投递玩家邮件"
+      }
+    ]
   },
   {
     "id": "npc-fsl",
@@ -1173,17 +1489,33 @@
     "name": "博陆恩",
     "nameEn": "Phineas",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "气球与徽章颁发者",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "6/20",
     "group": "archive",
     "icon": "npcs/fsl-icon.webp",
     "photo": "npcs/fsl-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/fsl.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpFsl.png"
-    }
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpFsl.png",
+      "profile": "https://nookipedia.com/wiki/Phineas"
+    },
+    "species": "海狮",
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "在天气晴好时随机出现并赠送气球"
+      },
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "随机来访，在玩家达成条件后颁发徽章"
+      }
+    ]
   },
   {
     "id": "npc-plm",
@@ -1191,17 +1523,53 @@
     "name": "宋信美",
     "nameEn": "Phyllis",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "邮局夜班职员",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "11/21",
     "group": "archive",
     "icon": "npcs/plm-icon.webp",
     "photo": "npcs/plm-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/plm.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpPlm.png"
-    }
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpPlm.png",
+      "profile": "https://nookipedia.com/wiki/Phyllis"
+    },
+    "species": "鹈鹕",
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo 64",
+        "game": "どうぶつの森",
+        "role": "在邮局上夜班，办理邮件和储蓄业务"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "Animal Crossing / どうぶつの森+",
+        "role": "在邮局上夜班，办理邮件和储蓄业务"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "どうぶつの森e+",
+        "role": "在邮局上夜班，办理邮件和储蓄业务"
+      },
+      {
+        "platform": "Nintendo DS",
+        "game": "Animal Crossing: Wild World",
+        "role": "在邮局上夜班，办理邮件和储蓄业务"
+      },
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "在邮局上夜班，办理邮件和储蓄业务"
+      },
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "在邮局上夜班，办理邮件和储蓄业务"
+      }
+    ]
   },
   {
     "id": "npc-mnk",
@@ -1209,17 +1577,43 @@
     "name": "车长叔叔",
     "nameEn": "Porter",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "车站与多人联机服务",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "4/17",
     "group": "archive",
     "icon": "npcs/mnk-icon.webp",
     "photo": "npcs/mnk-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/mnk.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpMnk.png"
-    }
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpMnk.png",
+      "profile": "https://nookipedia.com/wiki/Porter"
+    },
+    "species": "猴子",
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo 64",
+        "game": "どうぶつの森",
+        "role": "在车站值守，协助玩家联机和前往其他城镇"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "Animal Crossing / どうぶつの森+",
+        "role": "在车站值守，协助玩家联机和前往其他城镇"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "どうぶつの森e+",
+        "role": "在车站值守，协助玩家联机和前往其他城镇"
+      },
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "在车站值守，协助玩家联机和搭乘列车"
+      }
+    ]
   },
   {
     "id": "npc-wrl",
@@ -1227,16 +1621,178 @@
     "name": "海项",
     "nameEn": "Wendell",
     "category": "Amiibo 彩蛋",
-    "role": "Amiibo 邀请角色",
+    "role": "壁纸与设计图案商人",
     "location": "酒吧、摄影棚或度假群岛",
-    "description": "通过 amiibo 邀请后才会登场",
+    "description": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
     "birthday": "2/25",
     "group": "archive",
     "icon": "npcs/wrl-icon.webp",
     "photo": "npcs/wrl-photo.webp",
     "sourceUrls": {
       "icon": "https://acnhcdn.com/latest/NpcIcon/wrl.png",
-      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpWrl.png"
+      "photo": "https://acnhcdn.com/latest/NpcPoster/NpcSpWrl.png",
+      "profile": "https://nookipedia.com/wiki/Wendell"
+    },
+    "species": "海象",
+    "archiveStatus": "amiibo-cameo",
+    "currentStatus": "仅可通过 amiibo 在鸽巢咖啡、巴猎岛摄影棚或快乐家乐园短暂重逢",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo 64",
+        "game": "どうぶつの森",
+        "role": "用食物交换玩家随机壁纸"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "Animal Crossing / どうぶつの森+",
+        "role": "用食物交换玩家随机壁纸"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "どうぶつの森e+",
+        "role": "用食物交换玩家随机壁纸"
+      },
+      {
+        "platform": "Nintendo DS",
+        "game": "Animal Crossing: Wild World",
+        "role": "用食物交换新的设计图案，并主持以物易物游戏"
+      },
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "随机来访，用食物交换新的设计图案"
+      },
+      {
+        "platform": "Nintendo 3DS",
+        "game": "Animal Crossing: New Leaf",
+        "role": "在梦境城镇中随机出现并赠送设计图案"
+      }
+    ]
+  },
+  {
+    "id": "npc-hem",
+    "gameId": "hem",
+    "name": "法利",
+    "nameEn": "Farley",
+    "species": "未知",
+    "category": "历代缺席",
+    "role": "完美小镇喷泉精灵",
+    "location": "本作未登场",
+    "description": "本作未登场，也无法通过 amiibo 邀约",
+    "birthday": null,
+    "group": "archive",
+    "archiveStatus": "absent",
+    "currentStatus": "本作未登场，也无法通过 amiibo 邀约",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo GameCube",
+      "game": "Animal Crossing",
+        "role": "在完美小镇的喷泉中现身并赠送金斧头"
+      },
+      {
+        "platform": "Nintendo GameCube",
+        "game": "どうぶつの森e+",
+        "role": "在完美小镇的喷泉中现身并赠送金斧头"
+      }
+    ],
+    "icon": "npcs/hem-icon.webp",
+    "photo": "npcs/hem-photo.webp",
+    "sourceUrls": {
+      "icon": "https://dodo.ac/np/images/0/0b/Farley_PG.png",
+      "photo": "https://dodo.ac/np/images/0/0b/Farley_PG.png",
+      "profile": "https://nookipedia.com/wiki/Farley"
+    }
+  },
+  {
+    "id": "npc-liz",
+    "gameId": "liz",
+    "name": "Frillard",
+    "nameEn": "Frillard",
+    "species": "蜥蜴",
+    "category": "历代缺席",
+    "role": "剧场表情教师",
+    "location": "本作未登场",
+    "description": "本作未登场，也无法通过 amiibo 邀约",
+    "birthday": null,
+    "group": "archive",
+    "archiveStatus": "absent",
+    "currentStatus": "本作未登场，也无法通过 amiibo 邀约",
+    "functionalHistory": [
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "偶尔在剧场登台，教玩家新的表情"
+      }
+    ],
+    "icon": "npcs/liz-icon.webp",
+    "photo": "npcs/liz-photo.webp",
+    "sourceUrls": {
+      "icon": "https://dodo.ac/np/images/4/4e/Frillard_CF.jpg",
+      "photo": "https://dodo.ac/np/images/4/4e/Frillard_CF.jpg",
+      "profile": "https://nookipedia.com/wiki/Frillard"
+    }
+  },
+  {
+    "id": "npc-mum",
+    "gameId": "mum",
+    "name": "おかあさん",
+    "nameEn": "Kaitlin",
+    "species": "猫",
+    "category": "历代缺席",
+    "role": "寻找走失女儿的母亲",
+    "location": "本作未登场",
+    "description": "本作未登场，也无法通过 amiibo 邀约",
+    "birthday": null,
+    "group": "archive",
+    "archiveStatus": "absent",
+    "currentStatus": "本作未登场，也无法通过 amiibo 邀约",
+    "functionalHistory": [
+      {
+        "platform": "Nintendo DS",
+        "game": "Animal Crossing: Wild World",
+        "role": "随机来访，请玩家帮助寻找走失的女儿Katie"
+      },
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "随机来访，请玩家帮助寻找走失的女儿Katie"
+      }
+    ],
+    "icon": "npcs/mum-icon.webp",
+    "photo": "npcs/mum-photo.webp",
+    "sourceUrls": {
+      "icon": "https://dodo.ac/np/images/d/d2/Kaitlin_CF.jpg",
+      "photo": "https://dodo.ac/np/images/d/d2/Kaitlin_CF.jpg",
+      "profile": "https://nookipedia.com/wiki/Kaitlin"
+    }
+  },
+  {
+    "id": "npc-gds",
+    "gameId": "gds",
+    "name": "Serena",
+    "nameEn": "Serena",
+    "species": "吉娃娃",
+    "category": "历代缺席",
+    "role": "喷泉女神与斧头交换",
+    "location": "本作未登场",
+    "description": "本作未登场，也无法通过 amiibo 邀约",
+    "birthday": null,
+    "group": "archive",
+    "archiveStatus": "absent",
+    "currentStatus": "本作未登场，也无法通过 amiibo 邀约",
+    "functionalHistory": [
+      {
+        "platform": "Wii",
+        "game": "Animal Crossing: City Folk",
+        "role": "在喷泉中现身，与玩家交换随机斧头"
+      }
+    ],
+    "icon": "npcs/gds-icon.webp",
+    "photo": "npcs/gds-photo.webp",
+    "sourceUrls": {
+      "icon": "https://dodo.ac/np/images/9/98/Serena_CF.jpg",
+      "photo": "https://dodo.ac/np/images/9/98/Serena_CF.jpg",
+      "profile": "https://nookipedia.com/wiki/Serena"
     }
   }
 ]
