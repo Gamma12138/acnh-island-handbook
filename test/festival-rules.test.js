@@ -28,3 +28,17 @@ test("festival rules preserve the verified New Horizons mechanics", () => {
   assert.match(eventText("toy-day"), /魔法袋/);
   assert.equal(festivalsById.get("countdown").time, "23:00–次日 02:00");
 });
+
+test("every festival card surfaces easily missed mechanics", () => {
+  assert.equal(eventGuide.festivals.length, 12);
+  for (const festival of eventGuide.festivals) {
+    if (festival.id === "turkey-day") {
+      assert.ok(festival.recipeGuide.notes.length >= 3);
+      continue;
+    }
+    assert.ok(
+      Array.isArray(festival.tips) && festival.tips.length >= 2,
+      `${festival.name} should include at least two easily missed details`,
+    );
+  }
+});

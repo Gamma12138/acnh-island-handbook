@@ -847,6 +847,18 @@ function festivalCard(event, index) {
       </div>
       <ol>${event.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
     </section>
+    ${
+      event.tips?.length
+        ? `<aside class="festival-tips" aria-label="${escapeHtml(event.name)}容易错过的细节">
+      <div class="festival-tips-head">
+        <h4>${icon("help", 15)}容易错过</h4>
+        <span>${event.tips.length} 条</span>
+      </div>
+      <ul>${event.tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join("")}</ul>
+    </aside>`
+        : ""
+    }
+    ${event.recipeGuide ? festivalRecipeGuide(event) : ""}
   </article>`;
 }
 

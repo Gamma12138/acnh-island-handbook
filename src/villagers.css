@@ -988,6 +988,67 @@
   font: 900 11.5px/1 "Courier Prime", "Courier New", monospace;
 }
 
+.festival-tips {
+  margin: 0 12px;
+  padding: 11px 9px 14px 22px;
+  border-top: 1px dashed #ccd2bd;
+  background:
+    linear-gradient(90deg, #efe4bb 0 3px, transparent 3px) 6px 0 / 3px 100%
+      no-repeat;
+}
+
+.festival-tips-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.festival-tips h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #5d5738;
+  font-size: 13.5px;
+  font-weight: 850;
+}
+
+.festival-tips h4 svg {
+  color: #9b8448;
+}
+
+.festival-tips-head > span {
+  color: #62583a;
+  font: 800 11px/1 "Courier Prime", "Courier New", monospace;
+}
+
+.festival-tips ul {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  color: #5c624f;
+  font-size: 12.5px;
+  line-height: 1.6;
+  list-style: none;
+}
+
+.festival-tips li {
+  position: relative;
+  padding-left: 13px;
+}
+
+.festival-tips li::before {
+  position: absolute;
+  top: 0.68em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c89e45;
+  content: "";
+}
+
 .request-card summary {
   display: flex;
   align-items: center;
