@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -20,6 +20,39 @@ const sources = {
 
 const materialAliases = new Map([
   ["10 turnips", "turnips"],
+]);
+
+const ingredientTranslations = new Map([
+  ["anchovy", "鳀鱼"],
+  ["barred knifejaw", "条石鲷"],
+  ["blue marlin", "旗鱼"],
+  ["dab", "鲽鱼"],
+  ["horse mackerel", "竹荚鱼"],
+  ["olive flounder", "比目鱼"],
+  ["red snapper", "鲷鱼"],
+  ["salmon", "鲑鱼"],
+  ["scallop", "虾夷扇贝"],
+  ["sea bass", "鲈鱼"],
+  ["seaweed", "海苔"],
+  ["squid", "鱿鱼"],
+  ["sweet shrimp", "甜虾"],
+  ["tiger prawn", "斑节虾"],
+]);
+
+const seafoodAssetIds = new Map([
+  ["anchovy", "fish-4201"],
+  ["barred knifejaw", "fish-2265"],
+  ["blue marlin", "fish-2275"],
+  ["dab", "fish-2268"],
+  ["horse mackerel", "fish-2264"],
+  ["olive flounder", "fish-2269"],
+  ["red snapper", "fish-2267"],
+  ["salmon", "fish-2242"],
+  ["scallop", "sea-2839"],
+  ["sea bass", "fish-2266"],
+  ["squid", "fish-2270"],
+  ["sweet shrimp", "sea-2846"],
+  ["tiger prawn", "sea-2847"],
 ]);
 
 async function fetchJson(url) {
@@ -90,6 +123,7 @@ function recipeIngredients(recipe, itemsByName) {
     ingredients.push({
       nameEn,
       nameZh:
+        ingredientTranslations.get(nameEn) ??
         item?.translations?.cNzh ??
         itemsByName.get(materialAliases.get(nameEn))?.translations?.cNzh ??
         nameEn,
@@ -174,49 +208,135 @@ async function main() {
     };
   });
 
-  const plantIngredients = await mapLimit(
-    [...plantNames].sort(),
+  const recipeByEnglishName = new Map(
+    recipes.map((recipe) => [recipe.nameEn, recipe]),
+  );
+  const ingredientRowsByEnglishName = new Map();
+  const ingredientRecipeCounts = new Map();
+  for (const recipe of recipes) {
+    for (const ingredient of recipe.ingredients) {
+      ingredientRowsByEnglishName.set(ingredient.nameEn, ingredient);
+      const recipeIds =
+        ingredientRecipeCounts.get(ingredient.nameEn) ?? new Set();
+      recipeIds.add(recipe.id);
+      ingredientRecipeCounts.set(ingredient.nameEn, recipeIds);
+    }
+  }
+
+  const critterSources = JSON.parse(
+    await readFile(
+      path.join(root, "public", "assets", "critters", "sources.json"),
+      "utf8",
+    ),
+  );
+
+  const ingredients = await mapLimit(
+    [...ingredientRowsByEnglishName.keys()].sort(),
     8,
     async (nameEn) => {
-      if (nameEn === "seaweed") {
-        const key = `${seaweed["Internal ID"]}-${slug(nameEn)}`;
+      const ingredient = ingredientRowsByEnglishName.get(nameEn);
+      const recipeCount = ingredientRecipeCounts.get(nameEn)?.size ?? 0;
+
+      if (plantNames.has(nameEn)) {
+        if (nameEn === "seaweed") {
+          const key = `${seaweed["Internal ID"]}-${slug(nameEn)}`;
+          const relativeImage = `assets/cooking/ingredients/${key}.webp`;
+          const url = imageUrl(seaweed["Icon Image"]);
+          await downloadWebp(url, path.join(ingredientsDir, `${key}.webp`));
+          sourceRows[`cooking/ingredients/${key}.webp`] = url;
+          return {
+            id: `sea-creature-${seaweed["Internal ID"]}`,
+            internalId: seaweed["Internal ID"],
+            nameEn,
+            nameZh: itemsByName.get(nameEn)?.translations?.cNzh ?? "海苔",
+            category: "plant",
+            recipeCount,
+            image: relativeImage,
+          };
+        }
+
+        const item = plantItemsByName.get(nameEn);
+        const key = `${item.internalId}-${slug(item.name)}`;
         const relativeImage = `assets/cooking/ingredients/${key}.webp`;
-        const url = imageUrl(seaweed["Icon Image"]);
+        const url = item.inventoryImage;
+        if (!url) throw new Error(`植物原料缺少素材地址：${item.name}`);
         await downloadWebp(url, path.join(ingredientsDir, `${key}.webp`));
         sourceRows[`cooking/ingredients/${key}.webp`] = url;
         return {
-          id: `sea-creature-${seaweed["Internal ID"]}`,
-          internalId: seaweed["Internal ID"],
+          id: `item-${item.internalId}`,
+          internalId: item.internalId,
           nameEn,
-          nameZh: itemsByName.get(nameEn)?.translations?.cNzh ?? "海苔",
+          canonicalNameEn: item.name,
+          nameZh: item.translations?.cNzh ?? item.name,
           category: "plant",
+          recipeCount,
           image: relativeImage,
         };
       }
 
-      const item = plantItemsByName.get(nameEn);
-      const key = `${item.internalId}-${slug(item.name)}`;
-      const relativeImage = `assets/cooking/ingredients/${key}.webp`;
-      const url = item.inventoryImage;
-      if (!url) throw new Error(`植物原料缺少素材地址：${item.name}`);
-      await downloadWebp(url, path.join(ingredientsDir, `${key}.webp`));
-      sourceRows[`cooking/ingredients/${key}.webp`] = url;
+      const seafoodId = seafoodAssetIds.get(nameEn);
+      if (seafoodId) {
+        const key = `${seafoodId}-${slug(nameEn)}`;
+        const relativeImage = `assets/cooking/ingredients/${key}.webp`;
+        await copyFile(
+          path.join(root, "public", "assets", "critters", `${seafoodId}.webp`),
+          path.join(ingredientsDir, `${key}.webp`),
+        );
+        sourceRows[`cooking/ingredients/${key}.webp`] =
+          critterSources[seafoodId];
+        return {
+          id: `seafood-${seafoodId}`,
+          nameEn,
+          nameZh: ingredient.nameZh,
+          category: "seafood",
+          recipeCount,
+          image: relativeImage,
+        };
+      }
+
+      const item = itemsByName.get(nameEn);
+      if (item?.inventoryImage) {
+        const key = `${item.internalId}-${slug(item.name)}`;
+        const relativeImage = `assets/cooking/ingredients/${key}.webp`;
+        await downloadWebp(
+          item.inventoryImage,
+          path.join(ingredientsDir, `${key}.webp`),
+        );
+        sourceRows[`cooking/ingredients/${key}.webp`] = item.inventoryImage;
+        return {
+          id: `item-${item.internalId}`,
+          internalId: item.internalId,
+          nameEn,
+          nameZh: ingredient.nameZh,
+          category: nameEn === "manila clam" ? "seafood" : "pantry",
+          recipeCount,
+          image: relativeImage,
+        };
+      }
+
+      const recipe = recipeByEnglishName.get(nameEn);
+      if (!recipe) {
+        throw new Error(`找不到食材素材：${nameEn}`);
+      }
       return {
-        id: `item-${item.internalId}`,
-        internalId: item.internalId,
+        id: `recipe-${recipe.recipeInternalId}`,
         nameEn,
-        canonicalNameEn: item.name,
-        nameZh: item.translations?.cNzh ?? item.name,
-        category: "plant",
-        image: relativeImage,
+        nameZh: ingredient.nameZh,
+        category: "pantry",
+        recipeCount,
+        image: recipe.image,
       };
     },
+  );
+  const plantIngredients = ingredients.filter(
+    (ingredient) => ingredient.category === "plant",
   );
 
   const counts = {
     recipes: recipes.length,
     savory: recipes.filter((recipe) => recipe.category === "savory").length,
     sweet: recipes.filter((recipe) => recipe.category === "sweet").length,
+    ingredients: ingredients.length,
     plantIngredients: plantIngredients.length,
   };
 
@@ -233,6 +353,7 @@ async function main() {
             seaCreatures: sources.seaCreatures,
           },
           recipes,
+          ingredients,
           plantIngredients,
         },
         null,
@@ -246,7 +367,7 @@ async function main() {
   ]);
 
   console.log(
-    `已生成 ${counts.recipes} 道料理和 ${counts.plantIngredients} 种植物原料的 WebP 素材`,
+    `已生成 ${counts.recipes} 道料理、${counts.ingredients} 种食材和 ${counts.plantIngredients} 种植物原料的 WebP 素材`,
   );
 }
 

@@ -4,6 +4,7 @@
     "recipes": 141,
     "savory": 86,
     "sweet": 55,
+    "ingredients": 42,
     "plantIngredients": 23
   },
   "sources": {
@@ -24,7 +25,7 @@
       "ingredients": [
         {
           "nameEn": "horse mackerel",
-          "nameZh": "horse mackerel",
+          "nameZh": "竹荚鱼",
           "quantity": 1
         },
         {
@@ -46,7 +47,7 @@
       "ingredients": [
         {
           "nameEn": "anchovy",
-          "nameZh": "anchovy",
+          "nameZh": "鳀鱼",
           "quantity": 2
         }
       ]
@@ -202,7 +203,7 @@
       "ingredients": [
         {
           "nameEn": "barred knifejaw",
-          "nameZh": "barred knifejaw",
+          "nameZh": "条石鲷",
           "quantity": 1
         }
       ]
@@ -346,7 +347,7 @@
       "ingredients": [
         {
           "nameEn": "scallop",
-          "nameZh": "scallop",
+          "nameZh": "虾夷扇贝",
           "quantity": 2
         }
       ]
@@ -363,7 +364,7 @@
       "ingredients": [
         {
           "nameEn": "blue marlin",
-          "nameZh": "blue marlin",
+          "nameZh": "旗鱼",
           "quantity": 1
         }
       ]
@@ -380,7 +381,7 @@
       "ingredients": [
         {
           "nameEn": "salmon",
-          "nameZh": "salmon",
+          "nameZh": "鲑鱼",
           "quantity": 1
         }
       ]
@@ -830,7 +831,7 @@
         },
         {
           "nameEn": "dab",
-          "nameZh": "dab",
+          "nameZh": "鲽鱼",
           "quantity": 1
         }
       ]
@@ -1218,7 +1219,7 @@
       "ingredients": [
         {
           "nameEn": "sea bass",
-          "nameZh": "sea bass",
+          "nameZh": "鲈鱼",
           "quantity": 1
         },
         {
@@ -1291,7 +1292,7 @@
       "ingredients": [
         {
           "nameEn": "dab",
-          "nameZh": "dab",
+          "nameZh": "鲽鱼",
           "quantity": 1
         }
       ]
@@ -1675,7 +1676,7 @@
       "ingredients": [
         {
           "nameEn": "olive flounder",
-          "nameZh": "olive flounder",
+          "nameZh": "比目鱼",
           "quantity": 1
         },
         {
@@ -2078,7 +2079,7 @@
       "ingredients": [
         {
           "nameEn": "red snapper",
-          "nameZh": "red snapper",
+          "nameZh": "鲷鱼",
           "quantity": 1
         },
         {
@@ -2203,7 +2204,7 @@
       "ingredients": [
         {
           "nameEn": "salmon",
-          "nameZh": "salmon",
+          "nameZh": "鲑鱼",
           "quantity": 1
         },
         {
@@ -2614,7 +2615,7 @@
         },
         {
           "nameEn": "salmon",
-          "nameZh": "salmon",
+          "nameZh": "鲑鱼",
           "quantity": 1
         }
       ]
@@ -2636,7 +2637,7 @@
         },
         {
           "nameEn": "salmon",
-          "nameZh": "salmon",
+          "nameZh": "鲑鱼",
           "quantity": 1
         }
       ]
@@ -2653,7 +2654,7 @@
       "ingredients": [
         {
           "nameEn": "anchovy",
-          "nameZh": "anchovy",
+          "nameZh": "鳀鱼",
           "quantity": 1
         }
       ]
@@ -2670,7 +2671,7 @@
       "ingredients": [
         {
           "nameEn": "olive flounder",
-          "nameZh": "olive flounder",
+          "nameZh": "比目鱼",
           "quantity": 1
         },
         {
@@ -2729,7 +2730,7 @@
         },
         {
           "nameEn": "sea bass",
-          "nameZh": "sea bass",
+          "nameZh": "鲈鱼",
           "quantity": 1
         }
       ]
@@ -2746,17 +2747,17 @@
       "ingredients": [
         {
           "nameEn": "tiger prawn",
-          "nameZh": "tiger prawn",
+          "nameZh": "斑节虾",
           "quantity": 1
         },
         {
           "nameEn": "squid",
-          "nameZh": "squid",
+          "nameZh": "鱿鱼",
           "quantity": 1
         },
         {
           "nameEn": "scallop",
-          "nameZh": "scallop",
+          "nameZh": "虾夷扇贝",
           "quantity": 1
         }
       ]
@@ -2778,7 +2779,7 @@
         },
         {
           "nameEn": "tiger prawn",
-          "nameZh": "tiger prawn",
+          "nameZh": "斑节虾",
           "quantity": 1
         },
         {
@@ -2800,12 +2801,12 @@
       "ingredients": [
         {
           "nameEn": "squid",
-          "nameZh": "squid",
+          "nameZh": "鱿鱼",
           "quantity": 1
         },
         {
           "nameEn": "sweet shrimp",
-          "nameZh": "sweet shrimp",
+          "nameZh": "甜虾",
           "quantity": 1
         }
       ]
@@ -2822,7 +2823,7 @@
       "ingredients": [
         {
           "nameEn": "seaweed",
-          "nameZh": "seaweed",
+          "nameZh": "海苔",
           "quantity": 2
         }
       ]
@@ -2947,7 +2948,7 @@
         },
         {
           "nameEn": "squid",
-          "nameZh": "squid",
+          "nameZh": "鱿鱼",
           "quantity": 1
         }
       ]
@@ -2969,7 +2970,7 @@
         },
         {
           "nameEn": "squid",
-          "nameZh": "squid",
+          "nameZh": "鱿鱼",
           "quantity": 1
         }
       ]
@@ -3325,7 +3326,7 @@
       ]
     }
   ],
-  "plantIngredients": [
+  "ingredients": [
     {
       "id": "item-7734",
       "internalId": 7734,
@@ -3333,7 +3334,16 @@
       "canonicalNameEn": "turnips",
       "nameZh": "大头菜",
       "category": "plant",
+      "recipeCount": 2,
       "image": "assets/cooking/ingredients/7734-turnips.webp"
+    },
+    {
+      "id": "seafood-fish-4201",
+      "nameEn": "anchovy",
+      "nameZh": "鳀鱼",
+      "category": "seafood",
+      "recipeCount": 2,
+      "image": "assets/cooking/ingredients/fish-4201-anchovy.webp"
     },
     {
       "id": "item-2213",
@@ -3342,6 +3352,7 @@
       "canonicalNameEn": "apple",
       "nameZh": "苹果",
       "category": "plant",
+      "recipeCount": 14,
       "image": "assets/cooking/ingredients/2213-apple.webp"
     },
     {
@@ -3351,7 +3362,33 @@
       "canonicalNameEn": "bamboo shoot",
       "nameZh": "竹笋",
       "category": "plant",
+      "recipeCount": 2,
       "image": "assets/cooking/ingredients/2295-bamboo-shoot.webp"
+    },
+    {
+      "id": "seafood-fish-2265",
+      "nameEn": "barred knifejaw",
+      "nameZh": "条石鲷",
+      "category": "seafood",
+      "recipeCount": 1,
+      "image": "assets/cooking/ingredients/fish-2265-barred-knifejaw.webp"
+    },
+    {
+      "id": "seafood-fish-2275",
+      "nameEn": "blue marlin",
+      "nameZh": "旗鱼",
+      "category": "seafood",
+      "recipeCount": 1,
+      "image": "assets/cooking/ingredients/fish-2275-blue-marlin.webp"
+    },
+    {
+      "id": "item-13998",
+      "internalId": 13998,
+      "nameEn": "brown sugar",
+      "nameZh": "黑糖",
+      "category": "pantry",
+      "recipeCount": 2,
+      "image": "assets/cooking/ingredients/13998-brown-sugar.webp"
     },
     {
       "id": "item-3044",
@@ -3360,6 +3397,7 @@
       "canonicalNameEn": "carrot",
       "nameZh": "胡萝卜",
       "category": "plant",
+      "recipeCount": 16,
       "image": "assets/cooking/ingredients/3044-carrot.webp"
     },
     {
@@ -3369,6 +3407,7 @@
       "canonicalNameEn": "cherry",
       "nameZh": "樱桃",
       "category": "plant",
+      "recipeCount": 14,
       "image": "assets/cooking/ingredients/2287-cherry.webp"
     },
     {
@@ -3378,6 +3417,7 @@
       "canonicalNameEn": "clump of weeds",
       "nameZh": "杂草",
       "category": "plant",
+      "recipeCount": 1,
       "image": "assets/cooking/ingredients/2624-clump-of-weeds.webp"
     },
     {
@@ -3387,7 +3427,16 @@
       "canonicalNameEn": "coconut",
       "nameZh": "椰子",
       "category": "plant",
+      "recipeCount": 5,
       "image": "assets/cooking/ingredients/2288-coconut.webp"
+    },
+    {
+      "id": "seafood-fish-2268",
+      "nameEn": "dab",
+      "nameZh": "鲽鱼",
+      "category": "seafood",
+      "recipeCount": 2,
+      "image": "assets/cooking/ingredients/fish-2268-dab.webp"
     },
     {
       "id": "item-3279",
@@ -3396,7 +3445,17 @@
       "canonicalNameEn": "flat mushroom",
       "nameZh": "扁平蘑菇",
       "category": "plant",
+      "recipeCount": 5,
       "image": "assets/cooking/ingredients/3279-flat-mushroom.webp"
+    },
+    {
+      "id": "item-13994",
+      "internalId": 13994,
+      "nameEn": "flour",
+      "nameZh": "面粉",
+      "category": "pantry",
+      "recipeCount": 78,
+      "image": "assets/cooking/ingredients/13994-flour.webp"
     },
     {
       "id": "item-4527",
@@ -3405,7 +3464,33 @@
       "canonicalNameEn": "green pumpkin",
       "nameZh": "绿色南瓜",
       "category": "plant",
+      "recipeCount": 1,
       "image": "assets/cooking/ingredients/4527-green-pumpkin.webp"
+    },
+    {
+      "id": "seafood-fish-2264",
+      "nameEn": "horse mackerel",
+      "nameZh": "竹荚鱼",
+      "category": "seafood",
+      "recipeCount": 1,
+      "image": "assets/cooking/ingredients/fish-2264-horse-mackerel.webp"
+    },
+    {
+      "id": "item-2567",
+      "internalId": 2567,
+      "nameEn": "manila clam",
+      "nameZh": "蛤蜊",
+      "category": "seafood",
+      "recipeCount": 3,
+      "image": "assets/cooking/ingredients/2567-manila-clam.webp"
+    },
+    {
+      "id": "seafood-fish-2269",
+      "nameEn": "olive flounder",
+      "nameZh": "比目鱼",
+      "category": "seafood",
+      "recipeCount": 2,
+      "image": "assets/cooking/ingredients/fish-2269-olive-flounder.webp"
     },
     {
       "id": "item-2214",
@@ -3414,6 +3499,7 @@
       "canonicalNameEn": "orange",
       "nameZh": "橘子",
       "category": "plant",
+      "recipeCount": 16,
       "image": "assets/cooking/ingredients/2214-orange.webp"
     },
     {
@@ -3423,6 +3509,7 @@
       "canonicalNameEn": "orange pumpkin",
       "nameZh": "橘色南瓜",
       "category": "plant",
+      "recipeCount": 14,
       "image": "assets/cooking/ingredients/4525-orange-pumpkin.webp"
     },
     {
@@ -3432,6 +3519,7 @@
       "canonicalNameEn": "peach",
       "nameZh": "桃子",
       "category": "plant",
+      "recipeCount": 15,
       "image": "assets/cooking/ingredients/2286-peach.webp"
     },
     {
@@ -3441,6 +3529,7 @@
       "canonicalNameEn": "pear",
       "nameZh": "梨子",
       "category": "plant",
+      "recipeCount": 15,
       "image": "assets/cooking/ingredients/2285-pear.webp"
     },
     {
@@ -3450,6 +3539,7 @@
       "canonicalNameEn": "potato",
       "nameZh": "土豆",
       "category": "plant",
+      "recipeCount": 15,
       "image": "assets/cooking/ingredients/3039-potato.webp"
     },
     {
@@ -3459,7 +3549,16 @@
       "canonicalNameEn": "rare mushroom",
       "nameZh": "珍贵蘑菇",
       "category": "plant",
+      "recipeCount": 1,
       "image": "assets/cooking/ingredients/3280-rare-mushroom.webp"
+    },
+    {
+      "id": "seafood-fish-2267",
+      "nameEn": "red snapper",
+      "nameZh": "鲷鱼",
+      "category": "seafood",
+      "recipeCount": 1,
+      "image": "assets/cooking/ingredients/fish-2267-red-snapper.webp"
     },
     {
       "id": "item-3277",
@@ -3468,7 +3567,32 @@
       "canonicalNameEn": "round mushroom",
       "nameZh": "圆形蘑菇",
       "category": "plant",
+      "recipeCount": 6,
       "image": "assets/cooking/ingredients/3277-round-mushroom.webp"
+    },
+    {
+      "id": "seafood-fish-2242",
+      "nameEn": "salmon",
+      "nameZh": "鲑鱼",
+      "category": "seafood",
+      "recipeCount": 4,
+      "image": "assets/cooking/ingredients/fish-2242-salmon.webp"
+    },
+    {
+      "id": "seafood-sea-2839",
+      "nameEn": "scallop",
+      "nameZh": "虾夷扇贝",
+      "category": "seafood",
+      "recipeCount": 2,
+      "image": "assets/cooking/ingredients/sea-2839-scallop.webp"
+    },
+    {
+      "id": "seafood-fish-2266",
+      "nameEn": "sea bass",
+      "nameZh": "鲈鱼",
+      "category": "seafood",
+      "recipeCount": 2,
+      "image": "assets/cooking/ingredients/fish-2266-sea-bass.webp"
     },
     {
       "id": "sea-creature-2620",
@@ -3476,6 +3600,7 @@
       "nameEn": "seaweed",
       "nameZh": "海苔",
       "category": "plant",
+      "recipeCount": 1,
       "image": "assets/cooking/ingredients/2620-seaweed.webp"
     },
     {
@@ -3485,7 +3610,25 @@
       "canonicalNameEn": "skinny mushroom",
       "nameZh": "瘦小蘑菇",
       "category": "plant",
+      "recipeCount": 6,
       "image": "assets/cooking/ingredients/3278-skinny-mushroom.webp"
+    },
+    {
+      "id": "seafood-fish-2270",
+      "nameEn": "squid",
+      "nameZh": "鱿鱼",
+      "category": "seafood",
+      "recipeCount": 4,
+      "image": "assets/cooking/ingredients/fish-2270-squid.webp"
+    },
+    {
+      "id": "item-13997",
+      "internalId": 13997,
+      "nameEn": "sugar",
+      "nameZh": "砂糖",
+      "category": "pantry",
+      "recipeCount": 34,
+      "image": "assets/cooking/ingredients/13997-sugar.webp"
     },
     {
       "id": "item-3034",
@@ -3494,7 +3637,24 @@
       "canonicalNameEn": "sugarcane",
       "nameZh": "甘蔗",
       "category": "plant",
+      "recipeCount": 2,
       "image": "assets/cooking/ingredients/3034-sugarcane.webp"
+    },
+    {
+      "id": "seafood-sea-2846",
+      "nameEn": "sweet shrimp",
+      "nameZh": "甜虾",
+      "category": "seafood",
+      "recipeCount": 1,
+      "image": "assets/cooking/ingredients/sea-2846-sweet-shrimp.webp"
+    },
+    {
+      "id": "seafood-sea-2847",
+      "nameEn": "tiger prawn",
+      "nameZh": "斑节虾",
+      "category": "seafood",
+      "recipeCount": 2,
+      "image": "assets/cooking/ingredients/sea-2847-tiger-prawn.webp"
     },
     {
       "id": "item-2570",
@@ -3503,7 +3663,16 @@
       "canonicalNameEn": "tomato",
       "nameZh": "番茄",
       "category": "plant",
+      "recipeCount": 18,
       "image": "assets/cooking/ingredients/2570-tomato.webp"
+    },
+    {
+      "id": "recipe-955",
+      "nameEn": "tomato puree",
+      "nameZh": "番茄泥",
+      "category": "pantry",
+      "recipeCount": 2,
+      "image": "assets/cooking/recipes/955-tomato-puree.webp"
     },
     {
       "id": "item-3029",
@@ -3512,6 +3681,7 @@
       "canonicalNameEn": "wheat",
       "nameZh": "小麦",
       "category": "plant",
+      "recipeCount": 2,
       "image": "assets/cooking/ingredients/3029-wheat.webp"
     },
     {
@@ -3521,6 +3691,247 @@
       "canonicalNameEn": "white pumpkin",
       "nameZh": "白色南瓜",
       "category": "plant",
+      "recipeCount": 1,
+      "image": "assets/cooking/ingredients/4528-white-pumpkin.webp"
+    },
+    {
+      "id": "item-13996",
+      "internalId": 13996,
+      "nameEn": "whole-wheat flour",
+      "nameZh": "全麦面粉",
+      "category": "pantry",
+      "recipeCount": 7,
+      "image": "assets/cooking/ingredients/13996-whole-wheat-flour.webp"
+    },
+    {
+      "id": "item-4526",
+      "internalId": 4526,
+      "nameEn": "yellow pumpkin",
+      "canonicalNameEn": "yellow pumpkin",
+      "nameZh": "黄色南瓜",
+      "category": "plant",
+      "recipeCount": 1,
+      "image": "assets/cooking/ingredients/4526-yellow-pumpkin.webp"
+    }
+  ],
+  "plantIngredients": [
+    {
+      "id": "item-7734",
+      "internalId": 7734,
+      "nameEn": "10 turnips",
+      "canonicalNameEn": "turnips",
+      "nameZh": "大头菜",
+      "category": "plant",
+      "recipeCount": 2,
+      "image": "assets/cooking/ingredients/7734-turnips.webp"
+    },
+    {
+      "id": "item-2213",
+      "internalId": 2213,
+      "nameEn": "apple",
+      "canonicalNameEn": "apple",
+      "nameZh": "苹果",
+      "category": "plant",
+      "recipeCount": 14,
+      "image": "assets/cooking/ingredients/2213-apple.webp"
+    },
+    {
+      "id": "item-2295",
+      "internalId": 2295,
+      "nameEn": "bamboo shoot",
+      "canonicalNameEn": "bamboo shoot",
+      "nameZh": "竹笋",
+      "category": "plant",
+      "recipeCount": 2,
+      "image": "assets/cooking/ingredients/2295-bamboo-shoot.webp"
+    },
+    {
+      "id": "item-3044",
+      "internalId": 3044,
+      "nameEn": "carrot",
+      "canonicalNameEn": "carrot",
+      "nameZh": "胡萝卜",
+      "category": "plant",
+      "recipeCount": 16,
+      "image": "assets/cooking/ingredients/3044-carrot.webp"
+    },
+    {
+      "id": "item-2287",
+      "internalId": 2287,
+      "nameEn": "cherry",
+      "canonicalNameEn": "cherry",
+      "nameZh": "樱桃",
+      "category": "plant",
+      "recipeCount": 14,
+      "image": "assets/cooking/ingredients/2287-cherry.webp"
+    },
+    {
+      "id": "item-2624",
+      "internalId": 2624,
+      "nameEn": "clump of weeds",
+      "canonicalNameEn": "clump of weeds",
+      "nameZh": "杂草",
+      "category": "plant",
+      "recipeCount": 1,
+      "image": "assets/cooking/ingredients/2624-clump-of-weeds.webp"
+    },
+    {
+      "id": "item-2288",
+      "internalId": 2288,
+      "nameEn": "coconut",
+      "canonicalNameEn": "coconut",
+      "nameZh": "椰子",
+      "category": "plant",
+      "recipeCount": 5,
+      "image": "assets/cooking/ingredients/2288-coconut.webp"
+    },
+    {
+      "id": "item-3279",
+      "internalId": 3279,
+      "nameEn": "flat mushroom",
+      "canonicalNameEn": "flat mushroom",
+      "nameZh": "扁平蘑菇",
+      "category": "plant",
+      "recipeCount": 5,
+      "image": "assets/cooking/ingredients/3279-flat-mushroom.webp"
+    },
+    {
+      "id": "item-4527",
+      "internalId": 4527,
+      "nameEn": "green pumpkin",
+      "canonicalNameEn": "green pumpkin",
+      "nameZh": "绿色南瓜",
+      "category": "plant",
+      "recipeCount": 1,
+      "image": "assets/cooking/ingredients/4527-green-pumpkin.webp"
+    },
+    {
+      "id": "item-2214",
+      "internalId": 2214,
+      "nameEn": "orange",
+      "canonicalNameEn": "orange",
+      "nameZh": "橘子",
+      "category": "plant",
+      "recipeCount": 16,
+      "image": "assets/cooking/ingredients/2214-orange.webp"
+    },
+    {
+      "id": "item-4525",
+      "internalId": 4525,
+      "nameEn": "orange pumpkin",
+      "canonicalNameEn": "orange pumpkin",
+      "nameZh": "橘色南瓜",
+      "category": "plant",
+      "recipeCount": 14,
+      "image": "assets/cooking/ingredients/4525-orange-pumpkin.webp"
+    },
+    {
+      "id": "item-2286",
+      "internalId": 2286,
+      "nameEn": "peach",
+      "canonicalNameEn": "peach",
+      "nameZh": "桃子",
+      "category": "plant",
+      "recipeCount": 15,
+      "image": "assets/cooking/ingredients/2286-peach.webp"
+    },
+    {
+      "id": "item-2285",
+      "internalId": 2285,
+      "nameEn": "pear",
+      "canonicalNameEn": "pear",
+      "nameZh": "梨子",
+      "category": "plant",
+      "recipeCount": 15,
+      "image": "assets/cooking/ingredients/2285-pear.webp"
+    },
+    {
+      "id": "item-3039",
+      "internalId": 3039,
+      "nameEn": "potato",
+      "canonicalNameEn": "potato",
+      "nameZh": "土豆",
+      "category": "plant",
+      "recipeCount": 15,
+      "image": "assets/cooking/ingredients/3039-potato.webp"
+    },
+    {
+      "id": "item-3280",
+      "internalId": 3280,
+      "nameEn": "rare mushroom",
+      "canonicalNameEn": "rare mushroom",
+      "nameZh": "珍贵蘑菇",
+      "category": "plant",
+      "recipeCount": 1,
+      "image": "assets/cooking/ingredients/3280-rare-mushroom.webp"
+    },
+    {
+      "id": "item-3277",
+      "internalId": 3277,
+      "nameEn": "round mushroom",
+      "canonicalNameEn": "round mushroom",
+      "nameZh": "圆形蘑菇",
+      "category": "plant",
+      "recipeCount": 6,
+      "image": "assets/cooking/ingredients/3277-round-mushroom.webp"
+    },
+    {
+      "id": "sea-creature-2620",
+      "internalId": 2620,
+      "nameEn": "seaweed",
+      "nameZh": "海苔",
+      "category": "plant",
+      "recipeCount": 1,
+      "image": "assets/cooking/ingredients/2620-seaweed.webp"
+    },
+    {
+      "id": "item-3278",
+      "internalId": 3278,
+      "nameEn": "skinny mushroom",
+      "canonicalNameEn": "skinny mushroom",
+      "nameZh": "瘦小蘑菇",
+      "category": "plant",
+      "recipeCount": 6,
+      "image": "assets/cooking/ingredients/3278-skinny-mushroom.webp"
+    },
+    {
+      "id": "item-3034",
+      "internalId": 3034,
+      "nameEn": "sugarcane",
+      "canonicalNameEn": "sugarcane",
+      "nameZh": "甘蔗",
+      "category": "plant",
+      "recipeCount": 2,
+      "image": "assets/cooking/ingredients/3034-sugarcane.webp"
+    },
+    {
+      "id": "item-2570",
+      "internalId": 2570,
+      "nameEn": "tomato",
+      "canonicalNameEn": "tomato",
+      "nameZh": "番茄",
+      "category": "plant",
+      "recipeCount": 18,
+      "image": "assets/cooking/ingredients/2570-tomato.webp"
+    },
+    {
+      "id": "item-3029",
+      "internalId": 3029,
+      "nameEn": "wheat",
+      "canonicalNameEn": "wheat",
+      "nameZh": "小麦",
+      "category": "plant",
+      "recipeCount": 2,
+      "image": "assets/cooking/ingredients/3029-wheat.webp"
+    },
+    {
+      "id": "item-4528",
+      "internalId": 4528,
+      "nameEn": "white pumpkin",
+      "canonicalNameEn": "white pumpkin",
+      "nameZh": "白色南瓜",
+      "category": "plant",
+      "recipeCount": 1,
       "image": "assets/cooking/ingredients/4528-white-pumpkin.webp"
     },
     {
@@ -3530,6 +3941,7 @@
       "canonicalNameEn": "yellow pumpkin",
       "nameZh": "黄色南瓜",
       "category": "plant",
+      "recipeCount": 1,
       "image": "assets/cooking/ingredients/4526-yellow-pumpkin.webp"
     }
   ]

@@ -1,0 +1,1104 @@
+#cooking {
+  --cooking-green: #315f48;
+  --cooking-ink: #344f3b;
+  --cooking-cream: #fffdf4;
+  --cooking-line: #d5d5c2;
+}
+
+.cooking-hero {
+  position: relative;
+  display: grid;
+  min-height: 310px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.85fr);
+  overflow: hidden;
+  border: 1px solid #cfd8c4;
+  border-radius: 25px 21px 26px 22px;
+  background:
+    radial-gradient(circle at 80% 24%, #fff9d5 0 2px, transparent 2.4px),
+    linear-gradient(128deg, #f9f5df, #edf2d7 58%, #deebcf);
+  background-size: 24px 24px, auto;
+  box-shadow: 0 11px 30px #314c351c;
+}
+
+.cooking-hero-copy {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  padding: 38px 40px;
+}
+
+.cooking-kicker {
+  color: #866b2f;
+  font: 850 11px/1.2 "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0.12em;
+}
+
+.cooking-hero h1 {
+  margin-top: 8px;
+  color: #294c38;
+  font-family: "Noto Serif SC", "Source Han Serif SC", serif;
+  font-size: clamp(46px, 6vw, 70px);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 1.08;
+}
+
+.cooking-hero-copy > p {
+  max-width: 650px;
+  margin-top: 12px;
+  color: #52634d;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.cooking-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 19px;
+  color: #415f47;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cooking-hero-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cooking-hero-art {
+  position: relative;
+  z-index: 1;
+  min-height: 310px;
+}
+
+.cooking-hero-art:after {
+  content: "";
+  position: absolute;
+  top: 44px;
+  right: 27px;
+  width: 56px;
+  height: 16px;
+  background: #d6c58eb8;
+  transform: rotate(7deg);
+}
+
+.cooking-hero-postmark {
+  position: absolute;
+  z-index: 4;
+  top: 26px;
+  right: 28px;
+  padding: 4px 8px;
+  border: 1px solid #9fad8d;
+  color: #697c5e;
+  font: 850 9px/1 "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0.12em;
+  transform: rotate(2deg);
+}
+
+.cooking-hero-dish {
+  position: absolute;
+  z-index: 3;
+  width: 130px;
+  margin: 0;
+  padding: 9px 9px 8px;
+  border: 1px solid #d2ccb0;
+  border-radius: 7px 10px 6px 9px;
+  background: var(--cooking-cream);
+  box-shadow: 2px 11px 22px #324a3429;
+}
+
+.cooking-hero-dish img {
+  display: block;
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+}
+
+.cooking-hero-dish figcaption {
+  margin-top: 3px;
+  text-align: center;
+}
+
+.cooking-hero-dish figcaption small {
+  display: block;
+  color: #8a7442;
+  font: 800 8px/1.3 "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+
+.cooking-hero-dish figcaption strong {
+  display: block;
+  margin-top: 1px;
+  overflow: hidden;
+  color: #405744;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cooking-hero-dish.p1 {
+  z-index: 1;
+  top: 99px;
+  left: -18px;
+  transform: rotate(-7deg);
+}
+
+.cooking-hero-dish.p2 {
+  z-index: 2;
+  top: 87px;
+  left: 57px;
+  transform: rotate(-3deg);
+}
+
+.cooking-hero-dish.p3 {
+  z-index: 3;
+  top: 75px;
+  left: 132px;
+  transform: rotate(0deg);
+}
+
+.cooking-hero-dish.p4 {
+  z-index: 4;
+  top: 63px;
+  left: 207px;
+  transform: rotate(3deg);
+}
+
+.cooking-hero-dish.p5 {
+  z-index: 5;
+  top: 51px;
+  left: 282px;
+  transform: rotate(7deg);
+}
+
+.cooking-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 16px;
+  padding: 4px;
+  border: 1px solid #d1d4c2;
+  border-radius: 13px;
+  background: #eeefe2;
+}
+
+#cooking-ingredients > .cooking-tabs {
+  margin-top: 0;
+}
+
+.cooking-tabs a {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 9px;
+  color: #5b6b57;
+  font-size: 12px;
+  font-weight: 850;
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.cooking-tabs a small {
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: #ffffffa8;
+  color: #6f775f;
+  font: 800 9px/1.35 "Courier Prime", "Courier New", monospace;
+}
+
+.cooking-tabs a[aria-current="page"] {
+  background: #315f48;
+  color: #fffdf1;
+  box-shadow: 0 4px 12px #2f543d20;
+}
+
+.cooking-tabs a[aria-current="page"] small {
+  background: #efe1a8;
+  color: #5b5b30;
+}
+
+.cooking-controls {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--cooking-line);
+  border-radius: 16px 13px 15px 12px;
+  background: #fffdf4;
+  box-shadow: 0 6px 18px #314c3512;
+}
+
+.cooking-search-row {
+  display: grid;
+  grid-template-columns: minmax(250px, 1fr) minmax(185px, 0.38fr) minmax(145px, 0.25fr);
+  gap: 9px;
+}
+
+.cooking-search,
+.cooking-select,
+.cooking-picker-trigger {
+  display: flex;
+  min-height: 43px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid #d6d9c7;
+  border-radius: 10px;
+  background: #f7f6e9;
+  color: #60705a;
+}
+
+.cooking-search:focus-within,
+.cooking-select:focus-within,
+.cooking-picker-trigger:focus-visible,
+.cooking-picker-trigger[aria-expanded="true"] {
+  border-color: #89a37e;
+  box-shadow: 0 0 0 3px #89a37e22;
+}
+
+.cooking-search input,
+.cooking-select select {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #344f3b;
+  font: inherit;
+}
+
+.cooking-select {
+  position: relative;
+}
+
+.cooking-select > span {
+  flex: 0 0 auto;
+  color: #7a8068;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.cooking-select select {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cooking-ingredient-picker {
+  position: relative;
+  min-width: 0;
+}
+
+.cooking-picker-trigger {
+  width: 100%;
+  text-align: left;
+}
+
+.cooking-picker-trigger > svg {
+  flex: 0 0 auto;
+  transition: transform 160ms ease;
+}
+
+.cooking-picker-trigger[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+
+.cooking-picker-selected {
+  display: inline-flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+}
+
+.cooking-picker-selected > svg {
+  flex: 0 0 auto;
+  color: #6d8064;
+}
+
+.cooking-picker-selected img {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.cooking-picker-selected strong {
+  overflow: hidden;
+  color: #405843;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cooking-picker-caption {
+  flex: 0 0 auto;
+  color: #7a8068;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.cooking-ingredient-dropdown {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 7px);
+  right: 0;
+  width: min(620px, calc(100vw - 48px));
+  padding: 10px;
+  border: 1px solid #cbd4c1;
+  border-radius: 13px;
+  background: #fffdf4;
+  box-shadow: 0 16px 36px #263c2b2e;
+}
+
+.cooking-ingredient-dropdown[hidden] {
+  display: none;
+}
+
+.cooking-ingredient-dropdown-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.cooking-ingredient-dropdown-head label {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid #d8dbc9;
+  border-radius: 8px;
+  background: #f5f4e7;
+  color: #708068;
+}
+
+.cooking-ingredient-dropdown-head input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #405843;
+  font: inherit;
+  font-size: 12px;
+}
+
+.cooking-ingredient-dropdown-head > button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #d8dbc9;
+  border-radius: 8px;
+  background: #f5f4e7;
+  color: #60705a;
+}
+
+.cooking-ingredient-options {
+  display: grid;
+  max-height: min(55vh, 390px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.cooking-ingredient-options button {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+  padding: 7px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: #f4f3e6;
+  color: #425943;
+  text-align: left;
+}
+
+.cooking-ingredient-options button:hover,
+.cooking-ingredient-options button[aria-selected="true"] {
+  border-color: #9eae92;
+  background: #e7eddd;
+}
+
+.cooking-ingredient-options button[hidden] {
+  display: none;
+}
+
+.cooking-ingredient-options img,
+.cooking-option-all {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.cooking-option-all {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #e4ead8;
+  color: #566a51;
+}
+
+.cooking-ingredient-options button > span:last-child {
+  min-width: 0;
+}
+
+.cooking-ingredient-options strong,
+.cooking-ingredient-options small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cooking-ingredient-options strong {
+  font-size: 11px;
+}
+
+.cooking-ingredient-options small {
+  margin-top: 2px;
+  color: #7d8572;
+  font-size: 8px;
+}
+
+.cooking-ingredient-no-results {
+  padding: 20px 10px 12px;
+  color: #737d6c;
+  font-size: 12px;
+  text-align: center;
+}
+
+.cooking-category-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.cooking-category-row button {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #d7dac8;
+  border-radius: 9px;
+  background: #eef0e2;
+  color: #4d624b;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.cooking-category-row button small {
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: #ffffff8a;
+  color: #5d6c56;
+  font: 800 10px/1.35 "Courier Prime", "Courier New", monospace;
+}
+
+.cooking-category-row button[aria-pressed="true"] {
+  border-color: #54775d;
+  background: #315f48;
+  color: #fffced;
+  box-shadow: 0 5px 13px #2d513a26;
+}
+
+.cooking-category-row button[aria-pressed="true"] small {
+  background: #efe1a8;
+  color: #5b5b30;
+}
+
+.cooking-result-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 22px 5px 12px;
+}
+
+.cooking-result-head span,
+.cooking-ingredient-section > header span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #836b32;
+  font: 850 10px/1.2 "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0.1em;
+}
+
+.cooking-result-head h2,
+.cooking-ingredient-section h1 {
+  margin-top: 4px;
+  color: #35513c;
+  font-size: 24px;
+}
+
+.cooking-result-head > p {
+  color: #64705e;
+  font-size: 11px;
+  text-align: right;
+}
+
+#cooking-results {
+  min-height: 260px;
+}
+
+.cooking-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.cooking-card {
+  --card-accent: #be7854;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #d6d4c1;
+  border-radius: 15px 12px 16px 11px;
+  background: var(--cooking-cream);
+  box-shadow: 0 7px 19px #344b3412;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.cooking-card.category-sweet {
+  --card-accent: #c57f8a;
+}
+
+.cooking-card:hover {
+  border-color: #a7b69a;
+  box-shadow: 0 12px 25px #344b341d;
+  transform: translateY(-2px);
+}
+
+.cooking-card-art {
+  position: relative;
+  display: grid;
+  min-height: 205px;
+  place-items: center;
+  margin: 0;
+  overflow: hidden;
+  border-bottom: 1px dashed #d9d6c2;
+  background:
+    radial-gradient(circle at 70% 24%, #ffffffb8 0 2px, transparent 2.5px),
+    linear-gradient(145deg, #f3f0db, #e9efdb);
+  background-size: 21px 21px, auto;
+}
+
+.cooking-card-art:after {
+  content: "";
+  position: absolute;
+  right: -44px;
+  bottom: -64px;
+  width: 190px;
+  height: 150px;
+  border: 1px dashed #9fb08e70;
+  border-radius: 50%;
+}
+
+.cooking-card-art img {
+  position: relative;
+  z-index: 1;
+  width: min(72%, 192px);
+  height: 192px;
+  object-fit: contain;
+  filter: drop-shadow(0 9px 9px #31452c1c);
+}
+
+.cooking-card-art figcaption {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 38%, #fff);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--card-accent) 12%, #fffdf4);
+  color: color-mix(in srgb, var(--card-accent) 72%, #344b38);
+  font-size: 10px;
+  font-weight: 850;
+}
+
+.cooking-card-copy {
+  padding: 15px 15px 13px;
+}
+
+.cooking-card-copy h3 {
+  color: #344f3b;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.cooking-card-copy header small {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  color: #77806d;
+  font: 750 10px/1.35 "Courier Prime", "Courier New", monospace;
+  text-overflow: ellipsis;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.cooking-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 11px;
+}
+
+.cooking-ingredients span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #4f634f;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.cooking-ingredients i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--card-accent);
+}
+
+.cooking-ingredients small {
+  color: #897446;
+  font: 800 9px/1 "Courier Prime", "Courier New", monospace;
+}
+
+.cooking-card-copy > footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 12px;
+  color: #78806d;
+  font-size: 10px;
+}
+
+.cooking-card-copy > footer strong {
+  color: #54705a;
+  font: 800 11px/1 "Courier Prime", "Courier New", monospace;
+}
+
+.cooking-empty {
+  display: grid;
+  justify-items: center;
+  max-width: 520px;
+  margin: 20px auto;
+  padding: 34px 28px;
+  border: 1px dashed #c9d0bd;
+  border-radius: 16px;
+  background: #fffdf4;
+  color: #73806c;
+  text-align: center;
+}
+
+.cooking-empty h3 {
+  margin-top: 9px;
+  color: #405846;
+  font-size: 18px;
+}
+
+.cooking-empty p {
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.cooking-empty button {
+  margin-top: 14px;
+  padding: 8px 13px;
+  border: 1px solid #b9c9b1;
+  border-radius: 8px;
+  background: #edf3e3;
+  color: #3d6046;
+  font-weight: 800;
+}
+
+.cooking-ingredient-section {
+  margin-top: 22px;
+  padding: 21px;
+  border: 1px solid #d6d4c1;
+  border-radius: 18px 14px 17px 12px;
+  background:
+    radial-gradient(circle at 92% 12%, #ffffff91 0 2px, transparent 2.5px),
+    #f8f5e7;
+  background-size: 22px 22px, auto;
+}
+
+.cooking-ingredient-section > header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cooking-ingredient-section > header p {
+  max-width: 760px;
+  margin-top: 6px;
+  color: #65705e;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.cooking-ingredient-section > header > strong {
+  color: #d2c98f;
+  font: 900 46px/1 "Courier Prime", "Courier New", monospace;
+}
+
+.cooking-ingredient-groups {
+  margin-top: 17px;
+}
+
+.cooking-ingredient-group + .cooking-ingredient-group {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed #cbcbb8;
+}
+
+.cooking-ingredient-group > header {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 9px;
+}
+
+.cooking-ingredient-group > header h3 {
+  color: #405843;
+  font-size: 15px;
+}
+
+.cooking-ingredient-group > header span {
+  color: #7d856f;
+  font: 800 9px/1 "Courier Prime", "Courier New", monospace;
+}
+
+.cooking-ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.cooking-ingredient-grid article {
+  min-width: 0;
+  padding: 10px 7px 9px;
+  border: 1px solid #d9d8c6;
+  border-radius: 10px 8px 11px 8px;
+  background: #fffdf3;
+  text-align: center;
+}
+
+.cooking-ingredient-grid img {
+  width: 100%;
+  height: 78px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 5px #3c4c3320);
+}
+
+.cooking-ingredient-grid h4 {
+  margin-top: 6px;
+  overflow: hidden;
+  color: #405843;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cooking-ingredient-grid small {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  color: #7f866f;
+  font: 700 8px/1.3 "Courier Prime", "Courier New", monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cooking-ingredient-grid article > span {
+  display: block;
+  margin-top: 5px;
+  color: #8c7a4a;
+  font-size: 8px;
+}
+
+.cooking-source {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 13px 16px;
+  border: 1px solid #dad7c6;
+  border-radius: 11px;
+  background: #fffdf4;
+  color: #707868;
+  font-size: 10.5px;
+}
+
+.cooking-source a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  color: #416149;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+@media (max-width: 1000px) {
+  .cooking-hero {
+    grid-template-columns: minmax(0, 1fr) 330px;
+  }
+
+  .cooking-hero-copy {
+    padding: 32px 28px;
+  }
+
+  .cooking-hero-dish {
+    width: 116px;
+    padding: 7px 7px 6px;
+  }
+
+  .cooking-hero-dish img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .cooking-hero-dish.p1 {
+    left: -10px;
+  }
+
+  .cooking-hero-dish.p2 {
+    left: 42px;
+  }
+
+  .cooking-hero-dish.p3 {
+    left: 94px;
+  }
+
+  .cooking-hero-dish.p4 {
+    left: 146px;
+  }
+
+  .cooking-hero-dish.p5 {
+    left: 198px;
+  }
+
+  .cooking-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cooking-ingredient-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 740px) {
+  .cooking-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .cooking-hero-copy {
+    padding: 27px 24px 17px;
+  }
+
+  .cooking-hero-art {
+    min-height: 251px;
+    margin: 0 16px 13px;
+  }
+
+  .cooking-hero-postmark {
+    top: 5px;
+    right: 8px;
+  }
+
+  .cooking-hero-dish.p1 {
+    top: 86px;
+    left: -3px;
+  }
+
+  .cooking-hero-dish.p2 {
+    top: 76px;
+    left: 55px;
+  }
+
+  .cooking-hero-dish.p3 {
+    top: 66px;
+    left: 113px;
+  }
+
+  .cooking-hero-dish.p4 {
+    top: 56px;
+    left: 171px;
+  }
+
+  .cooking-hero-dish.p5 {
+    top: 46px;
+    left: 229px;
+  }
+
+  .cooking-search-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cooking-search {
+    grid-column: 1 / -1;
+  }
+
+  .cooking-ingredient-dropdown {
+    right: 0;
+    left: auto;
+    width: min(560px, calc(100vw - 48px));
+  }
+
+  .cooking-ingredient-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cooking-ingredient-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .cooking-hero h1 {
+    font-size: 47px;
+  }
+
+  .cooking-hero-stats {
+    gap: 7px 12px;
+  }
+
+  .cooking-controls {
+    padding: 10px;
+  }
+
+  .cooking-search-row,
+  .cooking-category-row,
+  .cooking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cooking-ingredient-dropdown {
+    right: auto;
+    left: 0;
+    width: 100%;
+  }
+
+  .cooking-ingredient-options {
+    max-height: 52vh;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cooking-category-row {
+    gap: 5px;
+  }
+
+  .cooking-category-row button {
+    justify-content: space-between;
+  }
+
+  .cooking-result-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cooking-result-head > p {
+    text-align: left;
+  }
+
+  .cooking-card-art {
+    min-height: 220px;
+  }
+
+  .cooking-ingredient-section {
+    padding: 16px 12px;
+  }
+
+  .cooking-ingredient-section > header > strong {
+    font-size: 34px;
+  }
+
+  .cooking-ingredient-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cooking-source {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 365px) {
+  .cooking-hero-dish {
+    width: 108px;
+  }
+
+  .cooking-hero-dish img {
+    width: 92px;
+    height: 92px;
+  }
+
+  .cooking-hero-dish.p1 {
+    top: 82px;
+    left: -8px;
+  }
+
+  .cooking-hero-dish.p2 {
+    top: 73px;
+    left: 41px;
+  }
+
+  .cooking-hero-dish.p3 {
+    top: 64px;
+    left: 90px;
+  }
+
+  .cooking-hero-dish.p4 {
+    top: 55px;
+    left: 139px;
+  }
+
+  .cooking-hero-dish.p5 {
+    top: 46px;
+    left: 188px;
+  }
+
+  .cooking-ingredient-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cooking-card,
+  .cooking-tabs a {
+    transition: none;
+  }
+
+  .cooking-card:hover {
+    transform: none;
+  }
+}

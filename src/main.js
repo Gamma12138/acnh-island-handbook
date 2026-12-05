@@ -26,6 +26,8 @@ const pageLoaders = {
   art: () => import("./art.js"),
   fossils: () => import("./fossils.js"),
   songs: () => import("./music.js"),
+  cooking: () => import("./cooking.js"),
+  cookingIngredients: () => import("./cooking.js"),
   islanders: () => import("./villagers.js"),
   npcArchive: () => import("./villagers.js"),
 };
@@ -59,8 +61,8 @@ function hero() {
 }
 function header() {
   return `<header><div class="header-inner"><a class="brand" href="#routes" data-home><span class="brandmark">${icon("leaf", 29)}</span><span>动森岛屿手册<small>ISLAND HANDBOOK</small></span></a>
-  <nav aria-label="主导航"><a href="#routes" ${["routes", "calculator"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("sprout", 17)}花卉培育</a><a href="#art" ${museumViews.has(state.view) ? 'aria-current="page"' : ""}>${icon("museum",17)}博物馆收集</a><a href="#islanders" ${["islanders", "npcArchive"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("users",17)}岛民与 NPC</a><a href="#songs" ${state.view === "songs" ? 'aria-current="page"' : ""}>${icon("music",17)}K.K. 唱片</a></nav>
-  ${state.view === "songs" ? `<button data-music-backup class="help">${icon("music", 16)}<span>唱片存档</span></button>` : ["islanders", "npcArchive"].includes(state.view) ? `<button data-villager-backup class="help">${icon("users", 16)}<span>岛民存档</span></button>` : museumViews.has(state.view) ? `<button data-backup class="help">${icon("museum", 16)}<span>博物馆存档</span></button>` : `<button data-guide class="help">${icon("book", 16)}<span>培育指南</span></button>`}</div></header>`;
+  <nav aria-label="主导航"><a href="#routes" ${["routes", "calculator"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("sprout", 17)}花卉培育</a><a href="#art" ${museumViews.has(state.view) ? 'aria-current="page"' : ""}>${icon("museum",17)}博物馆收集</a><a href="#islanders" ${["islanders", "npcArchive"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("users",17)}岛民与 NPC</a><a href="#songs" ${state.view === "songs" ? 'aria-current="page"' : ""}>${icon("music",17)}K.K. 唱片</a><a href="#cooking" ${["cooking", "cookingIngredients"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("food",17)}料理</a></nav>
+  ${state.view === "songs" ? `<button data-music-backup class="help">${icon("music", 16)}<span>唱片存档</span></button>` : state.view === "cooking" ? `<a href="#cooking/ingredients" class="help">${icon("leaf", 16)}<span>食材图鉴</span></a>` : state.view === "cookingIngredients" ? `<a href="#cooking" class="help">${icon("food", 16)}<span>返回料理</span></a>` : ["islanders", "npcArchive"].includes(state.view) ? `<button data-villager-backup class="help">${icon("users", 16)}<span>岛民存档</span></button>` : museumViews.has(state.view) ? `<button data-backup class="help">${icon("museum", 16)}<span>博物馆存档</span></button>` : `<button data-guide class="help">${icon("book", 16)}<span>培育指南</span></button>`}</div></header>`;
 }
 function museumTabs() {
   const tabs = [
@@ -310,6 +312,8 @@ function pageContent(module, view, islanderTab) {
   if (view === "islanders") return module.villagersPage(islanderTab);
   if (view === "npcArchive") return module.villagersPage("archive");
   if (view === "songs") return module.musicPage();
+  if (view === "cooking") return module.cookingPage();
+  if (view === "cookingIngredients") return module.cookingIngredientsPage();
   return hero() + selection() + (view === "routes" ? routes() : calculator());
 }
 
@@ -320,6 +324,8 @@ function mountPage(module, view, islanderTab, npcFocus) {
   if (view === "islanders") module.mountVillagers(islanderTab, npcFocus);
   if (view === "npcArchive") module.mountVillagers("archive");
   if (view === "songs") module.mountMusic();
+  if (view === "cooking") module.mountCooking();
+  if (view === "cookingIngredients") module.mountCookingIngredients();
 }
 
 async function render(focus, restoreTabFocus = false) {
@@ -344,7 +350,7 @@ async function render(focus, restoreTabFocus = false) {
     "events/requests": "NPC 委托",
     "events/birthdays": "生日日历",
   }[targetIslanderTab] ?? "岛民图鉴";
-  document.title = ({art:"艺术品收集", fossils:"化石收藏", songs:"K.K. 唱片收藏", museum:"生物图鉴", islanders: islanderTitle, npcArchive:"历代缺席 NPC 档案", calculator:"配种计算器", routes:"花卉培育"})[targetView] + " · 动森岛屿手册";
+  document.title = ({art:"艺术品收集", fossils:"化石收藏", songs:"K.K. 唱片收藏", cooking:"料理图鉴", cookingIngredients:"料理食材图鉴", museum:"生物图鉴", islanders: islanderTitle, npcArchive:"历代缺席 NPC 档案", calculator:"配种计算器", routes:"花卉培育"})[targetView] + " · 动森岛屿手册";
 
   let module = loadedPageModules.get(targetView);
   if (pageLoaders[targetView] && !module) {
@@ -389,7 +395,8 @@ function viewFromHash() {
     return "islanders";
   }
   if (location.hash === "#npc-archive") return "npcArchive";
-  return ["#calculator","#art","#fossils","#songs","#museum"].includes(location.hash) ? location.hash.slice(1) : "routes";
+  if (location.hash === "#cooking/ingredients") return "cookingIngredients";
+  return ["#calculator","#art","#fossils","#songs","#cooking","#museum"].includes(location.hash) ? location.hash.slice(1) : "routes";
 }
 async function showView(view, scroll = false) {
   state.view = view;

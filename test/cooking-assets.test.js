@@ -14,6 +14,7 @@ test("料理素材覆盖 141 道游戏料理", () => {
     recipes: 141,
     savory: 86,
     sweet: 55,
+    ingredients: 42,
     plantIngredients: 23,
   });
   assert.equal(cooking.recipes.length, 141);
@@ -23,6 +24,61 @@ test("料理素材覆盖 141 道游戏料理", () => {
     141,
   );
   assert.ok(cooking.recipes.every((recipe) => recipe.nameZh));
+  assert.equal(
+    cooking.recipes.filter((recipe) => recipe.category === "savory").length,
+    cooking.counts.savory,
+  );
+  assert.equal(
+    cooking.recipes.filter((recipe) => recipe.category === "sweet").length,
+    cooking.counts.sweet,
+  );
+  assert.ok(
+    cooking.recipes.every(
+      (recipe) =>
+        recipe.ingredients.length > 0 &&
+        recipe.ingredients.length <= 6 &&
+        recipe.ingredients.every(
+          (ingredient) => ingredient.quantity > 0 && ingredient.nameZh,
+        ),
+    ),
+  );
+});
+
+test("食材图鉴覆盖全部配方食材", () => {
+  assert.equal(cooking.ingredients.length, 42);
+  assert.equal(
+    new Set(cooking.ingredients.map((ingredient) => ingredient.nameEn)).size,
+    42,
+  );
+
+  const recipeIngredients = new Set(
+    cooking.recipes.flatMap((recipe) =>
+      recipe.ingredients.map((ingredient) => ingredient.nameEn),
+    ),
+  );
+  assert.deepEqual(
+    new Set(cooking.ingredients.map((ingredient) => ingredient.nameEn)),
+    recipeIngredients,
+  );
+  assert.deepEqual(
+    Object.fromEntries(
+      ["plant", "seafood", "pantry"].map((category) => [
+        category,
+        cooking.ingredients.filter(
+          (ingredient) => ingredient.category === category,
+        ).length,
+      ]),
+    ),
+    { plant: 23, seafood: 14, pantry: 5 },
+  );
+  assert.ok(
+    cooking.ingredients.every(
+      (ingredient) =>
+        ingredient.nameZh &&
+        ingredient.recipeCount > 0 &&
+        ingredient.image.endsWith(".webp"),
+    ),
+  );
 });
 
 test("植物原料清单包含配方实际使用的原材料", () => {
@@ -41,8 +97,31 @@ test("植物原料清单包含配方实际使用的原材料", () => {
   }
 });
 
-test("料理与植物原料均保存为本地 WebP", () => {
-  for (const entry of [...cooking.recipes, ...cooking.plantIngredients]) {
+test("料理食材使用游戏内中文名称", () => {
+  const ingredientNames = new Map(
+    cooking.recipes
+      .flatMap((recipe) => recipe.ingredients)
+      .map((ingredient) => [ingredient.nameEn, ingredient.nameZh]),
+  );
+  for (const [nameEn, nameZh] of Object.entries({
+    anchovy: "鳀鱼",
+    "barred knifejaw": "条石鲷",
+    "blue marlin": "旗鱼",
+    "horse mackerel": "竹荚鱼",
+    scallop: "虾夷扇贝",
+    seaweed: "海苔",
+    "tiger prawn": "斑节虾",
+  })) {
+    assert.equal(ingredientNames.get(nameEn), nameZh);
+  }
+  assert.equal(
+    [...ingredientNames].filter(([nameEn, nameZh]) => nameEn === nameZh).length,
+    0,
+  );
+});
+
+test("料理与全部食材均保存为本地 WebP", () => {
+  for (const entry of [...cooking.recipes, ...cooking.ingredients]) {
     const file = path.join(root, "public", entry.image);
     assert.ok(existsSync(file), `素材不存在：${entry.image}`);
     assert.equal(readFileSync(file).subarray(8, 12).toString(), "WEBP");

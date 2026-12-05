@@ -1,6 +1,6 @@
 # 动森岛屿手册
 
-《集合啦！动物森友会》玩家的中文岛屿手册。站点包含花卉培育、博物馆收集、岛民与固定 NPC、K.K. 唱片，博物馆收集以二级页签提供艺术品、生物图鉴与化石，配种计算器作为花卉培育页内的试算工具，从路线卡或页面入口进入
+《集合啦！动物森友会》玩家的中文岛屿手册。站点包含花卉培育、博物馆收集、岛民与固定 NPC、K.K. 唱片和料理图鉴，博物馆收集以二级页签提供艺术品、生物图鉴与化石，配种计算器作为花卉培育页内的试算工具，从路线卡或页面入口进入
 
 ## 运行
 
@@ -72,6 +72,14 @@ pnpm dev
 
 唱片列表和简体中文名来自 [ACNH 数据表](https://github.com/Norviah/animal-crossing/tree/master/json/raw/data)，播放时长按 [Nookipedia 唱片列表](https://nookipedia.com/wiki/Nintendo_Music/Animal_Crossing:_New_Horizons) 核对。专辑封面来自 [ACNH CDN](https://acnhcdn.com/)，K.K. 立绘来自 [Nookipedia](https://nookipedia.com/wiki/K.K._Slider)。全部素材的原始地址记录在[唱片素材清单](public/assets/songs/sources.json)
 
+## 料理图鉴
+
+从顶部进入「料理」可查看 2.0 版本加入的 141 道料理，其中 86 道咸味料理和 55 道甜味料理。可按中文名、英文名或任意食材搜索，并使用带图片的食材列表、类别和排序组合筛选，直接查看完整食谱
+
+每张料理卡以本地 WebP 展示成品图，并在下方列出中文名、英文名、完整食材与数量。料理页顶部的「食材图鉴」入口可进入独立页面，查看配方实际使用的 42 种食材，分为 23 种植物原料、14 种海鲜食材和 5 种基础加工食材，并标出每种食材用于多少道料理
+
+料理、食材和简体中文名来自 [ACNH 数据表](https://github.com/Norviah/animal-crossing/tree/master/json/raw/data)。图片统一转换为本地 WebP，原始地址记录在[料理素材清单](public/assets/cooking/sources.json)，运行 `pnpm sync:cooking` 可重新同步料理与食材素材
+
 ## 岛民与固定 NPC
 
 从顶部进入「岛民与 NPC」，可在 417 名岛民和 52 名固定 NPC 之间切换。每位角色分别记录「已相遇」和「已有照片」，两类进度互不影响
@@ -105,7 +113,7 @@ pnpm dev
 运行 `pnpm setup:design` 会把固定版本的 Impeccable 安装到本机的 `.agents/skills/impeccable/`。安装结果和 Codex 钩子属于开发工具，不纳入 Git。在本项目的 Codex 对话中可使用 `$impeccable polish` 打磨界面，在 Windows 上运行以下命令可检查页面源码
 
 ```powershell
-& ./.agents/skills/impeccable/scripts/impeccable.cmd detect src/main.js src/style.css src/art.js src/art.css src/catalog.js src/catalog.css src/fossils.js src/fossils.css src/music.js src/music.css src/villagers.js src/villagers.css index.html
+& ./.agents/skills/impeccable/scripts/impeccable.cmd detect src/main.js src/style.css src/art.js src/art.css src/catalog.js src/catalog.css src/fossils.js src/fossils.css src/music.js src/music.css src/cooking.js src/cooking.css src/villagers.js src/villagers.css index.html
 ```
 
 ## 许可
