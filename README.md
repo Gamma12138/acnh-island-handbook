@@ -14,6 +14,26 @@ pnpm dev
 
 `pnpm setup:design` 为 Codex 安装固定版本的项目级 Impeccable 技能，已安装时可重复执行。`pnpm test` 验证遗传概率和路线，`pnpm build` 生成静态站点到 `dist/`，`pnpm preview` 在本地预览构建结果
 
+## Docker 部署
+
+仓库内的 `Dockerfile`、`docker-compose.yml` 和 `deploy/nginx.conf` 用于容器化部署。构建阶段在 Node 22 中执行 `pnpm build`，运行阶段由 nginx 提供 `dist/` 下的静态文件，容器 80 端口映射到宿主机 8082，并带 `/healthz` 健康检查。
+
+在树莓派的 `~/containers/acnh-island-handbook` 目录执行：
+
+```sh
+docker compose up -d --build
+```
+
+随后访问 `http://<树莓派地址>:8082`。更新源码后重新执行同一条命令即可重建镜像并重启容器；`docker compose logs -f` 查看日志，`docker compose down` 停止服务。
+
+从开发机同步源码时排除依赖、构建产物和 Git 元数据，构建在容器内完成：
+
+```sh
+rsync -az --delete --exclude=.git --exclude=node_modules --exclude=dist \
+  --exclude=.agents --exclude=.codex --exclude=.impeccable --exclude='*.log' \
+  <项目目录>/ alpha@<树莓派地址>:~/containers/acnh-island-handbook/
+```
+
 ## 查路线与试算
 
 - 选择花种和目标花色，从商店种子逐步配对。每张卡标明亲本来源、要保留的后代和这一步的概率

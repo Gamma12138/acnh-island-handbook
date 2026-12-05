@@ -1,0 +1,13 @@
+.git
+.gitignore
+.agents
+.codex
+.impeccable
+node_modules
+dist
+coverage
+test
+*.log
+README.md
+PRODUCT.md
+LICENSE
