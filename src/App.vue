@@ -123,30 +123,48 @@ onBeforeUnmount(() => {
       <nav aria-label="主导航">
         <RouterLink
           to="/routes"
+          aria-label="花卉培育"
           :aria-current="['routes', 'calculator'].includes(view) ? 'page' : undefined"
         >
-          <span v-html="icon('sprout', 17)" />花卉培育
+          <span class="nav-icon" v-html="icon('sprout', 17)" />
+          <span class="nav-label nav-label-full" aria-hidden="true">花卉培育</span>
+          <span class="nav-label nav-label-short" aria-hidden="true">花卉</span>
         </RouterLink>
         <RouterLink
           to="/art"
+          aria-label="博物馆收集"
           :aria-current="museumViews.has(view) ? 'page' : undefined"
         >
-          <span v-html="icon('museum', 17)" />博物馆收集
+          <span class="nav-icon" v-html="icon('museum', 17)" />
+          <span class="nav-label nav-label-full" aria-hidden="true">博物馆收集</span>
+          <span class="nav-label nav-label-short" aria-hidden="true">博物馆</span>
         </RouterLink>
         <RouterLink
           to="/islanders"
+          aria-label="岛民与 NPC"
           :aria-current="['islanders', 'npcArchive'].includes(view) ? 'page' : undefined"
         >
-          <span v-html="icon('users', 17)" />岛民与 NPC
+          <span class="nav-icon" v-html="icon('users', 17)" />
+          <span class="nav-label nav-label-full" aria-hidden="true">岛民与 NPC</span>
+          <span class="nav-label nav-label-short" aria-hidden="true">岛民</span>
         </RouterLink>
-        <RouterLink to="/songs" :aria-current="view === 'songs' ? 'page' : undefined">
-          <span v-html="icon('music', 17)" />K.K. 唱片
+        <RouterLink
+          to="/songs"
+          aria-label="K.K. 唱片"
+          :aria-current="view === 'songs' ? 'page' : undefined"
+        >
+          <span class="nav-icon" v-html="icon('music', 17)" />
+          <span class="nav-label nav-label-full" aria-hidden="true">K.K. 唱片</span>
+          <span class="nav-label nav-label-short" aria-hidden="true">唱片</span>
         </RouterLink>
         <RouterLink
           to="/cooking"
+          aria-label="料理"
           :aria-current="['cooking', 'cookingIngredients'].includes(view) ? 'page' : undefined"
         >
-          <span v-html="icon('food', 17)" />料理
+          <span class="nav-icon" v-html="icon('food', 17)" />
+          <span class="nav-label nav-label-full" aria-hidden="true">料理</span>
+          <span class="nav-label nav-label-short" aria-hidden="true">料理</span>
         </RouterLink>
       </nav>
       <button v-if="help" class="help" type="button" @click="openHelp">
