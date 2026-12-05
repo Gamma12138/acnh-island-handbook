@@ -12,6 +12,7 @@ WORKDIR /app
 
 # 依赖清单单独一层，源码变化时可复用 pnpm 缓存
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY server/package.json ./server/package.json
 RUN pnpm install --frozen-lockfile
 
 COPY . .
