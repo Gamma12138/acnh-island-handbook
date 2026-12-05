@@ -212,10 +212,13 @@
   display: block;
 }
 
+.art-search > span,
 .art-search > svg {
   position: absolute;
   top: 50%;
   left: 12px;
+  display: grid;
+  place-items: center;
   color: #768273;
   pointer-events: none;
   transform: translateY(-50%);

@@ -259,10 +259,13 @@
   font-weight: 750;
 }
 
+.music-search > span,
 .music-search > svg {
   position: absolute;
   top: 50%;
   left: 13px;
+  display: grid;
+  place-items: center;
   color: #768273;
   pointer-events: none;
   transform: translateY(-50%);

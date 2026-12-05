@@ -1088,3 +1088,12 @@
     transition: none;
   }
 }
+
+@media (max-width: 360px) {
+  .cooking-search-row {
+    grid-template-columns: 1fr;
+  }
+  .cooking-search {
+    grid-column: auto;
+  }
+}
