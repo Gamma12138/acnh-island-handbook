@@ -345,7 +345,7 @@ onBeforeUnmount(() => {
             </div>
           </section>
         </template>
-        <div v-else class="character-grid">
+        <template v-else>
           <component
             :is="mode === 'villagers' ? VillagerCard : NpcCard"
             v-for="(row, index) in shownRows"
@@ -357,7 +357,7 @@ onBeforeUnmount(() => {
             @toggle="store.toggleCard(row.id)"
             @progress="(track, checked) => onProgress(track, row.id, checked)"
           />
-        </div>
+        </template>
         <div
           v-if="remaining > 0"
           ref="sentinel"
