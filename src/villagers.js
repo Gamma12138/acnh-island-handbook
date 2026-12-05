@@ -1920,6 +1920,7 @@ export function mountVillagers(mode = mountedMode, focusNpcId = "") {
 }
 
 window.addEventListener("storage", (event) => {
+  if (document.querySelector("#vue-page")) return;
   if (event.key === storageKey || event.key === null) {
     reloadSave();
     refresh();

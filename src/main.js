@@ -36,6 +36,8 @@ const pageLoaders = {
 const vuePageLoaders = {
   cooking: () => import("./pages/CookingPage.vue"),
   cookingIngredients: () => import("./pages/CookingIngredientsPage.vue"),
+  islanders: () => import("./pages/VillagersPage.vue"),
+  npcArchive: () => import("./pages/VillagersPage.vue"),
 };
 let vueApp = null;
 
@@ -347,7 +349,7 @@ function mountPage(module, view, islanderTab, npcFocus) {
   if (view === "songs") module.mountMusic();
 }
 
-async function renderVuePage(view, request, restoreTabFocus = false) {
+async function renderVuePage(view, request, restoreTabFocus = false, props = {}) {
   app.innerHTML = pageFrame(view, loadingPage(), true);
   let component;
   try {
@@ -358,7 +360,7 @@ async function renderVuePage(view, request, restoreTabFocus = false) {
     if (request !== renderRequest) return;
     component = module.default;
     app.innerHTML = pageFrame(view, '<div id="vue-page"></div>');
-    vueApp = runtime.createApp(component);
+    vueApp = runtime.createApp(component, props);
     vueApp.mount("#vue-page");
   } catch (error) {
     console.error("[vue] page failed to load", error);
@@ -400,7 +402,36 @@ async function render(focus, restoreTabFocus = false) {
   document.title = ({art:"艺术品收集", fossils:"化石收藏", songs:"K.K. 唱片收藏", cooking:"料理图鉴", cookingIngredients:"料理食材图鉴", museum:"生物图鉴", islanders: islanderTitle, npcArchive:"历代缺席 NPC 档案", calculator:"配种计算器", routes:"花卉培育"})[targetView] + " · 动森岛屿手册";
 
   if (vuePageLoaders[targetView]) {
-    await renderVuePage(targetView, request, restoreTabFocus);
+    if (targetView === "islanders") {
+      if (!["villagers", "npcs"].includes(targetIslanderTab)) {
+        let module = loadedPageModules.get(targetView);
+        if (!module) {
+          try {
+            module = await loadPageModule(targetView);
+          } catch {
+            if (request !== renderRequest) return;
+            app.innerHTML = pageFrame(targetView, failedPage());
+            return;
+          }
+          if (request !== renderRequest) return;
+        }
+        app.innerHTML = pageFrame(
+          targetView,
+          pageContent(module, targetView, targetIslanderTab),
+        );
+        mountPage(module, targetView, targetIslanderTab, targetNpcFocus);
+        renderedPage = targetView === "islanders" ? targetIslanderTab : targetView;
+        return;
+      }
+      await renderVuePage(targetView, request, restoreTabFocus, {
+        mode: targetIslanderTab,
+        npcFocus: targetNpcFocus,
+      });
+      return;
+    }
+    await renderVuePage(targetView, request, restoreTabFocus, {
+      mode: targetView === "npcArchive" ? "archive" : "",
+    });
     return;
   }
 
