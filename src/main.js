@@ -254,7 +254,18 @@ function guide() {
 <details class="guide-topic"><summary>读懂概率<i class="chevron"></i></summary><div><p>路线给出一次成功杂交的结果分布。每天是否长出新花还受浇水等条件影响。计算器默认按普通杂交计算，金玫瑰的特殊条件请看金色路线。</p></div></details>
     <div class="references"><a href="https://aiterusawato.github.io/satogu/acnh/flowers/advanced.html" target="_blank" rel="noreferrer">花卉繁殖研究 ↗</a><a href="https://yuexr.github.io/acnh/bluerose.html" target="_blank" rel="noreferrer">蓝玫瑰路线来源 ↗</a></div></dialog>`;
 }
-function render(focus) {
+const secondaryTabs = ".museum-tabs, .event-subtabs";
+let renderedPage;
+
+function render(focus, restoreTabFocus = false) {
+  const page = state.view === "islanders" ? state.islanderTab : state.view;
+  const pageChanged = renderedPage !== undefined && renderedPage !== page;
+  const oldTabs = pageChanged && app.querySelector(secondaryTabs);
+  const oldIndicator = oldTabs && oldTabs.querySelector(".tab-indicator");
+  const oldPosition = oldIndicator?.offsetWidth
+    ? new DOMMatrixReadOnly(getComputedStyle(oldIndicator).transform).m41 /
+      (oldTabs.clientWidth / 3)
+    : null;
   const islanderTitle = {
     villagers: "岛民图鉴",
     npcs: "固定 NPC 图鉴",
@@ -288,6 +299,23 @@ function render(focus) {
   if (state.view === "islanders") mountVillagers(state.islanderTab, state.npcFocus);
   if (state.view === "npcArchive") mountVillagers("archive");
   if (state.view === "songs") mountMusic();
+  const tabs = app.querySelector(secondaryTabs);
+  if (pageChanged) {
+    const sections = state.view === "islanders"
+      ? app.querySelectorAll("#islanders > :not(dialog, .character-hero, .event-guide-shell), .character-hero-copy, .character-hero-art, #event-guide-content")
+      : app.querySelectorAll("main > :not(.museum-tabs, dialog)");
+    for (const section of sections) section.classList.add("view-enter");
+
+    if (tabs && oldPosition !== null && tabs.className === oldTabs.className) {
+      const indicator = tabs.querySelector(".tab-indicator");
+      indicator.style.setProperty("--previous-tab-index", oldPosition);
+      indicator.classList.add("is-sliding");
+    }
+  }
+  renderedPage = page;
+  if (restoreTabFocus) {
+    tabs?.querySelector('[aria-current="page"]')?.focus({ preventScroll: true });
+  }
   if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
 }
 function viewFromHash() {
@@ -313,34 +341,20 @@ function showView(view, scroll = false) {
     el.scrollIntoView({ block: "start" });
   }
 }
-let pendingTabNavigation;
-function slideToTab(link) {
-  const tabs = link.closest(".museum-tabs, .event-subtabs");
-  if (!tabs) return false;
-  const links = [...tabs.querySelectorAll('[role="tab"]')];
-  const targetIndex = links.indexOf(link);
-  if (targetIndex < 0) return false;
-  clearTimeout(pendingTabNavigation);
-  links.forEach((tab, index) => {
-    const active = index === targetIndex;
-    tab.setAttribute("aria-selected", String(active));
-    if (active) tab.setAttribute("aria-current", "page");
-    else tab.removeAttribute("aria-current");
-  });
-  tabs.style.setProperty("--tab-index", targetIndex);
-  const delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220;
-  pendingTabNavigation = setTimeout(() => {
-    location.hash = link.hash;
-  }, delay);
-  return true;
-}
 app.addEventListener("click", (e) => {
   const el = e.target.closest("button,a");
   if (!el) return;
-  if (el.matches('.museum-tabs [role="tab"], .event-subtabs [role="tab"]')) {
+  if (el.matches('a[role="tab"]') && el.closest(secondaryTabs)) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    slideToTab(el);
+    if (el.hash === location.hash) return;
+    history.pushState(null, "", el.hash);
+    state.view = viewFromHash();
+    render(undefined, true);
     return;
+  }
+  if (el.matches('[aria-expanded="true"][aria-controls]')) {
+    document.getElementById(el.getAttribute("aria-controls"))?.classList.add("detail-enter");
   }
   if (el.hasAttribute("data-music-backup")) return app.querySelector("#music-backup")?.showModal();
   if (el.hasAttribute("data-villager-backup")) return app.querySelector("#villager-backup")?.showModal();
@@ -385,6 +399,49 @@ app.addEventListener("change", (e) => {
     render('[data-parent="' + side + '"]');
   }
 });
+
+// These controls are replaced when their lists render, so carry over their previous colors.
+const progressControl = "[data-art-donate], [data-fossil-donate], [data-donate], [data-progress-track], [data-own-song]";
+const progressPaint = ".artifact-donation, .fossil-donation span, .donation-mark, .song-check";
+const rebuiltFilter = "[data-event-month-filter], [data-event-type-filter], [data-birthday-month], [data-target]";
+
+function animateRebuiltControl(control, paint, findReplacement) {
+  if (!paint || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const { backgroundColor, color, borderColor } = getComputedStyle(paint);
+  requestAnimationFrame(() => {
+    if (control.isConnected) return;
+    const replacement = findReplacement();
+    if (!replacement) return;
+    replacement.style.setProperty("--previous-background", backgroundColor);
+    replacement.style.setProperty("--previous-color", color);
+    replacement.style.setProperty("--previous-border", borderColor);
+    replacement.classList.add("state-feedback");
+  });
+}
+
+app.addEventListener("change", (event) => {
+  const input = event.target;
+  if (!input.matches(progressControl)) return;
+  const label = input.closest("label");
+  const selector = `input[aria-label="${CSS.escape(input.getAttribute("aria-label"))}"]`;
+  animateRebuiltControl(input, label.querySelector(progressPaint) ?? label, () => {
+    const replacement = app.querySelector(selector);
+    if (replacement?.checked !== input.checked) return;
+    const nextLabel = replacement.closest("label");
+    return nextLabel.querySelector(progressPaint) ?? nextLabel;
+  });
+}, { capture: true });
+
+app.addEventListener("click", (event) => {
+  const button = event.target.closest(rebuiltFilter);
+  if (!button || button.getAttribute("aria-pressed") === "true") return;
+  const selector = [...button.attributes]
+    .filter(({ name }) => name.startsWith("data-"))
+    .map(({ name, value }) => `[${name}="${CSS.escape(value)}"]`)
+    .join("");
+  animateRebuiltControl(button, button, () => app.querySelector(`${selector}[aria-pressed="true"]`));
+}, { capture: true });
+
 app.addEventListener("click", (e) => {
   if (
     e.target.tagName === "DIALOG" &&
