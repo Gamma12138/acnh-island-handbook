@@ -25,6 +25,7 @@ const state = {
   b: "seed:white",
 };
 const app = document.querySelector("#app");
+const museumViews = new Set(["art", "museum", "fossils"]);
 const img = (sp, c, cls = "") =>
   `<img class="${cls}" src="${assets}flowers/${sp}-${c}.webp" alt="" draggable="false">`;
 const art = (file, cls = "") =>
@@ -53,8 +54,23 @@ function hero() {
 }
 function header() {
   return `<header><div class="header-inner"><a class="brand" href="#routes" data-home><span class="brandmark">${icon("leaf", 29)}</span><span>动森岛屿手册<small>ISLAND HANDBOOK</small></span></a>
-  <nav aria-label="主导航"><a href="#routes" ${["routes", "calculator"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("sprout", 17)}花卉培育</a><a href="#art" ${state.view === "art" ? 'aria-current="page"' : ""}>${icon("art",17)}艺术品</a><a href="#museum" ${state.view === "museum" ? 'aria-current="page"' : ""}>${icon("book",17)}生物图鉴</a><a href="#fossils" ${state.view === "fossils" ? 'aria-current="page"' : ""}>${icon("fossil",17)}化石</a><a href="#islanders" ${["islanders", "npcArchive"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("users",17)}岛民与 NPC</a><a href="#songs" ${state.view === "songs" ? 'aria-current="page"' : ""}>${icon("music",17)}K.K. 唱片</a></nav>
-  ${state.view === "songs" ? `<button data-music-backup class="help">${icon("music", 16)}<span>唱片存档</span></button>` : ["islanders", "npcArchive"].includes(state.view) ? `<button data-villager-backup class="help">${icon("users", 16)}<span>岛民存档</span></button>` : ["museum", "art", "fossils"].includes(state.view) ? `<button data-backup class="help">${icon("museum", 16)}<span>博物馆存档</span></button>` : `<button data-guide class="help">${icon("book", 16)}<span>培育指南</span></button>`}</div></header>`;
+  <nav aria-label="主导航"><a href="#routes" ${["routes", "calculator"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("sprout", 17)}花卉培育</a><a href="#art" ${museumViews.has(state.view) ? 'aria-current="page"' : ""}>${icon("museum",17)}博物馆收集</a><a href="#islanders" ${["islanders", "npcArchive"].includes(state.view) ? 'aria-current="page"' : ""}>${icon("users",17)}岛民与 NPC</a><a href="#songs" ${state.view === "songs" ? 'aria-current="page"' : ""}>${icon("music",17)}K.K. 唱片</a></nav>
+  ${state.view === "songs" ? `<button data-music-backup class="help">${icon("music", 16)}<span>唱片存档</span></button>` : ["islanders", "npcArchive"].includes(state.view) ? `<button data-villager-backup class="help">${icon("users", 16)}<span>岛民存档</span></button>` : museumViews.has(state.view) ? `<button data-backup class="help">${icon("museum", 16)}<span>博物馆存档</span></button>` : `<button data-guide class="help">${icon("book", 16)}<span>培育指南</span></button>`}</div></header>`;
+}
+function museumTabs() {
+  const tabs = [
+    ["art", "艺术品", "art"],
+    ["museum", "生物图鉴", "book"],
+    ["fossils", "化石", "fossil"],
+  ];
+  const activeIndex = tabs.findIndex(([view]) => state.view === view);
+  return `<div class="museum-tabs" role="tablist" aria-label="博物馆收集" style="--tab-index:${activeIndex}">
+    <span class="tab-indicator" aria-hidden="true"></span>${tabs
+    .map(([view, label, iconName]) => {
+      const active = state.view === view;
+      return `<a role="tab" href="#${view}" aria-selected="${active}" ${active ? 'aria-current="page"' : ""}>${icon(iconName, 17)}<span>${label}</span></a>`;
+    })
+    .join("")}</div>`;
 }
 function selection() {
   const { sp, target, view } = state;
@@ -264,7 +280,7 @@ function render(focus) {
         : hero() + selection() + (state.view === "routes" ? routes() : calculator());
   app.innerHTML =
     header() +
-    `<main>${content}</main><footer><span>${icon("leaf", 15)}动森岛屿手册</span><small>游戏素材 © Nintendo · 玩家制作</small></footer>` +
+    `<main>${museumViews.has(state.view) ? museumTabs() : ""}${content}</main><footer><span>${icon("leaf", 15)}动森岛屿手册</span><small>游戏素材 © Nintendo · 玩家制作</small></footer>` +
     (["museum", "art", "fossils", "islanders", "npcArchive", "songs"].includes(state.view) ? "" : guide());
   if (state.view === "museum") mountMuseum();
   if (state.view === "art") mountArt();
@@ -297,9 +313,35 @@ function showView(view, scroll = false) {
     el.scrollIntoView({ block: "start" });
   }
 }
+let pendingTabNavigation;
+function slideToTab(link) {
+  const tabs = link.closest(".museum-tabs, .event-subtabs");
+  if (!tabs) return false;
+  const links = [...tabs.querySelectorAll('[role="tab"]')];
+  const targetIndex = links.indexOf(link);
+  if (targetIndex < 0) return false;
+  clearTimeout(pendingTabNavigation);
+  links.forEach((tab, index) => {
+    const active = index === targetIndex;
+    tab.setAttribute("aria-selected", String(active));
+    if (active) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  });
+  tabs.style.setProperty("--tab-index", targetIndex);
+  const delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220;
+  pendingTabNavigation = setTimeout(() => {
+    location.hash = link.hash;
+  }, delay);
+  return true;
+}
 app.addEventListener("click", (e) => {
   const el = e.target.closest("button,a");
   if (!el) return;
+  if (el.matches('.museum-tabs [role="tab"], .event-subtabs [role="tab"]')) {
+    e.preventDefault();
+    slideToTab(el);
+    return;
+  }
   if (el.hasAttribute("data-music-backup")) return app.querySelector("#music-backup")?.showModal();
   if (el.hasAttribute("data-villager-backup")) return app.querySelector("#villager-backup")?.showModal();
   if (el.hasAttribute("data-backup")) return app.querySelector("#museum-backup").showModal();

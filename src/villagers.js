@@ -589,10 +589,17 @@ function npcFlowPage() {
 }
 
 function eventSecondaryTabs(mode) {
-  return `<div class="event-subtabs" role="tablist" aria-label="节日活动、NPC 委托与生日日历">
-    <a role="tab" aria-selected="${mode === "events/festivals"}" aria-current="${mode === "events/festivals" ? "page" : "false"}" href="#islanders/events/festivals">${icon("calendar", 17)}<span>节日活动</span><small>${eventGuide.festivals.length + eventGuide.shoppingEvents.length}</small></a>
-    <a role="tab" aria-selected="${mode === "events/requests"}" aria-current="${mode === "events/requests" ? "page" : "false"}" href="#islanders/events/requests">${icon("gift", 17)}<span>NPC 委托</span><small>${requestCount}</small></a>
-    <a role="tab" aria-selected="${mode === "events/birthdays"}" aria-current="${mode === "events/birthdays" ? "page" : "false"}" href="#islanders/events/birthdays">${icon("cake", 17)}<span>生日日历</span><small>${villagers.length}</small></a>
+  const tabs = [
+    ["events/festivals", "节日活动", "calendar", eventGuide.festivals.length + eventGuide.shoppingEvents.length],
+    ["events/requests", "NPC 委托", "gift", requestCount],
+    ["events/birthdays", "生日日历", "cake", villagers.length],
+  ];
+  const activeIndex = tabs.findIndex(([modeId]) => mode === modeId);
+  return `<div class="event-subtabs" role="tablist" aria-label="节日活动、NPC 委托与生日日历" style="--tab-index:${activeIndex}">
+    <span class="tab-indicator" aria-hidden="true"></span>${tabs.map(([modeId, label, iconName, count]) => {
+      const active = mode === modeId;
+      return `<a role="tab" aria-selected="${active}" ${active ? 'aria-current="page"' : ""} href="#islanders/${modeId}">${icon(iconName, 17)}<span>${label}</span><small>${count}</small></a>`;
+    }).join("")}
   </div>`;
 }
 
