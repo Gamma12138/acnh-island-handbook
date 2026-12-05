@@ -1567,7 +1567,7 @@
 
 .request-group > header {
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr) auto;
+  grid-template-columns: 132px minmax(0, 1fr);
   align-items: center;
   gap: 15px;
   padding: 14px 17px;
@@ -1609,15 +1609,6 @@
   margin-top: 3px;
   color: #64705c;
   font-size: 11.5px;
-}
-
-.request-group > header > small {
-  padding: 6px 8px;
-  border: 1px solid #cad1bd;
-  border-radius: 999px;
-  background: #fffdf391;
-  color: #566a52;
-  font: 850 10px/1 "Courier Prime", "Courier New", monospace;
 }
 
 .request-list {
@@ -2866,7 +2857,7 @@
   }
 
   .request-group > header {
-    grid-template-columns: 112px minmax(0, 1fr) auto;
+    grid-template-columns: 112px minmax(0, 1fr);
   }
 
   .character-search-row {
@@ -2984,7 +2975,7 @@
   }
 
   .request-group > header {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr;
     gap: 7px 12px;
   }
 

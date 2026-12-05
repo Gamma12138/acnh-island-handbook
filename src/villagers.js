@@ -1010,7 +1010,6 @@ function requestsPageContent() {
           <header>
             <span>${escapeHtml(group.eyebrow)}</span>
             <div><h2 id="request-group-${escapeHtml(group.id)}">${escapeHtml(group.title)}</h2><p>${escapeHtml(group.summary)}</p></div>
-            <small>${group.requests.length} 条</small>
           </header>
           <div class="request-list">${group.requests.map(requestCard).join("")}</div>
         </section>`,
