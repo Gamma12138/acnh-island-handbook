@@ -24,6 +24,9 @@ const baseFilters = {
   hobby: "all",
   birthdayMonth: "all",
   category: "all",
+  archiveStatus: "all",
+  platform: "all",
+  game: "all",
   metStatus: "all",
   photoStatus: "all",
 };
@@ -63,10 +66,10 @@ test("Islander catalog contains all 417 current villagers and local WebPs", () =
   }
 });
 
-test("Fixed NPC and amiibo archive lists are complete and do not overlap", () => {
+test("Fixed NPC and legacy archive lists are complete and do not overlap", () => {
   assert.equal(activeNpcs.length, 52);
-  assert.equal(archiveNpcs.length, 15);
-  assert.equal(npcData.length, 67);
+  assert.equal(archiveNpcs.length, 19);
+  assert.equal(npcData.length, 71);
 
   const activeIds = new Set(activeNpcs.map((row) => row.id));
   const archiveIds = new Set(archiveNpcs.map((row) => row.id));
@@ -74,11 +77,51 @@ test("Fixed NPC and amiibo archive lists are complete and do not overlap", () =>
   assert.equal(archiveIds.size, archiveNpcs.length);
   for (const id of activeIds) assert.ok(!archiveIds.has(id));
 
+  assert.deepEqual(
+    archiveNpcs
+      .filter((row) => row.archiveStatus === "amiibo-cameo")
+      .map((row) => row.id)
+      .sort(),
+    [
+      "npc-bev",
+      "npc-dga",
+      "npc-dgb",
+      "npc-fsl",
+      "npc-grf",
+      "npc-lom",
+      "npc-mka",
+      "npc-mnk",
+      "npc-ott",
+      "npc-plk",
+      "npc-plm",
+      "npc-plo",
+      "npc-szo",
+      "npc-upa",
+      "npc-wrl",
+    ],
+  );
+  assert.deepEqual(
+    archiveNpcs
+      .filter((row) => row.archiveStatus === "absent")
+      .map((row) => row.id)
+      .sort(),
+    ["npc-gds", "npc-hem", "npc-liz", "npc-mum"],
+  );
+
   assert.ok(activeNpcs.some((row) => row.nameEn === "Wisp"));
   assert.ok(activeNpcs.some((row) => row.nameEn === "Timmy"));
   assert.ok(activeNpcs.some((row) => row.nameEn === "Tommy"));
   assert.ok(activeNpcs.some((row) => row.nameEn === "Snowboy"));
   assert.ok(archiveNpcs.some((row) => row.nameEn === "Blanca"));
+  assert.ok(archiveNpcs.some((row) => row.nameEn === "Farley"));
+  assert.ok(archiveNpcs.some((row) => row.nameEn === "Frillard"));
+  assert.ok(archiveNpcs.some((row) => row.nameEn === "Kaitlin"));
+  assert.ok(archiveNpcs.some((row) => row.nameEn === "Serena"));
+
+  const farley = archiveNpcs.find((row) => row.nameEn === "Farley");
+  const kaitlin = archiveNpcs.find((row) => row.nameEn === "Kaitlin");
+  assert.equal(farley.name, "法利");
+  assert.equal(kaitlin.name, "おかあさん");
 
   const don = activeNpcs.find((row) => row.nameEn === "Don");
   const resetti = activeNpcs.find((row) => row.nameEn === "Resetti");
@@ -144,6 +187,42 @@ test("Fixed NPC and amiibo archive lists are complete and do not overlap", () =>
         existsSync(new URL(`../public/assets/${file}`, import.meta.url)),
         `${row.name} 缺少 ${file}`,
       );
+    }
+  }
+
+  const gamesByPlatform = {
+    "Nintendo 64": new Set(["どうぶつの森"]),
+    "Nintendo GameCube": new Set([
+      "Animal Crossing / どうぶつの森+",
+      "どうぶつの森e+",
+      "Animal Crossing",
+    ]),
+    "Nintendo DS": new Set(["Animal Crossing: Wild World"]),
+    Wii: new Set(["Animal Crossing: City Folk"]),
+    "Nintendo 3DS": new Set(["Animal Crossing: New Leaf"]),
+  };
+  for (const row of archiveNpcs) {
+    assert.ok(["amiibo-cameo", "absent"].includes(row.archiveStatus));
+    assert.ok(row.species, `${row.nameEn} 缺少物种`);
+    assert.ok(row.role, `${row.nameEn} 缺少职责`);
+    assert.ok(row.currentStatus, `${row.nameEn} 缺少本作现状`);
+    assert.match(
+      row.sourceUrls.profile,
+      /^https:\/\/nookipedia\.com\/wiki\//,
+      `${row.nameEn} 缺少可追溯资料`,
+    );
+    assert.ok(
+      row.functionalHistory.length > 0,
+      `${row.nameEn} 缺少历史功能记录`,
+    );
+    for (const history of row.functionalHistory) {
+      assert.ok(
+        gamesByPlatform[history.platform]?.has(history.game),
+        `${row.nameEn} 的主机与作品未对应：${history.platform} / ${history.game}`,
+      );
+      assert.ok(history.role);
+      assert.doesNotMatch(history.platform, /Switch/);
+      assert.doesNotMatch(history.game, /New Horizons/);
     }
   }
 });
@@ -247,6 +326,97 @@ test("NPC filters keep active and archive progress independent", () => {
   );
 });
 
+test("Legacy archive returns every record and filters by status, platform and game", () => {
+  const save = emptySave();
+  const allArchive = matchingNpcs(
+    { ...baseFilters },
+    save,
+    "archive",
+  );
+  assert.equal(allArchive.length, 19);
+  assert.equal(
+    allArchive.filter((row) => row.archiveStatus === "amiibo-cameo").length,
+    15,
+  );
+  assert.equal(
+    allArchive.filter((row) => row.archiveStatus === "absent").length,
+    4,
+  );
+
+  assert.deepEqual(
+    matchingNpcs(
+      {
+        ...baseFilters,
+        archiveStatus: "absent",
+      },
+      save,
+      "archive",
+    )
+      .map((row) => row.nameEn)
+      .sort(),
+    ["Farley", "Frillard", "Kaitlin", "Serena"],
+  );
+
+  const cityFolkRows = matchingNpcs(
+    {
+      ...baseFilters,
+      platform: "Wii",
+      game: "Animal Crossing: City Folk",
+    },
+    save,
+    "archive",
+  );
+  assert.ok(cityFolkRows.length > 0);
+  assert.ok(
+    cityFolkRows.every((row) =>
+      row.functionalHistory.some(
+        (history) =>
+          history.platform === "Wii" &&
+          history.game === "Animal Crossing: City Folk",
+      ),
+    ),
+  );
+
+  assert.deepEqual(
+    matchingNpcs(
+      {
+        ...baseFilters,
+        query: "斧头",
+      },
+      save,
+      "archive",
+    )
+      .map((row) => row.nameEn)
+      .sort(),
+    ["Farley", "Serena"],
+  );
+  assert.deepEqual(
+    matchingNpcs(
+      {
+        ...baseFilters,
+        query: "Club LOL",
+      },
+      save,
+      "archive",
+    ).map((row) => row.nameEn),
+    ["Shrunk"],
+  );
+
+  const unfinishedArchive = matchingNpcs(
+    {
+      ...baseFilters,
+      metStatus: "missing",
+      photoStatus: "missing",
+    },
+    save,
+    "archive",
+  );
+  assert.equal(unfinishedArchive.length, 15);
+  assert.ok(
+    unfinishedArchive.every((row) => row.archiveStatus === "amiibo-cameo"),
+  );
+});
+
 test("Met and photo checkboxes do not change each other", () => {
   const initial = emptySave();
   const met = toggleProgress(initial, "met", "villagers", "villager-der12", true);
@@ -272,6 +442,11 @@ test("Met and photo checkboxes do not change each other", () => {
   );
   assert.deepEqual(forgotPhoto.met.villagers, ["villager-der12"]);
   assert.deepEqual(forgotPhoto.photos.villagers, []);
+
+  assert.throws(
+    () => toggleProgress(emptySave(), "met", "archive", "npc-hem", true),
+    /无法记录/,
+  );
 });
 
 test("Islander backup parser accepts version one and rejects unsafe archives", () => {
@@ -313,6 +488,19 @@ test("Islander backup parser accepts version one and rejects unsafe archives", (
         }),
       ),
     /照片/,
+  );
+  assert.throws(
+    () =>
+      parseSave(
+        JSON.stringify({
+          ...valid,
+          met: {
+            ...valid.met,
+            archive: ["npc-hem"],
+          },
+        }),
+      ),
+    /相遇/,
   );
 });
 

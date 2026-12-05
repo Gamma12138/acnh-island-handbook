@@ -5,10 +5,16 @@ export const villagers = villagerEntries;
 export const npcs = npcEntries;
 export const activeNpcs = npcs.filter((row) => row.group === "active");
 export const archiveNpcs = npcs.filter((row) => row.group === "archive");
+export const archiveCameoNpcs = archiveNpcs.filter(
+  (row) => row.archiveStatus === "amiibo-cameo",
+);
+export const archiveAbsentNpcs = archiveNpcs.filter(
+  (row) => row.archiveStatus === "absent",
+);
 export const groupLabels = {
   villagers: "岛民",
   npcs: "固定 NPC",
-  archive: "Amiibo 角色",
+  archive: "历代 NPC",
 };
 export const storageKey = "acnh-island-handbook.islanders.v1";
 
@@ -17,8 +23,13 @@ const records = {
   npcs: activeNpcs,
   archive: archiveNpcs,
 };
-const validIds = Object.fromEntries(
-  Object.entries(records).map(([group, rows]) => [
+const progressRecords = {
+  villagers,
+  npcs: activeNpcs,
+  archive: archiveCameoNpcs,
+};
+const progressIds = Object.fromEntries(
+  Object.entries(progressRecords).map(([group, rows]) => [
     group,
     new Set(rows.map((row) => row.id)),
   ]),
@@ -33,7 +44,7 @@ export const emptySave = () => ({
 function validateIds(ids, group, track) {
   if (
     !Array.isArray(ids) ||
-    ids.some((id) => typeof id !== "string" || !validIds[group].has(id)) ||
+    ids.some((id) => typeof id !== "string" || !progressIds[group].has(id)) ||
     new Set(ids).size !== ids.length
   ) {
     throw new Error(`无法识别备份中的${groupLabels[group]}${track}记录。`);
@@ -89,6 +100,9 @@ export function countProgress(save, track, group) {
 }
 
 export function toggleProgress(save, track, group, id, enabled) {
+  if (!progressIds[group].has(id)) {
+    throw new Error(`本作无法记录${groupLabels[group]}的${track}进度。`);
+  }
   const ids = new Set(save[track][group]);
   if (enabled) ids.add(id);
   else ids.delete(id);
@@ -117,6 +131,30 @@ function matchesProgress(ids, status) {
   if (status === "met" || status === "have") return (id) => ids.has(id);
   if (status === "missing") return (id) => !ids.has(id);
   return () => true;
+}
+
+function includesNpcQuery(row, query) {
+  if (!query) return true;
+  const historyText = (row.functionalHistory ?? []).flatMap((item) => [
+    item.platform,
+    item.game,
+    item.role,
+  ]);
+  return [
+    row.name,
+    row.nameEn,
+    row.species,
+    row.role,
+    row.category,
+    row.location,
+    row.currentStatus,
+    row.description,
+    ...historyText,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLocaleLowerCase("zh-CN")
+    .includes(query);
 }
 
 export function matchingVillagers(filters, save, group = "villagers") {
@@ -159,17 +197,40 @@ export function matchingNpcs(filters, save, group = "npcs") {
   const photoMatches = matchesProgress(photos, filters.photoStatus);
 
   return recordsForGroup(group).filter((row) => {
+    if (!includesNpcQuery(row, query)) return false;
     if (
-      query &&
-      ![row.name, row.nameEn, row.role, row.category, row.location]
-        .join(" ")
-        .toLocaleLowerCase("zh-CN")
-        .includes(query)
+      filters.category !== "all" &&
+      row.category !== filters.category
     ) {
       return false;
     }
-    if (filters.category !== "all" && row.category !== filters.category) {
-      return false;
+    if (group === "archive") {
+      const canTrackProgress = progressIds.archive.has(row.id);
+      if (
+        !canTrackProgress &&
+        (filters.metStatus !== "all" || filters.photoStatus !== "all")
+      ) {
+        return false;
+      }
+      if (
+        filters.archiveStatus !== "all" &&
+        row.archiveStatus !== filters.archiveStatus
+      ) {
+        return false;
+      }
+      const history = row.functionalHistory ?? [];
+      if (
+        filters.platform !== "all" &&
+        !history.some((item) => item.platform === filters.platform)
+      ) {
+        return false;
+      }
+      if (
+        filters.game !== "all" &&
+        !history.some((item) => item.game === filters.game)
+      ) {
+        return false;
+      }
     }
     return metMatches(row.id) && photoMatches(row.id);
   });

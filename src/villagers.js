@@ -2,6 +2,8 @@ import "./villagers.css";
 import { icon } from "./icons.js";
 import {
   activeNpcs,
+  archiveAbsentNpcs,
+  archiveCameoNpcs,
   archiveNpcs,
   countProgress,
   emptySave,
@@ -87,6 +89,10 @@ const filtersByMode = {
   },
   archive: {
     query: "",
+    archiveStatus: "all",
+    platform: "all",
+    game: "all",
+    category: "all",
     metStatus: "all",
     photoStatus: "all",
   },
@@ -259,6 +265,54 @@ function npcFilters(filters) {
   );
 }
 
+function archiveFilters(filters) {
+  const platforms = [
+    "Nintendo 64",
+    "Nintendo GameCube",
+    "Nintendo DS",
+    "Wii",
+    "Nintendo 3DS",
+  ].filter((platform) =>
+    archiveNpcs.some((row) =>
+      row.functionalHistory.some((item) => item.platform === platform),
+    ),
+  );
+  const games = [
+    ...new Set(
+      archiveNpcs.flatMap((row) =>
+        row.functionalHistory.map((item) => item.game),
+      ),
+    ),
+  ];
+  return `
+    ${selectControl(
+      "本作状态",
+      "archiveStatus",
+      `<option value="amiibo-cameo">可短暂重逢</option><option value="absent">完全缺席</option>`,
+      filters.archiveStatus,
+      "全部状态",
+    )}
+    ${selectControl(
+      "主机",
+      "platform",
+      platforms
+        .map((platform) => `<option value="${platform}">${platform}</option>`)
+        .join(""),
+      filters.platform,
+      "全部主机",
+    )}
+    ${selectControl(
+      "作品",
+      "game",
+      games
+        .map((game) => `<option value="${game}">${game}</option>`)
+        .join(""),
+      filters.game,
+      "全部作品",
+    )}
+  `;
+}
+
 function statusButton(track, status) {
   return `<button class="character-status" type="button" data-character-status="${track}" data-status="${status}" aria-label="${track === "met" ? "相遇" : "照片"}状态：${labels[track][status]}，点击切换">${icon(track === "met" ? "users" : "camera", 16)}<span>${labels[track][status]}</span></button>`;
 }
@@ -308,8 +362,8 @@ function heroCards(mode) {
   }
   return [
     archiveNpcs.find((row) => row.nameEn === "Blanca"),
-    archiveNpcs.find((row) => row.nameEn === "Booker"),
-    archiveNpcs.find((row) => row.nameEn === "Katie"),
+    archiveNpcs.find((row) => row.nameEn === "Farley"),
+    archiveNpcs.find((row) => row.nameEn === "Serena"),
   ].filter(Boolean);
 }
 
@@ -346,7 +400,7 @@ function hero(mode, filters) {
               ? "NPC 委托"
               : mode === "events/birthdays"
                 ? "生日日历"
-          : "Amiibo 角色档案";
+          : "历代缺席 NPC 档案";
   const kicker =
     mode === "villagers"
       ? "ISLANDER FIELD NOTES"
@@ -360,7 +414,7 @@ function hero(mode, filters) {
               ? "ISLAND REQUEST BOARD"
                 : mode === "events/birthdays"
                   ? "ISLAND BIRTHDAY CALENDAR"
-          : "ARCHIVE • AMIIBO ONLY";
+          : "LOST FRIENDS • LEGACY ARCHIVE";
   const copy =
     mode === "villagers"
       ? "从第一次打招呼到一张珍藏照片，记住每位曾在小岛停留的朋友"
@@ -374,7 +428,7 @@ function hero(mode, filters) {
               ? "把特殊来访、岛民日常、季节事件和度假区任务整理成可以照着完成的流程"
                 : mode === "events/birthdays"
                   ? "记下你的生日，按月份找到每位岛民的生日，再提前准备一张生日贺卡或一份礼物"
-          : "这些角色只会在 amiibo 邀请后登场，是岛屿手册里的一页隐藏名单";
+          : "从 Nintendo 64 到 Nintendo 3DS，重看这些特殊角色曾经经营店铺、主持活动与提供服务的旧日身影";
   const progress =
     mode === "flow"
       ? `<span>${icon("layers", 16)}3 段路线</span><span>${icon("unlock", 16)}本体 → 免费更新 → DLC</span>`
@@ -384,8 +438,13 @@ function hero(mode, filters) {
           ? `<span>${icon("gift", 16)}${requestCount} 条委托流程</span><span>${icon("layers", 16)}${eventGuide.requestGroups.length} 类来源</span>`
           : mode === "events/birthdays"
             ? `<span>${icon("cake", 16)}${villagers.length} 位岛民</span><span>${icon("calendar", 16)}按月份查找</span><span>${icon("user", 16)}保存玩家生日</span>`
-      : `<span>${icon("users", 16)}已相遇 <strong id="met-total">${countProgress(save, "met", group)} / ${rows.length}</strong></span>
-        <span>${icon("camera", 16)}已有照片 <strong id="photo-total">${countProgress(save, "photos", group)} / ${rows.length}</strong></span>`;
+      : mode === "archive"
+        ? `<span>${icon("users", 16)}${archiveCameoNpcs.length} 位可短暂重逢</span>
+          <span>${icon("book", 16)}${archiveAbsentNpcs.length} 位仅存旧档</span>
+          <span>${icon("users", 16)}已相遇 <strong id="met-total">${countProgress(save, "met", group)} / ${archiveCameoNpcs.length}</strong></span>
+          <span>${icon("camera", 16)}已有照片 <strong id="photo-total">${countProgress(save, "photos", group)} / ${archiveCameoNpcs.length}</strong></span>`
+        : `<span>${icon("users", 16)}已相遇 <strong id="met-total">${countProgress(save, "met", group)} / ${rows.length}</strong></span>
+          <span>${icon("camera", 16)}已有照片 <strong id="photo-total">${countProgress(save, "photos", group)} / ${rows.length}</strong></span>`;
   return `<div class="character-hero">
     <div class="character-hero-copy">
       <span class="character-kicker">${kicker}</span>
@@ -414,11 +473,15 @@ function controls(mode, filters) {
       ? villageFilters(filters)
       : mode === "npcs"
         ? npcFilters(filters)
-        : "";
+        : mode === "archive"
+          ? archiveFilters(filters)
+          : "";
   const placeholder =
     mode === "villagers"
       ? "中文名、英文名或口头禅"
-      : "中文名、英文名或职责";
+      : mode === "archive"
+        ? "名字、职责、主机或作品"
+        : "中文名、英文名或职责";
   return `<div class="character-controls">
     <div class="character-search-row">
       <label class="character-search" aria-label="搜索角色">${icon("search", 18)}<input id="character-query" type="search" value="${escapeHtml(filters.query)}" placeholder="${placeholder}" aria-label="搜索角色"></label>
@@ -1179,8 +1242,73 @@ function npcCard(row, met, photo, lazy) {
   </article>`;
 }
 
+function archiveStatusCopy(row) {
+  return row.archiveStatus === "amiibo-cameo"
+    ? "amiibo 客串"
+    : "本作完全缺席";
+}
+
+function archiveCard(row, met, photo, lazy) {
+  const open = openCards.has(row.id);
+  const canTrackProgress = row.archiveStatus === "amiibo-cameo";
+  const appearances = row.functionalHistory.map(
+    (item) =>
+      `<span class="archive-tag"><strong>${escapeHtml(item.platform)}</strong><span aria-hidden="true">·</span>${escapeHtml(item.game)}</span>`,
+  );
+  const history = row.functionalHistory
+    .map(
+      (item) => `<li>
+        <span class="archive-history-platform">${escapeHtml(item.platform)}</span>
+        <div>
+          <strong>${escapeHtml(item.game)}</strong>
+          <p>${escapeHtml(item.role)}</p>
+        </div>
+      </li>`,
+    )
+    .join("");
+  return `<article class="character-card npc-card archive-card ${met ? "is-met" : ""} ${photo ? "has-photo" : ""}" data-character-id="${row.id}" tabindex="-1">
+    <div class="character-card-head">
+      <div class="character-portrait npc-portrait">
+        <img src="${assets}${row.icon}" alt="${escapeHtml(row.name)}角色图" width="360" height="360" decoding="async" ${lazy ? 'loading="lazy"' : ""}>
+        ${met ? `<span class="met-stamp">${icon("checked", 13)}相遇</span>` : ""}
+      </div>
+      <div class="character-identity">
+        <div class="character-meta-row">
+          <span class="character-kind archive-status ${canTrackProgress ? "is-cameo" : "is-absent"}">${archiveStatusCopy(row)}</span>
+        </div>
+        <h3>${escapeHtml(row.name)}</h3>
+        ${row.nameEn === row.name ? "" : `<p lang="en">${escapeHtml(row.nameEn)}</p>`}
+        <span class="birthday-chip">${icon("calendar", 13)}${row.birthday ?? "生日不明"}</span>
+        <span class="archive-species">${escapeHtml(row.species)}</span>
+      </div>
+    </div>
+    <dl class="character-facts npc-facts">
+      ${fact("职责", escapeHtml(row.role), "user")}
+      ${fact("本作现状", escapeHtml(row.currentStatus), "book")}
+    </dl>
+    <div class="archive-tags" aria-label="登场主机与代表作品">
+      ${appearances.join("")}
+    </div>
+    <div class="character-toolbar">
+      ${canTrackProgress ? `${progressControl(row, "met", met)}${progressControl(row, "photos", photo)}` : `<span class="archive-unavailable">${icon("help", 15)}本作无法相遇</span>`}
+      <button class="character-detail-toggle" type="button" data-character-detail="${row.id}" aria-controls="detail-${row.id}" aria-expanded="${open}"><span data-detail-label>${open ? "收起" : "旧档"}</span> ${icon("down", 15)}</button>
+    </div>
+    <div class="character-detail npc-detail archive-detail" id="detail-${row.id}" ${open ? "" : "hidden"}>
+      <figure class="npc-photo"><img src="${assets}${row.photo}" alt="${escapeHtml(row.name)}档案图" width="640" height="640" loading="lazy" decoding="async"><figcaption>${icon("book", 14)}${canTrackProgress && photo ? "照片已归档" : "旧日档案"}</figcaption></figure>
+      <section class="archive-detail-copy">
+        <div class="archive-current-status">
+          <small>本作现状</small>
+          <p>${escapeHtml(row.currentStatus)}</p>
+        </div>
+        <ol class="archive-history" aria-label="${escapeHtml(row.name)}实际功能年表">${history}</ol>
+        <a class="archive-source" href="${escapeHtml(row.sourceUrls.profile)}" target="_blank" rel="noreferrer">${icon("arrow", 14)}查看角色资料与出处</a>
+      </section>
+    </div>
+  </article>`;
+}
+
 function emptyState(mode) {
-  return `<div class="character-empty"><span>${icon("search", 34)}</span><h3>没有符合条件的角色</h3><p>换个关键词，或放宽相遇、照片和类别筛选。</p><button type="button" data-reset-character-filters>重置${mode === "villagers" ? "岛民" : mode === "npcs" ? "NPC" : "档案"}筛选</button></div>`;
+  return `<div class="character-empty"><span>${icon("search", 34)}</span><h3>没有符合条件的角色</h3><p>${mode === "archive" ? "换个名字、职责或作品，或放宽本作状态、主机和进度筛选。" : "换个关键词，或放宽相遇、照片和类别筛选。"}</p><button type="button" data-reset-character-filters>重置${mode === "villagers" ? "岛民" : mode === "npcs" ? "NPC" : "档案"}筛选</button></div>`;
 }
 
 function matchedRows(mode, filters) {
@@ -1199,6 +1327,44 @@ function cardMarkup(mode, rows) {
   const group = modeGroup(mode);
   const met = progressSet(save, "met", group);
   const photos = progressSet(save, "photos", group);
+  if (mode === "archive") {
+    const groups = [
+      {
+        status: "amiibo-cameo",
+        title: "仍能短暂重逢",
+        copy: "通过 amiibo，可以在本作留下短暂相遇与照片记录",
+      },
+      {
+        status: "absent",
+        title: "只留在旧时光",
+        copy: "这些角色没有进入本作，也不在可邀约名单中",
+      },
+    ];
+    return groups
+      .map((archiveGroup) => {
+        const groupRows = rows.filter(
+          (row) => row.archiveStatus === archiveGroup.status,
+        );
+        if (groupRows.length === 0) return "";
+        return `<section class="archive-group" aria-labelledby="archive-group-${archiveGroup.status}">
+          <div class="archive-group-heading">
+            <div><span>${groupRows.length} 位</span><h3 id="archive-group-${archiveGroup.status}">${archiveGroup.title}</h3></div>
+            <p>${archiveGroup.copy}</p>
+          </div>
+          <div class="character-grid">${groupRows
+            .map((row, index) =>
+              archiveCard(
+                row,
+                met.has(row.id),
+                photos.has(row.id),
+                index >= 2,
+              ),
+            )
+            .join("")}</div>
+        </section>`;
+      })
+      .join("");
+  }
   return rows
     .map((row, index) =>
       group === "villagers"
@@ -1229,14 +1395,16 @@ function bindDetailButtons(container, startIndex = 0) {
 function updateResultSummary(mode, rows, shownRows) {
   const group = modeGroup(mode);
   const total = recordsForGroup(group).length;
+  const progressTotal =
+    mode === "archive" ? archiveCameoNpcs.length : total;
   const met = progressSet(save, "met", group);
   const photos = progressSet(save, "photos", group);
   document.querySelector("#character-result-count").textContent =
     `匹配 ${rows.length} / ${total} 位 · 已展示 ${shownRows} · 已相遇 ${met.size} · 照片 ${photos.size}`;
   document.querySelector("#met-total").textContent =
-    `${countProgress(save, "met", group)} / ${total}`;
+    `${countProgress(save, "met", group)} / ${progressTotal}`;
   document.querySelector("#photo-total").textContent =
-    `${countProgress(save, "photos", group)} / ${total}`;
+    `${countProgress(save, "photos", group)} / ${progressTotal}`;
 }
 
 function observeMoreResults(mode) {
@@ -1302,7 +1470,7 @@ function refresh() {
       ? "岛民名单"
       : mode === "npcs"
         ? "岛上熟悉的面孔"
-        : "Amiibo 隐藏档案";
+        : "历代角色索引";
   updateResultSummary(mode, rows, shownRows.length);
   document.querySelector("#character-warning").textContent = warning;
   bindDetailButtons(results);
@@ -1346,6 +1514,9 @@ function resetFilters(mode) {
     hobby: "all",
     birthdayMonth: "all",
     category: "all",
+    archiveStatus: "all",
+    platform: "all",
+    game: "all",
     metStatus: "all",
     photoStatus: "all",
   });

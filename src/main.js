@@ -274,7 +274,7 @@ function render(focus, restoreTabFocus = false) {
     "events/requests": "NPC 委托",
     "events/birthdays": "生日日历",
   }[state.islanderTab] ?? "岛民图鉴";
-  document.title = ({art:"艺术品收集", fossils:"化石收藏", songs:"K.K. 唱片收藏", museum:"生物图鉴", islanders: islanderTitle, npcArchive:"Amiibo 角色档案", calculator:"配种计算器", routes:"花卉培育"})[state.view] + " · 动森岛屿手册";
+  document.title = ({art:"艺术品收集", fossils:"化石收藏", songs:"K.K. 唱片收藏", museum:"生物图鉴", islanders: islanderTitle, npcArchive:"历代缺席 NPC 档案", calculator:"配种计算器", routes:"花卉培育"})[state.view] + " · 动森岛屿手册";
   const content =
     state.view === "museum"
       ? museumPage()
