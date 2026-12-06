@@ -112,7 +112,7 @@ const heroCopy = computed(() => {
   return {
     kicker: "LEGACY FRIENDS • SERIES ARCHIVE",
     title: "非常驻 NPC 档案",
-    copy: "从任天堂 64 到任天堂 3DS，回顾这些角色曾经经营店铺、主持活动与提供服务的旧日身影；其中 15 位可通过 amiibo 短暂重逢，并可在快乐家乐园取得照片",
+    copy: "从任天堂 64 到任天堂 3DS，回顾这些角色曾经经营店铺、主持活动与提供服务的旧日身影；其中 15 位可通过 amiibo 邀请，并可在快乐家乐园取得照片",
     postmark: "ARCHIVE",
     cards: ["Blanca", "Farley", "Serena"].map((nameEn) =>
       archiveNpcs.find((row) => row.nameEn === nameEn),
@@ -125,8 +125,8 @@ const archiveGroups = computed(() => {
   return [
     {
       status: "amiibo-cameo",
-      title: "仍能短暂重逢",
-      copy: "通过 amiibo 可短暂重逢并解锁海报；快乐家乐园中完成对应度假屋后可取得照片",
+      title: "可通过 amiibo 邀请",
+      copy: "可邀请到鸽巢咖啡、巴猎岛摄影棚或快乐家乐园；在快乐家乐园完成对应度假屋后可取得照片",
     },
     {
       status: "absent",
@@ -285,7 +285,7 @@ onBeforeUnmount(() => {
         <p>{{ heroCopy.copy }}</p>
         <div class="character-hero-progress">
           <template v-if="mode === 'archive'">
-            <span><span v-html="icon('users', 16)" />{{ archiveCameoNpcs.length }} 位可短暂重逢</span>
+            <span><span v-html="icon('users', 16)" />{{ archiveCameoNpcs.length }} 位可通过 amiibo 邀请</span>
             <span><span v-html="icon('book', 16)" />{{ archiveNpcs.length - archiveCameoNpcs.length }} 位仅存旧档</span>
             <span><span v-html="icon('users', 16)" />已相遇 <strong id="met-total">{{ progressTotals.met }} / {{ progressTotals.total }}</strong></span>
             <span><span v-html="icon('camera', 16)" />已有照片 <strong id="photo-total">{{ progressTotals.photos }} / {{ progressTotals.photoTotal }}</strong></span>

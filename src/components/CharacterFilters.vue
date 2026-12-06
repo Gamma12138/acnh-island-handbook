@@ -68,7 +68,7 @@ const categoryOptions = computed(() => {
 });
 const archiveStatusOptions = [
   { value: "all", label: "全部状态" },
-  { value: "amiibo-cameo", label: "可短暂重逢" },
+  { value: "amiibo-cameo", label: "可邀请" },
   { value: "absent", label: "完全缺席" },
 ];
 const platformOptions = computed(() => {
