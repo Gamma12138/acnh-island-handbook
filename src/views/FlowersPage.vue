@@ -307,7 +307,7 @@ defineExpose({ openGuide });
           :data-target="color"
           @click="selectTarget(color)"
         >
-          <i class="color-dot" :style="{ '--dot': colors[color][1] }" />{{ colors[color][0] }}色
+          <i class="color-dot" :style="{ '--dot': colors[color][1] }" />{{ flowerName(state.sp, color) }}
         </button>
       </div>
     </div>
