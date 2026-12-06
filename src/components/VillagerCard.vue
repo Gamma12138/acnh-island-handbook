@@ -120,7 +120,7 @@ const assets = import.meta.env.BASE_URL + "assets/";
           />
           <figcaption><span v-html="icon('home', 14)" />房屋外观</figcaption>
         </figure>
-        <figure class="photo-card">
+        <figure class="photo-card" :class="{ 'has-caption': photo }">
           <img
             :src="assets + row.photo"
             :alt="`${row.name}的相片`"
