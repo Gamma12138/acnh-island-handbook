@@ -4337,17 +4337,7 @@
   }
 
   .character-memorabilia {
-    grid-template-columns: 1fr;
-  }
-
-  .character-memorabilia .photo-card img,
-  .npc-detail .npc-photo img {
-    height: auto;
-    aspect-ratio: 1;
-  }
-
-  .npc-detail {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1.55fr) minmax(88px, 0.75fr);
   }
 }
 
