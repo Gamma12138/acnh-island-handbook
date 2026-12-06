@@ -3209,15 +3209,7 @@
   background: #f1ead7;
 }
 
-.character-memorabilia .photo-card {
-  display: flex;
-  flex-direction: column;
-}
-
 .character-memorabilia .photo-card img {
-  flex: 1;
-  height: auto;
-  min-height: 86px;
   object-fit: contain;
   background: #f1ead7;
 }
@@ -3286,18 +3278,6 @@
   grid-template-columns: 122px minmax(0, 1fr);
   align-items: start;
   gap: 9px;
-}
-
-.npc-detail:not(.archive-detail) .npc-photo {
-  display: flex;
-  flex-direction: column;
-  align-self: stretch;
-}
-
-.npc-detail:not(.archive-detail) .npc-photo img {
-  flex: 1;
-  height: auto;
-  min-height: 112px;
 }
 
 .npc-photo img {
@@ -4357,7 +4337,17 @@
   }
 
   .character-memorabilia {
-    grid-template-columns: minmax(0, 1.55fr) minmax(88px, 0.75fr);
+    grid-template-columns: 1fr;
+  }
+
+  .character-memorabilia .photo-card img,
+  .npc-detail .npc-photo img {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .npc-detail {
+    grid-template-columns: 1fr;
   }
 }
 
