@@ -3203,17 +3203,12 @@
 }
 
 .npc-photo {
-  padding: 7px 7px 22px;
+  padding: 5px 5px 11px;
 }
 
 .character-memorabilia .photo-card {
   align-self: start;
-  padding: 7px 7px 22px;
-}
-
-.npc-photo.has-caption,
-.character-memorabilia .photo-card.has-caption {
-  padding-bottom: 7px;
+  padding: 5px 5px 11px;
 }
 
 .character-memorabilia img {

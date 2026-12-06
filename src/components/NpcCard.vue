@@ -119,7 +119,7 @@ const canTrackPhoto = computed(() => photoSources.value.length > 0);
       </button>
     </div>
     <div class="character-detail npc-detail" :id="`detail-${row.id}`" :hidden="!open">
-      <figure class="npc-photo" :class="{ 'has-caption': photo }">
+      <figure class="npc-photo">
         <img
           :src="assets + row.photo"
           :alt="`${row.name}照片素材`"
