@@ -17,11 +17,8 @@ const assets = import.meta.env.BASE_URL + "assets/";
 const canTrack = computed(() => props.row.archiveStatus === "amiibo-cameo");
 const photoSources = computed(() => photoSourcesFor(props.row.id));
 const hasPhoto = computed(() => photoSources.value.length > 0);
-const currentStatusText = computed(() =>
-  (props.row.currentStatus ?? "").replace(/amiibo/gi, "联动卡片"),
-);
 const statusCopy = computed(() =>
-  props.row.archiveStatus === "amiibo-cameo" ? "可短暂重逢" : "本作完全缺席",
+  props.row.archiveStatus === "amiibo-cameo" ? "amiibo 客串" : "本作完全缺席",
 );
 </script>
 
@@ -67,7 +64,7 @@ const statusCopy = computed(() =>
       </div>
       <div>
         <dt><span class="character-fact-icon" v-html="icon('book', 14)" /><span>本作现状</span></dt>
-        <dd>{{ currentStatusText }}</dd>
+        <dd>{{ row.currentStatus }}</dd>
       </div>
     </dl>
     <div class="archive-tags" aria-label="登场主机与代表作品">
@@ -147,7 +144,7 @@ const statusCopy = computed(() =>
       <section class="archive-detail-copy">
         <div class="archive-current-status">
           <small>本作现状</small>
-          <p>{{ currentStatusText }}</p>
+          <p>{{ row.currentStatus }}</p>
         </div>
         <div v-if="hasPhoto" class="npc-photo-source">
           <small>照片来源</small>

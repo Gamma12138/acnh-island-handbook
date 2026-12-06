@@ -112,7 +112,7 @@ const heroCopy = computed(() => {
   return {
     kicker: "LEGACY FRIENDS • SERIES ARCHIVE",
     title: "非常驻 NPC 档案",
-    copy: "从任天堂 64 到任天堂 3DS，回顾这些角色曾经经营店铺、主持活动与提供服务的旧日身影；其中 15 位可通过联动卡片短暂重逢，并可在快乐家乐园取得照片",
+    copy: "从任天堂 64 到任天堂 3DS，回顾这些角色曾经经营店铺、主持活动与提供服务的旧日身影；其中 15 位可通过 amiibo 短暂重逢，并可在快乐家乐园取得照片",
     postmark: "ARCHIVE",
     cards: ["Blanca", "Farley", "Serena"].map((nameEn) =>
       archiveNpcs.find((row) => row.nameEn === nameEn),
@@ -126,7 +126,7 @@ const archiveGroups = computed(() => {
     {
       status: "amiibo-cameo",
       title: "仍能短暂重逢",
-      copy: "通过联动卡片可短暂重逢并解锁海报；快乐家乐园中完成对应度假屋后可取得照片",
+      copy: "通过 amiibo 可短暂重逢并解锁海报；快乐家乐园中完成对应度假屋后可取得照片",
     },
     {
       status: "absent",

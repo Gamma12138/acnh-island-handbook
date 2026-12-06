@@ -35,6 +35,6 @@ describe("NPC photo availability", () => {
     const wrapper = mount(ArchiveCard, { props: { row } });
 
     expect(wrapper.get(".npc-photo-source").text()).toContain("快乐家乐园");
-    expect(wrapper.get(".archive-status").text()).toBe("可短暂重逢");
+    expect(wrapper.get(".archive-status").text()).toBe("amiibo 客串");
   });
 });
