@@ -3222,6 +3222,7 @@
   height: auto;
   object-fit: contain;
   background: #f1ead7;
+  border-radius: 4px;
 }
 
 .character-memorabilia figcaption,
@@ -3296,6 +3297,7 @@
   height: auto;
   object-fit: contain;
   background: #f1ead7;
+  border-radius: 4px;
 }
 
 .npc-role-note {
