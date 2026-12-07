@@ -57,14 +57,17 @@ onBeforeUnmount(() => {
   <dialog
     ref="dialogRef"
     class="music-detail-dialog"
+    aria-modal="true"
     aria-labelledby="music-detail-title"
     @cancel.prevent="closeDialog"
   >
     <div v-if="song" class="music-detail-sheet">
-      <div class="music-detail-top">
-        <span v-if="moodMeta" class="music-detail-mood-pill">
-          {{ moodMeta.detailTag }}
-        </span>
+      <header class="dialog-head music-detail-head">
+        <div>
+          <span v-if="moodMeta" class="music-detail-mood-pill">
+            {{ moodMeta.detailTag }}
+          </span>
+        </div>
         <button
           type="button"
           class="music-detail-close"
@@ -73,17 +76,21 @@ onBeforeUnmount(() => {
         >
           <span v-html="icon('close', 18)" />
         </button>
-      </div>
+      </header>
 
-      <RecordDisc :song="song" :playing="Boolean(song)" />
+      <div class="music-detail-body">
+        <RecordDisc :song="song" :playing="Boolean(song)" />
 
-      <div class="music-detail-title-row">
-        <SpectrumVisualizer :song-id="song.id" :active="Boolean(song)" />
-        <div class="music-detail-names">
-          <h2 id="music-detail-title">{{ song.name }}</h2>
-          <p lang="en">{{ song.nameEn }}</p>
+        <div class="music-detail-title-row">
+          <div class="spectrum-column">
+            <SpectrumVisualizer :song-id="song.id" :active="Boolean(song)" />
+            <small class="spectrum-caption">离线预计算频谱</small>
+          </div>
+          <div class="music-detail-names">
+            <h2 id="music-detail-title">{{ song.name }}</h2>
+            <p lang="en">{{ song.nameEn }}</p>
+          </div>
         </div>
-      </div>
 
       <div class="music-detail-meta">
         <div>
@@ -137,6 +144,7 @@ onBeforeUnmount(() => {
         </div>
         <p v-else class="music-fans-empty">暂无岛民把这首歌列为最喜欢</p>
       </section>
+      </div>
     </div>
   </dialog>
 </template>

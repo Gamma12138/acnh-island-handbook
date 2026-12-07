@@ -187,10 +187,69 @@
 }
 .museum-controls {
   margin-top: 18px;
-  padding: 16px 20px;
+  padding: 14px 16px;
   background: #fffef7;
   border: 1px solid var(--line);
   border-radius: 14px;
+}
+.museum-controls .catalog-filters {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.museum-controls .catalog-search {
+  flex: 1 1 180px;
+}
+.museum-controls .catalog-search input,
+.museum-controls .catalog-select .custom-select-trigger,
+.museum-controls .catalog-status,
+.museum-controls .catalog-quick-chip,
+.museum-controls .batch-toggle-btn {
+  min-height: 42px;
+  height: auto;
+  border-radius: 9px;
+}
+@media (max-width: 740px) {
+  .museum-controls {
+    padding: 12px;
+  }
+  .museum-switches {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .catalog-kinds {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 4px;
+  }
+  .catalog-kinds button {
+    flex: 1 1 0;
+    padding: 5px 6px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .catalog-kinds button img {
+    width: 22px;
+    height: 22px;
+  }
+  .hemisphere-toggle {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+  }
+  .museum-controls .catalog-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .museum-controls .catalog-search {
+    grid-column: 1 / -1;
+  }
+  .museum-controls .catalog-status,
+  .museum-controls .catalog-quick-chip,
+  .museum-controls .batch-toggle-btn {
+    width: 100%;
+    min-height: 44px;
+  }
 }
 .museum-switches,
 .catalog-filters,

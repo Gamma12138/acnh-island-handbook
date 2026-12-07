@@ -105,15 +105,47 @@
   transform: rotate(4deg);
 }
 .fossil-controls {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
   margin-top: 17px;
-  padding: 13px;
+  padding: 13px 15px;
   border: 1px solid var(--line);
-  border-radius: 15px;
+  border-radius: 14px;
   background: #fffef7;
   box-shadow: 0 2px 0 #d8ddcb80;
+}
+.fossil-controls .fossil-search {
+  flex: 1 1 240px;
+  min-height: 42px;
+  border-radius: 9px;
+}
+.fossil-controls .fossil-sort-select {
+  flex: 0 0 185px;
+}
+.fossil-controls .fossil-status,
+.fossil-controls .batch-toggle-btn {
+  min-height: 42px;
+  border-radius: 9px;
+}
+@media (max-width: 740px) {
+  .fossil-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px;
+  }
+  .fossil-controls .fossil-search,
+  .fossil-controls .fossil-sort-select {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .fossil-controls .fossil-status,
+  .fossil-controls .batch-toggle-btn {
+    width: 100%;
+    min-height: 44px;
+  }
 }
 .fossil-search {
   display: flex;

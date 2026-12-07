@@ -286,10 +286,12 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
             </div>
             <div class="song-card-body">
               <h3>{{ row.name }}</h3>
-              <p lang="en">{{ row.nameEn }}</p>
-              <span v-if="row.mood && SONG_MOOD_BY_ID[row.mood]" class="song-mood-tag">
-                {{ SONG_MOOD_BY_ID[row.mood].label }}
-              </span>
+              <div class="song-meta-line">
+                <p lang="en">{{ row.nameEn }}</p>
+                <span v-if="row.mood && SONG_MOOD_BY_ID[row.mood]" class="song-mood-tag">
+                  {{ SONG_MOOD_BY_ID[row.mood].label }}
+                </span>
+              </div>
             </div>
           </button>
           <div class="song-card-body song-card-own-row">
