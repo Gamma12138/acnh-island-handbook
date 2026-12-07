@@ -462,12 +462,12 @@ onBeforeUnmount(() => {
       @cancel.prevent="closeResidentDialog"
     >
       <div class="resident-replace-sheet">
-        <header>
+        <header class="dialog-head">
           <div>
             <h2 id="resident-replace-title">现居岛民已满 {{ MAX_RESIDENTS }} 位</h2>
             <p v-if="pendingResident">选择一位当前现居邻居替换为「{{ pendingResident.name }}」</p>
           </div>
-          <button type="button" class="dialog-close" aria-label="关闭" @click="closeResidentDialog">
+          <button type="button" aria-label="关闭" @click="closeResidentDialog">
             <span v-html="icon('close', 18)" />
           </button>
         </header>

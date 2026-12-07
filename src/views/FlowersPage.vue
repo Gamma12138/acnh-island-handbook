@@ -402,10 +402,10 @@ defineExpose({ openGuide });
         </div>
         <div>
           <h3>{{ targetName }}</h3>
-          <p>
-            {{ state.sp === "rose" && state.target === "blue" ? "Asteriation 四步法" : "从商店种子开始" }}
-            <i>·</i>共 {{ totalRouteSteps }} 步
-            <i>·</i>已完成 {{ completedStepCount }} / {{ totalRouteSteps }} 步
+          <p class="route-summary-line">
+            <span>{{ state.sp === "rose" && state.target === "blue" ? "Asteriation 四步法" : "从商店种子开始" }}</span>
+            <span>共 {{ totalRouteSteps }} 步</span>
+            <span>已完成 {{ completedStepCount }} / {{ totalRouteSteps }} 步</span>
           </p>
         </div>
         <span class="route-tag"><span v-html="icon('sprout', 15)" />{{ flowers[state.sp].name }}</span>

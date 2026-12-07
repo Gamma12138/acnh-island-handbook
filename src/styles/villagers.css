@@ -820,9 +820,8 @@
   flex-direction: column;
   padding: 15px 14px 13px;
   border: 1px solid #d5d5c1;
-  border-top: 4px solid var(--flow-accent);
-  border-radius: 5px 12px 15px 10px;
-  background: #fffdf5;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--flow-soft) 0 4px, #fffdf5 4px);
   box-shadow: 0 7px 18px #354b3412;
 }
 

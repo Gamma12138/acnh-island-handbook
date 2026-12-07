@@ -123,6 +123,24 @@ onBeforeUnmount(() => {
           <span><span v-html="icon('home', 16)" />现居 <strong>{{ dashboard.residentVillagers.length }} / {{ MAX_RESIDENTS }}</strong></span>
         </div>
       </div>
+      <div class="today-hero-board" aria-label="今日概览">
+        <div class="today-hero-stat">
+          <span>近期生日</span>
+          <strong>{{ dashboard.birthdayHighlights.length }} 位</strong>
+        </div>
+        <div class="today-hero-stat">
+          <span>此刻未捐生物</span>
+          <strong>{{ dashboard.urgentCatchableNowCount }} 种</strong>
+        </div>
+        <div class="today-hero-stat" :class="{ 'is-warn': dashboard.urgentLeavingSoonCount > 0 }">
+          <span>下月即将退场</span>
+          <strong>{{ dashboard.urgentLeavingSoonCount }} 种</strong>
+        </div>
+        <div class="today-hero-stat">
+          <span>进行中活动</span>
+          <strong>{{ dashboard.liveFestivals.length + dashboard.liveShoppingEvents.length }} 项</strong>
+        </div>
+      </div>
       <CharacterTabs mode="today" />
     </div>
 

@@ -57,11 +57,12 @@ function clearWeek() {
 
 const chartMetrics = computed(() => {
   const slots = forecast.value.slotForecasts;
-  const maxVal = Math.max(
+  const rawMax = Math.max(
     180,
     ...slots.map((s) => Math.max(s.maxPrice, s.observedPrice ?? 0)),
   );
-  const yMax = Math.ceil(maxVal / 50) * 50;
+  const step = rawMax > 400 ? 150 : rawMax > 240 ? 100 : 50;
+  const yMax = Math.ceil(rawMax / step) * step;
   const width = 680;
   const height = 220;
   const padL = 42;
@@ -95,10 +96,14 @@ const chartMetrics = computed(() => {
     ? observedPoints.map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")
     : "";
 
-  const gridLines = [0, 0.25, 0.5, 0.75, 1].map((ratio) => {
-    const val = Math.round(yMax * ratio);
-    return { val, y: yFor(val) };
-  });
+  const gridLines = [];
+  for (let val = 0; val <= yMax; val += step) {
+    gridLines.push({ val, y: yFor(val) });
+  }
+  const dayLabels = [0, 2, 4, 6, 8, 10].map((idx) => ({
+    label: SLOT_LABELS[idx].slice(0, 2),
+    x: (xFor(idx) + xFor(idx + 1)) / 2,
+  }));
 
   return {
     width,
@@ -110,6 +115,7 @@ const chartMetrics = computed(() => {
     observedPoints,
     observedLine,
     gridLines,
+    dayLabels,
     xFor,
     yFor,
     slots,
@@ -268,13 +274,13 @@ onMounted(() => {
             class="chart-obs-dot"
           />
           <text
-            v-for="(slot, idx) in chartMetrics.slots"
-            :key="slot.slotIndex"
-            :x="chartMetrics.xFor(idx)"
+            v-for="day in chartMetrics.dayLabels"
+            :key="day.label"
+            :x="day.x"
             :y="chartMetrics.height - 10"
             class="chart-axis-x"
           >
-            {{ idx % 2 === 0 ? SLOT_LABELS[idx].slice(0, 2) : "" }}
+            {{ day.label }}
           </text>
         </svg>
       </div>
