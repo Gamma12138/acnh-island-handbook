@@ -17,34 +17,41 @@ import {
 import CritterCard from "../components/CritterCard.vue";
 import MuseumBackupDialog from "../components/MuseumBackupDialog.vue";
 import SelectMenu from "../components/SelectMenu.vue";
+import BatchActionBar from "../components/BatchActionBar.vue";
+import { useBatchSelection } from "../composables/useBatchSelection.js";
 
 const images = import.meta.env.BASE_URL + "assets/critters/";
-const currentMonth = new Date().getMonth() + 1;
+const nowRef = ref(new Date());
+const currentMonth = computed(() => nowRef.value.getMonth() + 1);
+const currentHour = computed(() => nowRef.value.getHours());
 const portraits = { fish: "fish-2257", bug: "bug-627", sea: "sea-7252" };
 const statusOrder = ["all", "donated", "missing"];
 const statusLabels = { all: "全部", donated: "已捐赠", missing: "未捐赠" };
+const batch = useBatchSelection();
+let hourTimer = null;
 const hemisphereIcon =
   '<span class="hemisphere-icon"><svg aria-hidden="true" focusable="false" viewBox="3.7 3.7 24.6 24.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle class="hemisphere-outline" cx="16" cy="16" r="11"/><path class="hemisphere-fill hemisphere-north" d="M5 16a11 11 0 0 1 22 0Z"/><path class="hemisphere-fill hemisphere-south" d="M5 16a11 11 0 0 0 22 0Z"/><g class="hemisphere-meridians"><path class="hemisphere-equator" d="M5 16h22"/><ellipse cx="16" cy="16" rx="4.8" ry="11"/><path d="M16 5c4.6 4.5 4.6 17.5 0 22M16 5c-4.6 4.5-4.6 17.5 0 22"/></g><g class="hemisphere-letters" aria-hidden="true"><text class="hemisphere-letter hemisphere-letter-north" x="16" y="11.2">N</text><text class="hemisphere-letter hemisphere-letter-south" x="16" y="25.2">S</text></g><path class="hemisphere-sweep" d="M16 5a11 11 0 0 1 11 11"/><g class="hemisphere-marker" aria-hidden="true"><circle class="hemisphere-marker-halo" cx="24.3" cy="10.4" r="3.15"/><circle class="hemisphere-marker-dot" cx="24.3" cy="10.4" r="1.35"/></g></svg></span>';
 
 const filters = reactive({
   kind: "fish",
-  month: currentMonth,
+  month: nowRef.value.getMonth() + 1,
   hour: null,
   query: "",
   status: "all",
+  leavingSoonOnly: false,
 });
 const save = ref(emptySave());
 const warning = ref("");
 const openEntries = reactive(new Set());
 
-const monthOptions = [
+const monthOptions = computed(() => [
   { value: 0, label: "全年" },
   ...Array.from({ length: 12 }, (_, index) => ({
     value: index + 1,
     label: `${index + 1}月`,
-    className: index + 1 === currentMonth ? "catalog-current-option" : "",
+    className: index + 1 === currentMonth.value ? "catalog-current-option" : "",
   })),
-];
+]);
 const hourOptions = [
   { value: "", label: "不限时段" },
   ...Array.from({ length: 24 }, (_, hour) => ({
@@ -71,8 +78,15 @@ const countAll = computed(() =>
 const hemiName = computed(() =>
   save.value.hemisphere === "north" ? "北半球" : "南半球",
 );
+const isNowPresetActive = computed(
+  () => filters.month === currentMonth.value && filters.hour === currentHour.value,
+);
 const hasAdditionalFilter = computed(
-  () => filters.query.trim() || filters.hour !== null || filters.status !== "all",
+  () =>
+    filters.query.trim() ||
+    filters.hour !== null ||
+    filters.status !== "all" ||
+    filters.leavingSoonOnly,
 );
 const showCount = computed(
   () => hasAdditionalFilter.value || Boolean(filters.month),
@@ -80,7 +94,7 @@ const showCount = computed(
 const countLabel = computed(() =>
   hasAdditionalFilter.value
     ? `符合筛选 ${rows.value.length} 种`
-    : `${filters.month === currentMonth ? "本月" : `${filters.month}月`}可捕获 ${rows.value.length} 种`,
+    : `${filters.month === currentMonth.value ? "本月" : `${filters.month}月`}可捕获 ${rows.value.length} 种`,
 );
 
 function reloadSave() {
@@ -122,10 +136,33 @@ function cycleStatus() {
     statusOrder[(statusOrder.indexOf(filters.status) + 1) % statusOrder.length];
 }
 
+function toggleNowPreset() {
+  if (isNowPresetActive.value) {
+    filters.month = 0;
+    filters.hour = null;
+  } else {
+    filters.month = currentMonth.value;
+    filters.hour = currentHour.value;
+  }
+}
+
+function batchDonate(donatedFlag) {
+  const ids = [...batch.selectedIds.value];
+  if (!ids.length) return;
+  const latest = loadSave();
+  const current = latest.donated.critters;
+  const next = donatedFlag
+    ? [...current, ...ids.filter((id) => !current.includes(id))]
+    : current.filter((id) => !batch.selectedIds.value.has(id));
+  writeSave({ ...latest, donated: { ...latest.donated, critters: next } });
+  batch.exit();
+}
+
 function reset() {
   filters.query = "";
   filters.hour = null;
   filters.status = "all";
+  filters.leavingSoonOnly = false;
   filters.month = 0;
 }
 
@@ -141,8 +178,14 @@ function onRestore(restored) {
 onMounted(() => {
   reloadSave();
   window.addEventListener("storage", onStorage);
+  hourTimer = window.setInterval(() => {
+    nowRef.value = new Date();
+  }, 60_000);
 });
-onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
+onBeforeUnmount(() => {
+  window.removeEventListener("storage", onStorage);
+  if (hourTimer) window.clearInterval(hourTimer);
+});
 </script>
 
 <template>
@@ -218,6 +261,24 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
           leading-icon="clock"
         />
         <button
+          id="critter-now"
+          type="button"
+          class="catalog-quick-chip"
+          :aria-pressed="isNowPresetActive"
+          @click="toggleNowPreset"
+        >
+          <span v-html="icon('clock', 15)" />此刻可抓
+        </button>
+        <button
+          id="critter-leaving"
+          type="button"
+          class="catalog-quick-chip"
+          :aria-pressed="filters.leavingSoonOnly"
+          @click="filters.leavingSoonOnly = !filters.leavingSoonOnly"
+        >
+          下月离开
+        </button>
+        <button
           id="critter-status"
           class="catalog-status"
           type="button"
@@ -225,6 +286,14 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
           :aria-label="`馆藏状态：${statusLabels[filters.status]}，点击切换`"
           @click="cycleStatus"
         >{{ statusLabels[filters.status] }}</button>
+        <button
+          type="button"
+          class="batch-toggle-btn"
+          :aria-pressed="batch.active.value"
+          @click="batch.toggleMode()"
+        >
+          <span v-html="icon('checklist', 15)" />{{ batch.active.value ? "退出批量" : "批量标记" }}
+        </button>
       </div>
     </div>
     <p id="save-warning" role="status">{{ warning }}</p>
@@ -237,18 +306,24 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
     </div>
     <div id="catalog-list">
       <template v-if="rows.length">
-        <CritterCard
+        <div
           v-for="(row, index) in rows"
           :key="row.id"
-          :row="row"
-          :donated="donated.has(row.id)"
-          :lazy="index >= 6"
-          :open="openEntries.has(row.id)"
-          :hemisphere="save.hemisphere"
-          :month="filters.month"
-          @donate="(checked) => toggleDonate(row, checked)"
-          @toggle="openEntries.has(row.id) ? openEntries.delete(row.id) : openEntries.add(row.id)"
-        />
+          class="batch-card-wrap"
+          :class="{ 'is-batch-active': batch.active.value, 'is-batch-selected': batch.isSelected(row.id) }"
+          @click.capture="batch.active.value ? ($event.preventDefault(), $event.stopPropagation(), batch.toggleItem(row.id)) : undefined"
+        >
+          <CritterCard
+            :row="row"
+            :donated="donated.has(row.id)"
+            :lazy="index >= 6"
+            :open="openEntries.has(row.id)"
+            :hemisphere="save.hemisphere"
+            :month="filters.month"
+            @donate="(checked) => toggleDonate(row, checked)"
+            @toggle="openEntries.has(row.id) ? openEntries.delete(row.id) : openEntries.add(row.id)"
+          />
+        </div>
       </template>
       <div v-else class="catalog-empty">
         <h3>没有符合条件的生物</h3>
@@ -256,6 +331,18 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
         <button @click="reset">查看此类全部生物</button>
       </div>
     </div>
+    <BatchActionBar
+      :active="batch.active.value"
+      :count="batch.count.value"
+      :total-visible="rows.length"
+      primary-label="标记已捐赠"
+      secondary-label="取消捐赠"
+      @select-all="batch.selectAll(rows.map((r) => r.id))"
+      @clear="batch.clear()"
+      @apply-true="batchDonate(true)"
+      @apply-false="batchDonate(false)"
+      @exit="batch.exit()"
+    />
     <MuseumBackupDialog @restore="onRestore" />
   </section>
 </template>

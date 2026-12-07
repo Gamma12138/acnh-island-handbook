@@ -14,15 +14,20 @@ import {
 } from "../domain/museum.js";
 import ArtCard from "../components/ArtCard.vue";
 import MuseumBackupDialog from "../components/MuseumBackupDialog.vue";
+import BatchActionBar from "../components/BatchActionBar.vue";
+import { useBatchSelection } from "../composables/useBatchSelection.js";
 
 const assets = import.meta.env.BASE_URL + "assets/";
 const statusOrder = ["all", "donated", "missing"];
 const statusLabels = { all: "全部", donated: "已捐赠", missing: "未捐赠" };
-const filters = reactive({ kind: "all", query: "", status: "all" });
+const forgeryOrder = ["all", "hasFake", "alwaysGenuine"];
+const forgeryLabels = { all: "真伪不限", hasFake: "存在赝品", alwaysGenuine: "绝无赝品" };
+const filters = reactive({ kind: "all", query: "", status: "all", forgery: "all" });
 const save = ref(emptySave());
 const warning = ref("");
 const openEntries = reactive(new Set());
 const originalShown = reactive(new Set());
+const batch = useBatchSelection();
 
 const rows = computed(() => matchingArtworks(filters, save.value));
 const donated = computed(() => new Set(save.value.donated.artworks));
@@ -74,9 +79,27 @@ function cycleStatus() {
     statusOrder[(statusOrder.indexOf(filters.status) + 1) % statusOrder.length];
 }
 
+function cycleForgery() {
+  filters.forgery =
+    forgeryOrder[(forgeryOrder.indexOf(filters.forgery) + 1) % forgeryOrder.length];
+}
+
+function batchDonate(donatedFlag) {
+  const ids = [...batch.selectedIds.value];
+  if (!ids.length) return;
+  const latest = loadSave();
+  const current = latest.donated.artworks;
+  const next = donatedFlag
+    ? [...current, ...ids.filter((id) => !current.includes(id))]
+    : current.filter((id) => !batch.selectedIds.value.has(id));
+  writeSave({ ...latest, donated: { ...latest.donated, artworks: next } });
+  batch.exit();
+}
+
 function reset() {
   filters.query = "";
   filters.status = "all";
+  filters.forgery = "all";
 }
 
 function onStorage(event) {
@@ -136,6 +159,14 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
         <input id="art-query" v-model="filters.query" type="search" placeholder="中文名、原名或作品名" aria-label="搜索艺术品" />
       </label>
       <button
+        id="art-forgery"
+        class="art-status"
+        type="button"
+        :data-status="filters.forgery"
+        :aria-label="`真伪筛选：${forgeryLabels[filters.forgery]}，点击切换`"
+        @click="cycleForgery"
+      >{{ forgeryLabels[filters.forgery] }}</button>
+      <button
         id="art-status"
         class="art-status"
         type="button"
@@ -143,6 +174,14 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
         :aria-label="`馆藏状态：${statusLabels[filters.status]}，点击切换`"
         @click="cycleStatus"
       >{{ statusLabels[filters.status] }}</button>
+      <button
+        type="button"
+        class="batch-toggle-btn"
+        :aria-pressed="batch.active.value"
+        @click="batch.toggleMode()"
+      >
+        <span v-html="icon('checklist', 15)" />{{ batch.active.value ? "退出批量" : "批量标记" }}
+      </button>
     </div>
     <p id="art-warning" role="status">{{ warning }}</p>
     <div class="art-heading">
@@ -151,18 +190,24 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
     </div>
     <div id="art-grid">
       <template v-if="rows.length">
-        <ArtCard
+        <div
           v-for="(row, index) in rows"
           :key="row.id"
-          :row="row"
-          :donated="donated.has(row.id)"
-          :lazy="index >= 6"
-          :open="openEntries.has(row.id)"
-          :original-shown="originalShown.has(row.id)"
-          @donate="(checked) => toggleDonate(row, checked)"
-          @toggle="openEntries.has(row.id) ? openEntries.delete(row.id) : openEntries.add(row.id)"
-          @toggle-original="toggleOriginal(row.id)"
-        />
+          class="batch-card-wrap"
+          :class="{ 'is-batch-active': batch.active.value, 'is-batch-selected': batch.isSelected(row.id) }"
+          @click.capture="batch.active.value ? ($event.preventDefault(), $event.stopPropagation(), batch.toggleItem(row.id)) : undefined"
+        >
+          <ArtCard
+            :row="row"
+            :donated="donated.has(row.id)"
+            :lazy="index >= 6"
+            :open="openEntries.has(row.id)"
+            :original-shown="originalShown.has(row.id)"
+            @donate="(checked) => toggleDonate(row, checked)"
+            @toggle="openEntries.has(row.id) ? openEntries.delete(row.id) : openEntries.add(row.id)"
+            @toggle-original="toggleOriginal(row.id)"
+          />
+        </div>
       </template>
       <div v-else class="art-empty">
         <span v-html="icon('art', 35)" />
@@ -171,6 +216,18 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
         <button type="button" @click="reset">查看全部艺术品</button>
       </div>
     </div>
+    <BatchActionBar
+      :active="batch.active.value"
+      :count="batch.count.value"
+      :total-visible="rows.length"
+      primary-label="标记已捐赠"
+      secondary-label="取消捐赠"
+      @select-all="batch.selectAll(rows.map((r) => r.id))"
+      @clear="batch.clear()"
+      @apply-true="batchDonate(true)"
+      @apply-false="batchDonate(false)"
+      @exit="batch.exit()"
+    />
     <MuseumBackupDialog @restore="onRestore" />
   </section>
 </template>

@@ -2,6 +2,7 @@ import { createRouter, createWebHashHistory } from "vue-router";
 
 const FlowersPage = () => import("../views/FlowersPage.vue");
 const VillagersPage = () => import("../views/VillagersPage.vue");
+const TodayPage = () => import("../views/TodayPage.vue");
 const NpcFlowPage = () => import("../views/NpcFlowPage.vue");
 const VillagerFlowPage = () => import("../views/VillagerFlowPage.vue");
 const FestivalPage = () => import("../views/FestivalPage.vue");
@@ -9,6 +10,7 @@ const RequestsPage = () => import("../views/RequestsPage.vue");
 const BirthdayPage = () => import("../views/BirthdayPage.vue");
 const CookingPage = () => import("../views/CookingPage.vue");
 const CookingIngredientsPage = () => import("../views/CookingIngredientsPage.vue");
+const CookingPantryPage = () => import("../views/CookingPantryPage.vue");
 const MuseumPage = () => import("../views/MuseumPage.vue");
 const ArtPage = () => import("../views/ArtPage.vue");
 const FossilPage = () => import("../views/FossilPage.vue");
@@ -33,6 +35,11 @@ const routes = [
     meta: { view: "cookingIngredients" },
   },
   {
+    path: "/cooking/pantry",
+    component: CookingPantryPage,
+    meta: { view: "cookingPantry" },
+  },
+  {
     path: "/islanders",
     component: VillagersPage,
     meta: { view: "islanders", islanderTab: "villagers" },
@@ -41,6 +48,16 @@ const routes = [
     path: "/islanders/villagers",
     component: VillagersPage,
     meta: { view: "islanders", islanderTab: "villagers" },
+  },
+  {
+    path: "/islanders/today",
+    component: TodayPage,
+    meta: { view: "islanders", islanderTab: "today", todaySubMode: "dashboard" },
+  },
+  {
+    path: "/islanders/today/turnips",
+    component: TodayPage,
+    meta: { view: "islanders", islanderTab: "today/turnips", todaySubMode: "turnips" },
   },
   {
     path: "/islanders/npcs",
@@ -107,6 +124,8 @@ export function islanderTitle(tab) {
   return (
     {
       villagers: "岛民图鉴",
+      today: "今日岛务",
+      "today/turnips": "大头菜预测",
       npcs: "NPC 图鉴",
       flow: "NPC 解锁流程",
       "flow/villagers": "岛民相处流程",
@@ -128,6 +147,7 @@ export function titleFor(route) {
           songs: "K.K. 唱片收藏",
           cooking: "料理图鉴",
           cookingIngredients: "料理食材图鉴",
+          cookingPantry: "冰箱反查",
           museum: "生物图鉴",
           npcArchive: "非常驻 NPC 档案",
           calculator: "配种计算器",

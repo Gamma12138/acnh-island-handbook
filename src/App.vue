@@ -12,11 +12,15 @@ import "./styles/style.css";
 import "./styles/select-menu.css";
 import { icon } from "./utils/icons.js";
 import { router, titleFor } from "./router/index.js";
+import FullBackupDialog from "./components/FullBackupDialog.vue";
 
 const route = useRoute();
+const fullBackupDialog = ref(null);
 const view = computed(() => route.meta.view ?? "routes");
 const islanderTab = computed(() => route.meta.islanderTab ?? "villagers");
 const npcFocus = computed(() => String(route.query.npc ?? ""));
+const villagerFocus = computed(() => String(route.query.villager ?? ""));
+const todaySubMode = computed(() => route.meta.todaySubMode ?? "dashboard");
 const museumViews = new Set(["art", "museum", "fossils"]);
 
 const mainEl = ref(null);
@@ -42,7 +46,14 @@ const pageProps = computed(() => {
     return { mode: view.value };
   }
   if (view.value === "islanders") {
-    return { mode: islanderTab.value, npcFocus: npcFocus.value };
+    if (islanderTab.value === "today" || islanderTab.value === "today/turnips") {
+      return { subMode: todaySubMode.value };
+    }
+    return {
+      mode: islanderTab.value,
+      npcFocus: npcFocus.value,
+      villagerFocus: villagerFocus.value,
+    };
   }
   if (view.value === "npcArchive") return { mode: "archive" };
   return {};
@@ -81,6 +92,10 @@ const help = computed(() => {
 function openHelp() {
   if (!help.value) return;
   document.getElementById(help.value.dialog)?.showModal();
+}
+
+function openFullBackup() {
+  fullBackupDialog.value?.open();
 }
 
 function onDocumentClick(event) {
@@ -160,17 +175,29 @@ onBeforeUnmount(() => {
         <RouterLink
           to="/cooking"
           aria-label="料理"
-          :aria-current="['cooking', 'cookingIngredients'].includes(view) ? 'page' : undefined"
+          :aria-current="['cooking', 'cookingIngredients', 'cookingPantry'].includes(view) ? 'page' : undefined"
         >
           <span class="nav-icon" v-html="icon('food', 17)" />
           <span class="nav-label nav-label-full" aria-hidden="true">料理</span>
           <span class="nav-label nav-label-short" aria-hidden="true">料理</span>
         </RouterLink>
       </nav>
-      <button v-if="help" class="help" type="button" @click="openHelp">
-        <span v-html="icon(help.iconName, 16)" />
-        <span>{{ help.label }}</span>
-      </button>
+      <div class="header-actions">
+        <button v-if="help" class="help" type="button" @click="openHelp">
+          <span v-html="icon(help.iconName, 16)" />
+          <span>{{ help.label }}</span>
+        </button>
+        <button
+          class="help help-global"
+          type="button"
+          aria-label="全岛存档与偏好"
+          title="全岛存档与偏好"
+          @click="openFullBackup"
+        >
+          <span v-html="icon('settings', 16)" />
+          <span class="help-global-label">全岛存档</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -242,4 +269,5 @@ onBeforeUnmount(() => {
     <span><span v-html="icon('leaf', 15)" />动森岛屿手册</span>
     <small>游戏素材 © Nintendo · 玩家制作</small>
   </footer>
+  <FullBackupDialog ref="fullBackupDialog" />
 </template>

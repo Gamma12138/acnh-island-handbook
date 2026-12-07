@@ -12,13 +12,22 @@ import {
   storageKey,
 } from "../domain/museum.js";
 import MuseumBackupDialog from "../components/MuseumBackupDialog.vue";
+import SelectMenu from "../components/SelectMenu.vue";
+import BatchActionBar from "../components/BatchActionBar.vue";
+import { useBatchSelection } from "../composables/useBatchSelection.js";
 
 const assets = import.meta.env.BASE_URL + "assets/";
 const statusOrder = ["all", "donated", "missing"];
 const statusLabels = { all: "全部", donated: "已捐赠", missing: "未捐赠" };
-const filters = reactive({ query: "", status: "all" });
+const sortOptions = [
+  { value: "number", label: "图鉴顺序" },
+  { value: "sellDesc", label: "售价从高到低" },
+  { value: "sellAsc", label: "售价从低到高" },
+];
+const filters = reactive({ query: "", status: "all", sort: "number" });
 const save = ref(emptySave());
 const warning = ref("");
+const batch = useBatchSelection();
 
 const rows = computed(() => matchingFossils(filters, save.value));
 const donated = computed(() => new Set(save.value.donated.fossils));
@@ -55,9 +64,22 @@ function cycleStatus() {
     statusOrder[(statusOrder.indexOf(filters.status) + 1) % statusOrder.length];
 }
 
+function batchDonate(donatedFlag) {
+  const ids = [...batch.selectedIds.value];
+  if (!ids.length) return;
+  const latest = loadSave();
+  const current = latest.donated.fossils;
+  const next = donatedFlag
+    ? [...current, ...ids.filter((id) => !current.includes(id))]
+    : current.filter((id) => !batch.selectedIds.value.has(id));
+  writeSave({ ...latest, donated: { ...latest.donated, fossils: next } });
+  batch.exit();
+}
+
 function reset() {
   filters.query = "";
   filters.status = "all";
+  filters.sort = "number";
 }
 
 function onStorage(event) {
@@ -100,6 +122,14 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
         <span v-html="icon('search', 17)" />
         <input id="fossil-query" v-model="filters.query" type="search" placeholder="中文名或英文名" aria-label="搜索化石" />
       </label>
+      <SelectMenu
+        v-model="filters.sort"
+        :options="sortOptions"
+        aria-label="化石排序"
+        class-name="fossil-sort-select"
+        caption="排序"
+        leading-icon="layers"
+      />
       <button
         id="fossil-status"
         class="fossil-status"
@@ -108,6 +138,14 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
         :aria-label="`馆藏状态：${statusLabels[filters.status]}，点击切换`"
         @click="cycleStatus"
       >{{ statusLabels[filters.status] }}</button>
+      <button
+        type="button"
+        class="batch-toggle-btn"
+        :aria-pressed="batch.active.value"
+        @click="batch.toggleMode()"
+      >
+        <span v-html="icon('checklist', 15)" />{{ batch.active.value ? "退出批量" : "批量标记" }}
+      </button>
     </div>
     <p id="fossil-warning" role="status">{{ warning }}</p>
     <div class="fossil-heading">
@@ -116,7 +154,13 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
     </div>
     <div id="fossil-grid">
       <template v-if="rows.length">
-        <article v-for="(row, index) in rows" :key="row.id" class="fossil-card">
+        <article
+          v-for="(row, index) in rows"
+          :key="row.id"
+          class="fossil-card"
+          :class="{ 'is-batch-selected': batch.active.value && batch.isSelected(row.id) }"
+          @click="batch.active.value ? batch.toggleItem(row.id) : undefined"
+        >
           <div class="fossil-stage">
             <span class="fossil-number" :aria-label="`化石编号 ${row.num}`">No. {{ String(row.num).padStart(3, "0") }}</span>
             <img class="fossil-image" :src="assets + row.icon" alt="" width="180" height="180" decoding="async" :loading="index >= 8 ? 'lazy' : undefined" />
@@ -152,6 +196,18 @@ onBeforeUnmount(() => window.removeEventListener("storage", onStorage));
         <button type="button" @click="reset">查看全部化石</button>
       </div>
     </div>
+    <BatchActionBar
+      :active="batch.active.value"
+      :count="batch.count.value"
+      :total-visible="rows.length"
+      primary-label="标记已捐赠"
+      secondary-label="取消捐赠"
+      @select-all="batch.selectAll(rows.map((r) => r.id))"
+      @clear="batch.clear()"
+      @apply-true="batchDonate(true)"
+      @apply-false="batchDonate(false)"
+      @exit="batch.exit()"
+    />
     <MuseumBackupDialog @restore="onRestore" />
   </section>
 </template>
