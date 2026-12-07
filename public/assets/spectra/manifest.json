@@ -1,0 +1,1079 @@
+{
+  "version": 1,
+  "bands": 32,
+  "fps": 30,
+  "sampleRate": 22050,
+  "generatedAt": "2026-12-06T02:39:21.215925+00:00",
+  "songs": {
+    "song-2405": {
+      "file": "song-2405.kks",
+      "nameZh": "K.K.赞美诗歌",
+      "nameEn": "K.K. Chorale",
+      "durationMs": 79467,
+      "frames": 2384,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Chorale (Radio).flac"
+    },
+    "song-2406": {
+      "file": "song-2406.kks",
+      "nameZh": "K.K.进行曲",
+      "nameEn": "K.K. March",
+      "durationMs": 50967,
+      "frames": 1529,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. March (Radio).flac"
+    },
+    "song-2407": {
+      "file": "song-2407.kks",
+      "nameZh": "K.K.圆舞曲",
+      "nameEn": "K.K. Waltz",
+      "durationMs": 77233,
+      "frames": 2317,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Waltz (Radio).flac"
+    },
+    "song-2408": {
+      "file": "song-2408.kks",
+      "nameZh": "K.K.摇摆乐",
+      "nameEn": "K.K. Swing",
+      "durationMs": 75567,
+      "frames": 2267,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Swing (Radio).flac"
+    },
+    "song-2409": {
+      "file": "song-2409.kks",
+      "nameZh": "K.K.爵士乐",
+      "nameEn": "K.K. Jazz",
+      "durationMs": 116667,
+      "frames": 3500,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Jazz (Radio).flac"
+    },
+    "song-2410": {
+      "file": "song-2410.kks",
+      "nameZh": "K.K.融合爵士乐",
+      "nameEn": "K.K. Fusion",
+      "durationMs": 154467,
+      "frames": 4634,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Fusion (Radio).flac"
+    },
+    "song-2411": {
+      "file": "song-2411.kks",
+      "nameZh": "K.K.练习曲",
+      "nameEn": "K.K. Étude",
+      "durationMs": 86367,
+      "frames": 2591,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Étude (Radio).flac"
+    },
+    "song-2412": {
+      "file": "song-2412.kks",
+      "nameZh": "K.K.摇篮曲",
+      "nameEn": "K.K. Lullaby",
+      "durationMs": 202900,
+      "frames": 6087,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Lullaby (Radio).flac"
+    },
+    "song-2413": {
+      "file": "song-2413.kks",
+      "nameZh": "K.K.咏叹调",
+      "nameEn": "K.K. Aria",
+      "durationMs": 138700,
+      "frames": 4161,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Aria (Radio).flac"
+    },
+    "song-2414": {
+      "file": "song-2414.kks",
+      "nameZh": "K.K.桑巴",
+      "nameEn": "K.K. Samba",
+      "durationMs": 115167,
+      "frames": 3455,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Samba (Radio).flac"
+    },
+    "song-2415": {
+      "file": "song-2415.kks",
+      "nameZh": "K.K.巴萨诺瓦",
+      "nameEn": "K.K. Bossa",
+      "durationMs": 81267,
+      "frames": 2438,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Bossa (Radio).flac"
+    },
+    "song-2416": {
+      "file": "song-2416.kks",
+      "nameZh": "K.K.卡利普索",
+      "nameEn": "K.K. Calypso",
+      "durationMs": 65633,
+      "frames": 1969,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Calypso (Radio).flac"
+    },
+    "song-2417": {
+      "file": "song-2417.kks",
+      "nameZh": "K.K.萨尔萨",
+      "nameEn": "K.K. Salsa",
+      "durationMs": 125000,
+      "frames": 3750,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Salsa (Radio).flac"
+    },
+    "song-2418": {
+      "file": "song-2418.kks",
+      "nameZh": "K.K.曼波",
+      "nameEn": "K.K. Mambo",
+      "durationMs": 89600,
+      "frames": 2688,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Mambo (Radio).flac"
+    },
+    "song-2419": {
+      "file": "song-2419.kks",
+      "nameZh": "K.K.雷鬼",
+      "nameEn": "K.K. Reggae",
+      "durationMs": 77467,
+      "frames": 2324,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Reggae (Radio).flac"
+    },
+    "song-2420": {
+      "file": "song-2420.kks",
+      "nameZh": "K.K.斯卡",
+      "nameEn": "K.K. Ska",
+      "durationMs": 62600,
+      "frames": 1878,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Ska (Radio).flac"
+    },
+    "song-2421": {
+      "file": "song-2421.kks",
+      "nameZh": "K.K.探戈",
+      "nameEn": "K.K. Tango",
+      "durationMs": 48567,
+      "frames": 1457,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Tango (Radio).flac"
+    },
+    "song-2422": {
+      "file": "song-2422.kks",
+      "nameZh": "冲绳K.K.",
+      "nameEn": "K.K. Faire",
+      "durationMs": 68633,
+      "frames": 2059,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Faire (Radio).flac"
+    },
+    "song-2423": {
+      "file": "song-2423.kks",
+      "nameZh": "夏威夷K.K.",
+      "nameEn": "Aloha K.K.",
+      "durationMs": 130967,
+      "frames": 3929,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Aloha K.K. (Radio).flac"
+    },
+    "song-2424": {
+      "file": "song-2424.kks",
+      "nameZh": "爱尔兰乐曲",
+      "nameEn": "Lucky K.K.",
+      "durationMs": 113367,
+      "frames": 3401,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Lucky K.K. (Radio).flac"
+    },
+    "song-2425": {
+      "file": "song-2425.kks",
+      "nameZh": "秘鲁之歌",
+      "nameEn": "K.K. Condor",
+      "durationMs": 92100,
+      "frames": 2763,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Condor (Radio).flac"
+    },
+    "song-2426": {
+      "file": "song-2426.kks",
+      "nameZh": "哥萨克乐曲",
+      "nameEn": "K.K. Steppe",
+      "durationMs": 119433,
+      "frames": 3583,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Steppe (Radio).flac"
+    },
+    "song-2427": {
+      "file": "song-2427.kks",
+      "nameZh": "K.K.中华",
+      "nameEn": "Imperial K.K.",
+      "durationMs": 78200,
+      "frames": 2346,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Imperial K.K. (Radio).flac"
+    },
+    "song-2428": {
+      "file": "song-2428.kks",
+      "nameZh": "土耳其乐曲",
+      "nameEn": "K.K. Casbah",
+      "durationMs": 121133,
+      "frames": 3634,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Casbah (Radio).flac"
+    },
+    "song-2429": {
+      "file": "song-2429.kks",
+      "nameZh": "K.K.非洲音乐",
+      "nameEn": "K.K. Safari",
+      "durationMs": 127133,
+      "frames": 3814,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Safari (Radio).flac"
+    },
+    "song-2430": {
+      "file": "song-2430.kks",
+      "nameZh": "K.K.民谣",
+      "nameEn": "K.K. Folk",
+      "durationMs": 92033,
+      "frames": 2761,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Folk (Radio).flac"
+    },
+    "song-2431": {
+      "file": "song-2431.kks",
+      "nameZh": "K.K.摇滚",
+      "nameEn": "K.K. Rock",
+      "durationMs": 61600,
+      "frames": 1848,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Rock (Radio).flac"
+    },
+    "song-2432": {
+      "file": "song-2432.kks",
+      "nameZh": "K.K.50年代摇滚",
+      "nameEn": "Rockin' K.K.",
+      "durationMs": 75700,
+      "frames": 2271,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Rockin' K.K. (Radio).flac"
+    },
+    "song-2433": {
+      "file": "song-2433.kks",
+      "nameZh": "拉格泰姆音乐",
+      "nameEn": "K.K. Ragtime",
+      "durationMs": 64467,
+      "frames": 1934,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Ragtime (Radio).flac"
+    },
+    "song-2434": {
+      "file": "song-2434.kks",
+      "nameZh": "新奥尔良乐曲",
+      "nameEn": "K.K. Gumbo",
+      "durationMs": 74833,
+      "frames": 2245,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Gumbo (Radio).flac"
+    },
+    "song-2435": {
+      "file": "song-2435.kks",
+      "nameZh": "K.K.放克",
+      "nameEn": "The K. Funk",
+      "durationMs": 84900,
+      "frames": 2547,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - The K. Funk (Radio).flac"
+    },
+    "song-2436": {
+      "file": "song-2436.kks",
+      "nameZh": "K.K.蓝调",
+      "nameEn": "K.K. Blues",
+      "durationMs": 69400,
+      "frames": 2082,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Blues (Radio).flac"
+    },
+    "song-2437": {
+      "file": "song-2437.kks",
+      "nameZh": "K.K.心灵音乐",
+      "nameEn": "Soulful K.K.",
+      "durationMs": 140900,
+      "frames": 4227,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Soulful K.K. (Radio).flac"
+    },
+    "song-2438": {
+      "file": "song-2438.kks",
+      "nameZh": "K.K.灵魂乐",
+      "nameEn": "K.K. Soul",
+      "durationMs": 134833,
+      "frames": 4045,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Soul (Radio).flac"
+    },
+    "song-2439": {
+      "file": "song-2439.kks",
+      "nameZh": "都市K.K.",
+      "nameEn": "K.K. Cruisin'",
+      "durationMs": 112867,
+      "frames": 3386,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Cruisin' (Radio).flac"
+    },
+    "song-2440": {
+      "file": "song-2440.kks",
+      "nameZh": "K.K.情歌",
+      "nameEn": "K.K. Love Song",
+      "durationMs": 138267,
+      "frames": 4148,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Love Song (Radio).flac"
+    },
+    "song-2441": {
+      "file": "song-2441.kks",
+      "nameZh": "鼓打贝斯",
+      "nameEn": "K.K. D&B",
+      "durationMs": 117767,
+      "frames": 3533,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. D&B (Radio).flac"
+    },
+    "song-2442": {
+      "file": "song-2442.kks",
+      "nameZh": "电音节奏",
+      "nameEn": "K.K. Technopop",
+      "durationMs": 108133,
+      "frames": 3244,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Technopop (Radio).flac"
+    },
+    "song-2443": {
+      "file": "song-2443.kks",
+      "nameZh": "欧陆节拍",
+      "nameEn": "DJ K.K.",
+      "durationMs": 84333,
+      "frames": 2530,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - DJ K.K. (Radio).flac"
+    },
+    "song-2444": {
+      "file": "song-2444.kks",
+      "nameZh": "只有我",
+      "nameEn": "Only Me",
+      "durationMs": 98667,
+      "frames": 2960,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Only Me (Radio).flac"
+    },
+    "song-2445": {
+      "file": "song-2445.kks",
+      "nameZh": "K.K.乡村",
+      "nameEn": "K.K. Country",
+      "durationMs": 81500,
+      "frames": 2445,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Country (Radio).flac"
+    },
+    "song-2446": {
+      "file": "song-2446.kks",
+      "nameZh": "电吉他乐曲",
+      "nameEn": "Surfin' K.K.",
+      "durationMs": 53100,
+      "frames": 1593,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Surfin' K.K. (Radio).flac"
+    },
+    "song-2447": {
+      "file": "song-2447.kks",
+      "nameZh": "K.K.叙事歌谣",
+      "nameEn": "K.K. Ballad",
+      "durationMs": 76033,
+      "frames": 2281,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Ballad (Radio).flac"
+    },
+    "song-2448": {
+      "file": "song-2448.kks",
+      "nameZh": "昭和K.K.歌谣",
+      "nameEn": "Comrade K.K.",
+      "durationMs": 57967,
+      "frames": 1739,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Comrade K.K. (Radio).flac"
+    },
+    "song-2449": {
+      "file": "song-2449.kks",
+      "nameZh": "K.K.演歌",
+      "nameEn": "K.K. Lament",
+      "durationMs": 90767,
+      "frames": 2723,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Lament (Radio).flac"
+    },
+    "song-2450": {
+      "file": "song-2450.kks",
+      "nameZh": "冲吧！K.K.摩托车手",
+      "nameEn": "Go K.K. Rider",
+      "durationMs": 79200,
+      "frames": 2376,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Go K.K. Rider (Radio).flac"
+    },
+    "song-2451": {
+      "file": "song-2451.kks",
+      "nameZh": "惊悚歌",
+      "nameEn": "K.K. Dirge",
+      "durationMs": 141967,
+      "frames": 4259,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Dirge (Radio).flac"
+    },
+    "song-2452": {
+      "file": "song-2452.kks",
+      "nameZh": "K.K.西部",
+      "nameEn": "K.K. Western",
+      "durationMs": 79733,
+      "frames": 2392,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Western (Radio).flac"
+    },
+    "song-2453": {
+      "file": "song-2453.kks",
+      "nameZh": "K.K.老师",
+      "nameEn": "Mr. K.K.",
+      "durationMs": 101900,
+      "frames": 3057,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Mr. K.K. (Radio).flac"
+    },
+    "song-2454": {
+      "file": "song-2454.kks",
+      "nameZh": "K.K.巴黎",
+      "nameEn": "Café K.K.",
+      "durationMs": 144267,
+      "frames": 4328,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Café K.K. (Radio).flac"
+    },
+    "song-2455": {
+      "file": "song-2455.kks",
+      "nameZh": "K.K.嘉年华",
+      "nameEn": "K.K. Parade",
+      "durationMs": 102967,
+      "frames": 3089,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Parade (Radio).flac"
+    },
+    "song-2456": {
+      "file": "song-2456.kks",
+      "nameZh": "墨西哥绅士K.K.",
+      "nameEn": "K.K. Mariachi",
+      "durationMs": 85433,
+      "frames": 2563,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Mariachi (Radio).flac"
+    },
+    "song-2457": {
+      "file": "song-2457.kks",
+      "nameZh": "K.K.乐曲",
+      "nameEn": "K.K. Song",
+      "durationMs": 42900,
+      "frames": 1287,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Song (Radio).flac"
+    },
+    "song-2458": {
+      "file": "song-2458.kks",
+      "nameZh": "我爱你",
+      "nameEn": "I Love You",
+      "durationMs": 111000,
+      "frames": 3330,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - I Love You (Radio).flac"
+    },
+    "song-2459": {
+      "file": "song-2459.kks",
+      "nameZh": "前天",
+      "nameEn": "Two Days Ago",
+      "durationMs": 125933,
+      "frames": 3778,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Two Days Ago (Radio).flac"
+    },
+    "song-2460": {
+      "file": "song-2460.kks",
+      "nameZh": "我的归所",
+      "nameEn": "My Place",
+      "durationMs": 82367,
+      "frames": 2471,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - My Place (Radio).flac"
+    },
+    "song-2461": {
+      "file": "song-2461.kks",
+      "nameZh": "森林生活",
+      "nameEn": "Forest Life",
+      "durationMs": 58000,
+      "frames": 1740,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Forest Life (Radio).flac"
+    },
+    "song-2462": {
+      "file": "song-2462.kks",
+      "nameZh": "漫弥",
+      "nameEn": "To the Edge",
+      "durationMs": 125200,
+      "frames": 3756,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - To the Edge (Radio).flac"
+    },
+    "song-2463": {
+      "file": "song-2463.kks",
+      "nameZh": "思考中",
+      "nameEn": "Pondering",
+      "durationMs": 94000,
+      "frames": 2820,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Pondering (Radio).flac"
+    },
+    "song-2464": {
+      "file": "song-2464.kks",
+      "nameZh": "K.K.迪克西",
+      "nameEn": "K.K. Dixie",
+      "durationMs": 53567,
+      "frames": 1607,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Dixie (Radio).flac"
+    },
+    "song-2465": {
+      "file": "song-2465.kks",
+      "nameZh": "K.K.甘美朗",
+      "nameEn": "K.K. Marathon",
+      "durationMs": 82967,
+      "frames": 2489,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Marathon (Radio).flac"
+    },
+    "song-2466": {
+      "file": "song-2466.kks",
+      "nameZh": "K.K.领主",
+      "nameEn": "King K.K.",
+      "durationMs": 116900,
+      "frames": 3507,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - King K.K. (Radio).flac"
+    },
+    "song-2467": {
+      "file": "song-2467.kks",
+      "nameZh": "阿尔卑斯山乐曲",
+      "nameEn": "Mountain Song",
+      "durationMs": 63267,
+      "frames": 1898,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Mountain Song (Radio).flac"
+    },
+    "song-2468": {
+      "file": "song-2468.kks",
+      "nameZh": "船歌2001",
+      "nameEn": "Marine Song 2001",
+      "durationMs": 444967,
+      "frames": 13349,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Marine Song 2001 (Radio).flac"
+    },
+    "song-2469": {
+      "file": "song-2469.kks",
+      "nameZh": "意大利面",
+      "nameEn": "Neapolitan",
+      "durationMs": 101800,
+      "frames": 3054,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Neapolitan (Radio).flac"
+    },
+    "song-2470": {
+      "file": "song-2470.kks",
+      "nameZh": "二段斜坡",
+      "nameEn": "Steep Hill",
+      "durationMs": 140600,
+      "frames": 4218,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Steep Hill (Radio).flac"
+    },
+    "song-2471": {
+      "file": "song-2471.kks",
+      "nameZh": "K.K.乡村摇滚",
+      "nameEn": "K.K. Rockabilly",
+      "durationMs": 89600,
+      "frames": 2688,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Rockabilly (Radio).flac"
+    },
+    "song-2472": {
+      "file": "song-2472.kks",
+      "nameZh": "K.K.刑警",
+      "nameEn": "Agent K.K.",
+      "durationMs": 98000,
+      "frames": 2940,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Agent K.K. (Radio).flac"
+    },
+    "song-2473": {
+      "file": "song-2473.kks",
+      "nameZh": "K.K.大和祭典",
+      "nameEn": "K.K. Rally",
+      "durationMs": 95433,
+      "frames": 2863,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Rally (Radio).flac"
+    },
+    "song-2474": {
+      "file": "song-2474.kks",
+      "nameZh": "K.K.金属摇滚",
+      "nameEn": "K.K. Metal",
+      "durationMs": 64067,
+      "frames": 1922,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Metal (Radio).flac"
+    },
+    "song-2475": {
+      "file": "song-2475.kks",
+      "nameZh": "蓝色饭团",
+      "nameEn": "Stale Cupcakes",
+      "durationMs": 136100,
+      "frames": 4083,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Stale Cupcakes (Radio).mp3"
+    },
+    "song-2476": {
+      "file": "song-2476.kks",
+      "nameZh": "春暖花开",
+      "nameEn": "Spring Blossoms",
+      "durationMs": 79100,
+      "frames": 2373,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Spring Blossoms (Radio).flac"
+    },
+    "song-2477": {
+      "file": "song-2477.kks",
+      "nameZh": "流浪",
+      "nameEn": "Wandering",
+      "durationMs": 68067,
+      "frames": 2042,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Wandering (Radio).flac"
+    },
+    "song-2478": {
+      "file": "song-2478.kks",
+      "nameZh": "K.K.浩室",
+      "nameEn": "K.K. House",
+      "durationMs": 102533,
+      "frames": 3076,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. House (Radio).flac"
+    },
+    "song-2479": {
+      "file": "song-2479.kks",
+      "nameZh": "K.K.奏鸣曲",
+      "nameEn": "K.K. Sonata",
+      "durationMs": 125733,
+      "frames": 3772,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Sonata (Radio).flac"
+    },
+    "song-2480": {
+      "file": "song-2480.kks",
+      "nameZh": "白日梦",
+      "nameEn": "Hypno K.K.",
+      "durationMs": 145800,
+      "frames": 4374,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Hypno K.K. (Radio).flac"
+    },
+    "song-2481": {
+      "file": "song-2481.kks",
+      "nameZh": "散散步",
+      "nameEn": "K.K. Stroll",
+      "durationMs": 115800,
+      "frames": 3474,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Stroll (Radio).flac"
+    },
+    "song-2482": {
+      "file": "song-2482.kks",
+      "nameZh": "动物岛",
+      "nameEn": "K.K. Island",
+      "durationMs": 77367,
+      "frames": 2321,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Island (Radio).flac"
+    },
+    "song-2483": {
+      "file": "song-2483.kks",
+      "nameZh": "极简音乐",
+      "nameEn": "Space K.K.",
+      "durationMs": 97267,
+      "frames": 2918,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Space K.K. (Radio).flac"
+    },
+    "song-2484": {
+      "file": "song-2484.kks",
+      "nameZh": "K.K.好莱坞",
+      "nameEn": "K.K. Adventure",
+      "durationMs": 49700,
+      "frames": 1491,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Adventure (Radio).flac"
+    },
+    "song-2485": {
+      "file": "song-2485.kks",
+      "nameZh": "K.K.印度王公",
+      "nameEn": "K.K. Oasis",
+      "durationMs": 92333,
+      "frames": 2770,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Oasis (Radio).flac"
+    },
+    "song-2486": {
+      "file": "song-2486.kks",
+      "nameZh": "K.K.吉普赛",
+      "nameEn": "K.K. Bazaar",
+      "durationMs": 105300,
+      "frames": 3159,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Bazaar (Radio).flac"
+    },
+    "song-2487": {
+      "file": "song-2487.kks",
+      "nameZh": "K.K.米隆加",
+      "nameEn": "K.K. Milonga",
+      "durationMs": 97867,
+      "frames": 2936,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Milonga (Radio).flac"
+    },
+    "song-2488": {
+      "file": "song-2488.kks",
+      "nameZh": "K.K.律动",
+      "nameEn": "K.K. Groove",
+      "durationMs": 103200,
+      "frames": 3096,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Groove (Radio).flac"
+    },
+    "song-2489": {
+      "file": "song-2489.kks",
+      "nameZh": "K.K.三味线",
+      "nameEn": "K.K. Jongara",
+      "durationMs": 54967,
+      "frames": 1649,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Jongara (Radio).flac"
+    },
+    "song-2490": {
+      "file": "song-2490.kks",
+      "nameZh": "K.K.佛朗明哥",
+      "nameEn": "K.K. Flamenco",
+      "durationMs": 53600,
+      "frames": 1608,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Flamenco (Radio).flac"
+    },
+    "song-2491": {
+      "file": "song-2491.kks",
+      "nameZh": "K.K.波蕾洛",
+      "nameEn": "K.K. Moody",
+      "durationMs": 149333,
+      "frames": 4480,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Moody (Radio).flac"
+    },
+    "song-2492": {
+      "file": "song-2492.kks",
+      "nameZh": "K.K.偶像",
+      "nameEn": "Bubblegum K.K.",
+      "durationMs": 101567,
+      "frames": 3047,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Bubblegum K.K. (Radio).flac"
+    },
+    "song-2493": {
+      "file": "song-2493.kks",
+      "nameZh": "K.K.电子民谣",
+      "nameEn": "K.K. Synth",
+      "durationMs": 142233,
+      "frames": 4267,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Synth (Radio).flac"
+    },
+    "song-2494": {
+      "file": "song-2494.kks",
+      "nameZh": "K.K.迪斯科",
+      "nameEn": "K.K. Disco",
+      "durationMs": 92133,
+      "frames": 2764,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Disco (Radio).flac"
+    },
+    "song-2495": {
+      "file": "song-2495.kks",
+      "nameZh": "你的生日",
+      "nameEn": "K.K. Birthday",
+      "durationMs": 144433,
+      "frames": 4333,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Birthday (Radio).flac"
+    },
+    "song-4312": {
+      "file": "song-4312.kks",
+      "nameZh": "动物城镇",
+      "nameEn": "Animal City",
+      "durationMs": 102033,
+      "frames": 3061,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Animal City (Radio).flac"
+    },
+    "song-4313": {
+      "file": "song-4313.kks",
+      "nameZh": "再会",
+      "nameEn": "Farewell",
+      "durationMs": 170000,
+      "frames": 5100,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Farewell (Radio).flac"
+    },
+    "song-4314": {
+      "file": "song-4314.kks",
+      "nameZh": "兜风",
+      "nameEn": "Drivin'",
+      "durationMs": 137167,
+      "frames": 4115,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Drivin' (Radio).flac"
+    },
+    "song-4318": {
+      "file": "song-4318.kks",
+      "nameZh": "大家集合吧",
+      "nameEn": "Welcome Horizons",
+      "durationMs": 150767,
+      "frames": 4523,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Welcome Horizons (Radio).flac"
+    },
+    "song-7657": {
+      "file": "song-7657.kks",
+      "nameZh": "K.K.赋格曲",
+      "nameEn": "K.K. Fugue",
+      "durationMs": 83867,
+      "frames": 2516,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Fugue (Radio).flac"
+    },
+    "song-7658": {
+      "file": "song-7658.kks",
+      "nameZh": "K.K.波尔卡舞曲",
+      "nameEn": "K.K. Polka",
+      "durationMs": 80967,
+      "frames": 2429,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Polka (Radio).flac"
+    },
+    "song-7659": {
+      "file": "song-7659.kks",
+      "nameZh": "K.K.Slack-Key吉他",
+      "nameEn": "K.K. Slack-Key",
+      "durationMs": 113667,
+      "frames": 3410,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Slack-Key (Radio).flac"
+    },
+    "song-7660": {
+      "file": "song-7660.kks",
+      "nameZh": "K.K.咻乐",
+      "nameEn": "K.K. Chorinho",
+      "durationMs": 87400,
+      "frames": 2622,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Chorinho (Radio).flac"
+    },
+    "song-7661": {
+      "file": "song-7661.kks",
+      "nameZh": "冷波",
+      "nameEn": "Chillwave",
+      "durationMs": 136867,
+      "frames": 4106,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - Chillwave (Radio).flac"
+    },
+    "song-7662": {
+      "file": "song-7662.kks",
+      "nameZh": "K.K.混搭音乐",
+      "nameEn": "K.K. Dub",
+      "durationMs": 116667,
+      "frames": 3500,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Dub (Radio).flac"
+    },
+    "song-7663": {
+      "file": "song-7663.kks",
+      "nameZh": "K.K.爱人们",
+      "nameEn": "K.K. Lovers",
+      "durationMs": 114633,
+      "frames": 3439,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Lovers (Radio).flac"
+    },
+    "song-7664": {
+      "file": "song-7664.kks",
+      "nameZh": "K.K.舞场雷鬼",
+      "nameEn": "K.K. Bashment",
+      "durationMs": 110200,
+      "frames": 3306,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Bashment (Radio).flac"
+    },
+    "song-7665": {
+      "file": "song-7665.kks",
+      "nameZh": "K.K.嘻哈",
+      "nameEn": "K.K. Hop",
+      "durationMs": 100667,
+      "frames": 3020,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Hop (Radio).flac"
+    },
+    "song-7666": {
+      "file": "song-7666.kks",
+      "nameZh": "K.K.地板舞",
+      "nameEn": "K.K. Break",
+      "durationMs": 106433,
+      "frames": 3193,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Break (Radio).flac"
+    },
+    "song-7667": {
+      "file": "song-7667.kks",
+      "nameZh": "K.K.喉音",
+      "nameEn": "K.K. Khoomei",
+      "durationMs": 124800,
+      "frames": 3744,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Khoomei (Radio).flac"
+    },
+    "song-7668": {
+      "file": "song-7668.kks",
+      "nameZh": "K.K.电子合成音",
+      "nameEn": "K.K. Robot Synth",
+      "durationMs": 121233,
+      "frames": 3637,
+      "bands": 32,
+      "fps": 30,
+      "source": "Nintendo Sound Team - K.K. Robot Synth (Radio).flac"
+    }
+  }
+}

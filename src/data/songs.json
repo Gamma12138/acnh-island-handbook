@@ -6,7 +6,8 @@
     "nameEn": "K.K. Chorale",
     "durationSeconds": 85,
     "duration": "1:25",
-    "icon": "songs/song-2405.webp"
+    "icon": "songs/song-2405.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2406",
@@ -15,7 +16,8 @@
     "nameEn": "K.K. March",
     "durationSeconds": 58,
     "duration": "0:58",
-    "icon": "songs/song-2406.webp"
+    "icon": "songs/song-2406.webp",
+    "mood": "good"
   },
   {
     "id": "song-2407",
@@ -24,7 +26,8 @@
     "nameEn": "K.K. Waltz",
     "durationSeconds": 83,
     "duration": "1:23",
-    "icon": "songs/song-2407.webp"
+    "icon": "songs/song-2407.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2408",
@@ -33,7 +36,8 @@
     "nameEn": "K.K. Swing",
     "durationSeconds": 81,
     "duration": "1:21",
-    "icon": "songs/song-2408.webp"
+    "icon": "songs/song-2408.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2409",
@@ -42,7 +46,8 @@
     "nameEn": "K.K. Jazz",
     "durationSeconds": 124,
     "duration": "2:04",
-    "icon": "songs/song-2409.webp"
+    "icon": "songs/song-2409.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2410",
@@ -51,7 +56,8 @@
     "nameEn": "K.K. Fusion",
     "durationSeconds": 127,
     "duration": "2:07",
-    "icon": "songs/song-2410.webp"
+    "icon": "songs/song-2410.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2411",
@@ -60,7 +66,8 @@
     "nameEn": "K.K. Étude",
     "durationSeconds": 95,
     "duration": "1:35",
-    "icon": "songs/song-2411.webp"
+    "icon": "songs/song-2411.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2412",
@@ -69,7 +76,8 @@
     "nameEn": "K.K. Lullaby",
     "durationSeconds": 213,
     "duration": "3:33",
-    "icon": "songs/song-2412.webp"
+    "icon": "songs/song-2412.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2413",
@@ -78,7 +86,8 @@
     "nameEn": "K.K. Aria",
     "durationSeconds": 146,
     "duration": "2:26",
-    "icon": "songs/song-2413.webp"
+    "icon": "songs/song-2413.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2414",
@@ -87,7 +96,8 @@
     "nameEn": "K.K. Samba",
     "durationSeconds": 122,
     "duration": "2:02",
-    "icon": "songs/song-2414.webp"
+    "icon": "songs/song-2414.webp",
+    "mood": "good"
   },
   {
     "id": "song-2415",
@@ -96,7 +106,8 @@
     "nameEn": "K.K. Bossa",
     "durationSeconds": 90,
     "duration": "1:30",
-    "icon": "songs/song-2415.webp"
+    "icon": "songs/song-2415.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2416",
@@ -105,7 +116,8 @@
     "nameEn": "K.K. Calypso",
     "durationSeconds": 80,
     "duration": "1:20",
-    "icon": "songs/song-2416.webp"
+    "icon": "songs/song-2416.webp",
+    "mood": "good"
   },
   {
     "id": "song-2417",
@@ -114,7 +126,8 @@
     "nameEn": "K.K. Salsa",
     "durationSeconds": 139,
     "duration": "2:19",
-    "icon": "songs/song-2417.webp"
+    "icon": "songs/song-2417.webp",
+    "mood": "good"
   },
   {
     "id": "song-2418",
@@ -123,7 +136,8 @@
     "nameEn": "K.K. Mambo",
     "durationSeconds": 97,
     "duration": "1:37",
-    "icon": "songs/song-2418.webp"
+    "icon": "songs/song-2418.webp",
+    "mood": "good"
   },
   {
     "id": "song-2419",
@@ -132,7 +146,8 @@
     "nameEn": "K.K. Reggae",
     "durationSeconds": 79,
     "duration": "1:19",
-    "icon": "songs/song-2419.webp"
+    "icon": "songs/song-2419.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2420",
@@ -141,7 +156,8 @@
     "nameEn": "K.K. Ska",
     "durationSeconds": 69,
     "duration": "1:09",
-    "icon": "songs/song-2420.webp"
+    "icon": "songs/song-2420.webp",
+    "mood": "good"
   },
   {
     "id": "song-2421",
@@ -150,7 +166,8 @@
     "nameEn": "K.K. Tango",
     "durationSeconds": 52,
     "duration": "0:52",
-    "icon": "songs/song-2421.webp"
+    "icon": "songs/song-2421.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2422",
@@ -159,7 +176,8 @@
     "nameEn": "K.K. Faire",
     "durationSeconds": 76,
     "duration": "1:16",
-    "icon": "songs/song-2422.webp"
+    "icon": "songs/song-2422.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2423",
@@ -168,7 +186,8 @@
     "nameEn": "Aloha K.K.",
     "durationSeconds": 145,
     "duration": "2:25",
-    "icon": "songs/song-2423.webp"
+    "icon": "songs/song-2423.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2424",
@@ -177,7 +196,8 @@
     "nameEn": "Lucky K.K.",
     "durationSeconds": 118,
     "duration": "1:58",
-    "icon": "songs/song-2424.webp"
+    "icon": "songs/song-2424.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2425",
@@ -186,7 +206,8 @@
     "nameEn": "K.K. Condor",
     "durationSeconds": 100,
     "duration": "1:40",
-    "icon": "songs/song-2425.webp"
+    "icon": "songs/song-2425.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2426",
@@ -195,7 +216,8 @@
     "nameEn": "K.K. Steppe",
     "durationSeconds": 127,
     "duration": "2:07",
-    "icon": "songs/song-2426.webp"
+    "icon": "songs/song-2426.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2427",
@@ -204,7 +226,8 @@
     "nameEn": "Imperial K.K.",
     "durationSeconds": 85,
     "duration": "1:25",
-    "icon": "songs/song-2427.webp"
+    "icon": "songs/song-2427.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2428",
@@ -213,7 +236,8 @@
     "nameEn": "K.K. Casbah",
     "durationSeconds": 129,
     "duration": "2:09",
-    "icon": "songs/song-2428.webp"
+    "icon": "songs/song-2428.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2429",
@@ -222,7 +246,8 @@
     "nameEn": "K.K. Safari",
     "durationSeconds": 133,
     "duration": "2:13",
-    "icon": "songs/song-2429.webp"
+    "icon": "songs/song-2429.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2430",
@@ -231,7 +256,8 @@
     "nameEn": "K.K. Folk",
     "durationSeconds": 96,
     "duration": "1:36",
-    "icon": "songs/song-2430.webp"
+    "icon": "songs/song-2430.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2431",
@@ -240,7 +266,8 @@
     "nameEn": "K.K. Rock",
     "durationSeconds": 71,
     "duration": "1:11",
-    "icon": "songs/song-2431.webp"
+    "icon": "songs/song-2431.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2432",
@@ -249,7 +276,8 @@
     "nameEn": "Rockin' K.K.",
     "durationSeconds": 82,
     "duration": "1:22",
-    "icon": "songs/song-2432.webp"
+    "icon": "songs/song-2432.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2433",
@@ -258,7 +286,8 @@
     "nameEn": "K.K. Ragtime",
     "durationSeconds": 73,
     "duration": "1:13",
-    "icon": "songs/song-2433.webp"
+    "icon": "songs/song-2433.webp",
+    "mood": "good"
   },
   {
     "id": "song-2434",
@@ -267,7 +296,8 @@
     "nameEn": "K.K. Gumbo",
     "durationSeconds": 84,
     "duration": "1:24",
-    "icon": "songs/song-2434.webp"
+    "icon": "songs/song-2434.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2435",
@@ -276,7 +306,8 @@
     "nameEn": "The K. Funk",
     "durationSeconds": 96,
     "duration": "1:36",
-    "icon": "songs/song-2435.webp"
+    "icon": "songs/song-2435.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2436",
@@ -285,7 +316,8 @@
     "nameEn": "K.K. Blues",
     "durationSeconds": 78,
     "duration": "1:18",
-    "icon": "songs/song-2436.webp"
+    "icon": "songs/song-2436.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2437",
@@ -294,7 +326,8 @@
     "nameEn": "Soulful K.K.",
     "durationSeconds": 162,
     "duration": "2:42",
-    "icon": "songs/song-2437.webp"
+    "icon": "songs/song-2437.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2438",
@@ -303,7 +336,8 @@
     "nameEn": "K.K. Soul",
     "durationSeconds": 144,
     "duration": "2:24",
-    "icon": "songs/song-2438.webp"
+    "icon": "songs/song-2438.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2439",
@@ -312,7 +346,8 @@
     "nameEn": "K.K. Cruisin'",
     "durationSeconds": 123,
     "duration": "2:03",
-    "icon": "songs/song-2439.webp"
+    "icon": "songs/song-2439.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2440",
@@ -321,7 +356,8 @@
     "nameEn": "K.K. Love Song",
     "durationSeconds": 146,
     "duration": "2:26",
-    "icon": "songs/song-2440.webp"
+    "icon": "songs/song-2440.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2441",
@@ -330,7 +366,8 @@
     "nameEn": "K.K. D&B",
     "durationSeconds": 125,
     "duration": "2:05",
-    "icon": "songs/song-2441.webp"
+    "icon": "songs/song-2441.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2442",
@@ -339,7 +376,8 @@
     "nameEn": "K.K. Technopop",
     "durationSeconds": 115,
     "duration": "1:55",
-    "icon": "songs/song-2442.webp"
+    "icon": "songs/song-2442.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2443",
@@ -348,7 +386,8 @@
     "nameEn": "DJ K.K.",
     "durationSeconds": 102,
     "duration": "1:42",
-    "icon": "songs/song-2443.webp"
+    "icon": "songs/song-2443.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2444",
@@ -357,7 +396,8 @@
     "nameEn": "Only Me",
     "durationSeconds": 107,
     "duration": "1:47",
-    "icon": "songs/song-2444.webp"
+    "icon": "songs/song-2444.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2445",
@@ -366,7 +406,8 @@
     "nameEn": "K.K. Country",
     "durationSeconds": 89,
     "duration": "1:29",
-    "icon": "songs/song-2445.webp"
+    "icon": "songs/song-2445.webp",
+    "mood": "good"
   },
   {
     "id": "song-2446",
@@ -375,7 +416,8 @@
     "nameEn": "Surfin' K.K.",
     "durationSeconds": 60,
     "duration": "1:00",
-    "icon": "songs/song-2446.webp"
+    "icon": "songs/song-2446.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2447",
@@ -384,7 +426,8 @@
     "nameEn": "K.K. Ballad",
     "durationSeconds": 80,
     "duration": "1:20",
-    "icon": "songs/song-2447.webp"
+    "icon": "songs/song-2447.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2448",
@@ -393,7 +436,8 @@
     "nameEn": "Comrade K.K.",
     "durationSeconds": 68,
     "duration": "1:08",
-    "icon": "songs/song-2448.webp"
+    "icon": "songs/song-2448.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2449",
@@ -402,7 +446,8 @@
     "nameEn": "K.K. Lament",
     "durationSeconds": 99,
     "duration": "1:39",
-    "icon": "songs/song-2449.webp"
+    "icon": "songs/song-2449.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2450",
@@ -411,7 +456,8 @@
     "nameEn": "Go K.K. Rider",
     "durationSeconds": 91,
     "duration": "1:31",
-    "icon": "songs/song-2450.webp"
+    "icon": "songs/song-2450.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2451",
@@ -420,7 +466,8 @@
     "nameEn": "K.K. Dirge",
     "durationSeconds": 149,
     "duration": "2:29",
-    "icon": "songs/song-2451.webp"
+    "icon": "songs/song-2451.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2452",
@@ -429,7 +476,8 @@
     "nameEn": "K.K. Western",
     "durationSeconds": 87,
     "duration": "1:27",
-    "icon": "songs/song-2452.webp"
+    "icon": "songs/song-2452.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2453",
@@ -438,7 +486,8 @@
     "nameEn": "Mr. K.K.",
     "durationSeconds": 107,
     "duration": "1:47",
-    "icon": "songs/song-2453.webp"
+    "icon": "songs/song-2453.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2454",
@@ -447,7 +496,8 @@
     "nameEn": "Café K.K.",
     "durationSeconds": 152,
     "duration": "2:32",
-    "icon": "songs/song-2454.webp"
+    "icon": "songs/song-2454.webp",
+    "mood": "good"
   },
   {
     "id": "song-2455",
@@ -456,7 +506,8 @@
     "nameEn": "K.K. Parade",
     "durationSeconds": 111,
     "duration": "1:51",
-    "icon": "songs/song-2455.webp"
+    "icon": "songs/song-2455.webp",
+    "mood": "good"
   },
   {
     "id": "song-2456",
@@ -465,7 +516,8 @@
     "nameEn": "K.K. Mariachi",
     "durationSeconds": 93,
     "duration": "1:33",
-    "icon": "songs/song-2456.webp"
+    "icon": "songs/song-2456.webp",
+    "mood": "good"
   },
   {
     "id": "song-2457",
@@ -474,7 +526,8 @@
     "nameEn": "K.K. Song",
     "durationSeconds": 49,
     "duration": "0:49",
-    "icon": "songs/song-2457.webp"
+    "icon": "songs/song-2457.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2458",
@@ -483,7 +536,8 @@
     "nameEn": "I Love You",
     "durationSeconds": 119,
     "duration": "1:59",
-    "icon": "songs/song-2458.webp"
+    "icon": "songs/song-2458.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2459",
@@ -492,7 +546,8 @@
     "nameEn": "Two Days Ago",
     "durationSeconds": 137,
     "duration": "2:17",
-    "icon": "songs/song-2459.webp"
+    "icon": "songs/song-2459.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2460",
@@ -501,7 +556,8 @@
     "nameEn": "My Place",
     "durationSeconds": 99,
     "duration": "1:39",
-    "icon": "songs/song-2460.webp"
+    "icon": "songs/song-2460.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2461",
@@ -510,7 +566,8 @@
     "nameEn": "Forest Life",
     "durationSeconds": 69,
     "duration": "1:09",
-    "icon": "songs/song-2461.webp"
+    "icon": "songs/song-2461.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2462",
@@ -519,7 +576,8 @@
     "nameEn": "To the Edge",
     "durationSeconds": 144,
     "duration": "2:24",
-    "icon": "songs/song-2462.webp"
+    "icon": "songs/song-2462.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2463",
@@ -528,7 +586,8 @@
     "nameEn": "Pondering",
     "durationSeconds": 112,
     "duration": "1:52",
-    "icon": "songs/song-2463.webp"
+    "icon": "songs/song-2463.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2464",
@@ -537,7 +596,8 @@
     "nameEn": "K.K. Dixie",
     "durationSeconds": 59,
     "duration": "0:59",
-    "icon": "songs/song-2464.webp"
+    "icon": "songs/song-2464.webp",
+    "mood": "good"
   },
   {
     "id": "song-2465",
@@ -546,7 +606,8 @@
     "nameEn": "K.K. Marathon",
     "durationSeconds": 94,
     "duration": "1:34",
-    "icon": "songs/song-2465.webp"
+    "icon": "songs/song-2465.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2466",
@@ -555,7 +616,8 @@
     "nameEn": "King K.K.",
     "durationSeconds": 122,
     "duration": "2:02",
-    "icon": "songs/song-2466.webp"
+    "icon": "songs/song-2466.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2467",
@@ -564,7 +626,8 @@
     "nameEn": "Mountain Song",
     "durationSeconds": 71,
     "duration": "1:11",
-    "icon": "songs/song-2467.webp"
+    "icon": "songs/song-2467.webp",
+    "mood": "good"
   },
   {
     "id": "song-2468",
@@ -573,7 +636,8 @@
     "nameEn": "Marine Song 2001",
     "durationSeconds": 238,
     "duration": "3:58",
-    "icon": "songs/song-2468.webp"
+    "icon": "songs/song-2468.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2469",
@@ -582,7 +646,8 @@
     "nameEn": "Neapolitan",
     "durationSeconds": 109,
     "duration": "1:49",
-    "icon": "songs/song-2469.webp"
+    "icon": "songs/song-2469.webp",
+    "mood": "good"
   },
   {
     "id": "song-2470",
@@ -591,7 +656,8 @@
     "nameEn": "Steep Hill",
     "durationSeconds": 149,
     "duration": "2:29",
-    "icon": "songs/song-2470.webp"
+    "icon": "songs/song-2470.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2471",
@@ -600,7 +666,8 @@
     "nameEn": "K.K. Rockabilly",
     "durationSeconds": 98,
     "duration": "1:38",
-    "icon": "songs/song-2471.webp"
+    "icon": "songs/song-2471.webp",
+    "mood": "good"
   },
   {
     "id": "song-2472",
@@ -609,7 +676,8 @@
     "nameEn": "Agent K.K.",
     "durationSeconds": 105,
     "duration": "1:45",
-    "icon": "songs/song-2472.webp"
+    "icon": "songs/song-2472.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2473",
@@ -618,7 +686,8 @@
     "nameEn": "K.K. Rally",
     "durationSeconds": 109,
     "duration": "1:49",
-    "icon": "songs/song-2473.webp"
+    "icon": "songs/song-2473.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2474",
@@ -627,7 +696,8 @@
     "nameEn": "K.K. Metal",
     "durationSeconds": 70,
     "duration": "1:10",
-    "icon": "songs/song-2474.webp"
+    "icon": "songs/song-2474.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2475",
@@ -636,7 +706,8 @@
     "nameEn": "Stale Cupcakes",
     "durationSeconds": 139,
     "duration": "2:19",
-    "icon": "songs/song-2475.webp"
+    "icon": "songs/song-2475.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2476",
@@ -645,7 +716,8 @@
     "nameEn": "Spring Blossoms",
     "durationSeconds": 84,
     "duration": "1:24",
-    "icon": "songs/song-2476.webp"
+    "icon": "songs/song-2476.webp",
+    "mood": "good"
   },
   {
     "id": "song-2477",
@@ -654,7 +726,8 @@
     "nameEn": "Wandering",
     "durationSeconds": 76,
     "duration": "1:16",
-    "icon": "songs/song-2477.webp"
+    "icon": "songs/song-2477.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2478",
@@ -663,7 +736,8 @@
     "nameEn": "K.K. House",
     "durationSeconds": 111,
     "duration": "1:51",
-    "icon": "songs/song-2478.webp"
+    "icon": "songs/song-2478.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2479",
@@ -672,7 +746,8 @@
     "nameEn": "K.K. Sonata",
     "durationSeconds": 129,
     "duration": "2:09",
-    "icon": "songs/song-2479.webp"
+    "icon": "songs/song-2479.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2480",
@@ -681,7 +756,8 @@
     "nameEn": "Hypno K.K.",
     "durationSeconds": 151,
     "duration": "2:31",
-    "icon": "songs/song-2480.webp"
+    "icon": "songs/song-2480.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2481",
@@ -690,7 +766,8 @@
     "nameEn": "K.K. Stroll",
     "durationSeconds": 126,
     "duration": "2:06",
-    "icon": "songs/song-2481.webp"
+    "icon": "songs/song-2481.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2482",
@@ -699,7 +776,8 @@
     "nameEn": "K.K. Island",
     "durationSeconds": 94,
     "duration": "1:34",
-    "icon": "songs/song-2482.webp"
+    "icon": "songs/song-2482.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2483",
@@ -708,7 +786,8 @@
     "nameEn": "Space K.K.",
     "durationSeconds": 103,
     "duration": "1:43",
-    "icon": "songs/song-2483.webp"
+    "icon": "songs/song-2483.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2484",
@@ -717,7 +796,8 @@
     "nameEn": "K.K. Adventure",
     "durationSeconds": 57,
     "duration": "0:57",
-    "icon": "songs/song-2484.webp"
+    "icon": "songs/song-2484.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2485",
@@ -726,7 +806,8 @@
     "nameEn": "K.K. Oasis",
     "durationSeconds": 98,
     "duration": "1:38",
-    "icon": "songs/song-2485.webp"
+    "icon": "songs/song-2485.webp",
+    "mood": "unsure"
   },
   {
     "id": "song-2486",
@@ -735,7 +816,8 @@
     "nameEn": "K.K. Bazaar",
     "durationSeconds": 111,
     "duration": "1:51",
-    "icon": "songs/song-2486.webp"
+    "icon": "songs/song-2486.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2487",
@@ -744,7 +826,8 @@
     "nameEn": "K.K. Milonga",
     "durationSeconds": 101,
     "duration": "1:41",
-    "icon": "songs/song-2487.webp"
+    "icon": "songs/song-2487.webp",
+    "mood": "blue"
   },
   {
     "id": "song-2488",
@@ -753,7 +836,8 @@
     "nameEn": "K.K. Groove",
     "durationSeconds": 110,
     "duration": "1:50",
-    "icon": "songs/song-2488.webp"
+    "icon": "songs/song-2488.webp",
+    "mood": "good"
   },
   {
     "id": "song-2489",
@@ -762,7 +846,8 @@
     "nameEn": "K.K. Jongara",
     "durationSeconds": 61,
     "duration": "1:01",
-    "icon": "songs/song-2489.webp"
+    "icon": "songs/song-2489.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2490",
@@ -771,7 +856,8 @@
     "nameEn": "K.K. Flamenco",
     "durationSeconds": 60,
     "duration": "1:00",
-    "icon": "songs/song-2490.webp"
+    "icon": "songs/song-2490.webp",
+    "mood": "grumpy"
   },
   {
     "id": "song-2491",
@@ -780,7 +866,8 @@
     "nameEn": "K.K. Moody",
     "durationSeconds": 159,
     "duration": "2:39",
-    "icon": "songs/song-2491.webp"
+    "icon": "songs/song-2491.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2492",
@@ -789,7 +876,8 @@
     "nameEn": "Bubblegum K.K.",
     "durationSeconds": 112,
     "duration": "1:52",
-    "icon": "songs/song-2492.webp"
+    "icon": "songs/song-2492.webp",
+    "mood": "good"
   },
   {
     "id": "song-2493",
@@ -798,7 +886,8 @@
     "nameEn": "K.K. Synth",
     "durationSeconds": 149,
     "duration": "2:29",
-    "icon": "songs/song-2493.webp"
+    "icon": "songs/song-2493.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-2494",
@@ -807,7 +896,8 @@
     "nameEn": "K.K. Disco",
     "durationSeconds": 101,
     "duration": "1:41",
-    "icon": "songs/song-2494.webp"
+    "icon": "songs/song-2494.webp",
+    "mood": "good"
   },
   {
     "id": "song-2495",
@@ -816,7 +906,8 @@
     "nameEn": "K.K. Birthday",
     "durationSeconds": 140,
     "duration": "2:20",
-    "icon": "songs/song-2495.webp"
+    "icon": "songs/song-2495.webp",
+    "mood": "birthday"
   },
   {
     "id": "song-4312",
@@ -825,7 +916,8 @@
     "nameEn": "Animal City",
     "durationSeconds": 110,
     "duration": "1:50",
-    "icon": "songs/song-4312.webp"
+    "icon": "songs/song-4312.webp",
+    "mood": "hidden_request"
   },
   {
     "id": "song-4313",
@@ -834,7 +926,8 @@
     "nameEn": "Farewell",
     "durationSeconds": 181,
     "duration": "3:01",
-    "icon": "songs/song-4313.webp"
+    "icon": "songs/song-4313.webp",
+    "mood": "hidden_request"
   },
   {
     "id": "song-4314",
@@ -843,7 +936,8 @@
     "nameEn": "Drivin'",
     "durationSeconds": 148,
     "duration": "2:28",
-    "icon": "songs/song-4314.webp"
+    "icon": "songs/song-4314.webp",
+    "mood": "hidden_request"
   },
   {
     "id": "song-4318",
@@ -852,7 +946,8 @@
     "nameEn": "Welcome Horizons",
     "durationSeconds": 156,
     "duration": "2:36",
-    "icon": "songs/song-4318.webp"
+    "icon": "songs/song-4318.webp",
+    "mood": "first_live"
   },
   {
     "id": "song-7657",
@@ -861,7 +956,8 @@
     "nameEn": "K.K. Fugue",
     "durationSeconds": 89,
     "duration": "1:29",
-    "icon": "songs/song-7657.webp"
+    "icon": "songs/song-7657.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-7658",
@@ -870,7 +966,8 @@
     "nameEn": "K.K. Polka",
     "durationSeconds": 87,
     "duration": "1:27",
-    "icon": "songs/song-7658.webp"
+    "icon": "songs/song-7658.webp",
+    "mood": "good"
   },
   {
     "id": "song-7659",
@@ -879,7 +976,8 @@
     "nameEn": "K.K. Slack-Key",
     "durationSeconds": 117,
     "duration": "1:57",
-    "icon": "songs/song-7659.webp"
+    "icon": "songs/song-7659.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-7660",
@@ -888,7 +986,8 @@
     "nameEn": "K.K. Chorinho",
     "durationSeconds": 91,
     "duration": "1:31",
-    "icon": "songs/song-7660.webp"
+    "icon": "songs/song-7660.webp",
+    "mood": "good"
   },
   {
     "id": "song-7661",
@@ -897,7 +996,8 @@
     "nameEn": "Chillwave",
     "durationSeconds": 141,
     "duration": "2:21",
-    "icon": "songs/song-7661.webp"
+    "icon": "songs/song-7661.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-7662",
@@ -906,7 +1006,8 @@
     "nameEn": "K.K. Dub",
     "durationSeconds": 127,
     "duration": "2:07",
-    "icon": "songs/song-7662.webp"
+    "icon": "songs/song-7662.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-7663",
@@ -915,7 +1016,8 @@
     "nameEn": "K.K. Lovers",
     "durationSeconds": 118,
     "duration": "1:58",
-    "icon": "songs/song-7663.webp"
+    "icon": "songs/song-7663.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-7664",
@@ -924,7 +1026,8 @@
     "nameEn": "K.K. Bashment",
     "durationSeconds": 114,
     "duration": "1:54",
-    "icon": "songs/song-7664.webp"
+    "icon": "songs/song-7664.webp",
+    "mood": "good"
   },
   {
     "id": "song-7665",
@@ -933,7 +1036,8 @@
     "nameEn": "K.K. Hop",
     "durationSeconds": 105,
     "duration": "1:45",
-    "icon": "songs/song-7665.webp"
+    "icon": "songs/song-7665.webp",
+    "mood": "good"
   },
   {
     "id": "song-7666",
@@ -942,7 +1046,8 @@
     "nameEn": "K.K. Break",
     "durationSeconds": 119,
     "duration": "1:59",
-    "icon": "songs/song-7666.webp"
+    "icon": "songs/song-7666.webp",
+    "mood": "good"
   },
   {
     "id": "song-7667",
@@ -951,7 +1056,8 @@
     "nameEn": "K.K. Khoomei",
     "durationSeconds": 128,
     "duration": "2:08",
-    "icon": "songs/song-7667.webp"
+    "icon": "songs/song-7667.webp",
+    "mood": "lazy"
   },
   {
     "id": "song-7668",
@@ -960,6 +1066,7 @@
     "nameEn": "K.K. Robot Synth",
     "durationSeconds": 125,
     "duration": "2:05",
-    "icon": "songs/song-7668.webp"
+    "icon": "songs/song-7668.webp",
+    "mood": "good"
   }
 ]
