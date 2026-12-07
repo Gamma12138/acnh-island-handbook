@@ -520,3 +520,84 @@
     min-height: 44px;
   }
 }
+
+
+/* Mobile 390px/360px zero-overflow, compact hero & 2-column fossil grid */
+@media (max-width: 640px) {
+  #view-fossils {
+    overflow-x: clip;
+  }
+
+  .fossil-hero {
+    min-height: auto;
+  }
+
+  .fossil-hero-copy {
+    padding: 20px 18px 20px;
+  }
+
+  .fossil-hero h1 {
+    font-size: 32px;
+  }
+
+  .fossil-hero-copy > p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .fossil-progress {
+    margin-top: 12px;
+  }
+
+  .fossil-controls .fossil-search {
+    min-height: 44px;
+  }
+
+  .fossil-controls .fossil-search input {
+    min-height: 42px;
+    font-size: 15px;
+  }
+
+  #fossil-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .fossil-stage {
+    min-height: 118px;
+    padding: 20px 10px 10px;
+  }
+
+  .fossil-image {
+    width: 96px;
+    height: 96px;
+  }
+
+  .fossil-body {
+    padding: 10px 10px 12px;
+  }
+
+  .fossil-body h3 {
+    font-size: 14px;
+  }
+
+  .fossil-body p {
+    font-size: 11px;
+  }
+
+  .fossil-card-footer {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .fossil-donation > span {
+    min-height: 36px;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .fossil-sell {
+    font-size: 12px;
+  }
+}

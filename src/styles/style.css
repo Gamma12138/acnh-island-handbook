@@ -30,6 +30,11 @@
 * {
   box-sizing: border-box;
 }
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   background-image: radial-gradient(#c9cfb975 0.75px, transparent 0.9px);
@@ -1920,6 +1925,7 @@ dialog { padding: 0; }
 
 .full-backup-dialog {
   padding: 0;
+  overflow: hidden;
   border: 1px solid #cfd6c1;
   border-radius: 16px;
   max-width: 600px;
@@ -1938,6 +1944,7 @@ dialog { padding: 0; }
 .full-backup-sheet {
   padding: 0 22px 24px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   max-height: 90vh;
 }
 
@@ -2195,6 +2202,52 @@ dialog { padding: 0; }
   text-wrap: pretty;
 }
 
+html:has(dialog[open]),
 body:has(dialog[open]) {
   overflow: hidden;
+  overscroll-behavior: none;
+}
+
+@media (max-width: 740px) {
+  .help-global {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    justify-content: center;
+  }
+
+  .batch-action-bar {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .step-check-btn {
+    min-height: 40px;
+    padding: 6px 12px;
+  }
+
+  .route-note-clear {
+    min-height: 36px;
+    padding: 4px 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .header-inner,
+  main,
+  .site-footer {
+    width: min(1144px, calc(100% - 24px));
+  }
+
+  .museum-tabs {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .museum-tabs a {
+    padding: 8px 6px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
 }

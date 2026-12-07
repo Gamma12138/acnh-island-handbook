@@ -961,3 +961,56 @@
     min-height: 44px;
   }
 }
+
+
+/* Mobile 390px/360px 2-col songs grid, heading & compact hero */
+@media (max-width: 640px) {
+  #view-music {
+    overflow-x: clip;
+  }
+
+  .music-hero {
+    min-height: auto;
+  }
+
+  .music-hero-copy {
+    padding: 20px 18px 20px;
+  }
+
+  .music-hero h1 {
+    font-size: 32px;
+  }
+
+  .music-hero-copy > p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .music-progress {
+    margin-top: 12px;
+  }
+
+  .music-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .music-heading h2 {
+    white-space: nowrap;
+    font-size: 22px;
+  }
+
+  #music-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .song-card-body {
+    padding: 9px 10px;
+  }
+
+  .song-card-body h3 {
+    font-size: 14px;
+  }
+}

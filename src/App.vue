@@ -34,6 +34,11 @@ const stopBefore = router.beforeEach(() => {
 });
 const stopAfter = router.afterEach(() => {
   navigationLoading.value = false;
+  if (typeof document !== "undefined") {
+    for (const openDialog of document.querySelectorAll("dialog[open]")) {
+      if (openDialog instanceof HTMLDialogElement) openDialog.close();
+    }
+  }
 });
 const stopError = router.onError((error) => {
   console.error("[router] page failed to load", error);

@@ -406,13 +406,20 @@
   .music-mood-bar {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 4px;
+    padding: 0 20px 4px 0;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
   }
 
   .music-mood-bar::-webkit-scrollbar {
     display: none;
+  }
+
+  .music-mood-chip {
+    min-height: 40px;
+    padding: 6px 12px;
   }
 
   .music-detail-dialog {

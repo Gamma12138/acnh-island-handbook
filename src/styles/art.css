@@ -1062,3 +1062,46 @@
     min-height: 44px;
   }
 }
+
+
+/* Mobile 390px/360px zero-overflow & compact hero polish */
+@media (max-width: 640px) {
+  #view-art {
+    overflow-x: clip;
+  }
+
+  .art-hero {
+    min-height: auto;
+  }
+
+  .art-hero-copy {
+    padding: 20px 18px 22px;
+  }
+
+  .art-hero h1 {
+    font-size: 32px;
+  }
+
+  .art-hero-copy > p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .art-progress {
+    margin-top: 14px;
+  }
+
+  .art-kinds {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .art-kinds button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 5px 6px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}

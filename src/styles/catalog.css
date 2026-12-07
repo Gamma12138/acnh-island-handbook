@@ -1168,3 +1168,37 @@
     min-height: 44px;
   }
 }
+
+
+/* Mobile 390px/360px zero-overflow, 44px controls & compact hero */
+@media (max-width: 640px) {
+  #view-museum {
+    overflow-x: clip;
+  }
+
+  .museum-title {
+    min-height: auto;
+  }
+
+  .museum-hero-copy {
+    padding: 20px 18px 20px;
+  }
+
+  .museum-title h1 {
+    font-size: 32px;
+  }
+
+  .museum-hero-copy > p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .museum-progress {
+    margin-top: 12px;
+  }
+
+  .museum-controls .catalog-select .custom-select-trigger,
+  .museum-controls .catalog-search input {
+    min-height: 44px;
+  }
+}
