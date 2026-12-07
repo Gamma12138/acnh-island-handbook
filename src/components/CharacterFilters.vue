@@ -22,18 +22,34 @@ const placeholder = computed(() =>
       ? "名字、职责、主机或作品"
       : "中文名或职责",
 );
-const statuses = computed(() => [
-  {
-    track: "met",
-    label: statusLabels.met[props.filters.metStatus],
-    status: props.filters.metStatus,
-  },
-  {
-    track: "photos",
-    label: statusLabels.photos[props.filters.photoStatus],
-    status: props.filters.photoStatus,
-  },
-]);
+const statuses = computed(() => {
+  const list = [
+    {
+      track: "met",
+      label: statusLabels.met[props.filters.metStatus],
+      status: props.filters.metStatus,
+      iconName: "users",
+      ariaTitle: "相遇",
+    },
+    {
+      track: "photos",
+      label: statusLabels.photos[props.filters.photoStatus],
+      status: props.filters.photoStatus,
+      iconName: "camera",
+      ariaTitle: "照片",
+    },
+  ];
+  if (props.mode === "villagers") {
+    list.push({
+      track: "resident",
+      label: statusLabels.resident[props.filters.residentStatus ?? "all"],
+      status: props.filters.residentStatus ?? "all",
+      iconName: "home",
+      ariaTitle: "现居",
+    });
+  }
+  return list;
+});
 const speciesOptions = computed(() => [
   { value: "all", label: "全部种族" },
   ...uniqueOptions(villagers, "speciesEn", fieldLabels.speciesEn),
@@ -125,10 +141,10 @@ const gameOptions = computed(() => {
         type="button"
         :data-character-status="status.track"
         :data-status="status.status"
-        :aria-label="`${status.track === 'met' ? '相遇' : '照片'}状态：${status.label}，点击切换`"
+        :aria-label="`${status.ariaTitle}状态：${status.label}，点击切换`"
         @click="emit('toggle-status', status.track)"
       >
-        <span v-html="icon(status.track === 'met' ? 'users' : 'camera', 16)" />
+        <span v-html="icon(status.iconName, 16)" />
         <span>{{ status.label }}</span>
       </button>
     </div>

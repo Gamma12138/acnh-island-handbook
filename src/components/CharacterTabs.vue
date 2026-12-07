@@ -28,6 +28,14 @@ const requestCount = eventGuide.requestGroups.reduce(
       <span v-html="icon('users', 18)" />岛民<small>{{ villagers.length }}</small>
     </RouterLink>
     <RouterLink
+      to="/islanders/today"
+      role="tab"
+      :aria-selected="mode === 'today' || mode === 'today/turnips'"
+      :aria-current="mode === 'today' || mode === 'today/turnips' ? 'page' : undefined"
+    >
+      <span v-html="icon('sun', 18)" />今日岛务
+    </RouterLink>
+    <RouterLink
       to="/islanders/npcs"
       role="tab"
       :aria-selected="mode === 'npcs'"

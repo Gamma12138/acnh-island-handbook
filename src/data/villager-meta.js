@@ -3,6 +3,7 @@ export const pageSize = 30;
 export const statusOrders = {
   met: ["all", "met", "missing"],
   photos: ["all", "have", "missing"],
+  resident: ["all", "resident", "missing"],
 };
 
 export const statusLabels = {
@@ -16,6 +17,11 @@ export const statusLabels = {
     have: "有照片",
     missing: "无照片",
   },
+  resident: {
+    all: "全部居民",
+    resident: "现居岛上",
+    missing: "非现居",
+  },
 };
 
 export const filterDefaults = {
@@ -28,6 +34,7 @@ export const filterDefaults = {
     birthdayMonth: "all",
     metStatus: "all",
     photoStatus: "all",
+    residentStatus: "all",
   },
   npcs: {
     query: "",

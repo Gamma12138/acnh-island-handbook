@@ -1,9 +1,11 @@
 import { defineStore } from "pinia";
 import {
+  batchSetProgress,
   emptySave,
   loadSave,
   saveArchive,
   toggleProgress,
+  toggleResident,
 } from "../domain/villagers.js";
 import {
   emptyFilters,
@@ -45,12 +47,34 @@ export const useIslandersStore = defineStore("islanders", {
     },
     toggleProgressFor(mode, track, id, checked) {
       try {
+        let next = toggleProgress(loadSave(), track, modeGroup(mode), id, checked);
+        if (track === "photos" && checked && !next.met[modeGroup(mode)].includes(id)) {
+          next = toggleProgress(next, "met", modeGroup(mode), id, true);
+        }
+        this.save = saveArchive(next);
+        this.warning = "";
+      } catch {
+        this.warning = "浏览器未能保存角色进度，请检查网站存储权限";
+      }
+    },
+    toggleResidentFor(villagerId, replaceVillagerId = null) {
+      try {
         this.save = saveArchive(
-          toggleProgress(loadSave(), track, modeGroup(mode), id, checked),
+          toggleResident(loadSave(), villagerId, replaceVillagerId),
         );
         this.warning = "";
       } catch {
-        this.warning = "浏览器未能保存角色进度，请检查网站存储权限。";
+        this.warning = "浏览器未能保存现居岛民记录，请检查网站存储权限";
+      }
+    },
+    batchSetProgressFor(mode, track, ids, enabled) {
+      try {
+        this.save = saveArchive(
+          batchSetProgress(loadSave(), track, modeGroup(mode), ids, enabled),
+        );
+        this.warning = "";
+      } catch {
+        this.warning = "浏览器未能批量保存角色进度，请检查网站存储权限";
       }
     },
     toggleCard(id) {

@@ -9,15 +9,19 @@ import {
   watch,
 } from "vue";
 import "../styles/villagers.css";
+import "../styles/today.css";
 import { icon } from "../utils/icons.js";
 import {
+  MAX_RESIDENTS,
   activeNpcs,
   archiveCameoNpcs,
   archiveNpcs,
   countProgress,
+  countResidents,
   matchingNpcs,
   matchingVillagers,
   progressSet,
+  residentSet,
   storageKey,
   villagers,
 } from "../domain/villagers.js";
@@ -38,6 +42,7 @@ import VillagerBackupDialog from "../components/VillagerBackupDialog.vue";
 const props = defineProps({
   mode: { type: String, default: "villagers" },
   npcFocus: { type: String, default: "" },
+  villagerFocus: { type: String, default: "" },
 });
 
 const mode = computed(() => props.mode);
@@ -53,6 +58,14 @@ let observer = null;
 const group = computed(() => modeGroup(mode.value));
 const metSet = computed(() => progressSet(save.value, "met", group.value));
 const photoSet = computed(() => progressSet(save.value, "photos", group.value));
+const residents = computed(() => residentSet(save.value));
+const residentDialog = ref(null);
+const pendingResident = ref(null);
+const currentResidents = computed(() =>
+  (save.value.residents ?? [])
+    .map((id) => villagers.find((v) => v.id === id))
+    .filter(Boolean),
+);
 
 const rows = computed(() =>
   mode.value === "villagers"
@@ -169,18 +182,46 @@ function cardFor(row) {
   return {
     met: metSet.value.has(row.id),
     photo: photoSet.value.has(row.id),
+    resident: mode.value === "villagers" ? residents.value.has(row.id) : false,
     open: store.openCards.has(row.id),
   };
 }
 
 function toggleStatus(track) {
-  const key = track === "met" ? "metStatus" : "photoStatus";
-  const current = filters.value[key];
+  const key =
+    track === "met"
+      ? "metStatus"
+      : track === "photos"
+        ? "photoStatus"
+        : "residentStatus";
+  const current = filters.value[key] ?? "all";
   filters.value[key] =
     statusOrders[track][
       (statusOrders[track].indexOf(current) + 1) % statusOrders[track].length
     ];
   store.resetLimit(mode.value);
+}
+
+function onToggleResident(row) {
+  if (residents.value.has(row.id) || countResidents(save.value) < MAX_RESIDENTS) {
+    store.toggleResidentFor(row.id);
+    return;
+  }
+  pendingResident.value = row;
+  nextTick(() => residentDialog.value?.showModal());
+}
+
+function confirmReplaceResident(replaceId) {
+  if (pendingResident.value) {
+    store.toggleResidentFor(pendingResident.value.id, replaceId);
+  }
+  pendingResident.value = null;
+  residentDialog.value?.close();
+}
+
+function closeResidentDialog() {
+  pendingResident.value = null;
+  residentDialog.value?.close();
 }
 
 function updateFilter(key, value) {
@@ -241,6 +282,27 @@ function focusNpc(id) {
   });
 }
 
+function focusVillager(id) {
+  const index = villagers.findIndex((row) => row.id === id);
+  if (index < 0) return;
+  store.resetFilters("villagers");
+  store.openCards.add(id);
+  store.limits.villagers = Math.max(
+    pageSize,
+    Math.ceil((index + 1) / pageSize) * pageSize,
+  );
+  focusedId.value = id;
+  nextTick(() => {
+    const card = document.querySelector(`[data-character-id="${id}"]`);
+    if (!card) return;
+    card.classList.add("is-focused");
+    requestAnimationFrame(() => {
+      card.scrollIntoView({ block: "center" });
+      card.focus?.({ preventScroll: true });
+    });
+  });
+}
+
 function onStorage(event) {
   if (event.key === storageKey || event.key === null) {
     store.reloadSave();
@@ -266,6 +328,9 @@ onMounted(() => {
   store.reloadSave();
   window.addEventListener("storage", onStorage);
   if (mode.value === "npcs" && props.npcFocus) focusNpc(props.npcFocus);
+  if (mode.value === "villagers" && props.villagerFocus) {
+    focusVillager(props.villagerFocus);
+  }
   nextTick(observeSentinel);
 });
 
@@ -291,6 +356,7 @@ onBeforeUnmount(() => {
             <span><span v-html="icon('camera', 16)" />已有照片 <strong id="photo-total">{{ progressTotals.photos }} / {{ progressTotals.photoTotal }}</strong></span>
           </template>
           <template v-else>
+            <span v-if="mode === 'villagers'"><span v-html="icon('home', 16)" />现居 <strong id="resident-total">{{ countResidents(save) }} / {{ MAX_RESIDENTS }}</strong></span>
             <span><span v-html="icon('users', 16)" />已相遇 <strong id="met-total">{{ progressTotals.met }} / {{ progressTotals.total }}</strong></span>
             <span><span v-html="icon('camera', 16)" />已有照片 <strong id="photo-total">{{ progressTotals.photos }} / {{ progressTotals.photoTotal }}</strong></span>
           </template>
@@ -365,6 +431,7 @@ onBeforeUnmount(() => {
             :lazy="index >= 2"
             @toggle="store.toggleCard(row.id)"
             @progress="(track, checked) => onProgress(track, row.id, checked)"
+            @toggle-resident="onToggleResident"
           />
         </template>
         <div
@@ -388,5 +455,39 @@ onBeforeUnmount(() => {
     </div>
 
     <VillagerBackupDialog @restore="onRestore" />
+    <dialog
+      ref="residentDialog"
+      class="resident-replace-dialog"
+      aria-labelledby="resident-replace-title"
+      @cancel.prevent="closeResidentDialog"
+    >
+      <div class="resident-replace-sheet">
+        <header>
+          <div>
+            <h2 id="resident-replace-title">现居岛民已满 {{ MAX_RESIDENTS }} 位</h2>
+            <p v-if="pendingResident">选择一位当前现居邻居替换为「{{ pendingResident.name }}」</p>
+          </div>
+          <button type="button" class="dialog-close" aria-label="关闭" @click="closeResidentDialog">
+            <span v-html="icon('close', 18)" />
+          </button>
+        </header>
+        <div class="resident-replace-list">
+          <button
+            v-for="resident in currentResidents"
+            :key="resident.id"
+            type="button"
+            class="resident-replace-item"
+            @click="confirmReplaceResident(resident.id)"
+          >
+            <img :src="assets + resident.icon" :alt="resident.name" width="44" height="44" />
+            <span>
+              <strong>{{ resident.name }}</strong>
+              <small>{{ resident.species }} · {{ resident.personality }}</small>
+            </span>
+            <span class="replace-action">替换</span>
+          </button>
+        </div>
+      </div>
+    </dialog>
   </section>
 </template>

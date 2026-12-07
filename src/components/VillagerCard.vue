@@ -1,23 +1,46 @@
 <script setup>
+import { computed } from "vue";
+import { RouterLink } from "vue-router";
 import { icon } from "../utils/icons.js";
+import { songs } from "../domain/music.js";
 
 const props = defineProps({
   row: { type: Object, required: true },
   met: { type: Boolean, default: false },
   photo: { type: Boolean, default: false },
+  resident: { type: Boolean, default: false },
   lazy: { type: Boolean, default: false },
   open: { type: Boolean, default: false },
+  batchMode: { type: Boolean, default: false },
+  selected: { type: Boolean, default: false },
 });
-const emit = defineEmits(["toggle", "progress"]);
+const emit = defineEmits(["toggle", "progress", "toggle-resident", "select"]);
 
 const assets = import.meta.env.BASE_URL + "assets/";
+const normalizeKey = (text) => String(text ?? "").toLowerCase().replace(/\s+/g, "");
+const favoriteSongId = computed(() => {
+  const en = normalizeKey(props.row.favoriteSongEn);
+  const zh = normalizeKey(props.row.favoriteSong);
+  const matched = songs.find(
+    (s) =>
+      (en && normalizeKey(s.nameEn) === en) ||
+      (zh && normalizeKey(s.name) === zh),
+  );
+  return matched?.id ?? null;
+});
 </script>
 
 <template>
   <article
     class="character-card villager-card"
-    :class="{ 'is-met': met, 'has-photo': photo }"
+    :class="{
+      'is-met': met,
+      'has-photo': photo,
+      'is-resident': resident,
+      'is-batch-selected': batchMode && selected,
+    }"
     :data-character-id="row.id"
+    @click="batchMode ? emit('select', row.id) : undefined"
   >
     <div class="character-card-head">
       <div class="character-portrait">
@@ -29,7 +52,10 @@ const assets = import.meta.env.BASE_URL + "assets/";
           decoding="async"
           :loading="lazy ? 'lazy' : undefined"
         />
-        <span v-if="met" class="met-stamp">
+        <span v-if="resident" class="resident-stamp">
+          <span v-html="icon('home', 12)" />现居
+        </span>
+        <span v-else-if="met" class="met-stamp">
           <span v-html="icon('checked', 13)" />相遇
         </span>
       </div>
@@ -96,12 +122,24 @@ const assets = import.meta.env.BASE_URL + "assets/";
         <span>照片</span>
       </label>
       <button
+        class="character-progress character-resident-btn"
+        :class="{ 'is-complete': resident }"
+        type="button"
+        :data-resident-id="row.id"
+        :aria-pressed="resident"
+        :title="resident ? `将${row.name}移出现居岛民` : `标记${row.name}为现居岛民`"
+        @click.stop="emit('toggle-resident', row)"
+      >
+        <span class="progress-icon" v-html="icon('home', 16)" />
+        <span>现居</span>
+      </button>
+      <button
         class="character-detail-toggle"
         type="button"
         :data-character-detail="row.id"
         :aria-controls="`detail-${row.id}`"
         :aria-expanded="open"
-        @click="emit('toggle')"
+        @click.stop="emit('toggle')"
       >
         <span>{{ open ? "收起" : "资料" }}</span>
         <span v-html="icon('down', 15)" />
@@ -137,7 +175,16 @@ const assets = import.meta.env.BASE_URL + "assets/";
       <div class="character-detail-grid">
         <section>
           <span>喜欢的歌</span>
-          <strong>{{ row.favoriteSong }} <small v-if="row.favoriteSong !== row.favoriteSongEn" lang="en">{{ row.favoriteSongEn }}</small></strong>
+          <RouterLink
+            v-if="favoriteSongId"
+            class="character-song-link"
+            :to="{ path: '/songs', query: { song: favoriteSongId } }"
+            @click.stop
+          >
+            <strong>{{ row.favoriteSong }} <small v-if="row.favoriteSong !== row.favoriteSongEn" lang="en">{{ row.favoriteSongEn }}</small></strong>
+            <span class="song-link-arrow" v-html="icon('music', 14)" />
+          </RouterLink>
+          <strong v-else>{{ row.favoriteSong }} <small v-if="row.favoriteSong !== row.favoriteSongEn" lang="en">{{ row.favoriteSongEn }}</small></strong>
         </section>
         <section><span>风格</span><strong>{{ row.styles.join(" / ") }}</strong></section>
         <section><span>偏好颜色</span><strong>{{ row.colors.join(" / ") }}</strong></section>
