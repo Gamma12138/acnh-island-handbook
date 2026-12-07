@@ -263,6 +263,13 @@ export function rangeContains(range, date) {
   return point >= startOfDay(range.start) && point <= startOfDay(range.end);
 }
 
+export function eventStatus(ranges, date = new Date()) {
+  const point = startOfDay(date);
+  if (ranges.some((range) => rangeContains(range, point))) return "live";
+  if (ranges.some((range) => startOfDay(range.start) > point)) return "upcoming";
+  return "past";
+}
+
 export function rangesIntersectMonth(ranges, year, month) {
   const monthStart = localNoon(year, month, 1);
   const monthEnd = localNoon(year, month, daysInMonth(year, month));

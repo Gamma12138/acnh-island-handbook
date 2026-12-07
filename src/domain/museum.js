@@ -155,11 +155,23 @@ export function matchingArtworks(filters, save) {
   const donated = donatedSet(save, "artworks");
   const query = filters.query.trim().toLocaleLowerCase("zh-CN");
   const status = filters.status ?? (filters.missing ? "missing" : "all");
+  const forgery = filters.forgery ?? "all";
   return artworks.filter((row) => {
     if (filters.kind !== "all" && row.kind !== filters.kind) return false;
+    const alwaysGenuine = !row.fakeIcon;
+    if (forgery === "hasFake" && alwaysGenuine) return false;
+    if (forgery === "alwaysGenuine" && !alwaysGenuine) return false;
     if (
       query &&
-      ![row.name, row.nameEn, row.originalTitleZh, row.originalTitle]
+      ![
+        row.name,
+        row.nameEn,
+        row.originalTitleZh,
+        row.originalTitle,
+        row.artist,
+        row.forgeryClue,
+      ]
+        .filter(Boolean)
         .join(" ")
         .toLocaleLowerCase("zh-CN")
         .includes(query)
@@ -175,10 +187,12 @@ export function matchingFossils(filters, save) {
   const donated = donatedSet(save, "fossils");
   const query = filters.query.trim().toLocaleLowerCase("zh-CN");
   const status = filters.status ?? "all";
-  return fossils.filter((row) => {
+  const sort = filters.sort ?? "number";
+  const filtered = fossils.filter((row) => {
     if (
       query &&
-      ![row.name, row.nameEn]
+      ![row.name, row.nameEn, row.group]
+        .filter(Boolean)
         .join(" ")
         .toLocaleLowerCase("zh-CN")
         .includes(query)
@@ -188,6 +202,17 @@ export function matchingFossils(filters, save) {
     if (status === "missing" && donated.has(row.id)) return false;
     return true;
   });
+  if (sort === "sellDesc") {
+    return [...filtered].sort(
+      (a, b) => (b.sell ?? 0) - (a.sell ?? 0) || (a.num ?? 999) - (b.num ?? 999),
+    );
+  }
+  if (sort === "sellAsc") {
+    return [...filtered].sort(
+      (a, b) => (a.sell ?? 0) - (b.sell ?? 0) || (a.num ?? 999) - (b.num ?? 999),
+    );
+  }
+  return filtered;
 }
 
 export function archiveSummary(save) {

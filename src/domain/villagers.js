@@ -17,6 +17,7 @@ export const groupLabels = {
   archive: "历代 NPC",
 };
 export const storageKey = "acnh-island-handbook.islanders.v1";
+export const MAX_RESIDENTS = 10;
 
 const records = {
   villagers,
@@ -39,6 +40,7 @@ export const emptySave = () => ({
   version: 1,
   met: { villagers: [], npcs: [], archive: [] },
   photos: { villagers: [], npcs: [], archive: [] },
+  residents: [],
 });
 
 function validateIds(ids, group, track) {
@@ -67,12 +69,20 @@ function validateTrack(track, label) {
 export function parseSave(text) {
   const data = JSON.parse(text);
   if (data?.version !== 1) {
-    throw new Error("无法识别这份岛民存档的版本。");
+    throw new Error("无法识别这份岛民存档的版本");
+  }
+  const residents =
+    data.residents === undefined || data.residents === null
+      ? []
+      : validateIds(data.residents, "villagers", "现居");
+  if (residents.length > MAX_RESIDENTS) {
+    throw new Error(`现居岛民最多记录 ${MAX_RESIDENTS} 位`);
   }
   return {
     version: 1,
     met: validateTrack(data.met, "相遇"),
     photos: validateTrack(data.photos, "照片"),
+    residents,
   };
 }
 
@@ -101,7 +111,7 @@ export function countProgress(save, track, group) {
 
 export function toggleProgress(save, track, group, id, enabled) {
   if (!progressIds[group].has(id)) {
-    throw new Error(`本作无法记录${groupLabels[group]}的${track}进度。`);
+    throw new Error(`本作无法记录${groupLabels[group]}的${track}进度`);
   }
   const ids = new Set(save[track][group]);
   if (enabled) ids.add(id);
@@ -109,6 +119,69 @@ export function toggleProgress(save, track, group, id, enabled) {
   return {
     ...save,
     [track]: { ...save[track], [group]: [...ids] },
+  };
+}
+
+export function residentSet(save) {
+  return new Set(save.residents ?? []);
+}
+
+export function countResidents(save) {
+  return (save.residents ?? []).length;
+}
+
+export function toggleResident(save, villagerId, replaceVillagerId = null) {
+  if (!progressIds.villagers.has(villagerId)) {
+    throw new Error("无法识别该岛民记录");
+  }
+  const residents = [...(save.residents ?? [])];
+  if (residents.includes(villagerId)) {
+    return {
+      ...save,
+      residents: residents.filter((id) => id !== villagerId),
+    };
+  }
+  const metVillagers = save.met.villagers.includes(villagerId)
+    ? save.met.villagers
+    : [...save.met.villagers, villagerId];
+  if (residents.length < MAX_RESIDENTS) {
+    return {
+      ...save,
+      met: { ...save.met, villagers: metVillagers },
+      residents: [...residents, villagerId],
+    };
+  }
+  if (replaceVillagerId && residents.includes(replaceVillagerId)) {
+    return {
+      ...save,
+      met: { ...save.met, villagers: metVillagers },
+      residents: residents.map((id) =>
+        id === replaceVillagerId ? villagerId : id,
+      ),
+    };
+  }
+  return save;
+}
+
+export function batchSetProgress(save, track, group, ids, enabled) {
+  const eligible = ids.filter((id) => progressIds[group].has(id));
+  if (!eligible.length) return save;
+  const targetSet = new Set(eligible);
+  const current = save[track][group];
+  const nextTrack = enabled
+    ? [...current, ...eligible.filter((id) => !current.includes(id))]
+    : current.filter((id) => !targetSet.has(id));
+  let nextMet = save.met[group];
+  if (track === "photos" && enabled) {
+    nextMet = [
+      ...save.met[group],
+      ...eligible.filter((id) => !save.met[group].includes(id)),
+    ];
+  }
+  return {
+    ...save,
+    met: { ...save.met, [group]: nextMet },
+    [track]: { ...save[track], [group]: nextTrack },
   };
 }
 
@@ -160,9 +233,11 @@ function includesNpcQuery(row, query) {
 export function matchingVillagers(filters, save, group = "villagers") {
   const met = progressSet(save, "met", group);
   const photos = progressSet(save, "photos", group);
+  const residents = residentSet(save);
   const query = filters.query.trim().toLocaleLowerCase("zh-CN");
   const metMatches = matchesProgress(met, filters.metStatus);
   const photoMatches = matchesProgress(photos, filters.photoStatus);
+  const residentStatus = filters.residentStatus ?? "all";
 
   return recordsForGroup(group).filter((row) => {
     if (!includesQuery(row, query)) return false;
@@ -185,6 +260,8 @@ export function matchingVillagers(filters, save, group = "villagers") {
     ) {
       return false;
     }
+    if (residentStatus === "resident" && !residents.has(row.id)) return false;
+    if (residentStatus === "missing" && residents.has(row.id)) return false;
     return metMatches(row.id) && photoMatches(row.id);
   });
 }
@@ -237,11 +314,16 @@ export function matchingNpcs(filters, save, group = "npcs") {
 }
 
 export function archiveSummary(save) {
-  return [
-    ...Object.keys(records).map(
-      (group) =>
-        `${groupLabels[group]}已相遇 ${countProgress(save, "met", group)} 位、照片 ${countProgress(save, "photos", group)} 张`,
-    ),
-  ].join("，");
+  const parts = [];
+  const residentCount = countResidents(save);
+  if (residentCount > 0) {
+    parts.push(`现居岛民 ${residentCount} 位`);
+  }
+  for (const group of Object.keys(records)) {
+    parts.push(
+      `${groupLabels[group]}已相遇 ${countProgress(save, "met", group)} 位、照片 ${countProgress(save, "photos", group)} 张`,
+    );
+  }
+  return parts.join("，");
 }
 

@@ -56,6 +56,27 @@ export function savePlayerBirthday(birthday, storage) {
   return normalized;
 }
 
+export function clearPlayerBirthday(storage) {
+  const target = getStorage(storage);
+  if (target) {
+    target.removeItem(birthdayStorageKey);
+  }
+}
+
+export function parsePlayerBirthday(data) {
+  if (
+    data?.version !== 1 ||
+    !isValidBirthday(data.month, data.day)
+  ) {
+    throw new Error("无法识别玩家生日存档");
+  }
+  return {
+    version: 1,
+    month: Number(data.month),
+    day: Number(data.day),
+  };
+}
+
 export function birthdaysInMonth(villagers, month) {
   const selectedMonth = Number(month);
   return villagers
