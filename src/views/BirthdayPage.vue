@@ -132,7 +132,12 @@ function saveBirthday() {
     <div class="event-guide-shell">
       <EventTabs mode="events/birthdays" />
       <section class="birthday-section" aria-labelledby="birthday-list-title">
-        <section class="birthday-celebration" aria-labelledby="birthday-celebration-title">
+        <details class="birthday-guide-details">
+          <summary>
+            <span><span v-html="icon('cake', 16)" /> 生日庆祝活动说明（玩家 / 岛民派对规则）</span>
+            <span v-html="icon('down', 16)" />
+          </summary>
+          <section class="birthday-celebration" aria-labelledby="birthday-celebration-title">
           <header>
             <span><span v-html="icon('cake', 18)" />生日庆祝活动</span>
             <h2 id="birthday-celebration-title">同一天，两种不同的生日安排</h2>
@@ -165,6 +170,7 @@ function saveBirthday() {
             <a href="https://nookipedia.com/wiki/Birthday" target="_blank" rel="noreferrer">Nookipedia: Birthday</a>
           </footer>
         </section>
+        </details>
 
         <section class="birthday-player-panel" aria-labelledby="player-birthday-title">
           <div class="birthday-panel-copy">

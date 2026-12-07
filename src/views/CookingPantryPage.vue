@@ -44,6 +44,13 @@ function onToggleLearned(recipeId, checked) {
   }
 }
 
+function scrollToResults() {
+  document.getElementById("pantry-results-anchor")?.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
+}
+
 onMounted(() => {
   try {
     save.value = loadSave();
@@ -73,6 +80,15 @@ onMounted(() => {
         </button>
       </header>
 
+      <div v-if="store.pantry.length" class="pantry-quick-summary" role="status">
+        <span>
+          已选 {{ store.pantry.length }} 种 · 立刻可做 {{ matched.readyToCook.length }} 道 · 差 1 种 {{ matched.oneMissing.length }} 道
+        </span>
+        <button type="button" class="pantry-jump-btn" @click="scrollToResults">
+          查看结果 ↓
+        </button>
+      </div>
+
       <div v-for="group in groups" :key="group.id" class="pantry-group">
         <h3>{{ group.label }}</h3>
         <div class="pantry-chips">
@@ -99,6 +115,7 @@ onMounted(() => {
     </div>
 
     <template v-else>
+      <div id="pantry-results-anchor" />
       <section class="pantry-results-section" aria-labelledby="pantry-ready-title">
         <div class="cooking-result-head">
           <h2 id="pantry-ready-title">立刻可做（{{ matched.readyToCook.length }} 道）</h2>

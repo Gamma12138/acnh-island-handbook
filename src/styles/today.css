@@ -804,3 +804,102 @@
     justify-content: center;
   }
 }
+
+
+/* Mobile 390px/360px Turnips 44px inputs, Today 44px targets & 360px Villagers/NPCs fixes */
+@media (max-width: 740px) {
+  .today-subtabs a,
+  .today-ghost-btn,
+  .today-donate-btn {
+    min-height: 44px;
+  }
+
+  .turnip-field input,
+  .turnip-day-box input {
+    min-height: 44px;
+    font-size: 16px;
+    padding: 8px 10px;
+  }
+
+  .chart-axis-y,
+  .chart-axis-x {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .today-hero-board {
+    gap: 8px;
+    padding: 0 16px 14px;
+  }
+
+  .today-hero-stat {
+    padding: 10px 12px;
+  }
+
+  .today-hero-stat strong {
+    font-size: 17px;
+  }
+
+  .today-subtabs {
+    margin: 12px 0 14px;
+  }
+
+  .today-card {
+    padding: 14px;
+  }
+
+  .today-card-head h2 {
+    font-size: 16px;
+  }
+
+  .character-search-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  #view-islanders[data-character-mode="npcs"] .character-search-row,
+  #view-islanders[data-character-mode="archive"] .character-search-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .character-search-row .character-search {
+    grid-column: 1 / -1 !important;
+  }
+
+  .character-search-row .character-status {
+    grid-column: auto !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding-inline: 6px !important;
+    font-size: 12px !important;
+    justify-content: center !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .villager-card .character-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .villager-card .character-toolbar .character-progress,
+  .villager-card .character-toolbar .character-detail-toggle {
+    grid-column: auto !important;
+    min-height: 44px !important;
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .villager-card .character-memorabilia {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  #view-islanders[data-character-mode="archive"] .character-filter-row {
+    grid-template-columns: 1fr !important;
+  }
+}
