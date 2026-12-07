@@ -1,7 +1,18 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { RouterLink, useRouter } from "vue-router";
 import "../styles/style.css";
+import {
+  MAX_NOTE_LENGTH,
+  completedStepsFor,
+  emptySave as emptyFlowerProgress,
+  loadSave as loadFlowerProgress,
+  noteFor,
+  saveArchive as saveFlowerProgress,
+  setRouteNote,
+  storageKey as flowerProgressKey,
+  toggleRouteStep,
+} from "../domain/flower-progress.js";
 import {
   colors,
   flowerName,
@@ -29,6 +40,70 @@ const state = useFlowerStore();
 const router = useRouter();
 const assets = import.meta.env.BASE_URL + "assets/";
 const guideDialog = ref(null);
+const flowerProgress = ref(emptyFlowerProgress());
+
+const totalRouteSteps = computed(
+  () => order.value.length + (state.target === "gold" ? 1 : 0),
+);
+const completedSteps = computed(() =>
+  completedStepsFor(flowerProgress.value, state.sp, state.target),
+);
+const completedStepCount = computed(
+  () => [...completedSteps.value].filter((n) => n >= 1 && n <= totalRouteSteps.value).length,
+);
+const currentRouteNote = computed(() =>
+  noteFor(flowerProgress.value, state.sp, state.target),
+);
+
+function reloadFlowerProgress() {
+  try {
+    flowerProgress.value = loadFlowerProgress();
+  } catch {
+    flowerProgress.value = emptyFlowerProgress();
+  }
+}
+
+function toggleStepDone(stepNumber) {
+  try {
+    flowerProgress.value = saveFlowerProgress(
+      toggleRouteStep(loadFlowerProgress(), state.sp, state.target, stepNumber),
+    );
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function onNoteInput(event) {
+  try {
+    flowerProgress.value = saveFlowerProgress(
+      setRouteNote(loadFlowerProgress(), state.sp, state.target, event.target.value),
+    );
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function clearRouteNote() {
+  try {
+    flowerProgress.value = saveFlowerProgress(
+      setRouteNote(loadFlowerProgress(), state.sp, state.target, ""),
+    );
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function onFlowerStorage(event) {
+  if (event.key === flowerProgressKey || event.key === null) {
+    reloadFlowerProgress();
+  }
+}
+
+onMounted(() => {
+  reloadFlowerProgress();
+  window.addEventListener("storage", onFlowerStorage);
+});
+onBeforeUnmount(() => window.removeEventListener("storage", onFlowerStorage));
 
 const order = computed(() => routeNodes(state.sp, state.target));
 const isCalculator = computed(() => props.mode === "calculator");
@@ -329,16 +404,32 @@ defineExpose({ openGuide });
           <h3>{{ targetName }}</h3>
           <p>
             {{ state.sp === "rose" && state.target === "blue" ? "Asteriation 四步法" : "从商店种子开始" }}
-            <i>·</i>共 {{ order.length + (state.target === "gold" ? 1 : 0) }} 步
+            <i>·</i>共 {{ totalRouteSteps }} 步
+            <i>·</i>已完成 {{ completedStepCount }} / {{ totalRouteSteps }} 步
           </p>
         </div>
         <span class="route-tag"><span v-html="icon('sprout', 15)" />{{ flowers[state.sp].name }}</span>
       </div>
-      <article v-for="step in steps" :key="step.id" class="step-card">
+      <article
+        v-for="step in steps"
+        :key="step.id"
+        class="step-card"
+        :class="{ 'is-step-done': completedSteps.has(step.index + 1) }"
+      >
         <div class="step-heading">
           <span class="step-num">{{ String(step.index + 1).padStart(2, "0") }}</span>
           <h3>培育{{ step.name }}</h3>
           <span class="odds">{{ step.odds }}</span>
+          <button
+            type="button"
+            class="step-check-btn"
+            :class="{ 'is-done': completedSteps.has(step.index + 1) }"
+            :aria-pressed="completedSteps.has(step.index + 1)"
+            @click="toggleStepDone(step.index + 1)"
+          >
+            <span v-html="icon('checked', 14)" />
+            <span>{{ completedSteps.has(step.index + 1) ? "已完成" : "标记完成" }}</span>
+          </button>
         </div>
         <div class="equation">
           <div class="plant">
@@ -411,10 +502,24 @@ defineExpose({ openGuide });
         </div>
         <div v-if="false" />
       </article>
-      <article v-if="state.target === 'gold'" class="step-card">
+      <article
+        v-if="state.target === 'gold'"
+        class="step-card"
+        :class="{ 'is-step-done': completedSteps.has(order.length + 1) }"
+      >
         <div class="step-heading">
           <span class="step-num">0{{ order.length + 1 }}</span>
           <h3>用金色浇花壶浇黑玫瑰</h3>
+          <button
+            type="button"
+            class="step-check-btn"
+            :class="{ 'is-done': completedSteps.has(order.length + 1) }"
+            :aria-pressed="completedSteps.has(order.length + 1)"
+            @click="toggleStepDone(order.length + 1)"
+          >
+            <span v-html="icon('checked', 14)" />
+            <span>{{ completedSteps.has(order.length + 1) ? "已完成" : "标记完成" }}</span>
+          </button>
         </div>
         <div class="gold-how">
           <img :src="`${assets}gold-can.webp`" alt="" draggable="false" />
@@ -424,6 +529,30 @@ defineExpose({ openGuide });
         </div>
       </article>
       <p class="prob-note">步骤中的概率指两株亲本成功杂交一次后，得到目标花色的机会</p>
+      <section class="route-note-card" aria-label="苗圃路线备注">
+        <div class="route-note-head">
+          <label for="flower-route-note">苗圃备注（保存在本机）</label>
+          <div class="route-note-meta">
+            <span>{{ currentRouteNote.length }} / {{ MAX_NOTE_LENGTH }}</span>
+            <button
+              v-if="currentRouteNote"
+              type="button"
+              class="route-note-clear"
+              @click="clearRouteNote"
+            >
+              清空
+            </button>
+          </div>
+        </div>
+        <textarea
+          id="flower-route-note"
+          rows="2"
+          :maxlength="MAX_NOTE_LENGTH"
+          placeholder="记录花圃所在区域、当前亲本来源或隔离提醒"
+          :value="currentRouteNote"
+          @input="onNoteInput"
+        />
+      </section>
     </section>
     <aside class="notes">
       <span class="tape" aria-hidden="true" />

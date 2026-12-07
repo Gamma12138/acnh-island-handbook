@@ -30,5 +30,14 @@ defineProps({
       <span>食材图鉴</span>
       <small>{{ cooking.counts.ingredients }}</small>
     </RouterLink>
+    <RouterLink
+      to="/cooking/pantry"
+      role="tab"
+      :aria-selected="active === 'pantry'"
+      :aria-current="active === 'pantry' ? 'page' : undefined"
+    >
+      <span v-html="icon('fridge', 17)" />
+      <span>冰箱反查</span>
+    </RouterLink>
   </div>
 </template>

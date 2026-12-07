@@ -75,5 +75,6 @@ export const ingredientAtlasCategories = [
 export const sortLabels = {
   name: "中文名",
   ingredients: "食材数量",
+  sellDesc: "售价从高到低",
   nameEn: "英文名",
 };

@@ -1,12 +1,16 @@
 <script setup>
+import { useRouter } from "vue-router";
 import "../styles/cooking.css";
 import cooking from "../data/cooking.json";
 import {
   ingredientAtlasCategories,
 } from "../data/cooking-groups.js";
 import { icon } from "../utils/icons.js";
+import { useCookingStore } from "../stores/cooking.js";
 import CookingTabs from "../components/CookingTabs.vue";
 
+const router = useRouter();
+const store = useCookingStore();
 const baseUrl = import.meta.env.BASE_URL;
 const imageUrl = (path) => baseUrl + path;
 const ingredientByName = new Map(
@@ -20,6 +24,11 @@ const groups = ingredientAtlasCategories.map((group) => ({
     .map((nameEn) => ingredientByName.get(nameEn))
     .filter(Boolean),
 }));
+
+function inspectIngredient(nameEn) {
+  store.inspectIngredient(nameEn);
+  router.push("/cooking");
+}
 </script>
 
 <template>
@@ -44,7 +53,16 @@ const groups = ingredientAtlasCategories.map((group) => ({
             <span>{{ group.rows.length }} 种</span>
           </header>
           <div class="cooking-ingredient-grid">
-            <article v-for="ingredient in group.rows" :key="ingredient.nameEn">
+            <article
+              v-for="ingredient in group.rows"
+              :key="ingredient.nameEn"
+              class="is-clickable"
+              role="button"
+              tabindex="0"
+              :aria-label="`查看使用${ingredient.nameZh}的料理`"
+              @click="inspectIngredient(ingredient.nameEn)"
+              @keydown.enter.prevent="inspectIngredient(ingredient.nameEn)"
+            >
               <img
                 :src="imageUrl(ingredient.image)"
                 :alt="ingredient.nameZh"
