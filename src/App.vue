@@ -101,6 +101,7 @@ function openFullBackup() {
 function onDocumentClick(event) {
   const dialog = event.target;
   if (!(dialog instanceof HTMLDialogElement) || !dialog.open) return;
+  if (event.clientX === 0 && event.clientY === 0) return;
   const rect = dialog.getBoundingClientRect();
   if (
     event.clientX < rect.left ||

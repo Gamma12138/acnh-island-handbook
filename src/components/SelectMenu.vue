@@ -45,11 +45,11 @@ function optionElements() {
 
 function position() {
   if (!open.value || !trigger.value || !menu.value || !optionsEl.value) return;
+  menu.value.style.left = "0px";
+  menu.value.style.right = "auto";
   const triggerRect = trigger.value.getBoundingClientRect();
   const menuRect = menu.value.getBoundingClientRect();
 
-  menu.value.style.left = "0px";
-  menu.value.style.right = "auto";
   let left = 0;
   const rightOverflow = triggerRect.left + menuRect.width - (innerWidth - 12);
   if (rightOverflow > 0) left -= rightOverflow;

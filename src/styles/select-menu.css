@@ -6,12 +6,12 @@
 .custom-select-trigger {
   display: flex;
   width: 100%;
-  min-height: 38px;
+  min-height: var(--control-h, 42px);
   align-items: center;
   gap: 7px;
-  padding: 7px 10px;
-  border: 1px solid #d2d8c8;
-  border-radius: 8px;
+  padding: 7px 11px;
+  border: 1px solid #d4d8c4;
+  border-radius: var(--control-radius, 9px);
   background: #fffef7;
   color: #405843;
   text-align: left;

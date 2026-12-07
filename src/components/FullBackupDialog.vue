@@ -50,6 +50,13 @@ const dayOptions = computed(() => {
   }));
 });
 
+const flowerStepsDone = computed(() =>
+  Object.values(bundle.value.flowers?.completedRouteSteps ?? {}).reduce(
+    (sum, steps) => sum + steps.length,
+    0,
+  ),
+);
+
 function refreshState() {
   bundle.value = loadFullBackup();
   const savedBday = loadPlayerBirthday();
@@ -196,12 +203,12 @@ onMounted(refreshState);
     @cancel.prevent="close"
   >
     <div class="full-backup-sheet">
-      <header class="full-backup-head">
+      <header class="dialog-head">
         <div>
           <h2 id="full-backup-title">全岛存档与偏好</h2>
           <p>与 Android 版「动森小手册」JSON 备份双向互通</p>
         </div>
-        <button type="button" class="dialog-close" aria-label="关闭" @click="close">
+        <button type="button" aria-label="关闭" @click="close">
           <span v-html="icon('close', 18)" />
         </button>
       </header>
@@ -281,6 +288,10 @@ onMounted(refreshState);
           <div>
             <dt>料理食谱</dt>
             <dd>{{ bundle.cooking?.learned?.length ?? 0 }} / {{ recipes.length }}</dd>
+          </div>
+          <div>
+            <dt>花卉打卡</dt>
+            <dd>{{ flowerStepsDone }} 步</dd>
           </div>
         </dl>
       </section>
